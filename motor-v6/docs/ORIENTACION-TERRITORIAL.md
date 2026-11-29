@@ -6,3 +6,8 @@ Se corrigió el cono de oclusión del banco optativo: el shader y su prueba de e
 
 ## A-P8 · tráfico y rayos (Eón)
 Nuevo candidato apilado: `CapaTrafico` convierte posición/rumbo sólo para instancias, mantiene cabeceo y escala positiva; `VidaUrbana` recibe raíz de modelos separada y rechaza falta de ella al reflejar. `MarcoTerritorial.rayo` convierte origen y dirección del rayo (misma operación inversa). Pruebas de cuatro rumbos, pendiente, determinante, huellas idénticas y viaje de ida/vuelta del rayo. Pendiente CI y adopción en escena de producción; no es migración de los derivados.
+
+## Prueba de interacción en el banco (Eón)
+`node motor-v6/tests/orientacion-navegador.mjs` abre el banco sintético con `?norte=correcto` y envía toques por CDP. Dos contextos independientes comprueban avance hacia arriba (z territorial positiva) y hacia la derecha (x positiva), parada al soltar, jugador dentro de pantalla, cámara fuera de edificios y ausencia de errores y solicitudes externas. Requiere Playwright disponible en `NODE_PATH` y Chromium en `MC_CHROMIUM`; usa WebGL por software. El workflow de componentes ejecuta esta prueba además del banco legado.
+
+Ejecución local Windows con Chrome 158.0.8127.37, Node 26.13.1 y viewport móvil 412 × 860: dos pasadas exitosas sobre base `3c357445800f33c8177cc588288005d787696bd4`; avance en z = 2,246 m en ambas y derecha x = 1,861 m / 1,907 m. `node motor-v6/tests/orientacion.mjs` también pasó. Esta prueba no cubre gestos con cámara girada ni acredita la escena de producción, rendimiento en Android físico o integración de rayos y tráfico en Orbe. CI del cambio pendiente.
