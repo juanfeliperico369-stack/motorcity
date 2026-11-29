@@ -3,3 +3,6 @@ Firma documental: Eón. Implementación de la propuesta de Claude B y Claude A. 
 
 ## Relevo central Eón · 29-11-2026
 Se corrigió el cono de oclusión del banco optativo: el shader y su prueba de esfera comparan posiciones de escena (`modelMatrix`), pero recibían `pose.oclusion` en coordenadas territoriales. `MarcoTerritorial.oclusion` transforma sólo los dos extremos, conserva radio/estado y no muta física. Prueba con un muro real de Three en raíz reflejada: el cono sin convertir no alcanza el muro; convertido activa fantasma y uniformes correctos. Modo legado intacto; prueba nueva pendiente de CI. Run-City es repositorio director; [puerta de salida F2](https://github.com/juanfeliperico369-stack/Run-City/pull/39). Aún faltan integración en mundo de producción, modelos con lateralidad, instancias y rayos; no exportar como estable.
+
+## A-P8 · tráfico y rayos (Eón)
+Nuevo candidato apilado: `CapaTrafico` convierte posición/rumbo sólo para instancias, mantiene cabeceo y escala positiva; `VidaUrbana` recibe raíz de modelos separada y rechaza falta de ella al reflejar. `MarcoTerritorial.rayo` convierte origen y dirección del rayo (misma operación inversa). Pruebas de cuatro rumbos, pendiente, determinante, huellas idénticas y viaje de ida/vuelta del rayo. Pendiente CI y adopción en escena de producción; no es migración de los derivados.
