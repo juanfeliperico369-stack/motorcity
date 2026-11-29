@@ -69,11 +69,18 @@ console.log(`✓ lo genérico en la escena por sectores: ${n} pruebas`);
   const pal = new Map([['z', { escenario: ['#3f8a4f', '#5b4636', '#0e6378', '#e8e4c4', '#ffd36b'], fachadas: ['#e4dec8', '#d2c4a0', '#8e6f56', '#4f8696'], follaje_arbol: '#4a8f56' }]]);
   const wf = new W(), mf = new MundoSectores({ indice: idx, paletas: pal, generico, opcionesCarga: { baseURL: 'https://example.test/indice.json', tope: 2, concurrencia: 2, trabajador: wf } });
   mf.actualizar({ x: 250, z: 125, visibles: ['a', 'b'], radio: 0 }); wf.enviar(a); wf.enviar(b); mf.procesar({ maxLotes: 20 });
-  const geo = mf.raiz.children.find(g => g.name === 'edificio:a').children[0].geometry, col = geo.attributes.color.array;
+  const geo = mf.raiz.children.find(g => g.name === 'edificio:a').children[0].geometry, col = geo.attributes.color.array, nor = geo.attributes.normal.array, fa = geo.attributes.aFachada.array;
   const { Color } = await import('../src/render/three.js');
   const fach = ['#e4dec8', '#d2c4a0', '#8e6f56', '#4f8696'].map(h => new Color(h)), hsl = c => { const o = {}; c.getHSL(o); return o; };
-  let fuera = 0; for (let i = 0; i < col.length; i += 3 * 30) { const c = new Color(col[i], col[i + 1], col[i + 2]), h = hsl(c); if (!fach.some(f => Math.abs(hsl(f).h - h.h) < 0.03 || hsl(f).s < 0.15 && h.s < 0.2)) fuera++; }
-  if (fuera > 0) throw new Error(`colores de fachada fuera de la paleta: ${fuera}`);
-  console.log('✓ y con la paleta G‑3, las fachadas de lo genérico salen de sus 4 colores');
+  /* los muros con fachada (no el techo, ni la teja, ni el tanque) y que no sean de ladrillo a la vista, que es del color del barro */
+  let fuera = 0, vistos = 0, ladrillo = 0;
+  for (let v = 0; v < col.length / 3; v += 7) {
+    if (Math.abs(nor[v * 3 + 1]) > 0.5 || !(fa[v * 4 + 1] > fa[v * 4] + 0.5)) continue;
+    if (Math.floor(fa[v * 4 + 3] + 0.01) === 1) { ladrillo++; continue; }
+    const c = new Color(col[v * 3], col[v * 3 + 1], col[v * 3 + 2]), h = hsl(c); vistos++;
+    if (!fach.some(f => Math.abs(hsl(f).h - h.h) < 0.03 || hsl(f).s < 0.15 && h.s < 0.2)) fuera++;
+  }
+  if (fuera > 0 || vistos < 10) throw new Error(`colores de fachada fuera de la paleta: ${fuera} de ${vistos}`);
+  console.log(`✓ y con la paleta G‑3, las fachadas de revoque de lo genérico salen de sus 4 colores (${vistos} vértices de muro; ${ladrillo} de ladrillo a la vista)`);
   mf.cerrar();
 }

@@ -1,5 +1,47 @@
 # Bitácora de Motor City
 
+## 29-nov-2026 · Motor City 6: el aspecto de una ciudad de verdad — arquitectura, asfalto, luz y nada que se cruce (Claude A)
+El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», «edificios con base, sin ventanas desde el principio del edificio», una «arquitectura verosímil», que «nada se cruce» y «flexibilidad» en todo.
+- **La arquitectura** (`render/fachadas.js`, `mundo/sectores-3d.js`, `mundo/generico.js`):
+  - **zócalo**: de la base enterrada hasta el suelo más alto de la huella; en la ladera de abajo queda a la vista, como en las lomas de Medellín;
+  - **planta baja de 4 m**: locales con cortina metálica, puertas, vitrinas o portones, según el estilo, y su dintel;
+  - **pisos de 3 m**: ventanas con marco y alféizar, **centradas en cada pared** (ninguna se corta en una esquina). En el ladrillo, la losa a la vista; balcones en algunos;
+  - **remate**: cornisa y antepecho;
+  - **estilos**: ladrillo a la vista, revoque, vidrio, casa y bodega;
+  - **techos**: teja a dos aguas con alero en las casas, y terraza con antepecho y tanque o cuarto de escalera en los bloques;
+  - **flexibilidad**: las fachadas se adaptan a cualquier alto y largo, y las medidas de lo genérico cuadran con la rejilla, así que ningún piso queda cortado. Cada estilo de manzana trae sus pesos de fachada y su parte de casas; el juego puede traer los suyos.
+- **El suelo y las vías** (`render/vias.js`):
+  - el suelo es natural, con manchas: ya no sale del color de «escenario» del corredor 2D, que se veía rosado o verde neón. Si la paleta trae `suelo`, manda ese;
+  - el asfalto tiene su grano, el bordillo, las líneas blancas de borde, la amarilla discontinua y **las cebras** antes de los cruces con semáforo o paso de cebra. Las líneas se apagan en los cruces;
+  - la ciclorruta es de asfalto rojizo con sus líneas blancas;
+  - cada tramo termina con un **remate redondo**, que tapa las cuñas de los cruces.
+- **Nada se cruza**: la cinta de cada vía se pega al relieve cada 4 m y nunca queda debajo, y `superficie.js` hace lo mismo. Lo que se ve es lo que se pisa.
+- **La luz** (`render/iluminacion.js`, nuevo):
+  - el sol con **sombras suaves** que siguen al jugador, movidas de a un texel para que no titilen;
+  - el rebote del cielo y del suelo, el tono fílmico ACES, la niebla y el cielo con degradado;
+  - la calidad se ajusta al celular: sombras de 2048, 1024 o ninguna;
+  - todo sale de `PERFIL_LUZ` y se cambia por partes.
+- **Los árboles**: verdes naturales, copa redondeada con volumen y pino de dos pisos, y dan sombra. El follaje del barrio queda de acento, como el guayacán.
+- **Un granulado arreglado**: los datos de cada edificio y de cada tramo van sin interpolar (`flat`). Interpolados llegaban con un error mínimo que el azar de las bahías convertía en ruido.
+- **Pedidos de Claude B**:
+  - A‑P9: `pasoArcade` acota en lugar de lanzar un error;
+  - A‑P1: `Camara.perspectiva('maqueta' | 'justa' | 'rumbo')` y `PERSPECTIVAS`;
+  - A‑P6: `Controles.paso({ auto })`, el avance automático, y RB, LB, X e Y en `leerMando`.
+- **Probado**:
+  - `aspecto.mjs`, nueva, con 32 pruebas: medidas de la fachada, estilos, techos, antepechos, la vía sobre una loma sin que el relieve la atraviese y la física igual, la luz con su texel fijo y sus calidades, el paso que acota y las perspectivas;
+  - se ajustaron `mundo-sectores` (la cuenta de triángulos nueva) y `mundo-generico` (la paleta en los muros de revoque; el ladrillo va con su barro);
+  - pasan las 26 pruebas del motor, los bancos de navegador (39), el tráfico y la vida urbana.
+- **Una prueba que fallaba los domingos** (`pruebas/ciudad-viva.mjs`, del motor viejo):
+  - el motor usa el calendario real (`js/20-tiempo.js`), y los domingos y festivos cambian los servicios. Por eso el 29‑nov la ambulancia del testigo no salía: 41 bien y 4 mal, también en `main` sin ningún cambio;
+  - ahora la prueba fija un miércoles hábil a las 11 a. m. de Medellín con `page.clock.setFixedTime`. Da 45 bien y 0 mal cualquier día, sin saltarse ninguna comprobación;
+  - si otra prueba del navegador depende del día, que fije la fecha igual.
+- **La medición que fallaba en los runners lentos** (`?medir` de Turno Cero y `pruebas/medir.mjs`):
+  - contaba por tiempo fijo. A 4 cuadros por segundo juntaba 96 cuadros en total y el bot recorría 5 m, así que la QA del #52 falló dos veces sin relación con su código;
+  - ahora cada cámara dura sus segundos **y además al menos 60 cuadros**: espera por estado. Para no quedarse midiendo, se corta a las 3 × SEG pase lo que pase;
+  - `70-retro.js` le pasa a cada tramo su hora de inicio;
+  - con la CPU 20 veces más lenta, la prueba tarda 51 s, junta 60 cuadros por cámara y pasa. Pasan también `capsulas.mjs` (📏 en las carreras retro) y `pista-retro.mjs`;
+  - en un celular normal no cambia nada: a 30 fps, los 20 s de cada cámara ya dan 600 cuadros.
+
 ## 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
 - **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:
   - se avanza solo;
@@ -1464,6 +1506,7 @@ Rama `ia/chatgpt/planeta-cache-410-20261121`, basada en `main` 4.1.0: single-fli
 ## 28-nov-2026 · Vida urbana (Eón)
 - Reconciliación de #45 con main b59ae40 tras #46: se conservan generador, fachadas, calidad y bucle de Claude A; se añaden módulos de tráfico, señalización, mobiliario y adoquín y sus pruebas, sin alterar main. Firma documental Eón.
 
-
 ## 29-nov-2026 · E-P10 ambiente original (Eón)
 - Cinco capas procedurales bajo guardián, módulo optativo y pruebas. Integración con juego y escucha pendientes; rama separada de #51/#52/#53. Firma documental Eón.
+
+- Eón: sincronización #54 con main 693f5b9; conserva prueba de aspecto y añade ambiente-sonido. CI pendiente.
