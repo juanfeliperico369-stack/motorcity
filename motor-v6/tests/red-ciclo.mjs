@@ -35,3 +35,28 @@ const finDiagonal=avanzarCiclo(diagonal,{tramo:'xy',s:0,sentido:1},100);
 assert.equal(finDiagonal.posicion.x,3.14159);assert.equal(finDiagonal.posicion.z,8.2);assert.equal(finDiagonal.posicion.y,2.71828);
 assert.throws(()=>crearRedCiclo([{nodos:[datos[0].nodos[0]],tramos:datos[0].tramos}],{completo:true}),/ausentes/);
 console.log('OK: polilínea, reversa, entrada, nivel, semáforo, bifurcación, ancho, continuidad de posición y datos pendientes');
+
+{
+  const conAtajo=JSON.parse(JSON.stringify(datos));
+  conAtajo[0].tramos[1].atajo={tipo:'pasillo',recompensa:2};
+  const r=crearRedCiclo(conAtajo,{completo:true});
+  conAtajo[0].tramos[1].atajo.recompensa=3;
+  const meta={tipo:'pasillo',recompensa:2};
+  assert.deepEqual(r.tramos.get('bc').atajo,meta);
+  assert.deepEqual(muestraCiclo(r,{tramo:'bc',s:2,sentido:1}).atajo,meta);
+  assert.deepEqual(muestraCiclo(r,{tramo:'bc',s:2,sentido:-1}).atajo,meta);
+  const bif=avanzarCiclo(r,inicio,3,{pasoPermitido:true});
+  assert.deepEqual(bif.opciones.find(x=>x.tramo==='bc').atajo,meta);
+  assert.equal(bif.opciones.find(x=>x.tramo==='bd').atajo,undefined);
+  const avance=avanzarCiclo(r,bif.estado,2,{pasoPermitido:true,rama:'bc'});
+  assert.deepEqual(avance.posicion.atajo,meta);
+  // El estado de recorrido sólo contiene coordenada de arista, sentido y distancia.
+  assert.deepEqual(Object.keys(avance.estado).sort(),['s','sentido','tramo']);
+  for(const a of [null,[],{}, {tipo:'tunel',recompensa:2}, {tipo:'plaza',recompensa:true}, {tipo:'plaza',recompensa:4}, {tipo:'plaza',recompensa:2,extra:1}]){
+    const mal=JSON.parse(JSON.stringify(datos));mal[0].tramos[1].atajo=a;
+    assert.throws(()=>crearRedCiclo(mal),/Atajo inválido/);
+  }
+  const incompleta=JSON.parse(JSON.stringify(datos));incompleta[0].nodos=incompleta[0].nodos.filter(n=>n.id!=='c');incompleta[0].tramos[1].atajo={tipo:'plaza',recompensa:4};
+  assert.throws(()=>crearRedCiclo(incompleta),/Atajo inválido/);
+}
+console.log('OK: metadatos de atajo, copia inmutable, bifurcación, ambos sentidos y sectores parciales');

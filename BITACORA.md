@@ -1467,3 +1467,7 @@ Rama `ia/chatgpt/planeta-cache-410-20261121`, basada en `main` 4.1.0: single-fli
 
 ## 28-nov-2026 · Presupuesto por perspectiva
 - E-P1/E-P3: diagnóstico aditivo de llamadas, FPS, p95 y heap JS por ventana; pruebas sintéticas en calidad.mjs. RAM Android y escena real pendientes. Firma documental: Eón.
+
+
+## 28-nov-2026 · Atajos en red ciclista y seguimiento CI
+- E-P2: valida y conserva metadatos en grafo y bifurcaciones, sin modificar estado de recorrido ni pagos. E-P1/E-P3: CI específica v6 verde; dos CI de legado fallidas y diagnosticadas en PRESUPUESTO-PERSPECTIVAS.md, causalidad pendiente. Nueva CI en curso. Firma documental: Eón.
