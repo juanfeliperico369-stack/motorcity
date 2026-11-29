@@ -58,3 +58,19 @@ import { PresupuestoVista } from '../src/nucleo/presupuesto-vista.js';
   assert.equal(p.informe().cumpleFluidez,false);
 }
 console.log('✓ presupuesto por perspectiva: muestras, tirones, límites y separación heap/RAM');
+
+// A-P14, opción experimental de regulación sensible a tirones.
+{
+ const original=new Calidad(), sensible=new Calidad({percentilLento:.95,lentoMs:1000/30,maxHistorial:3});
+ for(let i=0;i<300;i++){const ms=i%10===0?70:20;original.cuadro(ms);sensible.cuadro(ms);}
+ assert.equal(original.valor,1.5,'p75 conserva el comportamiento en la prueba');
+ assert.ok(sensible.valor<1.5,'p95 detecta cuadros lentos repetidos');
+ assert.ok(sensible.cambios.length<=3);
+ assert.ok(sensible.cambios.every(c=>c.percentil===.95&&c.coste>=70));
+ const v=sensible.valor;sensible.cuadro(40);sensible.reiniciarVentana();assert.equal(sensible.valor,v);assert.equal(sensible.muestras.length,0);assert.equal(sensible.holgados,0);
+ correr(sensible,12,30);assert.equal(sensible.valor,1.5);assert.ok(sensible.cambios.length<=3);
+ assert.throws(()=>new Calidad({percentilLento:NaN}),RangeError);
+ assert.throws(()=>new Calidad({maxHistorial:0}),RangeError);
+ const q=new Calidad();q.cuadro(.001);q.cuadro(Infinity);assert.equal(q.muestras.length,0);
+}
+console.log('✓ Calidad: p95 optativo, reinicio y memoria acotada');
