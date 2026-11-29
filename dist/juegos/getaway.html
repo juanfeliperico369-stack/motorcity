@@ -18352,6 +18352,9 @@ EXTRAS.paso.push((dt, ent) => RetoSemaforo.paso(dt, ent));
    ===================================================================== */
 const Medir = {
   activo: null, TRAMOS: [['lejos', 'Cenital de lejos', 6], ['cerca', 'Cenital de cerca', 15], ['tercera', 'Casi tercera persona', 30]], SEG: 20,   /* 5.5.0: la cámara única con tres acercamientos (px por metro) */
+  /* 29‑nov‑2026: cada cámara dura sus SEG segundos y, además, al menos MIN cuadros: en un celular (o una CI) muy lento, menos de 60
+     cuadros por cámara no dicen nada. Para que nunca se quede midiendo, cada cámara se corta a las 3 × SEG pase lo que pase. */
+  MIN: 60,
   /* empieza: el mundo abierto (si hace falta), la calle y la primera cámara */
   async empezar() {
     if (this.activo) return; const portada = () => { const P = document.getElementById('portada'); return !!P && !P.hidden; }, listo = () => !portada() && G.M && G.cuerpo && G.E && !G.transicion;
@@ -18363,8 +18366,8 @@ const Medir = {
     const ruta = this.ruta(); if (!ruta) { G.ui.aviso('📏 No encontré una calle larga para medir aquí', 2400, 'medir'); return; }
     const q = ruta.punto(0); Object.assign(C, { x: q.x, y: q.y, a: q.a, v: 0 });
     this.activo = { ruta, s: 0, dist: 0, t0: performance.now(), tramo: -1, cuadros: [], dib: [], mem: [], vistaAntes: G.vistaId, zoomAntes: G.camara.zoom, antes: { acelFijo: G.acelFijo } };
-    this.cambiarTramo(0); this._rafUlt = 0; requestAnimationFrame(t => this.cuadro(t));
-    G.ui.aviso('📏 Midiendo 60 s: el bot maneja solo. No toques nada', 3000, 'medir');
+    this.cambiarTramo(0, this.activo.t0); this._rafUlt = 0; requestAnimationFrame(t => this.cuadro(t));
+    G.ui.aviso('📏 Midiendo unos ' + this.SEG * this.TRAMOS.length + ' s: el bot maneja solo. No toques nada', 3000, 'medir');
   },
   /* una ruta larga por calles de carro: del centro hacia un sitio lejano (2 a 4 km) */
   ruta() {
@@ -18372,18 +18375,20 @@ const Medir = {
     for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, fin = M.viaCercana(o.x + Math.cos(a) * 2600, o.y + Math.sin(a) * 2600, 300, deCarro); if (!fin) continue; const Q = rutaTC(M, [ini, fin], false); if (Q && Q.length >= 12) { const p = new PistaTC(Q, false); if (p.L > 1500) return p; } }
     return null;
   },
-  cambiarTramo(i) {
-    const A = this.activo; A.tramo = i; A.tramos = A.tramos || []; A.tramos[i] = { id: this.TRAMOS[i][0], n: this.TRAMOS[i][1], cuadros: [], dib: [] };
+  cambiarTramo(i, t) {
+    const A = this.activo; A.tramo = i; A.tramos = A.tramos || []; A.tramos[i] = { id: this.TRAMOS[i][0], n: this.TRAMOS[i][1], cuadros: [], dib: [], t0: t };
     const Tr = this.TRAMOS[i]; G.vistaId = 'cenital'; G.vistas.usar('cenital', G.E); if (Tr[2]) G.camara.zoom = Math.min(Tr[2] * (G.dEf || 1), G.camara.limites.zoom[1]);
   },
   /* el reloj propio: el tiempo entre cuadros de verdad (lo que ve el jugador) y lo que tardó en dibujar la vista */
   cuadro(t) {
     const A = this.activo; if (!A) return; if (this._rafUlt) { const ms = t - this._rafUlt, T = A.tramos[A.tramo]; if (ms > 0 && ms < 2000) { T.cuadros.push(ms); A.cuadros.push(ms); const d = G.vistas.ms; if (d >= 0) { T.dib.push(d); A.dib.push(d); } } }
-    this._rafUlt = t; { const C = G.cuerpo; if (A._px != null) A.dist += Math.min(40, Math.hypot(C.x - A._px, C.y - A._py)); A._px = C.x; A._py = C.y; } const seg = Math.max(0, (t - A.t0) / 1000), i = Math.min(this.TRAMOS.length - 1, Math.floor(seg / this.SEG));   /* 5.4.1: el sello del cuadro (rAF) puede ser anterior a A.t0: sin el tope, i = −1 y TRAMOS[−1][0] rompía (la carrera intermitente de pruebas/medir.mjs) */
+    this._rafUlt = t; { const C = G.cuerpo; if (A._px != null) A.dist += Math.min(40, Math.hypot(C.x - A._px, C.y - A._py)); A._px = C.x; A._py = C.y; }
     if (performance.memory && (!A._mt || t - A._mt > 1000)) { A._mt = t; A.mem.push(performance.memory.usedJSHeapSize / 1048576); }
-    if (seg >= this.SEG * this.TRAMOS.length) return this.terminar();
-    if (i !== A.tramo) this.cambiarTramo(i);
-    if (!A._av || t - A._av > 1000) { A._av = t; G.ui.aviso('📏 Midiendo… ' + Math.floor(seg) + ' s de ' + this.SEG * this.TRAMOS.length + ' · ' + this.TRAMOS[i][1], 1200, 'medir'); }
+    /* 29‑nov‑2026: se pasa a la cámara siguiente (o se termina) por estado: sus segundos y sus cuadros, o el corte de 3 × SEG.
+       El sello del cuadro (rAF) puede ser anterior al de la cámara: el tiempo se cuenta desde 0 (5.4.1) */
+    const T = A.tramos[A.tramo], segT = Math.max(0, (t - T.t0) / 1000), seg = Math.max(0, (t - A.t0) / 1000);
+    if ((segT >= this.SEG && T.cuadros.length >= this.MIN) || segT >= this.SEG * 3) { if (A.tramo >= this.TRAMOS.length - 1) return this.terminar(); this.cambiarTramo(A.tramo + 1, t); }
+    if (!A._av || t - A._av > 1000) { A._av = t; G.ui.aviso('📏 Midiendo… ' + Math.floor(seg) + ' s · cámara ' + (A.tramo + 1) + ' de ' + this.TRAMOS.length + ' · ' + this.TRAMOS[A.tramo][1], 1200, 'medir'); }
     requestAnimationFrame(t2 => this.cuadro(t2));
   },
   /* el bot: sigue la ruta mirando 16 m adelante (persecución pura), con el acelerador a 85 % */
@@ -18398,7 +18403,7 @@ const Medir = {
   terminar() {
     const A = this.activo; if (!A) return; this.activo = null; G.cuerpo.v = 0; G.vistaId = A.vistaAntes || 'cenital'; G.vistas.usar(G.vistaId, G.E); if (A.zoomAntes) G.camara.zoom = A.zoomAntes;
     const P = MC.GPU.perfil(), r1 = v => Math.round(v * 10) / 10, mem = A.mem.length ? { inicio_MB: r1(A.mem[0]), fin_MB: r1(A.mem[A.mem.length - 1]), pico_MB: r1(Math.max(...A.mem)) } : 'el navegador no la da';
-    const R = this.res = { version: MC.version || '', fecha: new Date().toISOString().slice(0, 16).replace('T', ' '), segundos: this.SEG * this.TRAMOS.length, recorrido_m: Math.round(A.dist), total: this.resumen(A.cuadros, A.dib),
+    const R = this.res = { version: MC.version || '', fecha: new Date().toISOString().slice(0, 16).replace('T', ' '), segundos: Math.round((performance.now() - A.t0) / 1000), recorrido_m: Math.round(A.dist), total: this.resumen(A.cuadros, A.dib),
       tramos: A.tramos.map(T => Object.assign({ camara: T.n }, this.resumen(T.cuadros, T.dib))), memoria: mem,
       gpu: { nivel: P.nivel, nombre: P.renderer || '(oculto)', webgl: P.webgl, textura_max: P.maxTex, memoria_GB: P.memoria || '?', nucleos: P.nucleos, movil: P.movil },
       pantalla: { css: innerWidth + '×' + innerHeight, lienzo: G.W + '×' + G.H, dpr: devicePixelRatio || 1 },
@@ -18506,7 +18511,8 @@ if (/[?&]medir\b/.test(location.search)) { const n = location.search.match(/[?&]
      ?medir=retro; el ?medir de siempre (las tres cámaras del mundo abierto) no cambia. */
   if (G.Medir) {
     const Md = G.Medir, TR0 = Md.TRAMOS, ct0 = Md.cambiarTramo, cu0 = Md.cuadro, te0 = Md.terminar;
-    Md.cambiarTramo = function (i) { if (this.TRAMOS[i][0] !== 'retro') return ct0.call(this, i); const A = this.activo; A.tramo = i; A.tramos = A.tramos || []; A.tramos[i] = { id: 'retro', n: this.TRAMOS[i][1], cuadros: [], dib: [] }; if (!Retro.activo) Retro.correr('palmas', { bot: true }); };
+    /* 29‑nov‑2026: cada tramo lleva la hora en que empezó (t), porque Medir pasa de tramo por sus segundos y sus cuadros */
+    Md.cambiarTramo = function (i, t) { if (this.TRAMOS[i][0] !== 'retro') return ct0.call(this, i, t); const A = this.activo; A.tramo = i; A.tramos = A.tramos || []; A.tramos[i] = { id: 'retro', n: this.TRAMOS[i][1], cuadros: [], dib: [], t0: t }; if (!Retro.activo) Retro.correr('palmas', { bot: true }); };
     Md.cuadro = function (t) { const A = this.activo; if (A && this.TRAMOS[A.tramo] && this.TRAMOS[A.tramo][0] === 'retro' && G.vistas) G.vistas.ms = Retro.activo && Retro.activo.ultimoMs != null ? Retro.activo.ultimoMs : -1; return cu0.call(this, t); };
     Md.terminar = function () { const retro = this.TRAMOS !== TR0; try { if (retro && Retro.activo) Retro.activo.salir(); return te0.call(this); } finally { if (retro) this.TRAMOS = TR0; } };
     Retro.medir = () => { if (Md.activo) return false; Md.TRAMOS = [['retro', 'Carreras retro (Las Palmas)']]; Md.empezar(); return true; };

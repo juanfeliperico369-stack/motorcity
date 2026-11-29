@@ -35,6 +35,12 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   - el motor usa el calendario real (`js/20-tiempo.js`), y los domingos y festivos cambian los servicios. Por eso el 29‑nov la ambulancia del testigo no salía: 41 bien y 4 mal, también en `main` sin ningún cambio;
   - ahora la prueba fija un miércoles hábil a las 11 a. m. de Medellín con `page.clock.setFixedTime`. Da 45 bien y 0 mal cualquier día, sin saltarse ninguna comprobación;
   - si otra prueba del navegador depende del día, que fije la fecha igual.
+- **La medición que fallaba en los runners lentos** (`?medir` de Turno Cero y `pruebas/medir.mjs`):
+  - contaba por tiempo fijo. A 4 cuadros por segundo juntaba 96 cuadros en total y el bot recorría 5 m, así que la QA del #52 falló dos veces sin relación con su código;
+  - ahora cada cámara dura sus segundos **y además al menos 60 cuadros**: espera por estado. Para no quedarse midiendo, se corta a las 3 × SEG pase lo que pase;
+  - `70-retro.js` le pasa a cada tramo su hora de inicio;
+  - con la CPU 20 veces más lenta, la prueba tarda 51 s, junta 60 cuadros por cámara y pasa. Pasan también `capsulas.mjs` (📏 en las carreras retro) y `pista-retro.mjs`;
+  - en un celular normal no cambia nada: a 30 fps, los 20 s de cada cámara ya dan 600 cuadros.
 
 ## 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
 - **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:
