@@ -1,5 +1,31 @@
 # Bitácora de Motor City
 
+## 29-nov-2026 · Motor City 6: los carros ya no encierran al jugador (Claude A)
+Lo encontró la CI del candidato único de la F2 (Run-City #42 y #45, «el piloto no llegó» en Brisamar): el piloto de Orbe II se quedaba quieto junto a una calle, y la bici de la escena de Orbe, en «Avanza solo», a veces no arrancaba en el Kilómetro Cero.
+- **La causa** (`fisica/choques-trafico.js`): cada carro era un disco de 2,19 m de radio, el que lo cubre aunque gire, para un carro de 1,8 m de ancho. Con el jugador a menos de 2,64 m del centro de un carro parado, ninguno de los dos se podía mover: el jugador no podía ni alejarse, porque el barrido empezaba tocando, y el carro le cedía el paso para siempre.
+- **El arreglo:**
+  - cada carro es una **cápsula de su ancho real**: el segmento de su eje largo, engordado en medio ancho. Sin rumbo, el disco de antes;
+  - con cápsulas, el barrido va en tramos de un cuarto del radio menor, con el margen del medio tramo. Dos discos siguen con el barrido exacto;
+  - **dos cuerpos que ya se tocan pueden separarse o deslizarse, pero no acercarse más.** Sin movimiento, tocarse es chocar: así se sigue revisando dónde nace un carro.
+- **Probado** en `choques-trafico.mjs`:
+  - el jugador a 2 m del centro de un carro parado (0,65 m de hueco) sigue derecho, se aleja y no se mete en el carro, ni lo atraviesa de frente;
+  - pegado al carro, se separa y se desliza, pero no se hunde;
+  - en la red, un carro pasa junto al jugador que espera a 2 m de su carril, y para si el jugador está en su carril;
+  - las 28 pruebas de Node del motor siguen pasando.
+
+## 29-nov-2026 · Motor City 6: la silueta lejana — la isla entera vista de lejos (O2‑A3 de Orbe II) (Claude A)
+Lo pide Orbe II (Eón, O2‑A3): ver la cordillera, la costa y Brisamar más allá de los sectores cargados, sin simular el pueblo lejano y dentro del presupuesto de 45 llamadas de dibujo.
+- **`render/silueta.js` (nuevo):**
+  - el terreno de toda la isla en baja resolución, en **una malla y una llamada de dibujo**, con tintas de playa, pasto, monte y roca;
+  - va 0,6 m por debajo del relieve de los sectores, que la tapan donde ya cargaron, y se funde con la niebla;
+  - los pueblos lejanos son volúmenes sencillos (`bloques`), con muros de cal y techo de teja;
+  - no da sombra.
+- **`MundoSectores`** la arma sola si el índice trae el campo opcional `silueta`: `{ x0, z0, paso, nx, nz, alturas_m, bloques? }`. La dice en su estado y la suelta al cerrar. Una silueta mala no se dibuja, y el estado dice por qué. Sin silueta en el índice, todo sigue como antes.
+- **El presupuesto:** Orbe II entera, cada 40 m, son unos 31 000 triángulos en una llamada.
+- **Probado:**
+  - `silueta.mjs` (20, nueva): los datos malos, la malla bajo el relieve, mirando hacia arriba y con los bloques hacia afuera, el presupuesto y `MundoSectores` con y sin silueta;
+  - siguen pasando `mundo-sectores-navegador.mjs` (con el archivo nuevo en su lista), `vida-urbana-navegador.mjs` y las pruebas de Node.
+
 ## 29-nov-2026 · Motor City 6: carros de verdad apoyados en la vía que se ve (A‑R8), y ningún edificio de los datos flota (A‑P11) (Claude A)
 Lo pidió la dirección visual de Run City (V3, V6 y B‑R5: «nada de juguete», «nada que se cruce»). Los carros de la vida urbana eran tres cajas y andaban por la rasante recta: en las lomas, el relieve (y la vía pegada a él) los tapaba hasta medio metro.
 - **El carro** (`render/trafico.js`):
