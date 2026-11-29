@@ -141,18 +141,25 @@ const vuelo = await p.evaluate(async () => {
   const zJetpackBaja = +C.z.toFixed(2);
   bB.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
-  /* Equipar avioneta y mantener oprimido 🔼 Subir (debe despegar y ganar altitud) */
+  /* Equipar avioneta y mantener oprimido 🔼 Subir (debe despegar y ganar altitud).
+     Despega al comienzo de la vía recta más larga, de frente a ella (como el ⏫ de modos.mjs): antes despegaba donde
+     terminó EnCicla, que cambia en cada corrida, y a veces de cara a un edificio: el choque la devolvía (v < 0) */
   C.setVeh('avioneta');
+  const pista = G.M.vias().filter(v => v.k <= 2 && v.p.length >= 4).map(v => ({ v, L: Math.hypot(v.p[v.p.length - 2] - v.p[0], v.p[v.p.length - 1] - v.p[1]) })).sort((a, b) => b.L - a.L)[0].v;
+  Object.assign(C, { x: pista.p[0], y: pista.p[1], a: Math.atan2(pista.p[3] - pista.p[1], pista.p[2] - pista.p[0]) });
   C.z = 0; C.vz = 0; C.v = 0;
   G.AnillosVuelo.actualizarHUD();
+  /* por estado, no por tiempo: se mantiene 🔼 hasta que despega (más de 1,2 m), con un tope de 6 s */
   bS.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-  await espera(1100);
+  for (const t0 = performance.now(); C.z <= 1.2 && performance.now() - t0 < 6000;) await espera(50);
   const zAvionetaSube = +C.z.toFixed(2), vAvioneta = +C.v.toFixed(1);
   bS.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
+  /* y con 🔽 tiene que perder altura desde lo más alto que llegó (por la inercia sube un poco después de soltar) */
   bB.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-  await espera(500);
-  const zAvionetaBaja = +C.z.toFixed(2);
+  let zAvionetaPico = C.z;
+  for (const t0 = performance.now(); performance.now() - t0 < 6000;) { zAvionetaPico = Math.max(zAvionetaPico, C.z); if (C.z < zAvionetaPico - 0.2) break; await espera(50); }
+  const zAvionetaBaja = +C.z.toFixed(2); zAvionetaPico = +zAvionetaPico.toFixed(2);
   bB.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
   return {
@@ -164,6 +171,7 @@ const vuelo = await p.evaluate(async () => {
     zJetpackBaja,
     zAvionetaSube,
     vAvioneta,
+    zAvionetaPico,
     zAvionetaBaja
   };
 });
@@ -182,7 +190,7 @@ const ok = enCarro.existeUI && enCarro.ocultosEnCarro
   && vuelo.tieneAvioneta && vuelo.visibleJetpack
   && vuelo.invadeZonaLibre === 0 && vuelo.hudSolapa === 0
   && vuelo.zJetpackSube > 2 && vuelo.zJetpackBaja < vuelo.zJetpackSube
-  && vuelo.vAvioneta >= 22 && vuelo.zAvionetaSube > 1 && vuelo.zAvionetaBaja < vuelo.zAvionetaSube
+  && vuelo.vAvioneta >= 22 && vuelo.zAvionetaSube > 1 && vuelo.zAvionetaBaja < vuelo.zAvionetaPico
   && !red.length && !errs.length;
 
 console.log((ok ? '✓' : '✗') + ' 🎯 G5-02 Anillos de recoger/entregar (Mandados y EnCicla) y controles de vuelo (jetpack y avioneta) · ' + JSON.stringify({ enCarro, mandados, encicla, vuelo, red: red.length }) + (errs.length ? ' · errores: ' + errs.slice(0, 3).join(' | ') : ''));

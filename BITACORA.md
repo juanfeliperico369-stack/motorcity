@@ -17,6 +17,11 @@ Lo pidió la dirección visual de Run City (V3, V6 y B‑R5: «nada de juguete»
   - ahora, si la base queda entre 0 y 1,5 m por encima del terreno más bajo de su huella (esquinas y tres puntos por lado), el zócalo baja hasta ese terreno, 0,3 m enterrado;
   - una base a más de 1,5 m es a propósito, como las piezas escalonadas de la sede de EMSAY, y se respeta;
   - en Orbe eran 5 edificios, con huecos de 6 a 12 cm.
+- **Una prueba del motor viejo que fallaba a veces** (`pruebas/anillos.mjs`, el vuelo de G5‑02):
+  - la avioneta despegaba donde terminó la prueba de EnCicla, que cambia en cada corrida. A veces quedaba de cara a un edificio, chocaba y volvía hacia atrás (−5,1 m/s);
+  - ahora despega al comienzo de la vía recta más larga, como el ⏫ de `modos.mjs`;
+  - además mide por estado: mantiene 🔼 hasta que pasa de 1,2 m, y con 🔽 espera a que pierda altura desde lo más alto que llegó. Antes miraba tras 1,1 s y 0,5 s fijos;
+  - pasa 7 de 7, con las mismas exigencias: al menos 22 m/s, más de 1 m de altura y que baje.
 - **Integra el #53 del Claude B:**
   - A‑P9 ya estaba en `main` con el #52, con el mismo código. Queda su comentario y suma sus 4 pruebas en `fisica.mjs`;
   - trae `docs/motor-v6/A-P8-espejo-del-mapa.md`, el plan del mapa en espejo, que es lo siguiente del motor.
