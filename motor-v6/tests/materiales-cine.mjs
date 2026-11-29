@@ -10,3 +10,13 @@ for(const tipo of MATERIALES){
 const bank=new BancoMateriales({tam:64,max:2});const tex=bank.obtener('asfalto');assert.equal(bank.obtener('asfalto'),tex);bank.obtener('ladrillo');assert.equal(bank.estado().bytesCPU,32768);assert.throws(()=>bank.obtener('pasto'),/Capacidad/);bank.cerrar();assert.throws(()=>bank.obtener('asfalto'),/cerrado/);
 assert.throws(()=>crearDetalleMaterial('invalido'));assert.throws(()=>crearDetalleMaterial('pasto',{tam:12}));
 console.log('MATERIALES-CINE: 8 superficies deterministas y periódicas, caché acotada, liberación de recursos');
+
+import * as THREE from '../src/render/three.js';
+import {aplicarDetalle} from '../src/render/materiales-cine.js';
+const tex2=crearDetalleMaterial('ladrillo',{tam:32});
+const mat=new THREE.MeshStandardMaterial(),prev=mat.onBeforeCompile;
+const adapt=aplicarDetalle(mat,tex2);
+const sh={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <color_fragment>\n#include <roughnessmap_fragment>'};
+mat.onBeforeCompile(sh);assert.ok(sh.vertexShader.includes('instanceMatrix'));assert.ok(sh.fragmentShader.includes('dm.a'));assert.equal(sh.uniforms.uDetalleCine.value,tex2);
+adapt.ajustar({intensidad:0});assert.equal(sh.uniforms.uFuerzaCine.value,0);adapt.quitar();assert.equal(mat.onBeforeCompile,prev);mat.dispose();tex2.dispose();
+console.log('MATERIALES-CINE: adaptador reversible de color y rugosidad aprobado');

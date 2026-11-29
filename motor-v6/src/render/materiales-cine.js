@@ -50,3 +50,35 @@ export class BancoMateriales{
  estado(){return {texturas:this.mapas.size,bytesCPU:this.mapas.size*this.tam*this.tam*4,bytesGPUEstimados:Math.ceil(this.mapas.size*this.tam*this.tam*4*4/3)};}
  cerrar(){for(const t of this.mapas.values())t.dispose();this.mapas.clear();this.cerrado=true;}
 }
+
+/** Una muestra por fragmento, proyección por eje dominante, compatible con lotes sin UV.
+ * Aplica DESPUÉS de configurar cualquier shader de fachadas. El consumidor mantiene
+ * vivo el banco hasta quitar el adaptador; el adaptador no posee la textura.
+ * En geometrías curvas se puede notar la transición de eje; usar en suelos/fachadas planas. */
+export function aplicarDetalle(material,textura,{metros=3,intensidad=.5}={}){
+ if(!material?.isMeshStandardMaterial&&!material?.isMeshLambertMaterial)throw TypeError('Material no compatible');
+ if(!textura?.isDataTexture||!Number.isFinite(metros)||metros<=0||!Number.isFinite(intensidad)||intensidad<0||intensidad>1)throw RangeError('Detalle inválido');
+ if(material.userData.detalleCine)throw Error('Material ya tiene detalle');
+ const previo=material.onBeforeCompile,clave=material.customProgramCacheKey,claveBase=clave.call(material);
+ const uniforms={uDetalleCine:{value:textura},uMetrosCine:{value:metros},uFuerzaCine:{value:intensidad}};
+ const v='varying vec3 vDetallePos; varying vec3 vDetalleNor;\n';
+ const f=v+'uniform sampler2D uDetalleCine; uniform float uMetrosCine; uniform float uFuerzaCine;\n';
+ const vert='#include <project_vertex>\n#ifdef USE_INSTANCING\nvDetallePos=(modelMatrix*instanceMatrix*vec4(transformed,1.0)).xyz;\nvDetalleNor=mat3(modelMatrix*instanceMatrix)*objectNormal;\n#else\nvDetallePos=(modelMatrix*vec4(transformed,1.0)).xyz;\nvDetalleNor=mat3(modelMatrix)*objectNormal;\n#endif';
+ const frag='#include <color_fragment>\nvec3 nd=abs(normalize(vDetalleNor)); vec2 dc=nd.y>=max(nd.x,nd.z)?vDetallePos.xz:(nd.x>=nd.z?vDetallePos.zy:vDetallePos.xy); vec4 dm=texture2D(uDetalleCine,dc/uMetrosCine); diffuseColor.rgb*=mix(vec3(1.0),dm.rgb,uFuerzaCine);';
+ const adaptar=(sh,r)=>{
+  previo.call(material,sh,r);Object.assign(sh.uniforms,uniforms);
+  if(!sh.vertexShader.includes('#include <project_vertex>')||!sh.fragmentShader.includes('#include <color_fragment>'))throw Error('Shader incompatible con detalle');
+  sh.vertexShader=v+sh.vertexShader.replace('#include <project_vertex>',vert);
+  sh.fragmentShader=f+sh.fragmentShader.replace('#include <color_fragment>',frag);
+  if(material.isMeshStandardMaterial)sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(mix(roughnessFactor,dm.a,uFuerzaCine),0.04,1.0);');
+ };
+ const k=()=>claveBase+'|detalle-cine-v1';
+ material.onBeforeCompile=adaptar;material.customProgramCacheKey=k;material.userData.detalleCine=true;material.needsUpdate=true;
+ return {
+  ajustar({metros:m=uniforms.uMetrosCine.value,intensidad:i=uniforms.uFuerzaCine.value}={}){
+   if(!Number.isFinite(m)||m<=0||!Number.isFinite(i)||i<0||i>1)throw RangeError('Detalle inválido');
+   uniforms.uMetrosCine.value=m;uniforms.uFuerzaCine.value=i;
+  },
+  quitar(){if(material.onBeforeCompile!==adaptar)throw Error('Quitar adaptadores en orden inverso');material.onBeforeCompile=previo;material.customProgramCacheKey=clave;delete material.userData.detalleCine;material.needsUpdate=true;}
+ };
+}
