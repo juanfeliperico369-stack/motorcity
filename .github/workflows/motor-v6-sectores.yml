@@ -41,6 +41,7 @@ jobs:
           node motor-v6/tests/entrada.mjs
           node motor-v6/tests/guardado-sonido.mjs
           node motor-v6/tests/pulso.mjs
+          node motor-v6/tests/ambiente-sonido.mjs
           node motor-v6/tests/generico.mjs
           node motor-v6/tests/mundo-generico.mjs
           node motor-v6/tests/calidad.mjs
