@@ -2,6 +2,8 @@
 /* 5.2 · G5-12 · 📏 Medir el rendimiento (Turno Cero ?medir), en Chromium a 860 × 412.
    - ?medir=8 abre el mundo abierto solo y el bot maneja 8 s en cada acercamiento de la cámara única (de lejos, de cerca y casi tercera persona; 5.5.0).
      En 5.5.1 pasó de 4 a 8 s: en la CI lenta (WebGL por software), los primeros segundos del mundo dejaban menos de 20 cuadros por tramo.
+     Desde el 29‑nov‑2026 cada cámara dura además al menos 60 cuadros (o 3 × 8 s): la medición espera por estado. Un runner a 4 cuadros por
+     segundo dejaba 96 cuadros en total y el bot alcanzaba a recorrer solo 5 m.
      El bot debe recorrer más de 25 m si el juego va a 30 cuadros por segundo o más; en una máquina más lenta (la CI va a ~6), más de 5 m;
    - al final: el panel con fps, p50/p95/p99, tirones, memoria y GPU; el bot se movió de verdad;
    - «📋 Copiar resultados» deja el texto y el JSON en el portapapeles;
