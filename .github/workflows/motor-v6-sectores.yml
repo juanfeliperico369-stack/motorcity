@@ -37,6 +37,8 @@ jobs:
           node motor-v6/tests/carrera.mjs
           node motor-v6/tests/superficie.mjs
           node motor-v6/tests/camara.mjs
+          node motor-v6/tests/orientacion.mjs
+          node motor-v6/tests/ambiente-sonido.mjs
           node motor-v6/tests/sensacion.mjs
           node motor-v6/tests/entrada.mjs
           node motor-v6/tests/guardado-sonido.mjs
@@ -76,6 +78,8 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node motor-v6/tests/demo-real-navegador.mjs
       - name: El banco de la cámara y los controles (toques reales, CPU 4x)
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" MC_CAPTURAS="$RUNNER_TEMP/capturas" node motor-v6/tests/banco-navegador.mjs
+      - name: A-P8 norte correcto (toques reales)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node motor-v6/tests/orientacion-navegador.mjs
       - name: Guardar las capturas del banco
         if: always()
         uses: actions/upload-artifact@v4

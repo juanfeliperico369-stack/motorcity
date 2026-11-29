@@ -21,8 +21,12 @@ try{
  await page.waitForFunction(()=>window.bancoTrafico?.estado().drawCalls>=4,undefined,{timeout:20000});
  const estado=()=>page.evaluate(()=>window.bancoTrafico.estado());
  const ini=await estado();assert.deepEqual(ini.instancias,[1]);assert.ok(ini.triangulos>500);
- await page.waitForFunction(()=>window.bancoTrafico.estado().trafico.actores[0].estado==='obstaculo',undefined,{timeout:20000});
- const espera=await estado();assert.equal(espera.trafico.actores[0].velocidad,0);assert.equal(espera.trafico.cruces,0);
+ // Leer estado y velocidad en el mismo paso: entre dos evaluaciones CDP puede ocurrir otro paso de 60 Hz.
+ const hEspera=await page.waitForFunction(()=>{const e=window.bancoTrafico.estado();return e.trafico.actores[0].estado==='obstaculo'?e:null;},undefined,{timeout:20000});
+ const espera=await hEspera.jsonValue();await hEspera.dispose();assert.equal(espera.trafico.actores[0].velocidad,0);assert.equal(espera.trafico.cruces,0);
+ // Además de comprobar el frenado exacto, observar 60 pasos reales sin permitir invasión del jugador.
+ const vigilancia=await page.evaluate(inicio=>new Promise(ok=>{let minimo=Infinity,maximo=0;const f=()=>{const e=window.bancoTrafico.estado(),a=e.trafico.actores[0],j=e.jugador;minimo=Math.min(minimo,Math.hypot(a.x-j.x,a.z-j.z)-Math.hypot(a.ancho_m,a.largo_m)/2-j.radio);maximo=Math.max(maximo,a.s-inicio.trafico.actores[0].s);if(e.pasos>=inicio.pasos+60)ok({minimo,maximo,cruces:e.trafico.cruces});else requestAnimationFrame(f);};requestAnimationFrame(f);}),espera);
+ assert.ok(vigilancia.minimo>=-1e-7,'el tráfico invade el disco del jugador: '+JSON.stringify(vigilancia));assert.ok(vigilancia.maximo<.15,'el carro sigue avanzando contra un obstáculo');assert.equal(vigilancia.cruces,0);
  // El jugador bloquea la vía. Apartarlo lateralmente usando entrada real.
  const eje=espera.eje,signo=espera.jugador[eje]>=espera.trafico.actores[0][eje]?1:-1;
  const tecla=eje==='z'?(signo===1?'ArrowDown':'ArrowUp'):(signo===1?'ArrowRight':'ArrowLeft');
@@ -31,7 +35,7 @@ try{
  try{await page.waitForFunction(({eje,valor,signo})=>signo*(window.bancoTrafico.estado().jugador[eje]-valor)>8,{eje,valor:espera.jugador[eje],signo},{timeout:30000});}
  catch(e){console.error('Diagnóstico',JSON.stringify(await estado()),errores);throw e;}finally{await page.keyboard.up(tecla);}
  await page.waitForFunction(s=>window.bancoTrafico.estado().trafico.actores[0].s>s+3,espera.trafico.actores[0].s,{timeout:30000});
- await page.keyboard.press('KeyP');const pausa=await estado();await page.evaluate(()=>new Promise(r=>{let n=0;const f=()=>++n>15?r():requestAnimationFrame(f);requestAnimationFrame(f);}));
+ await page.keyboard.press('KeyP');await page.waitForFunction(()=>window.bancoTrafico.estado().pausa===true);const pausa=await estado();await page.evaluate(()=>new Promise(r=>{let n=0;const f=()=>++n>15?r():requestAnimationFrame(f);requestAnimationFrame(f);}));
  const congelado=await estado();assert.equal(congelado.pasos,pausa.pasos);assert.equal(congelado.trafico.actores[0].s,pausa.trafico.actores[0].s);
  await page.keyboard.press('KeyP');await page.keyboard.press('KeyG');
  await page.waitForFunction(()=>window.bancoTrafico.estado().trafico.cruces===1,undefined,{timeout:45000});
