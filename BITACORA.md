@@ -31,6 +31,10 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   - `aspecto.mjs`, nueva, con 32 pruebas: medidas de la fachada, estilos, techos, antepechos, la vía sobre una loma sin que el relieve la atraviese y la física igual, la luz con su texel fijo y sus calidades, el paso que acota y las perspectivas;
   - se ajustaron `mundo-sectores` (la cuenta de triángulos nueva) y `mundo-generico` (la paleta en los muros de revoque; el ladrillo va con su barro);
   - pasan las 26 pruebas del motor, los bancos de navegador (39), el tráfico y la vida urbana.
+- **Una prueba que fallaba los domingos** (`pruebas/ciudad-viva.mjs`, del motor viejo):
+  - el motor usa el calendario real (`js/20-tiempo.js`), y los domingos y festivos cambian los servicios. Por eso el 29‑nov la ambulancia del testigo no salía: 41 bien y 4 mal, también en `main` sin ningún cambio;
+  - ahora la prueba fija un miércoles hábil a las 11 a. m. de Medellín con `page.clock.setFixedTime`. Da 45 bien y 0 mal cualquier día, sin saltarse ninguna comprobación;
+  - si otra prueba del navegador depende del día, que fije la fecha igual.
 
 ## 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
 - **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:
