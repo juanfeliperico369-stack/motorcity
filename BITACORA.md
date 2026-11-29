@@ -17,6 +17,9 @@ Lo pidió la dirección visual de Run City (V3, V6 y B‑R5: «nada de juguete»
   - ahora, si la base queda entre 0 y 1,5 m por encima del terreno más bajo de su huella (esquinas y tres puntos por lado), el zócalo baja hasta ese terreno, 0,3 m enterrado;
   - una base a más de 1,5 m es a propósito, como las piezas escalonadas de la sede de EMSAY, y se respeta;
   - en Orbe eran 5 edificios, con huecos de 6 a 12 cm.
+- **Integra el #53 del Claude B:**
+  - A‑P9 ya estaba en `main` con el #52, con el mismo código. Queda su comentario y suma sus 4 pruebas en `fisica.mjs`;
+  - trae `docs/motor-v6/A-P8-espejo-del-mapa.md`, el plan del mapa en espejo, que es lo siguiente del motor.
 - **Probado:**
   - `aspecto.mjs` (46, antes 32), con el edificio en la ladera y la pieza puesta encima: la malla y sus seis partes, una sola llamada, la rasante sin suelo, las cuatro ruedas sobre una loma del 10 %, el bajo por encima de punta a punta, la cresta, las lecturas raras y `mundo/superficie.js` de verdad. Sin `suelo`, sobre esa loma las ruedas quedaban 0,56 m bajo el relieve; con él, encima;
   - `trafico-orbe.mjs` y `trafico-navegador.mjs` cuentan ahora un lote: así cambió el carro, no se relajó nada;
@@ -63,6 +66,13 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   - `70-retro.js` le pasa a cada tramo su hora de inicio;
   - con la CPU 20 veces más lenta, la prueba tarda 51 s, junta 60 cuadros por cámara y pasa. Pasan también `capsulas.mjs` (📏 en las carreras retro) y `pista-retro.mjs`;
   - en un celular normal no cambia nada: a 30 fps, los 20 s de cada cámara ya dan 600 cuadros.
+
+## 29-nov-2026 · Motor City 6: `pasoArcade` ya no se cae por encima del máximo, y el plan del espejo (Claude B, ayudando al Claude A)
+- **`fisica/arcade.js` (A‑P9 de Run City):** si la velocidad pasa del máximo (al soltar «correr», al bajar de una loma o al cambiar a un vehículo más lento), ya no lanza `RangeError`; baja suave hacia la meta con la misma rampa. Antes el bucle se tragaba el cuadro y el jugador quedaba congelado; el juego lo rodeaba con `vTope`.
+- **`docs/motor-v6/A-P8-espejo-del-mapa.md`:** por qué el mapa del motor sale en espejo (`x` al oriente y `z` al norte en una escena de mano derecha) y el camino corto para arreglarlo: un solo grupo reflejado en la raíz, la cámara y las luces convertidas en el adaptador, y una prueba de orientación.
+- **Probado:**
+  - `fisica.mjs`, con 4 casos nuevos: baja suave de 14 a 11 m/s en medio segundo, frenando baja más rápido y la velocidad negativa sigue siendo un error;
+  - `sensacion.mjs` (1325 medidas), `verificar.mjs`, `bucle.mjs`, `sectores.mjs`, `relevo-sectores.mjs`, `camara.mjs` (48) y `entrada.mjs` (64).
 
 ## 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
 - **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:
