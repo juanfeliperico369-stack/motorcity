@@ -5,6 +5,7 @@
    Las pruebas de navegador (tests/banco-navegador.mjs) lo juegan con toques reales y leen window.MC6_BANCO.estado(). */
 import * as THREE from '../src/render/three.js';
 import { Bucle, mezclar } from '../src/nucleo/bucle.js';
+import { PresupuestoVista } from '../src/nucleo/presupuesto-vista.js';
 import { Camara } from '../src/camara/camara.js';
 import { aplicarPose } from '../src/camara/three.js';
 import { MarcoTerritorial } from '../src/mundo/marco-territorial.js';
@@ -130,11 +131,23 @@ function paso(dt) {
 
 /* ---- el dibujo, con las medidas honestas de cada cuadro ---- */
 const med = { cuadros: 0, dentro: 0, fuera: 0, tapado: 0, tiempos: [], ultimo: 0 };
+const presupuesto = new PresupuestoVista();
+let marcaPresupuesto = null, resultadoPresupuesto = null;
+renderer.info.autoReset = false;
 function dibujar(alfa) {
   const x = mezclar(anterior.x, estado.x, alfa), z = mezclar(anterior.z, estado.z, alfa);
   marco.colocarModelo(avatar,{x,y:0,z},estado.rumbo);
   const pose = cam.pose(alfa); aplicarPose(threeCam, pose,{marco}); oc.actualizar(marco.oclusion(pose.oclusion));
+  renderer.info.reset();
   renderer.render(escena, threeCam);
+  if (presupuesto.activa) {
+    const marca = performance.now();
+    if (marcaPresupuesto !== null && marca > marcaPresupuesto) {
+      presupuesto.cuadro(marca - marcaPresupuesto, renderer.info.render.calls, performance.memory?.usedJSHeapSize ?? null);
+      if (presupuesto.ms >= presupuesto.minMs || !presupuesto.activa) resultadoPresupuesto = presupuesto.cerrar();
+    }
+    marcaPresupuesto = marca;
+  }
   med.cuadros++;
   if (obst.contiene(pose.ojo, 0) !== null) med.dentro++;
   const pr = proyectar(pose, { x, y: 0.9, z }, cam.aspecto); if (!(pr.prof > 0 && Math.abs(pr.x) < 1 && Math.abs(pr.y) < 1)) med.fuera++;
@@ -144,7 +157,7 @@ function dibujar(alfa) {
 }
 const bucle = new Bucle({ actualizar: paso, dibujar });
 let pausa = false;
-function pausar(si = !pausa) { pausa = si; if (pausa) bucle.pausar(); else bucle.reanudar(); controles.pausar(pausa); $('pausa').setAttribute('aria-pressed', String(pausa)); $('pausa').textContent = pausa ? '▶' : '❚❚'; $('velo').hidden = !pausa; }
+function pausar(si = !pausa) { if (si && presupuesto.activa) { resultadoPresupuesto = presupuesto.cerrar(); marcaPresupuesto = null; } pausa = si; if (pausa) bucle.pausar(); else bucle.reanudar(); controles.pausar(pausa); $('pausa').setAttribute('aria-pressed', String(pausa)); $('pausa').textContent = pausa ? '▶' : '❚❚'; $('velo').hidden = !pausa; }
 function alternarCarrera() { carrera = !carrera; if (carrera) { cam.entrarCarrera(); estado = { ...estado, x: 5.2, rumbo: 0 }; } else cam.salirCarrera(); $('carrera').setAttribute('aria-pressed', String(carrera)); }
 $('pausa').onclick = () => pausar(); $('centrar').onclick = () => cam.centrar(); $('vehiculo').onclick = () => ponerModo((modo + 1) % MODOS.length); $('carrera').onclick = alternarCarrera;
 addEventListener('blur', () => pausar(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(true); });
@@ -171,6 +184,9 @@ window.MC6_BANCO = {
   listo: true, norteCorrecto,
   estado: () => ({ ...estado, modo: MODOS[modo].id, carrera, pausa, pasos: bucle.pasos, choques, camara: cam.estado(), palanca: controles.tactil.vector(), activaPalanca: controles.tactil.palanca.activa,
     medidas: { cuadros: med.cuadros, dentro: med.dentro, fuera: med.fuera, tapado: med.tapado, fantasmas: oc.fantasmas }, ajustes: ajustes.valores, drawCalls: renderer.info.render.calls }),
+  // Sólo inicia/lee instrumentación: no toca posición, controles ni cámara.
+  iniciarPresupuesto: vista => { if (pausa) throw Error('Banco en pausa'); presupuesto.iniciar(vista); marcaPresupuesto = null; resultadoPresupuesto = null; },
+  resultadoPresupuesto: () => resultadoPresupuesto,
   tiempos: () => [...med.tiempos],
   reiniciarMedidas: () => { med.cuadros = med.dentro = med.fuera = med.tapado = 0; med.tiempos = []; med.ultimo = 0; },
 };

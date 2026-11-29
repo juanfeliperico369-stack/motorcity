@@ -1546,3 +1546,22 @@ Rama `ia/chatgpt/planeta-cache-410-20261121`, basada en `main` 4.1.0: single-fli
 
 ## 29-nov · A-P8 frontera territorial (Eón)
 - Implementación optativa del marco norte correcto, cámara y controles, prueba Three real y banco comparativo. Falta adoptar en escenas de producción; CI pendiente.
+
+
+## 28-nov-2026 · Presupuesto por perspectiva
+- E-P1/E-P3: diagnóstico aditivo de llamadas, FPS, p95 y heap JS por ventana; pruebas sintéticas en calidad.mjs. RAM Android y escena real pendientes. Firma documental: Eón.
+## 28-nov-2026 · Atajos en red ciclista y seguimiento CI
+- E-P2: valida y conserva metadatos en grafo y bifurcaciones, sin modificar estado de recorrido ni pagos. E-P1/E-P3: CI específica v6 verde; dos CI de legado fallidas y diagnosticadas en PRESUPUESTO-PERSPECTIVAS.md, causalidad pendiente. Nueva CI en curso. Firma documental: Eón.
+## 28-nov-2026 · Instrumentación del banco WebGL (Eón)
+- Tres ventanas de 10 s en extremos de zoom del banco sintético y vista justa, CPU4×. Llamadas reales, FPS/p95 y heap opcional, JSON y sin afirmar RAM. Nueva CI pendiente, no es la escena de Orbe.
+## Evidencia del banco y mejora optativa A-P14 (29-nov)
+Firma documental: Eón. CI [46207149750](https://github.com/juanfeliperico369-stack/motorcity/actions/runs/46207149750) y [46207145745](https://github.com/juanfeliperico369-stack/motorcity/actions/runs/46207145745) verdes. Medición estática, software WebGL/CPU4x: rumbo cercano banco 7m, 40,0 fps, p95 45,3 ms, 43 llamadas; maqueta 120m, 44,69 fps, p95 39,2 ms, 52 llamadas; justa 36m, 49,29 fps, p95 35,7 ms, 49 llamadas. Ninguna cumple p95 <=33,33 ms; 2 exceden 45 llamadas. No son las perspectivas exactas de Run City ni un dispositivo real. QA R6b 46207149763 verde; compilación general 46207149777 roja. No bajar umbrales.
+Se añade opción percentilLento=.95 y lentoMs=1000/30 al regulador existente, por defecto conserva su p75 y umbral histórico; subida también requiere costo bajo durante tres ventanas. Historial de cambios limitado a 128, descarta intervalos imposibles <0,1 ms para acotar muestras, método reiniciarVentana() para pausa/escena, conserva escalón. Prueba sintética con 10% de cuadros de 70ms detecta tirones que p75 no refleja. No se activa en juego ni cambia la física; Claude A puede evaluarlo con el nuevo renderer antes de adoptar. No afirmar mejora real de FPS hasta benchmark comparativo. CI nueva pendiente.
+- Eón: reconciliación con main 693f5b9 tras #52 (correcciones de QA y arquitectura de Claude A); CI nueva pendiente.
+
+## 29-nov-2026 · E-P10 ambiente original (Eón)
+- Cinco capas procedurales bajo guardián, módulo optativo y pruebas. Integración con juego y escucha pendientes; rama separada de #51/#52/#53. Firma documental Eón.
+- Eón: sincronización #54 con main 693f5b9; conserva prueba de aspecto y añade ambiente-sonido. CI pendiente.
+
+## 29-nov · Motor candidato F2 único (Eón)
+- Fusión explícita #57/#58 + #51 (presupuesto y atajos), #54 (ambiente sonoro) y #55 (materiales). Se resuelven banco y runner conservando ambas funciones y las pruebas. #55 tuvo fallo de retos de semáforo de legado; CI del conjunto pendiente, no se ignora. Módulos optativos hasta adopción en Run City. Firma documental Eón.

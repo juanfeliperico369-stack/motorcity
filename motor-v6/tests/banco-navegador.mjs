@@ -4,7 +4,7 @@
    teletransporta nada), y se espera por el estado del juego, no por tiempo. Mide la fluidez y la memoria mientras se mueve. */
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, sep, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -35,6 +35,19 @@ try {
   const toque = (type, puntos) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: puntos.map(([x, y], i) => ({ x, y, id: i + 1, radiusX: 4, radiusY: 4, force: 1 })) });
   const E = () => page.evaluate(() => window.MC6_BANCO.estado());
   const esperar = (f, arg, ms = 30000) => page.waitForFunction(f, arg, { timeout: ms, polling: 'raf' });
+  const informes = [];
+  async function medirVista(vista, zoom) {
+    const antes = await E();
+    await page.evaluate(v => window.MC6_BANCO.iniciarPresupuesto(v), vista);
+    await esperar(() => window.MC6_BANCO.resultadoPresupuesto() !== null, undefined, 45000);
+    const r = await page.evaluate(() => window.MC6_BANCO.resultadoPresupuesto());
+    const despues = await E();
+    ok(r.suficiente && r.cuadros > 1 && r.maxLlamadas > 0 && r.cumpleRAM === null && !despues.pausa, 'ventana real de dibujo ' + vista);
+    ok(Math.abs(antes.camara.zoom - zoom) < 1e-3 && Math.abs(despues.camara.zoom - zoom) < 1e-3, 'zoom estable durante ventana ' + vista);
+    informes.push({...r, zoomBanco: zoom, distanciaInicial: antes.camara.distancia, distanciaFinal: despues.camara.distancia, pasos: despues.pasos - antes.pasos});
+    console.log('PRESUPUESTO-VISTA '+JSON.stringify(informes.at(-1)));
+    if (capturas) await writeFile(join(capturas,'presupuesto-vistas.json'),JSON.stringify({escena:'banco sintético, extremos de zoom, no Orbe',cpu:4,software:true,informes},null,2));
+  }
 
   await page.goto(base + '/motor-v6/banco/');
   await esperar(() => window.MC6_BANCO?.listo && window.MC6_BANCO.estado().pasos > 20);
@@ -75,6 +88,7 @@ try {
   await esperar(() => window.MC6_BANCO.estado().camara.zoom === 1);
   ok((await E()).camara.distancia < 8, 'separando dos dedos llega a casi tercera persona (7 m)');
   await foto(page, 'banco-4-cerca-412x860.png');
+  await medirVista('rumbo-cercano', 1);
   for (let r = 0; r < 3; r++) {
     await toque('touchStart', [[220, 300], [380, 620]]);
     for (let k = 1; k <= 12; k++) await toque('touchMove', [[220 + k * 6, 300 + k * 12], [380 - k * 6, 620 - k * 12]]);
@@ -83,9 +97,11 @@ try {
   await esperar(() => window.MC6_BANCO.estado().camara.zoom === 0);
   ok((await E()).camara.distancia > 115, 'juntando dos dedos llega a de lejos (120 m)');
   await foto(page, 'banco-5-lejos-412x860.png');
+  await medirVista('maqueta', 0);
   await page.locator('#centrar').tap();
   await esperar(() => Math.abs(window.MC6_BANCO.estado().camara.zoom - 0.36) < 1e-3);
   ok(true, 'el botón ◎ la centra y la devuelve a lo justo');
+  await medirVista('justa', 0.36);
 
   /* ---- la pausa: la física no da ni un paso ---- */
   await page.locator('#pausa').tap();
