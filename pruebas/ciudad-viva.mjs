@@ -86,6 +86,9 @@ if (!process.argv.includes('--sin-navegador')) {
   const { chromium } = require('playwright');
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 860, height: 412 } }), errs = [];
   p.on('pageerror', e => errs.push(e.message));
+  /* el calendario del motor es el real (js/20-tiempo.js: los domingos y festivos cambian los servicios), así que la prueba
+     fija un miércoles hábil a las 11 de la mañana de Medellín; si no, falla los domingos y festivos (29‑nov‑2026) */
+  await p.clock.setFixedTime(new Date('2026-11-25T16:00:00Z'));
   await p.goto(pathToFileURL(path.join(RAIZ, 'dist/juegos/getaway.html')).href + '?portada'); await p.waitForFunction(() => window.TURNO_LISTO, null, { timeout: 120000 });
   await p.click('#bAbierto'); await p.waitForFunction(() => TURNO.M && !TURNO.transicion && TURNO.cuerpo, null, { timeout: 120000 });
   for (let i = 0; i < 8; i++) { const d = await p.$('.mcui .dialogo button'); if (!d) break; await d.click().catch(() => {}); await p.waitForTimeout(150); }
