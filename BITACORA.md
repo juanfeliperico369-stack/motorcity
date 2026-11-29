@@ -1463,3 +1463,7 @@ Rama `ia/chatgpt/planeta-cache-410-20261121`, basada en `main` 4.1.0: single-fli
 
 ## 28-nov-2026 · Vida urbana (Eón)
 - Reconciliación de #45 con main b59ae40 tras #46: se conservan generador, fachadas, calidad y bucle de Claude A; se añaden módulos de tráfico, señalización, mobiliario y adoquín y sus pruebas, sin alterar main. Firma documental Eón.
+
+
+## 28-nov-2026 · Presupuesto por perspectiva
+- E-P1/E-P3: diagnóstico aditivo de llamadas, FPS, p95 y heap JS por ventana; pruebas sintéticas en calidad.mjs. RAM Android y escena real pendientes. Firma documental: Eón.
