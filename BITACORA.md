@@ -1,5 +1,27 @@
 # Bitácora de Motor City
 
+## 29-nov-2026 · Motor City 6: carros de verdad apoyados en la vía que se ve (A‑R8), y ningún edificio de los datos flota (A‑P11) (Claude A)
+Lo pidió la dirección visual de Run City (V3, V6 y B‑R5: «nada de juguete», «nada que se cruce»). Los carros de la vida urbana eran tres cajas y andaban por la rasante recta: en las lomas, el relieve (y la vía pegada a él) los tapaba hasta medio metro.
+- **El carro** (`render/trafico.js`):
+  - una sola malla de unos 580 triángulos: carrocería con capó, baúl y **pasos de rueda**, cabina de vidrio con techo pintado, farolas, stops y cuatro ruedas con su rin;
+  - **colores de calle**: blancos, platas, grises y negros sobre todo, algo de rojo y de azul oscuro, y el amarillo de los taxis;
+  - **una sola llamada de dibujo** para todos los carros (antes eran tres), y dan sombra;
+  - `luces(0…1)` enciende farolas y stops, ya listo para la noche (A‑R1).
+- **Apoyado en la vía que se ve (A‑R8):**
+  - `VidaUrbana.dibujar({ suelo })` y `CapaTrafico.actualizar(…, { suelo })` reciben la altura de la vía en cada punto. En Orbe es la de `mundo/superficie.js`, la misma que pisa el jugador;
+  - cada carro lee el suelo bajo sus ruedas de adelante y de atrás y en el centro. Sube a la altura media, **se inclina con la pendiente** y ninguna cresta le atraviesa el bajo;
+  - las lecturas que no sirven (sin relieve cargado, fuera de la vía o un puente encima) se quedan con la rasante;
+  - sin `suelo`, todo sigue como antes, y la simulación no cambia.
+- **Ningún edificio de los datos flota (A‑P11, que señaló el Claude B en su relevo)** (`mundo/sectores-3d.js`, `pieEdificio`):
+  - lo genérico ya traía la base enterrada. Los edificios diseñados empezaban el muro en su `base_m`, y en la ladera de abajo podía quedar un hueco;
+  - ahora, si la base queda entre 0 y 1,5 m por encima del terreno más bajo de su huella (esquinas y tres puntos por lado), el zócalo baja hasta ese terreno, 0,3 m enterrado;
+  - una base a más de 1,5 m es a propósito, como las piezas escalonadas de la sede de EMSAY, y se respeta;
+  - en Orbe eran 5 edificios, con huecos de 6 a 12 cm.
+- **Probado:**
+  - `aspecto.mjs` (46, antes 32), con el edificio en la ladera y la pieza puesta encima: la malla y sus seis partes, una sola llamada, la rasante sin suelo, las cuatro ruedas sobre una loma del 10 %, el bajo por encima de punta a punta, la cresta, las lecturas raras y `mundo/superficie.js` de verdad. Sin `suelo`, sobre esa loma las ruedas quedaban 0,56 m bajo el relieve; con él, encima;
+  - `trafico-orbe.mjs` y `trafico-navegador.mjs` cuentan ahora un lote: así cambió el carro, no se relajó nada;
+  - pasan `vida-urbana-orbe.mjs` y `vida-urbana-navegador.mjs`.
+
 ## 29-nov-2026 · Motor City 6: el aspecto de una ciudad de verdad — arquitectura, asfalto, luz y nada que se cruce (Claude A)
 El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», «edificios con base, sin ventanas desde el principio del edificio», una «arquitectura verosímil», que «nada se cruce» y «flexibilidad» en todo.
 - **La arquitectura** (`render/fachadas.js`, `mundo/sectores-3d.js`, `mundo/generico.js`):

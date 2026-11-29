@@ -49,9 +49,9 @@ for(let i=0;i<18000;i++){
  max=Math.max(max,n.reservas.length);
  for(const a of n.actores){const b=e.actores.find(b=>b.id===a.id);maxSalto=Math.max(maxSalto,Math.hypot(a.x-b.x,a.z-b.z));}
  e=n;
- if(i%60===0){const v=capa.actualizar(e.actores,{x:1350,z:1110,radio:2000});assert.equal(v.visibles,e.actores.length);assert.equal(capa.huellas().length,v.visibles);assert.equal(capa.lotes[2].count,v.visibles*4);}
+ if(i%60===0){const v=capa.actualizar(e.actores,{x:1350,z:1110,radio:2000});assert.equal(v.visibles,e.actores.length);assert.equal(capa.huellas().length,v.visibles);assert.equal(capa.lotes.length,1);assert.equal(capa.lotes[0].count,v.visibles);}
  if(e.actores.every(a=>a.terminado))break;
 }
 assert.equal(e.cruces,entradas.length);assert.equal(e.reservas.length,0);assert.equal(max,1);assert.ok(e.actores.every(a=>a.terminado));assert.ok(maxSalto<.17);
-assert.equal(capa.raiz.children.length,3);capa.cerrar();assert.equal(capa.raiz.children.length,0);
-console.log('OK: Orbe compilada, '+red.carriles.size+' carriles, '+e.cruces+' itinerarios por Km 0, reserva exclusiva, salto máximo '+maxSalto.toFixed(3)+' m/paso, tres lotes y huellas dinámicas');
+assert.equal(capa.raiz.children.length,1);capa.cerrar();assert.equal(capa.raiz.children.length,0);
+console.log('OK: Orbe compilada, '+red.carriles.size+' carriles, '+e.cruces+' itinerarios por Km 0, reserva exclusiva, salto máximo '+maxSalto.toFixed(3)+' m/paso, un solo lote de carros y huellas dinámicas');
