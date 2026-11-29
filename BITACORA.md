@@ -1471,3 +1471,7 @@ Rama `ia/chatgpt/planeta-cache-410-20261121`, basada en `main` 4.1.0: single-fli
 
 ## 28-nov-2026 · Atajos en red ciclista y seguimiento CI
 - E-P2: valida y conserva metadatos en grafo y bifurcaciones, sin modificar estado de recorrido ni pagos. E-P1/E-P3: CI específica v6 verde; dos CI de legado fallidas y diagnosticadas en PRESUPUESTO-PERSPECTIVAS.md, causalidad pendiente. Nueva CI en curso. Firma documental: Eón.
+
+
+## 28-nov-2026 · Instrumentación del banco WebGL (Eón)
+- Tres ventanas de 10 s en extremos de zoom del banco sintético y vista justa, CPU4×. Llamadas reales, FPS/p95 y heap opcional, JSON y sin afirmar RAM. Nueva CI pendiente, no es la escena de Orbe.
