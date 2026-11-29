@@ -27,7 +27,7 @@ try{
   e=m.procesar({maxLotes:3});assert.equal(e.lotes,4);assert.equal(e.listo,true);
   assert.equal(m.raiz.children.filter(g=>g.name==='ciclovia:a').length,1);
   assert.equal(m.raiz.children.filter(g=>g.name==='edificio:a').length,1);
-  assert.equal(e.triangulos,18); // dos suelos (4), vía (4), edificio (10)
+  assert.equal(e.triangulos,88); // dos suelos (4); la ciclovía pegada al relieve cada 4 m, en dos tramos de ~10 m: 6 pasos × 4 (24) y sus dos remates redondos (24); el edificio con terraza: 8 muros, 8 de la corona del antepecho, 8 de su cara interior, 2 de la terraza y 10 del tanque (36)
   assert.ok(e.bytesGeometria>0);assert.equal(m.altura(250,125),3);
   const original=m.raiz.children.find(g=>g.name==='ciclovia:a');
   const normales=original.children[0].geometry.attributes.normal;assert.ok(normales.getY(0)>0);

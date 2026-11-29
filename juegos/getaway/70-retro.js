@@ -53,7 +53,8 @@
      ?medir=retro; el ?medir de siempre (las tres cámaras del mundo abierto) no cambia. */
   if (G.Medir) {
     const Md = G.Medir, TR0 = Md.TRAMOS, ct0 = Md.cambiarTramo, cu0 = Md.cuadro, te0 = Md.terminar;
-    Md.cambiarTramo = function (i) { if (this.TRAMOS[i][0] !== 'retro') return ct0.call(this, i); const A = this.activo; A.tramo = i; A.tramos = A.tramos || []; A.tramos[i] = { id: 'retro', n: this.TRAMOS[i][1], cuadros: [], dib: [] }; if (!Retro.activo) Retro.correr('palmas', { bot: true }); };
+    /* 29‑nov‑2026: cada tramo lleva la hora en que empezó (t), porque Medir pasa de tramo por sus segundos y sus cuadros */
+    Md.cambiarTramo = function (i, t) { if (this.TRAMOS[i][0] !== 'retro') return ct0.call(this, i, t); const A = this.activo; A.tramo = i; A.tramos = A.tramos || []; A.tramos[i] = { id: 'retro', n: this.TRAMOS[i][1], cuadros: [], dib: [], t0: t }; if (!Retro.activo) Retro.correr('palmas', { bot: true }); };
     Md.cuadro = function (t) { const A = this.activo; if (A && this.TRAMOS[A.tramo] && this.TRAMOS[A.tramo][0] === 'retro' && G.vistas) G.vistas.ms = Retro.activo && Retro.activo.ultimoMs != null ? Retro.activo.ultimoMs : -1; return cu0.call(this, t); };
     Md.terminar = function () { const retro = this.TRAMOS !== TR0; try { if (retro && Retro.activo) Retro.activo.salir(); return te0.call(this); } finally { if (retro) this.TRAMOS = TR0; } };
     Retro.medir = () => { if (Md.activo) return false; Md.TRAMOS = [['retro', 'Carreras retro (Las Palmas)']]; Md.empezar(); return true; };
