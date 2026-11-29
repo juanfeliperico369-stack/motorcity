@@ -1,5 +1,35 @@
 # Bitácora de Motor City
 
+## 29-nov-2026 · Motor City 6: carros de verdad apoyados en la vía que se ve (A‑R8), y ningún edificio de los datos flota (A‑P11) (Claude A)
+Lo pidió la dirección visual de Run City (V3, V6 y B‑R5: «nada de juguete», «nada que se cruce»). Los carros de la vida urbana eran tres cajas y andaban por la rasante recta: en las lomas, el relieve (y la vía pegada a él) los tapaba hasta medio metro.
+- **El carro** (`render/trafico.js`):
+  - una sola malla de unos 580 triángulos: carrocería con capó, baúl y **pasos de rueda**, cabina de vidrio con techo pintado, farolas, stops y cuatro ruedas con su rin;
+  - **colores de calle**: blancos, platas, grises y negros sobre todo, algo de rojo y de azul oscuro, y el amarillo de los taxis;
+  - **una sola llamada de dibujo** para todos los carros (antes eran tres), y dan sombra;
+  - `luces(0…1)` enciende farolas y stops, ya listo para la noche (A‑R1).
+- **Apoyado en la vía que se ve (A‑R8):**
+  - `VidaUrbana.dibujar({ suelo })` y `CapaTrafico.actualizar(…, { suelo })` reciben la altura de la vía en cada punto. En Orbe es la de `mundo/superficie.js`, la misma que pisa el jugador;
+  - cada carro lee el suelo bajo sus ruedas de adelante y de atrás y en el centro. Sube a la altura media, **se inclina con la pendiente** y ninguna cresta le atraviesa el bajo;
+  - las lecturas que no sirven (sin relieve cargado, fuera de la vía o un puente encima) se quedan con la rasante;
+  - sin `suelo`, todo sigue como antes, y la simulación no cambia.
+- **Ningún edificio de los datos flota (A‑P11, que señaló el Claude B en su relevo)** (`mundo/sectores-3d.js`, `pieEdificio`):
+  - lo genérico ya traía la base enterrada. Los edificios diseñados empezaban el muro en su `base_m`, y en la ladera de abajo podía quedar un hueco;
+  - ahora, si la base queda entre 0 y 1,5 m por encima del terreno más bajo de su huella (esquinas y tres puntos por lado), el zócalo baja hasta ese terreno, 0,3 m enterrado;
+  - una base a más de 1,5 m es a propósito, como las piezas escalonadas de la sede de EMSAY, y se respeta;
+  - en Orbe eran 5 edificios, con huecos de 6 a 12 cm.
+- **Una prueba del motor viejo que fallaba a veces** (`pruebas/anillos.mjs`, el vuelo de G5‑02):
+  - la avioneta despegaba donde terminó la prueba de EnCicla, que cambia en cada corrida. A veces quedaba de cara a un edificio, chocaba y volvía hacia atrás (−5,1 m/s);
+  - ahora despega al comienzo de la vía recta más larga, como el ⏫ de `modos.mjs`;
+  - además mide por estado: mantiene 🔼 hasta que pasa de 1,2 m, y con 🔽 espera a que pierda altura desde lo más alto que llegó. Antes miraba tras 1,1 s y 0,5 s fijos;
+  - pasa 7 de 7, con las mismas exigencias: al menos 22 m/s, más de 1 m de altura y que baje.
+- **Integra el #53 del Claude B:**
+  - A‑P9 ya estaba en `main` con el #52, con el mismo código. Queda su comentario y suma sus 4 pruebas en `fisica.mjs`;
+  - trae `docs/motor-v6/A-P8-espejo-del-mapa.md`, el plan del mapa en espejo, que es lo siguiente del motor.
+- **Probado:**
+  - `aspecto.mjs` (46, antes 32), con el edificio en la ladera y la pieza puesta encima: la malla y sus seis partes, una sola llamada, la rasante sin suelo, las cuatro ruedas sobre una loma del 10 %, el bajo por encima de punta a punta, la cresta, las lecturas raras y `mundo/superficie.js` de verdad. Sin `suelo`, sobre esa loma las ruedas quedaban 0,56 m bajo el relieve; con él, encima;
+  - `trafico-orbe.mjs` y `trafico-navegador.mjs` cuentan ahora un lote: así cambió el carro, no se relajó nada;
+  - pasan `vida-urbana-orbe.mjs` y `vida-urbana-navegador.mjs`.
+
 ## 29-nov-2026 · Motor City 6: el aspecto de una ciudad de verdad — arquitectura, asfalto, luz y nada que se cruce (Claude A)
 El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», «edificios con base, sin ventanas desde el principio del edificio», una «arquitectura verosímil», que «nada se cruce» y «flexibilidad» en todo.
 - **La arquitectura** (`render/fachadas.js`, `mundo/sectores-3d.js`, `mundo/generico.js`):
@@ -41,6 +71,13 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   - `70-retro.js` le pasa a cada tramo su hora de inicio;
   - con la CPU 20 veces más lenta, la prueba tarda 51 s, junta 60 cuadros por cámara y pasa. Pasan también `capsulas.mjs` (📏 en las carreras retro) y `pista-retro.mjs`;
   - en un celular normal no cambia nada: a 30 fps, los 20 s de cada cámara ya dan 600 cuadros.
+
+## 29-nov-2026 · Motor City 6: `pasoArcade` ya no se cae por encima del máximo, y el plan del espejo (Claude B, ayudando al Claude A)
+- **`fisica/arcade.js` (A‑P9 de Run City):** si la velocidad pasa del máximo (al soltar «correr», al bajar de una loma o al cambiar a un vehículo más lento), ya no lanza `RangeError`; baja suave hacia la meta con la misma rampa. Antes el bucle se tragaba el cuadro y el jugador quedaba congelado; el juego lo rodeaba con `vTope`.
+- **`docs/motor-v6/A-P8-espejo-del-mapa.md`:** por qué el mapa del motor sale en espejo (`x` al oriente y `z` al norte en una escena de mano derecha) y el camino corto para arreglarlo: un solo grupo reflejado en la raíz, la cámara y las luces convertidas en el adaptador, y una prueba de orientación.
+- **Probado:**
+  - `fisica.mjs`, con 4 casos nuevos: baja suave de 14 a 11 m/s en medio segundo, frenando baja más rápido y la velocidad negativa sigue siendo un error;
+  - `sensacion.mjs` (1325 medidas), `verificar.mjs`, `bucle.mjs`, `sectores.mjs`, `relevo-sectores.mjs`, `camara.mjs` (48) y `entrada.mjs` (64).
 
 ## 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
 - **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:

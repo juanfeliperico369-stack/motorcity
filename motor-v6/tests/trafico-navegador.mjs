@@ -17,9 +17,10 @@ try{
  browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.MC_CHROMIUM?{executablePath:process.env.MC_CHROMIUM}:{})});
  const page=await browser.newPage({viewport:{width:412,height:860},isMobile:true,hasTouch:true});const errores=[];page.on('pageerror',e=>errores.push(String(e)));
  await page.goto('http://127.0.0.1:'+server.address().port);
- await page.waitForFunction(()=>window.bancoTrafico?.estado().drawCalls>=5,undefined,{timeout:20000});
+ // el suelo, el jugador, la línea de la vía y el lote de carros (un carro de verdad en una sola malla)
+ await page.waitForFunction(()=>window.bancoTrafico?.estado().drawCalls>=4,undefined,{timeout:20000});
  const estado=()=>page.evaluate(()=>window.bancoTrafico.estado());
- const ini=await estado();assert.deepEqual(ini.instancias,[1,1,4]);assert.ok(ini.triangulos>60);
+ const ini=await estado();assert.deepEqual(ini.instancias,[1]);assert.ok(ini.triangulos>500);
  await page.waitForFunction(()=>window.bancoTrafico.estado().trafico.actores[0].estado==='obstaculo',undefined,{timeout:20000});
  const espera=await estado();assert.equal(espera.trafico.actores[0].velocidad,0);assert.equal(espera.trafico.cruces,0);
  // El jugador bloquea la vía. Apartarlo lateralmente usando entrada real.
