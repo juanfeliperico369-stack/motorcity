@@ -7,6 +7,7 @@ import * as THREE from '../src/render/three.js';
 import { Bucle, mezclar } from '../src/nucleo/bucle.js';
 import { Camara } from '../src/camara/camara.js';
 import { aplicarPose } from '../src/camara/three.js';
+import { MarcoTerritorial } from '../src/mundo/marco-territorial.js';
 import { Obstaculos, proyectar } from '../src/camara/geometria.js';
 import { crearOclusion } from '../src/render/oclusion.js';
 import { Controles } from '../src/entrada/controles.js';
@@ -24,14 +25,16 @@ const renderer = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: false, po
 renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
 const escena = new THREE.Scene(); escena.background = new THREE.Color(0x9cc6d6); escena.fog = new THREE.Fog(0x9cc6d6, 280, 950);
 escena.add(new THREE.HemisphereLight(0xfff6df, 0x6f7f86, 2.3));
-const sol = new THREE.DirectionalLight(0xffecd1, 2.1); sol.position.set(120, 180, 60); escena.add(sol);
+const norteCorrecto = new URLSearchParams(location.search).get('norte') === 'correcto';
+const marco = new MarcoTerritorial({norteCorrecto}); const mundoEscena = marco.raiz(THREE,escena);
+const sol = new THREE.DirectionalLight(0xffecd1, 2.1); sol.position.set(120, 180, marco.signo*60); escena.add(sol);
 const plano = (w, l, color, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l), new THREE.MeshLambertMaterial({ color })); m.rotation.x = -Math.PI / 2; m.position.y = y; return m; };
-escena.add(plano(1800, 1800, 0x8fa874, 0));
+mundoEscena.add(plano(1800, 1800, 0x8fa874, 0));
 for (let i = -7; i <= 7; i++) {
-  const a = plano(16, 840, 0x50565d, 0.02); a.position.x = i * 56; escena.add(a);
-  const b = plano(840, 16, 0x50565d, 0.021); b.position.z = i * 56; escena.add(b);
+  const a = plano(16, 840, 0x50565d, 0.02); a.position.x = i * 56; mundoEscena.add(a);
+  const b = plano(840, 16, 0x50565d, 0.021); b.position.z = i * 56; mundoEscena.add(b);
 }
-const ciclo = plano(2.4, 840, 0xe76f51, 0.04); ciclo.position.x = 5.2; escena.add(ciclo);   // la ciclorruta coral de la calle x = 0
+const ciclo = plano(2.4, 840, 0xe76f51, 0.04); ciclo.position.x = 5.2; mundoEscena.add(ciclo);   // la ciclorruta coral de la calle x = 0
 
 /* ---- los edificios: fusionados por grupos de 3 × 3 manzanas, con la transparencia ---- */
 const obst = new Obstaculos(), oc = crearOclusion(THREE);
@@ -58,7 +61,7 @@ for (let gi = -2; gi <= 2; gi++) for (let gj = -2; gj <= 2; gj++) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(dst.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(dst.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(dst.c, 3));
   g.computeBoundingSphere();
-  const m = new THREE.Mesh(g, material); escena.add(m); oc.fantasma(m);
+  const m = new THREE.Mesh(g, material); mundoEscena.add(m); oc.fantasma(m);
 }
 
 /* ---- la diferencia de tamaños, a escala real (motor-v6/src/nucleo/escala.js): persona, bici, carro y bus ---- */
@@ -73,7 +76,7 @@ function persona(color = 0x2f6fb0) {
 function bici() { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.55, 1.78), mat(0x1f8a5b)); c.position.y = 0.55; const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.04, 6, 14), mat(0x222222)); r1.rotation.y = Math.PI / 2; r1.position.set(0, 0.33, 0.55); const r2 = r1.clone(); r2.position.z = -0.55; g.add(c, r1, r2); return g; }
 function vehiculo(l, a, h, color) { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.BoxGeometry(a, h * 0.62, l), mat(color)); c.position.y = h * 0.31 + 0.25; const t = new THREE.Mesh(new THREE.BoxGeometry(a * 0.9, h * 0.38, l * 0.55), mat(0xcfe3ec)); t.position.set(0, h * 0.62 + 0.25 + h * 0.19 - 0.05, -l * 0.05); g.add(c, t); return g; }
 const fila = [[persona(0xd9534f), -6.5, 14], [bici(), -6.5, 17], [vehiculo(4.35, 1.78, 1.46, 0xe8c547), -6.5, 22], [vehiculo(10.8, 2.5, 3.1, 0x3d8fbf), -6.5, 32]];
-for (const [o, x, z] of fila) { o.position.set(x, 0, z); escena.add(o); }
+for (const [o, x, z] of fila) { marco.colocarModelo(o,{x,y:0,z},0); escena.add(o); }
 
 /* ---- el jugador ---- */
 const MODOS = [
@@ -97,7 +100,7 @@ function ponerModo(i) {
 
 /* ---- la cámara y los controles ---- */
 const threeCam = new THREE.PerspectiveCamera(50, 1, 0.3, 2000);
-const cam = new Camara({ colisiones: obst, aspecto: innerWidth / innerHeight });
+const cam = new Camara({ colisiones: obst, aspecto: innerWidth / innerHeight, norteCorrecto });
 const ajustes = ajustesControl({ clave: 'mc6-banco.controles' });
 const aviso = (texto, aplicar) => { $('avisoTexto').textContent = texto; $('aviso').hidden = false; $('avisoSi').onclick = () => { aplicar(); $('aviso').hidden = true; pintarAjustes(); }; $('avisoNo').onclick = () => { $('aviso').hidden = true; }; };
 const controles = new Controles({ superficie: $('cv'), camara: cam, ajustes, alRecomendar: (r, aplicar) => aviso(r.texto, aplicar), alPulsar: codigo => { if (codigo === 'KeyP' || codigo === 'Escape') pausar(); else if (codigo === 'KeyV') ponerModo((modo + 1) % MODOS.length); else if (codigo === 'KeyR') alternarCarrera(); } });
@@ -129,8 +132,8 @@ function paso(dt) {
 const med = { cuadros: 0, dentro: 0, fuera: 0, tapado: 0, tiempos: [], ultimo: 0 };
 function dibujar(alfa) {
   const x = mezclar(anterior.x, estado.x, alfa), z = mezclar(anterior.z, estado.z, alfa);
-  avatar.position.set(x, 0, z); avatar.rotation.y = estado.rumbo;
-  const pose = cam.pose(alfa); aplicarPose(threeCam, pose); oc.actualizar(pose.oclusion);
+  marco.colocarModelo(avatar,{x,y:0,z},estado.rumbo);
+  const pose = cam.pose(alfa); aplicarPose(threeCam, pose,{marco}); oc.actualizar(pose.oclusion);
   renderer.render(escena, threeCam);
   med.cuadros++;
   if (obst.contiene(pose.ojo, 0) !== null) med.dentro++;
@@ -165,7 +168,7 @@ $('pMovimiento').onclick = () => cambiar({ camara: { menosMovimiento: !ajustes.v
 ponerModo(0); pintarAjustes();
 
 window.MC6_BANCO = {
-  listo: true,
+  listo: true, norteCorrecto,
   estado: () => ({ ...estado, modo: MODOS[modo].id, carrera, pausa, pasos: bucle.pasos, choques, camara: cam.estado(), palanca: controles.tactil.vector(), activaPalanca: controles.tactil.palanca.activa,
     medidas: { cuadros: med.cuadros, dentro: med.dentro, fuera: med.fuera, tapado: med.tapado, fantasmas: oc.fantasmas }, ajustes: ajustes.valores, drawCalls: renderer.info.render.calls }),
   tiempos: () => [...med.tiempos],

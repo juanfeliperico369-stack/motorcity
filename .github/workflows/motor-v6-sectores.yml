@@ -37,6 +37,7 @@ jobs:
           node motor-v6/tests/carrera.mjs
           node motor-v6/tests/superficie.mjs
           node motor-v6/tests/camara.mjs
+          node motor-v6/tests/orientacion.mjs
           node motor-v6/tests/sensacion.mjs
           node motor-v6/tests/entrada.mjs
           node motor-v6/tests/guardado-sonido.mjs

@@ -1542,3 +1542,7 @@ Rama `ia/chatgpt/planeta-cache-410-20261121`, basada en `main` 4.1.0: single-fli
 
 ## 28-nov-2026 · Vida urbana (Eón)
 - Reconciliación de #45 con main b59ae40 tras #46: se conservan generador, fachadas, calidad y bucle de Claude A; se añaden módulos de tráfico, señalización, mobiliario y adoquín y sus pruebas, sin alterar main. Firma documental Eón.
+
+
+## 29-nov · A-P8 frontera territorial (Eón)
+- Implementación optativa del marco norte correcto, cámara y controles, prueba Three real y banco comparativo. Falta adoptar en escenas de producción; CI pendiente.
