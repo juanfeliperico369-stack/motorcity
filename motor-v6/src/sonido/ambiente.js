@@ -26,7 +26,7 @@ export function muestraAmbiente(tipo,sr=16000,semilla=7){
     prev=w;
     // bordes en silencio: no clic al cerrar el bucle.
     const f=Math.min(1,i/(sr*.035),(a.length-1-i)/(sr*.035));
-    a[i]=Math.max(-1,Math.min(1,v))*f;
+    a[i]=f===0?0:Math.max(-1,Math.min(1,v))*f;
   }
   return a;
 }
