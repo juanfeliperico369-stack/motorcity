@@ -33,6 +33,16 @@ assert.ok(Math.abs(pasoArcade({}, { avance: 1 }, 2, { velocidadMax: 10 }).z - 11
 assert.ok(Math.abs(pasoArcade({ velocidad: 10 }, { freno: true }, 2, { velocidadMax: 10 }).z - 3.5) < 1e-12);
 assert.equal(pasoArcade({ velocidad: 10 }, {}, 0, { velocidadMax: 10 }).z, 0);
 assert.throws(() => pasoArcade({}, {}, -1), RangeError);
+/* A‑P9: por encima del máximo no hay error; la velocidad baja suave hacia el máximo (14 → 11 m/s en menos de medio segundo
+   con la rampa de 1,8 s) y nunca por debajo de la meta */
+{
+  let c = pasoArcade({ velocidad: 14 }, { avance: 1 }, 1 / 60, { velocidadMax: 11 });
+  assert.ok(c.velocidad < 14 && c.velocidad > 11, 'baja un poco en el primer paso: ' + c.velocidad);
+  for (let i = 0; i < 30; i++) c = pasoArcade(c, { avance: 1 }, 1 / 60, { velocidadMax: 11 });
+  assert.ok(Math.abs(c.velocidad - 11) < 1e-9, 'en medio segundo llega al máximo: ' + c.velocidad);
+  assert.ok(pasoArcade({ velocidad: 14 }, { freno: true }, 1 / 60, { velocidadMax: 11 }).velocidad < pasoArcade({ velocidad: 14 }, { avance: 1 }, 1 / 60, { velocidadMax: 11 }).velocidad, 'frenando baja más rápido');
+  assert.throws(() => pasoArcade({ velocidad: -1 }, {}, 1 / 60), RangeError);
+}
 
 const { crearRecorrido, avanzarRecorrido } = await import('../src/fisica/recorrido.js');
 const ruta = crearRecorrido([{ x: 0, y: 0, z: 0 }, { x: 3, y: 4, z: 0 }, { x: 3, y: 4, z: 10 }]);

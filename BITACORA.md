@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 29-nov-2026 · Motor City 6: `pasoArcade` ya no se cae por encima del máximo, y el plan del espejo (Claude B, ayudando al Claude A)
+- **`fisica/arcade.js` (A‑P9 de Run City):** si la velocidad pasa del máximo (al soltar «correr», al bajar de una loma o al cambiar a un vehículo más lento), ya no lanza `RangeError`; baja suave hacia la meta con la misma rampa. Antes el bucle se tragaba el cuadro y el jugador quedaba congelado; el juego lo rodeaba con `vTope`.
+- **`docs/motor-v6/A-P8-espejo-del-mapa.md`:** por qué el mapa del motor sale en espejo (`x` al oriente y `z` al norte en una escena de mano derecha) y el camino corto para arreglarlo: un solo grupo reflejado en la raíz, la cámara y las luces convertidas en el adaptador, y una prueba de orientación.
+- **Probado:**
+  - `fisica.mjs`, con 4 casos nuevos: baja suave de 14 a 11 m/s en medio segundo, frenando baja más rápido y la velocidad negativa sigue siendo un error;
+  - `sensacion.mjs` (1325 medidas), `verificar.mjs`, `bucle.mjs`, `sectores.mjs`, `relevo-sectores.mjs`, `camara.mjs` (48) y `entrada.mjs` (64).
+
 ## 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
 - **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:
   - se avanza solo;
