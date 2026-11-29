@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import * as THREE from '../src/render/three.js';
 import {MarcoTerritorial} from '../src/mundo/marco-territorial.js';
 import {aplicarPose} from '../src/camara/three.js';
+import {CapaTrafico} from '../src/render/trafico.js';
 import {crearOclusion} from '../src/render/oclusion.js';
 import {Camara} from '../src/camara/camara.js';
 const escena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.3,2000);
@@ -29,5 +30,24 @@ assert.equal(oc.actualizar(m.oclusion(cono)),1,'el cono convertido toca el muro 
 assert.equal(fantasma.visible,true);assert.equal(oc.uniforms.uOcOjo.value.z,-50);assert.equal(oc.uniforms.uOcJugador.value.z,-10);
 assert.equal(cono.ojo.z,50,'no mutar pose de física');assert.deepEqual(new MarcoTerritorial().oclusion(cono),cono);
 assert.equal(oc.actualizar(m.oclusion({activa:false})),0);assert.equal(fantasma.visible,false);
+// Rayos y matrices de tráfico usan una frontera única; la física no se refleja.
+const rayo={origin:{x:1,y:30,z:-20},direction:{x:0,y:-0.6,z:-0.8}};
+assert.deepEqual(m.rayo(m.rayo(rayo)),rayo);
+assert.equal(m.rayo(rayo).origin.z,20);
+const coches=new CapaTrafico({tope:4,marco:m}), original=new CapaTrafico({tope:4});
+const actores=[0,Math.PI/2,Math.PI,3*Math.PI/2].map((rumbo,i)=>({id:'a'+i,x:5+i*10,y:2,z:30,rumbo,ancho_m:1.8,largo_m:4}));
+const suelo=(x,z,y)=>y+0.1*(z-30);
+coches.actualizar(actores,{suelo});original.actualizar(actores,{suelo});
+assert.deepEqual(coches.huellas(),original.huellas(),'las colisiones permanecen territoriales');
+for(let i=0;i<actores.length;i++){
+ const mat=new THREE.Matrix4(),pos=new THREE.Vector3(),rot=new THREE.Quaternion(),esc=new THREE.Vector3();
+ coches.lotes[0].getMatrixAt(i,mat);mat.decompose(pos,rot,esc);
+ assert.ok(mat.determinant()>0);assert.ok(Math.abs(pos.x-actores[i].x)<1e-6&&Math.abs(pos.z+30)<1e-6);
+ const f=new THREE.Vector3(0,0,1).applyQuaternion(rot),a=actores[i];
+ assert.ok(Math.abs(f.x-Math.sin(a.rumbo)*Math.cos(coches.actores[i].cabeceo))<1e-6);
+ assert.ok(Math.abs(f.z+Math.cos(a.rumbo)*Math.cos(coches.actores[i].cabeceo))<1e-6);
+ assert.ok(Math.abs(f.y-Math.sin(coches.actores[i].cabeceo))<1e-6);
+}
+coches.cerrar();original.cerrar();
 const legado=new Camara();legado.colocar({x:0,y:0,z:0,rumbo:0});assert.equal(legado.base().derecha.x,-1);
 console.log('A-P8: norte arriba, este derecha, ida/vuelta, modelos no reflejados, controles y compatibilidad aprobados.');
