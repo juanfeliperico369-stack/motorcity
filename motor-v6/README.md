@@ -36,7 +36,8 @@ motor-v6/
 │   │              manzanas al frente de cada calle y árboles, con una semilla y sin guardarse),
 │   │              red-ciclo.js (el grafo de ciclorrutas), superficie.js (agua y puentes), ambiente.js (río, mar y puente)
 │   ├── render/    three.js (la única puerta a Three.js 0.170), oclusion.js (lo que tapa se vuelve transparente),
-│   │              fachadas.js (ventanas por piso en el sombreador)
+│   │              fachadas.js (zócalo, planta baja, pisos con marco, remate, ladrillo, teja), vias.js (asfalto, líneas,
+│   │              cebras y el suelo natural), iluminacion.js (el sol con sombras, el cielo, el tono fílmico)
 │   ├── sonido/    guardian.js (al salir de la app todo calla), rodar.js
 │   └── (prototipo heredado del valle: camara.js, main.js, mundo.js, personaje.js, skatepark.js, terreno.js y
 │        texturas.js, de la demo de la 4 Sur; pasan a Run City en F3, con la cámara única)

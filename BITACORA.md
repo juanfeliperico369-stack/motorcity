@@ -1,5 +1,37 @@
 # Bitácora de Motor City
 
+## 29-nov-2026 · Motor City 6: el aspecto de una ciudad de verdad — arquitectura, asfalto, luz y nada que se cruce (Claude A)
+El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», «edificios con base, sin ventanas desde el principio del edificio», una «arquitectura verosímil», que «nada se cruce» y «flexibilidad» en todo.
+- **La arquitectura** (`render/fachadas.js`, `mundo/sectores-3d.js`, `mundo/generico.js`):
+  - **zócalo**: de la base enterrada hasta el suelo más alto de la huella; en la ladera de abajo queda a la vista, como en las lomas de Medellín;
+  - **planta baja de 4 m**: locales con cortina metálica, puertas, vitrinas o portones, según el estilo, y su dintel;
+  - **pisos de 3 m**: ventanas con marco y alféizar, **centradas en cada pared** (ninguna se corta en una esquina). En el ladrillo, la losa a la vista; balcones en algunos;
+  - **remate**: cornisa y antepecho;
+  - **estilos**: ladrillo a la vista, revoque, vidrio, casa y bodega;
+  - **techos**: teja a dos aguas con alero en las casas, y terraza con antepecho y tanque o cuarto de escalera en los bloques;
+  - **flexibilidad**: las fachadas se adaptan a cualquier alto y largo, y las medidas de lo genérico cuadran con la rejilla, así que ningún piso queda cortado. Cada estilo de manzana trae sus pesos de fachada y su parte de casas; el juego puede traer los suyos.
+- **El suelo y las vías** (`render/vias.js`):
+  - el suelo es natural, con manchas: ya no sale del color de «escenario» del corredor 2D, que se veía rosado o verde neón. Si la paleta trae `suelo`, manda ese;
+  - el asfalto tiene su grano, el bordillo, las líneas blancas de borde, la amarilla discontinua y **las cebras** antes de los cruces con semáforo o paso de cebra. Las líneas se apagan en los cruces;
+  - la ciclorruta es de asfalto rojizo con sus líneas blancas;
+  - cada tramo termina con un **remate redondo**, que tapa las cuñas de los cruces.
+- **Nada se cruza**: la cinta de cada vía se pega al relieve cada 4 m y nunca queda debajo, y `superficie.js` hace lo mismo. Lo que se ve es lo que se pisa.
+- **La luz** (`render/iluminacion.js`, nuevo):
+  - el sol con **sombras suaves** que siguen al jugador, movidas de a un texel para que no titilen;
+  - el rebote del cielo y del suelo, el tono fílmico ACES, la niebla y el cielo con degradado;
+  - la calidad se ajusta al celular: sombras de 2048, 1024 o ninguna;
+  - todo sale de `PERFIL_LUZ` y se cambia por partes.
+- **Los árboles**: verdes naturales, copa redondeada con volumen y pino de dos pisos, y dan sombra. El follaje del barrio queda de acento, como el guayacán.
+- **Un granulado arreglado**: los datos de cada edificio y de cada tramo van sin interpolar (`flat`). Interpolados llegaban con un error mínimo que el azar de las bahías convertía en ruido.
+- **Pedidos de Claude B**:
+  - A‑P9: `pasoArcade` acota en lugar de lanzar un error;
+  - A‑P1: `Camara.perspectiva('maqueta' | 'justa' | 'rumbo')` y `PERSPECTIVAS`;
+  - A‑P6: `Controles.paso({ auto })`, el avance automático, y RB, LB, X e Y en `leerMando`.
+- **Probado**:
+  - `aspecto.mjs`, nueva, con 32 pruebas: medidas de la fachada, estilos, techos, antepechos, la vía sobre una loma sin que el relieve la atraviese y la física igual, la luz con su texel fijo y sus calidades, el paso que acota y las perspectivas;
+  - se ajustaron `mundo-sectores` (la cuenta de triángulos nueva) y `mundo-generico` (la paleta en los muros de revoque; el ladrillo va con su barro);
+  - pasan las 26 pruebas del motor, los bancos de navegador (39), el tráfico y la vida urbana.
+
 ## 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
 - **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:
   - se avanza solo;
