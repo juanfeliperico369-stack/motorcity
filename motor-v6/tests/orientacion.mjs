@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import * as THREE from '../src/render/three.js';
 import {MarcoTerritorial} from '../src/mundo/marco-territorial.js';
 import {aplicarPose} from '../src/camara/three.js';
+import {crearOclusion} from '../src/render/oclusion.js';
 import {Camara} from '../src/camara/camara.js';
 const escena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.3,2000);
 const m=new MarcoTerritorial({norteCorrecto:true}),g=m.raiz(THREE,escena);
@@ -19,5 +20,14 @@ for(const rumbo of [0,Math.PI/2,Math.PI,3*Math.PI/2]){
  assert.ok(modelo.matrixWorld.determinant()>0);
  const c=new Camara({norteCorrecto:true});c.colocar({x:0,y:0,z:0,rumbo});const base=c.base();assert.ok(Math.abs(base.derecha.x-Math.cos(rumbo))<1e-8&&Math.abs(base.derecha.z+Math.sin(rumbo))<1e-8);
 }
+// El cono del shader debe coincidir con la malla reflejada, no con su posición de datos.
+const oc=crearOclusion(THREE), muro=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),new THREE.MeshBasicMaterial());
+muro.position.set(0,2,30);g.add(muro);const fantasma=oc.fantasma(muro);escena.updateMatrixWorld(true);
+const cono={activa:true,ojo:{x:0,y:2,z:50},jugador:{x:0,y:2,z:10},radio:3};
+assert.equal(oc.actualizar(cono),0,'el cono sin convertir no toca el muro reflejado');
+assert.equal(oc.actualizar(m.oclusion(cono)),1,'el cono convertido toca el muro reflejado');
+assert.equal(fantasma.visible,true);assert.equal(oc.uniforms.uOcOjo.value.z,-50);assert.equal(oc.uniforms.uOcJugador.value.z,-10);
+assert.equal(cono.ojo.z,50,'no mutar pose de física');assert.deepEqual(new MarcoTerritorial().oclusion(cono),cono);
+assert.equal(oc.actualizar(m.oclusion({activa:false})),0);assert.equal(fantasma.visible,false);
 const legado=new Camara();legado.colocar({x:0,y:0,z:0,rumbo:0});assert.equal(legado.base().derecha.x,-1);
 console.log('A-P8: norte arriba, este derecha, ida/vuelta, modelos no reflejados, controles y compatibilidad aprobados.');

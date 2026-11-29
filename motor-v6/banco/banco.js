@@ -133,7 +133,7 @@ const med = { cuadros: 0, dentro: 0, fuera: 0, tapado: 0, tiempos: [], ultimo: 0
 function dibujar(alfa) {
   const x = mezclar(anterior.x, estado.x, alfa), z = mezclar(anterior.z, estado.z, alfa);
   marco.colocarModelo(avatar,{x,y:0,z},estado.rumbo);
-  const pose = cam.pose(alfa); aplicarPose(threeCam, pose,{marco}); oc.actualizar(pose.oclusion);
+  const pose = cam.pose(alfa); aplicarPose(threeCam, pose,{marco}); oc.actualizar(marco.oclusion(pose.oclusion));
   renderer.render(escena, threeCam);
   med.cuadros++;
   if (obst.contiene(pose.ojo, 0) !== null) med.dentro++;
