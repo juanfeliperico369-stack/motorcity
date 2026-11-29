@@ -24,8 +24,9 @@ try{
  // Leer estado y velocidad en el mismo paso: entre dos evaluaciones CDP puede ocurrir otro paso de 60 Hz.
  const hEspera=await page.waitForFunction(()=>{const e=window.bancoTrafico.estado();return e.trafico.actores[0].estado==='obstaculo'?e:null;},undefined,{timeout:20000});
  const espera=await hEspera.jsonValue();await hEspera.dispose();assert.equal(espera.trafico.actores[0].velocidad,0);assert.equal(espera.trafico.cruces,0);
- // Además de comprobar el frenado exacto, observar 60 pasos reales sin permitir invasión del jugador.
- const vigilancia=await page.evaluate(inicio=>new Promise(ok=>{let minimo=Infinity,maximo=0;const f=()=>{const e=window.bancoTrafico.estado(),a=e.trafico.actores[0],j=e.jugador;minimo=Math.min(minimo,Math.hypot(a.x-j.x,a.z-j.z)-Math.hypot(a.ancho_m,a.largo_m)/2-j.radio);maximo=Math.max(maximo,a.s-inicio.trafico.actores[0].s);if(e.pasos>=inicio.pasos+60)ok({minimo,maximo,cruces:e.trafico.cruces});else requestAnimationFrame(f);};requestAnimationFrame(f);}),espera);
+ // Además de comprobar el frenado exacto, observar 60 pasos reales sin permitir invasión del jugador: la holgura se mide contra
+ // la cápsula del carro (su eje largo engordado en medio ancho), la misma forma con la que choca (fisica/choques-trafico.js).
+ const vigilancia=await page.evaluate(inicio=>new Promise(ok=>{const holgura=(a,j)=>{const m=Math.max(0,(a.largo_m-a.ancho_m)/2),sx=Math.sin(a.rumbo)*m,sz=Math.cos(a.rumbo)*m,ax=a.x-sx,az=a.z-sz,vx=2*sx,vz=2*sz,l=vx*vx+vz*vz,u=l?Math.max(0,Math.min(1,((j.x-ax)*vx+(j.z-az)*vz)/l)):0;return Math.hypot(j.x-ax-u*vx,j.z-az-u*vz)-a.ancho_m/2-j.radio;};let minimo=Infinity,maximo=0;const f=()=>{const e=window.bancoTrafico.estado(),a=e.trafico.actores[0],j=e.jugador;minimo=Math.min(minimo,holgura(a,j));maximo=Math.max(maximo,a.s-inicio.trafico.actores[0].s);if(e.pasos>=inicio.pasos+60)ok({minimo,maximo,cruces:e.trafico.cruces});else requestAnimationFrame(f);};requestAnimationFrame(f);}),espera);
  assert.ok(vigilancia.minimo>=-1e-7,'el tráfico invade el disco del jugador: '+JSON.stringify(vigilancia));assert.ok(vigilancia.maximo<.15,'el carro sigue avanzando contra un obstáculo');assert.equal(vigilancia.cruces,0);
  // El jugador bloquea la vía. Apartarlo lateralmente usando entrada real.
  const eje=espera.eje,signo=espera.jugador[eje]>=espera.trafico.actores[0][eje]?1:-1;
