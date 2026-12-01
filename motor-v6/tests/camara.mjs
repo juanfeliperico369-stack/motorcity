@@ -193,4 +193,19 @@ function girando({ error, rapidez = 6, seg = 3, antes }) {
   ok(salto < 1e-3, `no tiembla: con cuadros de 8 a 33 ms el jugador se mueve ${salto.toExponential(1)} en la pantalla entre cuadros`);
 }
 
+/* mirar al cielo (pedido del autor del 1‑dic): inclinar por debajo del mínimo levanta la mirada sin bajar el ojo; centrar la devuelve */
+{
+  const c = new Camara({ terreno: () => 0 }), J = { x: 0, y: 0, z: 0, rumbo: 0, rapidez: 0 };
+  c.colocar(J); for (let i = 0; i < 120; i++) c.paso(1 / 60, J);
+  const antes = c.pose(1), mira0 = Math.atan2(antes.blanco.y - antes.ojo.y, Math.hypot(antes.blanco.x - antes.ojo.x, antes.blanco.z - antes.ojo.z));
+  ok(mira0 < 0, 'sin tocar, la cámara mira hacia abajo');
+  c.inclinar(-2); for (let i = 0; i < 120; i++) c.paso(1 / 60, J);
+  const arriba = c.pose(1), mira1 = Math.atan2(arriba.blanco.y - arriba.ojo.y, Math.hypot(arriba.blanco.x - arriba.ojo.x, arriba.blanco.z - arriba.ojo.z));
+  ok(mira1 > 0.05, `inclinando de más, mira al cielo (${(mira1 * 180 / Math.PI).toFixed(1)}° sobre el horizonte)`);
+  ok(arriba.ojo.y > P.margenSuelo, 'el ojo no se mete en el suelo');
+  ok(c.estado().mirarArriba > 0 && c.estado().mirarArriba <= P.mirarArribaMax + 1e-9, 'el estado cuenta cuánto sube la mirada, sin pasar del tope');
+  c.centrar(); for (let i = 0; i < 240; i++) c.paso(1 / 60, J);
+  ok(c.estado().mirarArriba === 0, 'centrar devuelve la mirada');
+}
+
 console.log(`✓ la cámara única (§ 5): ${n} pruebas`);
