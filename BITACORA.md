@@ -1,5 +1,22 @@
 # Bitácora de Motor City
 
+## 2-dic-2026 · El Craqueador, fase 3: la lámina (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
+- **Lo que faltaba** (`docs/CRAQUEADOR.md` § 4, punto 1): los diagramas de análisis, como las láminas de los arquitectos y las de archiMap.
+- **Qué se hizo:** `lamina.svg` y `lamina.png` (2 400 × 1 870 px), con los seis planos del mismo lugar a la misma escala:
+  - la figura‑fondo;
+  - las vías por su jerarquía (autopistas, principales, secundarias, locales, peatonales y ciclorrutas, y rieles);
+  - las alturas, por rangos de pisos y con la cuenta de cada rango;
+  - el verde y el agua (parques, bosque, cultivos, agua y árboles);
+  - el relieve, sombreado del verde gris de lo bajo al ocre de lo alto, con las curvas (cada quinta, más gruesa);
+  - el conjunto.
+
+  Trae además el título, los números del lugar (los edificios y la ocupación del suelo, la altura media y la más alta, los kilómetros de vías y de caminos, el verde y las cotas), la escala, el norte y la atribución.
+  - **El SVG y el PNG salen del mismo dibujo** (una clase `Lienzo` con las dos salidas), así que no se puede dibujar distinto en uno y en otro;
+  - los edificios se simplifican a menos de un px y no se dibuja lo que mide menos de medio px, para que la lámina de un lugar grande no pese de más;
+  - va en las salidas por defecto (`--salidas …,lamina,…`) y en la página: una casilla, y la lámina se muestra primero entre los resultados.
+- **Qué se probó:** la Plaza Botero, con un radio de 500 m, desde la caché: la lámina sale en 4 s (SVG de 1,4 MB y PNG de 0,8 MB) y la revisé en la imagen. Se corrigieron el norte, que se montaba sobre el texto de la escala, y las curvas, que no salían cuando se pedía solo la lámina.
+- **Falta:** los usos del suelo por categoría (los lugares de Overture) y el sol con la sombra a una hora.
+
 ## 2-dic-2026 · El Craqueador (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
 - **El pedido del autor (1‑dic):** «Mira el vídeo, saca capturas e investiga, porque debemos implementar un sistema así que modele rápidamente la ciudad con alta fidelidad de craqueo». El video muestra archiMap (MassLabs): se busca el lugar, se marca un círculo o un rectángulo, se cargan los datos y se exporta a 2D y 3D. Las capturas (31, una por segundo) y lo investigado están en `docs/CRAQUEADOR.md` § 1.
 - **Qué se hizo:**

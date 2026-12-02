@@ -22,7 +22,7 @@ Uso:
   python3 geo/craqueador.py --id monas --buscar "Monas, Jakarta" --radio 1100
   python3 geo/craqueador.py --id candelaria --bbox=-74.080,4.594,-74.068,4.604 --relieve escalonado --curvas 2
 Opciones: --forma circulo|rectangulo · --relieve suave|escalonado|plano · --curvas (m) · --paso (m de la rejilla del relieve) ·
-          --estilo maqueta|color · --salidas png,svg,dxf,glb,obj,stl,dxf3d · --release (de Overture; por defecto, la última)
+          --estilo maqueta|color · --salidas png,svg,lamina,dxf,glb,obj,stl,dxf3d · --release (de Overture; por defecto, la última)
 Necesita: duckdb, shapely 2, numpy, pillow y pyarrow (los mismos del Motor del Valle). Sin credenciales: los dos depósitos son públicos.
 Atribución: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps Foundation; relieve: Terrain Tiles (AWS; SRTM/NASA y otros).
 """
@@ -56,7 +56,7 @@ ap.add_argument('--relieve', choices=['suave', 'escalonado', 'plano'], default='
 ap.add_argument('--curvas', type=float, default=2.0, help='intervalo de las curvas de nivel (m)')
 ap.add_argument('--paso', type=float, default=0.0, help='m entre puntos del relieve (0: automático)')
 ap.add_argument('--estilo', choices=['maqueta', 'color'], default='maqueta')
-ap.add_argument('--salidas', default='png,svg,dxf,glb,obj,stl,dxf3d')
+ap.add_argument('--salidas', default='png,svg,lamina,dxf,glb,obj,stl,dxf3d')
 ap.add_argument('--release', default='')
 ap.add_argument('--arboles', type=int, default=9000, help='tope de árboles en 3D')
 ap.add_argument('--salida', default=os.path.join(RAIZ, 'salida', 'craqueos'))
@@ -450,7 +450,7 @@ def curvas(Hm, intervalo):
         L = shapely.linestrings(np.concatenate(segs)); g = shapely.line_merge(shapely.union_all(L)).intersection(AREA)
         for l in partes(g, 'LineString') + [m for mm in partes(g, 'MultiLineString') for m in mm.geoms]: out.append((float(nv), l.simplify(PASO * 0.2)))
     return out
-CURVAS = curvas(ALT if A.relieve != 'escalonado' else ALT + 0.01, A.curvas) if ({'svg', 'dxf', 'png'} & SALIDAS) else []
+CURVAS = curvas(ALT if A.relieve != 'escalonado' else ALT + 0.01, A.curvas) if ({'svg', 'dxf', 'png', 'lamina'} & SALIDAS) else []
 dice(f'{len(CURVAS)} curvas de nivel cada {A.curvas:g} m')
 
 # ---------------------------------------------------------------- 9. las salidas ----------------------------------------------------------------
@@ -512,6 +512,172 @@ if 'svg' in SALIDAS:
     L.append(f'<g id="escala" font-family="sans-serif" font-size="10"><rect x="20" y="{2 * HN - 30:.1f}" width="{esc}" height="4" fill="#222"/><text x="20" y="{2 * HN - 36:.1f}">{esc} m</text></g>')
     L.append('</svg>')
     open(os.path.join(OUT, 'plano.svg'), 'w', encoding='utf-8').write('\n'.join(L)); anotar('plano.svg'); dice('SVG: plano.svg')
+
+# ---- LA LÁMINA (fase 3, 2‑dic): los seis planos de análisis del mismo lugar en una hoja, como las láminas de los arquitectos (y las de
+#      archiMap): la figura-fondo, las vías por su jerarquía, las alturas, el verde y el agua, el relieve con sus curvas y el conjunto,
+#      con el título, los números del lugar, la escala, el norte y la atribución. Sale en SVG (vectorial: para imprimir o editarla en
+#      Inkscape, Illustrator o el CAD) y en PNG, los dos del mismo dibujo (Lienzo), con una sola lógica por plano.
+if 'lamina' in SALIDAS:
+    import base64, io, datetime
+    from PIL import ImageFont
+    S, MG, CAB, PIE = 760, 30, 150, 110                       # el lado de cada plano, el margen, el título y el pie (px)
+    WL, HL = 3 * S + 4 * MG, CAB + 2 * S + 3 * MG + PIE
+    def letra(t, negrita=False):
+        for f in (('DejaVuSans-Bold.ttf', 'LiberationSans-Bold.ttf') if negrita else ('DejaVuSans.ttf', 'LiberationSans-Regular.ttf')):
+            for d0 in ('/usr/share/fonts/truetype/dejavu', '/usr/share/fonts/truetype/liberation'):
+                if os.path.exists(os.path.join(d0, f)): return ImageFont.truetype(os.path.join(d0, f), t)
+        return ImageFont.load_default(t)
+    xml = lambda t: str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+    hx = lambda c: c if isinstance(c, str) else '#%02x%02x%02x' % tuple(int(v) for v in c)
+    rgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) if isinstance(c, str) else tuple(int(v) for v in c)
+    def trozos(pts, on, off):   # una línea discontinua: los tramos «on» a lo largo de la polilínea
+        out, cur, d, dib = [], [pts[0]], 0.0, True
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            L0 = math.hypot(x1 - x0, y1 - y0); t = 0.0
+            while L0 - t > 1e-9:
+                paso = min((on if dib else off) - d, L0 - t); t += paso; d += paso
+                q = (x0 + (x1 - x0) * t / L0, y0 + (y1 - y0) * t / L0)
+                if dib: cur.append(q)
+                if d >= (on if dib else off) - 1e-9:
+                    if dib and len(cur) > 1: out.append(cur)
+                    dib, d, cur = not dib, 0.0, [q]
+        if dib and len(cur) > 1: out.append(cur)
+        return out
+    class Lienzo:
+        """el mismo dibujo en SVG y en PIL, en px de la hoja (y hacia abajo)"""
+        def __init__(s, fondo='#faf9f5'):
+            s.svg = []; s.im = Image.new('RGB', (WL, HL), rgb(fondo)); s.d = ImageDraw.Draw(s.im); s.rect(0, 0, WL, HL, fondo)
+        def rect(s, x, y, w, h, fill=None, stroke=None, sw=1.0):
+            s.svg.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{hx(fill) if fill else "none"}"' + (f' stroke="{hx(stroke)}" stroke-width="{sw:g}"' if stroke else '') + '/>')
+            s.d.rectangle([x, y, x + w, y + h], fill=rgb(fill) if fill else None, outline=rgb(stroke) if stroke else None, width=max(1, int(round(sw))) if stroke else 0)
+        def poligono(s, anillos, fill, stroke=None, sw=0.6):
+            if not anillos or len(anillos[0]) < 3: return
+            s.svg.append('<path d="' + ''.join('M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in r) + 'Z' for r in anillos) + f'" fill="{hx(fill)}" fill-rule="evenodd"' + (f' stroke="{hx(stroke)}" stroke-width="{sw:g}"' if stroke else '') + '/>')
+            if len(anillos) == 1: s.d.polygon(anillos[0], fill=rgb(fill), outline=rgb(stroke) if stroke else None)
+            else:   # con huecos: por una máscara del tamaño de su caja
+                xs = [p[0] for p in anillos[0]]; ys = [p[1] for p in anillos[0]]; x0, y0 = int(min(xs)), int(min(ys))
+                m = Image.new('L', (int(max(xs)) - x0 + 2, int(max(ys)) - y0 + 2), 0); dm = ImageDraw.Draw(m)
+                dm.polygon([(x - x0, y - y0) for x, y in anillos[0]], fill=255)
+                for r in anillos[1:]: dm.polygon([(x - x0, y - y0) for x, y in r], fill=0)
+                s.im.paste(rgb(fill), (x0, y0, x0 + m.width, y0 + m.height), m)
+                if stroke: s.d.line(anillos[0] + [anillos[0][0]], fill=rgb(stroke), width=1)
+        def linea(s, pts, color, ancho, raya=None):
+            if len(pts) < 2: return
+            s.svg.append('<path d="M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + f'" fill="none" stroke="{hx(color)}" stroke-width="{ancho:.2f}" stroke-linecap="round" stroke-linejoin="round"' + (f' stroke-dasharray="{raya[0]:g} {raya[1]:g}"' if raya else '') + '/>')
+            for t in (trozos(pts, *raya) if raya else [pts]): s.d.line(t, fill=rgb(color), width=max(1, int(round(ancho))), joint='curve')
+        def punto(s, x, y, r, color):
+            s.svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{hx(color)}"/>'); s.d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(color))
+        def texto(s, x, y, t, tam=14, color='#222222', negrita=False, ancla='l'):
+            a = {'l': 'start', 'm': 'middle', 'r': 'end'}[ancla]
+            s.svg.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="{tam}"' + (' font-weight="bold"' if negrita else '') + f' fill="{hx(color)}" text-anchor="{a}">{xml(t)}</text>')
+            s.d.text((x, y), str(t), fill=rgb(color), font=letra(tam, negrita), anchor=ancla + 's')
+        def imagen(s, img, x, y):
+            b = io.BytesIO(); img.save(b, 'PNG', optimize=True)
+            s.svg.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{img.width}" height="{img.height}" href="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"/>')
+            s.im.paste(img, (int(x), int(y)))
+    LZ = Lienzo()
+    PAD = 18; k = (S - 2 * PAD) / (2 * max(HX, HN))           # px por m en cada plano
+    def plano(col, fila):
+        ox, oy = MG + col * (S + MG), CAB + MG + fila * (S + MG)
+        dx, dy = ox + (S - 2 * HX * k) / 2, oy + (S - 2 * HN * k) / 2
+        return ox, oy, (lambda x, n: (dx + (x + HX) * k, dy + (HN - n) * k))
+    tol = 0.6 / k                                             # simplificar a menos de un px (en m)
+    def anillos(g, T):
+        g = g.simplify(tol, preserve_topology=True)
+        return [[T(x, n) for x, n in list(r.coords)[:-1]] for r in [g.exterior, *g.interiors]] if g.geom_type == 'Polygon' and not g.is_empty else []
+    VIS = [e for e in EDIFICIOS if e['g'].area * k * k >= 0.6]   # lo que mide al menos medio px
+    area_px = lambda T: [T(x, n) for x, n in list(AREA.exterior.coords)[:-1]]
+    def marco(ox, oy, titulo, n):
+        LZ.rect(ox, oy, S, S, None, '#3a3a3a', 1.2); LZ.rect(ox + 1, oy + 1, 250, 34, '#ffffff')
+        LZ.texto(ox + 12, oy + 24, f'{n} · {titulo}', 17, '#1d1d1d', True)
+    def leyenda(ox, oy, filas):
+        h = 14 + 24 * len(filas); x0, y0 = ox + 12, oy + S - h - 12
+        LZ.rect(x0, y0, 250, h, '#ffffff', '#9a9a9a', 0.8)
+        for i, (c, t, forma) in enumerate(filas):
+            y = y0 + 12 + 24 * i
+            if forma == 'linea': LZ.linea([(x0 + 10, y + 7), (x0 + 38, y + 7)], c, 4)
+            elif forma == 'raya': LZ.linea([(x0 + 10, y + 7), (x0 + 38, y + 7)], c, 3, (6, 4))
+            else: LZ.rect(x0 + 10, y, 28, 14, c, '#555555', 0.5)
+            LZ.texto(x0 + 48, y + 13, t, 13, '#222222')
+    # 1. la figura-fondo
+    ox, oy, T = plano(0, 0); LZ.rect(ox, oy, S, S, '#ffffff'); LZ.poligono([area_px(T)], '#ffffff', '#9a9a9a', 1.0)
+    for e in VIS: LZ.poligono(anillos(e['g'], T), '#141414')
+    marco(ox, oy, 'Figura-fondo', 1)
+    # 2. las vías por su jerarquía
+    JER = [('#b2182b', 'Autopistas y troncales', ('motorway', 'trunk')), ('#e0603a', 'Principales', ('primary',)), ('#f2a65a', 'Secundarias', ('secondary', 'tertiary')),
+           ('#8a8a8a', 'Locales y de servicio', ('residential', 'unclassified', 'living_street', 'service', 'unknown')), ('#3f8f3a', 'Peatonales y ciclorrutas', ('footway', 'path', 'steps', 'pedestrian', 'bridleway', 'track', 'cycleway'))]
+    ox, oy, T = plano(1, 0); LZ.rect(ox, oy, S, S, '#ffffff'); LZ.poligono([area_px(T)], '#f4f3ee', '#9a9a9a', 1.0)
+    for e in VIS: LZ.poligono(anillos(e['g'], T), '#e2e1dc')
+    for c, _, clases in reversed(JER):
+        for v in VIAS:
+            if v['clase'] in clases and v['nivel'] >= 0:
+                pts = [T(x, n) for x, n in v['g'].simplify(tol).coords]
+                LZ.linea(pts, c, max(1.2, v['ancho'] * k), (5, 3) if c == '#3f8f3a' else None)
+    for v in RIELES: LZ.linea([T(x, n) for x, n in v['pts']], '#222222', max(1.5, 2 * k), (7, 4))
+    marco(ox, oy, 'Vías por jerarquía', 2); leyenda(ox, oy, [(c, t, 'raya' if c == '#3f8f3a' else 'linea') for c, t, _ in JER] + ([('#222222', 'Rieles', 'raya')] if RIELES else []))
+    # 3. las alturas
+    RANGOS = [(0, 7, '#fde9a9', '1 y 2 pisos'), (7, 13, '#fdb863', '3 y 4 pisos'), (13, 25, '#f1783a', '5 a 8 pisos'), (25, 50, '#c9372b', '9 a 16 pisos'), (50, 1e9, '#6b1717', '17 pisos o más')]
+    ox, oy, T = plano(2, 0); LZ.rect(ox, oy, S, S, '#ffffff'); LZ.poligono([area_px(T)], '#f4f3ee', '#9a9a9a', 1.0)
+    cuenta = [0] * len(RANGOS)
+    for e in sorted(VIS, key=lambda e: e['alto']):
+        i = next(i for i, r in enumerate(RANGOS) if r[0] <= e['alto'] < r[1]); cuenta[i] += 1
+        LZ.poligono(anillos(e['g'], T), RANGOS[i][2], '#5a5a5a', 0.3)
+    marco(ox, oy, 'Alturas', 3); leyenda(ox, oy, [(r[2], f'{r[3]} ({c})', 'caja') for r, c in zip(RANGOS, cuenta)])
+    # 4. el verde y el agua
+    ox, oy, T = plano(0, 1); LZ.rect(ox, oy, S, S, '#ffffff'); LZ.poligono([area_px(T)], '#f3f1ea', '#9a9a9a', 1.0)
+    for lista, c in ((CULTIVO, '#d9dcae'), ([v['g'] for v in VERDE], '#9cc47e'), (BOSQUES, '#5f9150'), ([w['g'] for w in AGUA_P], '#6aa9d8')):
+        for g in lista:
+            for q2 in partes(g, 'Polygon'): LZ.poligono(anillos(q2, T), c)
+    for w in AGUA_L: LZ.linea([T(x, n) for x, n in w['g'].coords], '#6aa9d8', max(1.5, w['ancho'] * k))
+    for e in VIS: LZ.poligono(anillos(e['g'], T), '#dadad6')
+    for x, n in ARBOLES[::max(1, len(ARBOLES) // 4000)]: X, Y = T(x, n); LZ.punto(X, Y, max(1.2, 2.2 * k), '#3d7a3a')
+    marco(ox, oy, 'Verde y agua', 4); leyenda(ox, oy, [('#9cc47e', 'Parques y zonas verdes', 'caja'), ('#5f9150', 'Bosque', 'caja'), ('#d9dcae', 'Cultivos', 'caja'), ('#6aa9d8', 'Agua', 'caja'), ('#3d7a3a', 'Árboles', 'caja')])
+    # 5. el relieve: el sombreado, las curvas (cada quinta, más gruesa) y las cotas
+    ox, oy, T = plano(1, 1); LZ.rect(ox, oy, S, S, '#ffffff')
+    gy, gx = np.gradient(ALT, PASO); som = np.clip(0.72 + (-gx * 0.6 + gy * 0.6) / np.sqrt(1 + gx ** 2 + gy ** 2) * 0.55, 0.35, 1.1)
+    cota = (ALT - ALT.min()) / max(1e-6, ALT.max() - ALT.min())
+    rgbm = np.stack([214 + 34 * cota, 222 + 22 * cota, 204 + 18 * cota], -1) * (0.55 + 0.45 * som[:, :, None])   # claro: del verde gris de lo bajo al ocre de lo alto
+    x0p, y0p = T(-HX, HN); x1p, y1p = T(HX, -HN)
+    img = Image.fromarray(np.flipud(rgbm.clip(0, 255).astype(np.uint8))).resize((max(1, int(x1p - x0p)), max(1, int(y1p - y0p))), Image.BILINEAR)
+    mk = Image.new('L', img.size, 0); ImageDraw.Draw(mk).polygon([(x - x0p, y - y0p) for x, y in area_px(T)], fill=255)
+    lienzo_r = Image.new('RGB', img.size, (255, 255, 255)); lienzo_r.paste(img, (0, 0), mk); LZ.imagen(lienzo_r, x0p, y0p)
+    cmin, cmax = float(ALT.min()), float(ALT.max())
+    for c0, l in CURVAS:
+        gruesa = abs(round((c0 - COTA0) / A.curvas)) % 5 == 0
+        LZ.linea([T(x, n) for x, n in l.simplify(tol).coords], '#6d5a44' if gruesa else '#9b8b76', 1.3 if gruesa else 0.6)
+    marco(ox, oy, 'Relieve', 5); leyenda(ox, oy, [('#6d5a44', f'Curvas cada {A.curvas:g} m', 'linea'), ('#e8e6d6', f'Cotas de {cmin:.0f} a {cmax:.0f} m', 'caja')])
+    # 6. el conjunto (como el mapa a color)
+    ox, oy, T = plano(2, 1); LZ.rect(ox, oy, S, S, '#ffffff'); LZ.poligono([area_px(T)], hexc(COL['suelo']), '#9a9a9a', 1.0)
+    for lista, c in ((CULTIVO, COL['cultivo']), ([v['g'] for v in VERDE], COL['verde']), (BOSQUES, COL['bosque']), (ARENAS, COL['arena']), ([w['g'] for w in AGUA_P], COL['agua'])):
+        for g in lista:
+            for q2 in partes(g, 'Polygon'): LZ.poligono(anillos(q2, T), hexc(c))
+    for w in AGUA_L: LZ.linea([T(x, n) for x, n in w['g'].coords], hexc(COL['agua']), max(1.5, w['ancho'] * k))
+    for v in VIAS:
+        if v['nivel'] >= 0: LZ.linea([T(x, n) for x, n in v['g'].simplify(tol).coords], hexc(color_via(v)), max(1.0, v['ancho'] * k))
+    for v in RIELES: LZ.linea([T(x, n) for x, n in v['pts']], hexc(COL['riel']), max(1.2, 2 * k), (7, 4))
+    for x, n in ARBOLES[::max(1, len(ARBOLES) // 4000)]: X, Y = T(x, n); LZ.punto(X, Y, max(1.0, 2.0 * k), hexc(COL['arbol']))
+    for e in sorted(VIS, key=lambda e: e['alto']): LZ.poligono(anillos(e['g'], T), hexc(COL['techo']), hexc(COL['arista']), 0.3)
+    marco(ox, oy, 'El conjunto', 6)
+    # el título y los números del lugar
+    area_m2 = AREA.area; huella = sum(e['g'].area for e in EDIFICIOS); altos = [e['alto'] for e in EDIFICIOS]
+    verde = shapely.union_all([v['g'] for v in VERDE] + BOSQUES).intersection(AREA).area if (VERDE or BOSQUES) else 0.0
+    km_c = sum(v['g'].length for v in VIAS if v['clase'] in CARROS) / 1000; km_p = sum(v['g'].length for v in VIAS if v['clase'] not in CARROS) / 1000
+    LZ.texto(MG, 62, NOMBRE, 38, '#141414', True)
+    LZ.texto(MG, 98, f'{LAT_C:.5f}, {LON_C:.5f} · {"círculo de " + str(round(HX)) + " m de radio" if FORMA == "circulo" else f"{2 * HX:.0f} × {2 * HN:.0f} m"} · {area_m2 / 1e4:.1f} ha', 18, '#444444')
+    LZ.texto(MG, 126, f'Lámina del Craqueador de Motor City · {datetime.date.today().isoformat()} · Overture {REL}', 15, '#666666')
+    nums = [f'{len(EDIFICIOS)} edificios · ocupan el {100 * huella / area_m2:.0f} % del suelo', f'altura media {np.mean(altos) if altos else 0:.0f} m · la más alta {max(altos) if altos else 0:.0f} m',
+            f'{km_c:.1f} km de vías · {km_p:.1f} km peatonales', f'{100 * verde / area_m2:.0f} % verde · cotas de {cmin:.0f} a {cmax:.0f} m']
+    for i, t in enumerate(nums): LZ.texto(WL - MG, 44 + 26 * i, t, 17, '#222222', i == 0, 'r')
+    # el pie: la escala, el norte y la atribución
+    esc = next(e for e in (10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000) if e * k >= 90)
+    yb = HL - PIE + 40; LZ.rect(MG, yb, esc * k, 8, '#222222'); LZ.rect(MG + esc * k / 2, yb, esc * k / 2, 8, '#ffffff', '#222222', 1)
+    LZ.texto(MG, yb - 8, f'{esc} m (la misma escala en los seis planos)', 14, '#222222')
+    xn = MG + max(esc * k, 330) + 50; LZ.poligono([[(xn, yb - 26), (xn + 10, yb + 8), (xn, yb + 1), (xn - 10, yb + 8)]], '#222222'); LZ.texto(xn, yb + 30, 'N', 15, '#222222', True, 'm')
+    for i, t in enumerate(re.findall(r'.{1,150}(?:\s|$)', 'Datos: ' + ATRIBUCION)[:3]): LZ.texto(WL - MG, yb - 12 + 20 * i, t.strip(), 12, '#666666', False, 'r')
+    cuerpo = '\n'.join(LZ.svg)
+    open(os.path.join(OUT, 'lamina.svg'), 'w', encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WL} {HL}" width="{WL}" height="{HL}">\n<title>{xml(NOMBRE)} · la lámina del Craqueador de Motor City</title>\n<desc>{xml(ATRIBUCION)}</desc>\n{cuerpo}\n</svg>\n')
+    LZ.im.save(os.path.join(OUT, 'lamina.png'), optimize=True); anotar('lamina.svg'); anotar('lamina.png')
+    dice(f'la lámina: lamina.svg y lamina.png ({WL} × {HL} px; seis planos a {1 / k:.2f} m por px)')
 
 # ---- DXF R12 (ASCII): el plano 2D por capas, con los edificios extruidos (espesor = altura), y el 3D con 3DFACE
 def dxf(nombre, cuerpo, capas):

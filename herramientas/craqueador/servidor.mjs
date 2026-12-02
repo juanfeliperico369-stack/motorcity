@@ -65,7 +65,7 @@ const srv = http.createServer(async (req, res) => {
         '--relieve', ['suave', 'escalonado', 'plano'].includes(o.relieve) ? o.relieve : 'suave', '--curvas', String(num(o.curvas, 0.5, 50) || 2),
         '--estilo', o.estilo === 'color' ? 'color' : 'maqueta'];
       if (typeof o.nombre === 'string' && o.nombre.trim()) args.push('--nombre', o.nombre.trim().slice(0, 80));
-      const sal = (Array.isArray(o.salidas) ? o.salidas : []).filter(s => ['png', 'svg', 'dxf', 'glb', 'obj', 'stl', 'dxf3d'].includes(s));
+      const sal = (Array.isArray(o.salidas) ? o.salidas : []).filter(s => ['png', 'svg', 'lamina', 'dxf', 'glb', 'obj', 'stl', 'dxf3d'].includes(s));
       if (sal.length) args.push('--salidas', [...new Set([...sal, 'png', 'glb'])].join(','));
       correr(id, args, !!o.video); return json(res, 202, { id });
     }
