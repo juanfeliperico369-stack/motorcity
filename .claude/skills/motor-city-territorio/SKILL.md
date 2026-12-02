@@ -15,6 +15,21 @@ python3 geo/territorio.py --id mi-lugar --nombre "Nombre" --bbox=lon0,latS,lon1,
 - **Reglas de estilo:** mira la ciudad desde arriba (dron, satélite y fotos) y escribe las zonas (muros, techos, plancha, tanques, teja, árboles, densidad y pisos). Las imágenes son solo referencia: **nunca se copian**.
 - **Auditar:** compara calles, agua, transporte y nombres contra OSM. Corrige en el motor (la fuente de verdad), no en el juego.
 
+**El Craqueador (Motor City 6): la maqueta de cualquier lugar en todas las formas** (`docs/CRAQUEADOR.md`):
+```bash
+node motor.mjs craquear --id ID --centro=lat,lon --radio 500 [--video]   # o --bbox=lon0,latS,lon1,latN, o --buscar "lugar"
+```
+- Las opciones: `--forma circulo|rectangulo`, `--relieve suave|escalonado|plano`, `--curvas m`, `--estilo maqueta|color`, `--salidas png,svg,dxf,glb,obj,stl,dxf3d`.
+- La salida va a `salida/craqueos/ID/` (fuera de git):
+  - `mapa.png`, `figura-fondo.png` y `pixel.png`;
+  - `plano.svg` por capas;
+  - `plano.dxf`, con los edificios extruidos por espesor;
+  - `modelo.glb`, `modelo.obj`, `modelo.stl` (en mm y a escala) y `modelo-3d.dxf`;
+  - `visor.html` y, con `--video`, `orbita.mp4`.
+- Aplica las reglas del craqueo: la soberanía vial, las vías a ras con el relieve igualado bajo ellas, la base de cada edificio en el suelo y los anchos por clase. El relieve se desenfoca 15 m, porque el SRTM mide también edificios.
+- La cobertura del suelo de Overture viene generalizada por zoom: usa solo la de `cartography.max_zoom >= 13`. Un «bosque» del zoom 0 a 7 cubre media Suramérica.
+- Una latitud del sur empieza con «-»: va con «=» (`--centro=-6.17,106.83`).
+
 **Inventado:**
 - `MC.Generador.mundo({ semilla, ancho, alto, tile, tipo: 'isla'|'valle'|'costa'|'montaña'|'llanura', pueblos, lat })`
 - Devuelve un `MC.Mundo` como el real: sirve en todas las vistas, con la física, la IA y Run. La misma semilla da el mismo mundo.

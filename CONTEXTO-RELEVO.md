@@ -1251,3 +1251,15 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - D4, los nombres;
   - D5, los personajes;
   - D6, la primera zona.
+
+### Claude central · 2‑dic‑2026 · El Craqueador (herramienta de Motor City 6; el motor sigue en 5.5.2)
+- **El pedido del autor (1‑dic):** un sistema que modele rápido cualquier ciudad con alta fidelidad de craqueo, en píxeles, 2D vectorial, 3D y otras formas de diseño y animación, a la manera de archiMap (MassLabs) del video que mandó.
+- **Hecho:**
+  - `geo/craqueador.py` y `node motor.mjs craquear --id ID --centro=lat,lon --radio m [--video]`;
+  - las salidas: PNG (mapa, figura‑fondo y píxel), SVG por capas, DXF 2D y 3D, GLB, OBJ y STL;
+  - el visor three.js y el video de la órbita (`herramientas/craqueador-video.mjs`).
+- **Todo en `docs/CRAQUEADOR.md`:** lo que hace archiMap, lo que ya está, lo que falta y la fase 2, que es la página con el mapa y la lámina de diagramas.
+- **Probado:**
+  - la Plaza Botero (Medellín) y el Monas (Yakarta);
+  - los formatos validados;
+  - `node motor.mjs prueba`: 146 bien.
