@@ -1,5 +1,23 @@
 # Bitácora de Motor City
 
+## 2-dic-2026 · El Craqueador (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
+- **El pedido del autor (1‑dic):** «Mira el vídeo, saca capturas e investiga, porque debemos implementar un sistema así que modele rápidamente la ciudad con alta fidelidad de craqueo». El video muestra archiMap (MassLabs): se busca el lugar, se marca un círculo o un rectángulo, se cargan los datos y se exporta a 2D y 3D. Las capturas (31, una por segundo) y lo investigado están en `docs/CRAQUEADOR.md` § 1.
+- **Qué se hizo:**
+  - `geo/craqueador.py`: cualquier lugar del planeta (centro y radio, rectángulo o búsqueda en Nominatim), con Overture y el relieve de AWS;
+  - las salidas: PNG (mapa, figura‑fondo y píxel art), SVG por capas, DXF 2D (los edificios con su altura como espesor), DXF 3D (3DFACE), GLB, OBJ + MTL y STL en mm a escala;
+  - las reglas del craqueo de Motor City: la soberanía vial, las vías a ras con el relieve igualado bajo ellas, la base de cada edificio en el suelo, los anchos por clase y las alturas medidas, por pisos o por clase;
+  - `herramientas/craqueador/visor.html`: el visor three.js, que lee el GLB sin cargadores externos;
+  - `herramientas/craqueador-video.mjs`: las vistas y el video de la órbita;
+  - `node motor.mjs craquear [--video]`.
+- **Dos arreglos al probar:**
+  - la cobertura del suelo de Overture viene generalizada por zoom (un «bosque» de media Suramérica pintaba el Centro de verde y sembraba 8 800 árboles falsos): solo va la de `max_zoom >= 13`;
+  - el SRTM, en una ciudad plana como Yakarta, daba lomas de 20 m: el relieve se desenfoca 15 m.
+- **Qué se probó:**
+  - la Plaza Botero de Medellín (1 km, 50 s; 13 s desde la caché) y el Monas de Yakarta (el área del video, 2,2 km, 53 s);
+  - los formatos se revisaron: la cabecera y los nodos del GLB, el número de triángulos del STL, el EOF del DXF y el SVG bien formado;
+  - las vistas y el video de 150 cuadros (65 s).
+- **Qué sigue** (`docs/CRAQUEADOR.md` § 4): la página con el mapa y la lámina de diagramas, más fidelidad (techos, partes de edificios, pilas, hitos y catastro) y la salida a los juegos.
+
 ## 29-nov-2026 · Motor City 6: los carros ya no encierran al jugador (Claude A)
 Lo encontró la CI del candidato único de la F2 (Run-City #42 y #45, «el piloto no llegó» en Brisamar): el piloto de Orbe II se quedaba quieto junto a una calle, y la bici de la escena de Orbe, en «Avanza solo», a veces no arrancaba en el Kilómetro Cero.
 - **La causa** (`fisica/choques-trafico.js`): cada carro era un disco de 2,19 m de radio, el que lo cubre aunque gire, para un carro de 1,8 m de ancho. Con el jugador a menos de 2,64 m del centro de un carro parado, ninguno de los dos se podía mover: el jugador no podía ni alejarse, porque el barrido empezaba tocando, y el carro le cedía el paso para siempre.

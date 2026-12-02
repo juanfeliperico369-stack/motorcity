@@ -17,6 +17,9 @@
      node motor.mjs skills [--instalar --agente codex]        las skills externas (Hallmark, Modern Web Guidance, find-skills, HyperFrames)
      node motor.mjs publico [--seg 45]                         el público simulado (niña, abuelo, gamer, turista) juega Mandados → dist/publico.md
      python3 geo/territorio.py --id ID --bbox=lon0,latS,lon1,latN   craquea cualquier lugar del mundo a datos/ID/mundo.mc4
+     node motor.mjs craquear --id ID (--centro=lat,lon --radio m | --bbox=… | --buscar "lugar") [--video]
+                                                              Motor City 6 · El Craqueador: la maqueta de cualquier lugar en PNG, SVG, DXF, GLB, OBJ,
+                                                              STL y DXF 3D, con su visor y el video de la órbita → salida/craqueos/ID/ (docs/CRAQUEADOR.md)
    Mapa 1.x (sigue igual, para los datos que hoy leen los juegos):
    ---------------------------------------------------------------------
    (Tubería 1.x) el mapa que hoy leen Juega EnCicla y El Metro.
@@ -64,6 +67,12 @@ else if (cmd === 'documento') nodo('herramientas/documento.mjs', args.slice(1));
 else if (cmd === 'capturas') nodo('herramientas/capturas.mjs', args.slice(1));
 else if (cmd === 'revisar-arte') nodo('herramientas/revisar-arte.mjs', args.slice(1));
 else if (cmd === 'exportar') nodo('herramientas/exportar.mjs', args.slice(1));
+else if (cmd === 'craquear') {   /* Motor City 6 · El Craqueador (geo/craqueador.py y, con --video, herramientas/craqueador-video.mjs) */
+  const resto = args.slice(1).filter(a => a !== '--video'), r = spawnSync('python3', [path.join(GEO, 'craqueador.py'), ...resto], { stdio: 'inherit' });
+  if (r.status !== 0) process.exit(r.status || 1);
+  const i = resto.findIndex(a => a === '--id' || a.startsWith('--id=')), id = i < 0 ? null : resto[i].includes('=') ? resto[i].split('=')[1] : resto[i + 1];
+  if (args.includes('--video') && id) nodo('herramientas/craqueador-video.mjs', [path.join(MOTOR, 'salida', 'craqueos', id)]);
+}
 else if (cmd === 'skills') nodo('herramientas/skills-externas.mjs', args.slice(1));
 else if (cmd === 'publico') nodo('herramientas/publico.mjs', args.slice(1));
 else if (cmd === 'fuentes') { py('fetch.py'); py('oficial.py'); }
