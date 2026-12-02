@@ -61,6 +61,7 @@
   <div class="salidas">
     <label><input type="checkbox" value="png" checked disabled> PNG (mapa, figura‑fondo, píxel)</label>
     <label><input type="checkbox" value="svg" checked> SVG por capas</label>
+    <label><input type="checkbox" value="lamina" checked> Lámina (los seis planos)</label>
     <label><input type="checkbox" value="dxf" checked> DXF 2D (CAD)</label>
     <label><input type="checkbox" value="glb" checked disabled> GLB (3D)</label>
     <label><input type="checkbox" value="obj" checked> OBJ</label>
@@ -159,7 +160,7 @@ async function seguir(id) {
 async function mostrar(id) {
   const R = await (await fetch('/api/lista')).json(), x = R.find(e => e.id === id); if (!x) return; const A = x.archivos || {}, base = `/craqueos/${id}/`, cont = $('resultado');
   cont.innerHTML = `<h2>${x.nombre || id}</h2><p class="sub">${x.edificios} edificios · ${x.vias} vías · ${x.arboles} árboles · ${x.curvas} curvas · relieve ${x.relieve} · ${x.segundos} s</p>`;
-  for (const f of ['mapa.png', 'figura-fondo.png', 'pixel.png']) if (A[f]) { const im = new Image(); im.src = base + f + '?' + Date.now(); im.alt = f; im.loading = 'lazy'; cont.appendChild(im); }
+  for (const f of ['lamina.png', 'mapa.png', 'figura-fondo.png', 'pixel.png']) if (A[f]) { const im = new Image(); im.src = base + f + '?' + Date.now(); im.alt = f; im.loading = 'lazy'; cont.appendChild(im); }
   if (A['orbita.mp4'] || await fetch(base + 'orbita.mp4', { method: 'HEAD' }).then(r => r.ok)) { const v = document.createElement('video'); v.src = base + 'orbita.mp4'; v.controls = true; v.loop = true; v.muted = true; v.playsInline = true; cont.appendChild(v); }
   const des = document.createElement('div'); des.className = 'descargas';
   des.innerHTML = `<a href="${base}visor.html" target="_blank" rel="noopener">Ver en 3D</a>` + Object.keys(A).filter(f => !f.endsWith('.png')).map(f => `<a href="${base}${f}" download>${f}</a>`).join('');

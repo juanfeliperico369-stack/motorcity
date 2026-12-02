@@ -68,6 +68,7 @@ En el pie del mapa se ve que sus datos son los mismos que usa Motor City: **Open
 |---|---|---|
 | `mapa.png` | píxel | El plano a color con el relieve sombreado, las curvas, las vías, los árboles y los edificios con su sombra, recortado al área (hasta 3 600 px). |
 | `figura-fondo.png` | píxel | La lámina de los arquitectos: los edificios en negro sobre blanco. |
+| `lamina.svg` y `lamina.png` | la lámina | Los seis planos de análisis del lugar en una hoja de 2 400 × 1 870 px, a la misma escala: la figura‑fondo, las vías por su jerarquía, las alturas por pisos, el verde y el agua, el relieve con sus curvas (cada quinta, más gruesa) y el conjunto. Trae el título, los números del lugar (edificios, ocupación del suelo, alturas, kilómetros de vías, verde y cotas), la escala, el norte y la atribución. El SVG es vectorial, para imprimir o editar; el PNG sale del mismo dibujo. |
 | `pixel.png` | píxel art | El mismo plano a 1/8, con 24 colores y ampliado sin suavizar (el estilo pixel de los juegos). |
 | `plano.svg` | 2D vectorial | Por capas, con nombre (`limite`, `cultivo`, `verde`, `bosque`, `arena`, `agua`, `curvas`, `vias`, `rieles`, `arboles`, `edificios`, `lugares`, `norte`, `escala`). Las medidas van en metros y las curvas llevan su cota. Se abre en Illustrator, Inkscape, Figma o el navegador. |
 | `plano.dxf` | 2D CAD | DXF R12 por capas: límite, curvas con su cota, agua, verde, vías por jerarquía con su borde, túneles, rieles, edificios, árboles y nombres. **Cada edificio va con su altura como espesor** (sale extruido en AutoCAD y Rhino). |
@@ -112,12 +113,12 @@ El video de 150 cuadros de la órbita tarda unos 65 s más.
 | 3D: Rhino, SketchUp, Revit, STL | ✅ 3DM, DXF, RVT y STL | ✅ GLB, OBJ, STL y DXF 3D (que Rhino y SketchUp leen); RVT no |
 | Píxel art y animación | — | ✅ `pixel.png` y el video de la órbita |
 | Al juego | — | Lo hacen ya `geo/territorio.py` (MC4) y el craqueo de Run City (sectores de 250 m); la fase 3 los une al Craqueador |
-| Diagramas (uso, altura, pisos, sol, sombra, viento, ruido…) | ✅ | ⏳ fase 2 |
+| Diagramas (uso, altura, pisos, sol, sombra, viento, ruido…) | ✅ | 🟡 la lámina (fase 3): figura‑fondo, vías, alturas, verde y agua, relieve y conjunto; faltan el sol, la sombra, el viento y el ruido |
 | Catastro (predios) | ✅ | ⏳ (en Medellín, las capas oficiales del Motor del Valle) |
 | Hitos con modelo propio (el Monas) | ✅ | ⏳ (los hitos de Run City, `comun/modelos/hitos.js`) |
 
 ## 4. Lo que sigue
-1. **La lámina** (lo que le falta a la página, que ya está): los diagramas de uso, altura, pisos, verde y vías, y la trayectoria del sol con la sombra a una hora, en páginas para imprimir.
+1. **La lámina, segunda parte:** ya están los seis planos (fase 3, 2‑dic, `lamina.svg` y `lamina.png`). Faltan los usos del suelo por categoría (los lugares de Overture) y la trayectoria del sol con la sombra a una hora.
 2. **Más fidelidad:**
    - los techos de dos aguas en las casas y las partes de los edificios (`building_part` de Overture);
    - las pilas de los puentes y los viaductos;
