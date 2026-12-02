@@ -10,6 +10,14 @@ node motor.mjs craquear --id plaza-botero --centro=6.2518,-75.5682 --radio 500 -
 ```
 El resultado va a `salida/craqueos/<id>/`, que no se sube a git: se rehace con el mismo comando.
 
+**La página, como la de archiMap:** `node motor.mjs craqueador` y abrir `http://localhost:8790`. Ahí se hace todo sin escribir comandos:
+1. buscar el lugar;
+2. tocar el mapa para marcar el centro;
+3. elegir círculo o rectángulo, el radio, el relieve, las curvas, el estilo y las salidas;
+4. **Craquear**.
+
+La página muestra la bitácora mientras trabaja. Al terminar, muestra el mapa, la figura‑fondo, el píxel art y el video, con un botón para cada descarga y otro para «Ver en 3D».
+
 ## 1. La referencia: archiMap (MassLabs)
 
 El video que mandó el autor muestra **archiMap**, una herramienta web de MassLabs para estudiantes y oficinas de arquitectura. Las capturas se sacaron una por segundo y se revisaron todas (31). En el video, archiMap trabaja así:
@@ -97,7 +105,7 @@ El video de 150 cuadros de la órbita tarda unos 65 s más.
 
 | | archiMap | El Craqueador (2‑dic) |
 |---|---|---|
-| Buscar el lugar, círculo o rectángulo | ✅ en la web | ✅ por comando (la web es la fase 2) |
+| Buscar el lugar, círculo o rectángulo | ✅ en la web | ✅ en la página local (`node motor.mjs craqueador`) y por comando |
 | Edificios, vías, agua, verde, relieve y nombres | ✅ | ✅ |
 | Relieve con curvas, aplanado o escalonado, con intervalo | ✅ | ✅ |
 | 2D: PNG, SVG, DXF | ✅ (y PDF) | ✅ (PDF: se imprime el SVG) |
@@ -109,7 +117,7 @@ El video de 150 cuadros de la órbita tarda unos 65 s más.
 | Hitos con modelo propio (el Monas) | ✅ | ⏳ (los hitos de Run City, `comun/modelos/hitos.js`) |
 
 ## 4. Lo que sigue
-1. **La página del Craqueador (fase 2):** el mapa con el buscador, el círculo y el rectángulo, el árbol de capas y el botón de exportar, como en archiMap. Correrá en el computador con un servidor pequeño que llama a `geo/craqueador.py`. También tendrá **la lámina**, con los diagramas de uso, altura, pisos, verde y vías, y la trayectoria del sol con la sombra a una hora.
+1. **La lámina** (lo que le falta a la página, que ya está): los diagramas de uso, altura, pisos, verde y vías, y la trayectoria del sol con la sombra a una hora, en páginas para imprimir.
 2. **Más fidelidad:**
    - los techos de dos aguas en las casas y las partes de los edificios (`building_part` de Overture);
    - las pilas de los puentes y los viaductos;

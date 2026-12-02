@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Craqueador · Motor City</title>
+<style>
+  :root { --tinta: #1c1f23; --papel: #fbfbf8; --gris: #6b7178; --linea: #d4d7da; --acento: #1f6f8b; --acento2: #c4452b; color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100vh; height: 100dvh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: #e9ebe8; overflow: hidden; }
+  #mapa { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; background: #dfe3df; cursor: grab; }
+  #teselas img { position: absolute; width: 256px; height: 256px; image-rendering: auto; pointer-events: none; }
+  #marca { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #panel { position: fixed; left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+    overflow: auto; background: color-mix(in srgb, var(--papel) 94%, transparent); border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px 14px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.12); }
+  h1 { font-size: 17px; margin: 0 0 2px; letter-spacing: 0.01em; }
+  .sub { font-size: 12px; color: var(--gris); margin: 0 0 10px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gris); margin: 14px 0 6px; }
+  label { font-size: 13px; }
+  input[type=text], input[type=number], select { font: inherit; font-size: 14px; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; color: var(--tinta); }
+  .fila { display: flex; gap: 8px; align-items: center; }
+  .fila > * { flex: 1; }
+  button { font: inherit; font-size: 14px; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--linea); background: #fff; color: var(--tinta); cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  #craquear { width: 100%; margin-top: 12px; background: var(--acento); color: #fff; border-color: var(--acento); font-weight: 600; }
+  #craquear:disabled { opacity: 0.55; cursor: progress; }
+  #resultados-busqueda button { display: block; width: 100%; text-align: left; margin-top: 6px; font-size: 13px; line-height: 1.25; padding: 8px 10px; }
+  .salidas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 10px; }
+  .salidas label { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+  .salidas input { width: 20px; height: 20px; }
+  pre#bitacora { font-size: 11px; background: #f1f2ef; border-radius: 8px; padding: 8px; max-height: 160px; overflow: auto; white-space: pre-wrap; margin: 10px 0 0; }
+  #resultado img { width: 100%; border-radius: 8px; border: 1px solid var(--linea); margin-top: 6px; background: #fff; }
+  #resultado video { width: 100%; border-radius: 8px; margin-top: 6px; }
+  .descargas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .descargas a { font-size: 13px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--linea); color: var(--acento); text-decoration: none; background: #fff; }
+  #anteriores button { display: block; width: 100%; text-align: left; margin-top: 6px; font-size: 13px; }
+  #pie { position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); font-size: 11px; background: rgb(255 255 255 / 0.85); padding: 3px 8px; border-radius: 6px; }
+  #ayuda { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); font-size: 13px; background: var(--tinta); color: #fff; padding: 8px 12px; border-radius: 20px; pointer-events: none; }
+  @media (max-width: 640px) { #panel { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); max-height: 52dvh; } #ayuda { bottom: auto; top: max(14px, env(safe-area-inset-top)); } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div id="mapa" aria-label="Mapa: arrastra para moverte, la rueda o dos dedos para acercar, y un toque marca el centro"><div id="teselas"></div><svg id="marca"></svg></div>
+<div id="ayuda">Toca el mapa para marcar el centro del área</div>
+<main id="panel">
+  <h1>El Craqueador</h1>
+  <p class="sub">Cualquier lugar del planeta → su maqueta en píxel, 2D, CAD, 3D y video. Motor City.</p>
+  <h2>1 · El lugar</h2>
+  <div class="fila"><input id="buscar" type="text" placeholder="Busca un lugar (p. ej. Plaza Botero, Medellín)" aria-label="Buscar un lugar"><button id="ir" aria-label="Buscar">Buscar</button></div>
+  <div id="resultados-busqueda"></div>
+  <h2>2 · El área</h2>
+  <div class="fila"><button id="circulo" aria-pressed="true">◯ Círculo</button><button id="rectangulo" aria-pressed="false">▭ Rectángulo</button></div>
+  <div class="fila" style="margin-top:8px"><label for="radio">Radio (m)</label><input id="radio" type="number" min="50" max="4000" step="50" value="500"></div>
+  <p class="sub" id="centro-txt" style="margin-top:6px">Sin centro: toca el mapa.</p>
+  <h2>3 · Cómo</h2>
+  <div class="fila"><label for="relieve">Relieve</label><select id="relieve"><option value="suave">Suave</option><option value="escalonado">Escalonado (terrazas)</option><option value="plano">Plano</option></select></div>
+  <div class="fila" style="margin-top:8px"><label for="curvas">Curvas (m)</label><input id="curvas" type="number" min="0.5" max="50" step="0.5" value="2"></div>
+  <div class="fila" style="margin-top:8px"><label for="estilo">Estilo</label><select id="estilo"><option value="maqueta">Maqueta (blanco y gris)</option><option value="color">A color</option></select></div>
+  <h2>4 · Las salidas</h2>
+  <div class="salidas">
+    <label><input type="checkbox" value="png" checked disabled> PNG (mapa, figura‑fondo, píxel)</label>
+    <label><input type="checkbox" value="svg" checked> SVG por capas</label>
+    <label><input type="checkbox" value="dxf" checked> DXF 2D (CAD)</label>
+    <label><input type="checkbox" value="glb" checked disabled> GLB (3D)</label>
+    <label><input type="checkbox" value="obj" checked> OBJ</label>
+    <label><input type="checkbox" value="stl" checked> STL (imprimir)</label>
+    <label><input type="checkbox" value="dxf3d"> DXF 3D</label>
+    <label><input type="checkbox" id="video"> Video de la órbita</label>
+  </div>
+  <div class="fila" style="margin-top:10px"><label for="nombre">Nombre</label><input id="nombre" type="text" placeholder="mi-lugar" aria-label="Nombre del craqueo (minúsculas y guiones)"></div>
+  <button id="craquear" disabled>Craquear</button>
+  <pre id="bitacora" hidden></pre>
+  <div id="resultado"></div>
+  <h2>Los craqueos</h2>
+  <div id="anteriores"></div>
+</main>
+<div id="pie">Mapa © colaboradores de OpenStreetMap · datos: Overture Maps y Terrain Tiles (AWS)</div>
+<script type="module">
+const $ = id => document.getElementById(id);
+const mapa = $('mapa'), teselas = $('teselas'), marca = $('marca');
+/* el mapa: Web Mercator con teselas de 256 px; el estado es el centro (lat, lon) y el zoom (fraccionario) */
+let lat = 6.2518, lon = -75.5682, z = 15, centro = null, forma = 'circulo', W = innerWidth, H = innerHeight;
+const MUNDO = zz => 256 * 2 ** zz;
+const aPx = (la, lo, zz = z) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * MUNDO(zz), (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * MUNDO(zz)]; };
+const aLatLon = (x, y, zz = z) => { const n = Math.PI - 2 * Math.PI * y / MUNDO(zz); return [180 / Math.PI * Math.atan(Math.sinh(n)), x / MUNDO(zz) * 360 - 180]; };
+const mPorPx = (la, zz = z) => 156543.03392 * Math.cos(la * Math.PI / 180) / 2 ** zz;
+function dibujar() {
+  const zi = Math.max(0, Math.min(19, Math.floor(z))), esc = 2 ** (z - zi), [cx, cy] = aPx(lat, lon, zi), t = 256 * esc;
+  const x0 = Math.floor((cx - W / 2 / esc) / 256), y0 = Math.floor((cy - H / 2 / esc) / 256), x1 = Math.floor((cx + W / 2 / esc) / 256), y1 = Math.floor((cy + H / 2 / esc) / 256);
+  const usadas = new Set(), n = 2 ** zi;
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+    if (ty < 0 || ty >= n) continue; const txn = ((tx % n) + n) % n, k = `${zi}/${txn}/${ty}`; usadas.add(k);
+    let im = teselas.querySelector(`img[data-k="${k}"]`);
+    if (!im) { im = new Image(); im.dataset.k = k; im.alt = ''; im.decoding = 'async'; im.src = `https://tile.openstreetmap.org/${k}.png`; teselas.appendChild(im); }
+    im.style.transform = `translate(${W / 2 + (tx * 256 - cx) * esc}px, ${H / 2 + (ty * 256 - cy) * esc}px) scale(${esc})`; im.style.transformOrigin = '0 0';
+  }
+  for (const im of [...teselas.children]) if (!usadas.has(im.dataset.k)) im.remove();
+  marca.innerHTML = '';
+  if (centro) {
+    const [px, py] = aPx(centro[0], centro[1]), [mx, my] = aPx(lat, lon), X = W / 2 + px - mx, Y = H / 2 + py - my, r = Number($('radio').value || 500) / mPorPx(centro[0]);
+    const ns = 'http://www.w3.org/2000/svg', f = document.createElementNS(ns, forma === 'circulo' ? 'circle' : 'rect');
+    if (forma === 'circulo') { f.setAttribute('cx', X); f.setAttribute('cy', Y); f.setAttribute('r', r); } else { f.setAttribute('x', X - r); f.setAttribute('y', Y - r); f.setAttribute('width', 2 * r); f.setAttribute('height', 2 * r); }
+    f.setAttribute('fill', 'rgb(31 111 139 / 0.12)'); f.setAttribute('stroke', '#1f6f8b'); f.setAttribute('stroke-width', '2.5'); marca.appendChild(f);
+    const p = document.createElementNS(ns, 'circle'); p.setAttribute('cx', X); p.setAttribute('cy', Y); p.setAttribute('r', 4); p.setAttribute('fill', '#c4452b'); marca.appendChild(p);
+  }
+}
+/* moverse: arrastrar; acercar: la rueda o dos dedos; un toque sin arrastrar marca el centro */
+const toques = new Map(); let arrastre = 0, pellizco = 0;
+mapa.addEventListener('pointerdown', e => { mapa.setPointerCapture(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]); arrastre = 0; mapa.style.cursor = 'grabbing'; });
+mapa.addEventListener('pointermove', e => {
+  if (!toques.has(e.pointerId)) return; const [x0, y0] = toques.get(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]);
+  if (toques.size === 2) { const [a, b] = [...toques.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pellizco) acercar(Math.log2(d / pellizco), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pellizco = d; arrastre += 10; return; }
+  const dx = e.clientX - x0, dy = e.clientY - y0; arrastre += Math.abs(dx) + Math.abs(dy);
+  const [cx, cy] = aPx(lat, lon); [lat, lon] = aLatLon(cx - dx, cy - dy); dibujar();
+});
+const soltar = e => {
+  if (!toques.has(e.pointerId)) return; toques.delete(e.pointerId); if (toques.size < 2) pellizco = 0; mapa.style.cursor = 'grab';
+  if (e.type === 'pointerup' && arrastre < 6 && toques.size === 0) { const [cx, cy] = aPx(lat, lon); centro = aLatLon(cx + e.clientX - W / 2, cy + e.clientY - H / 2); fijarCentro(); }
+};
+mapa.addEventListener('pointerup', soltar); mapa.addEventListener('pointercancel', soltar);
+function acercar(dz, sx = W / 2, sy = H / 2) {
+  const [cx, cy] = aPx(lat, lon), [px, py] = [cx + sx - W / 2, cy + sy - H / 2], [la, lo] = aLatLon(px, py); z = Math.max(2, Math.min(19, z + dz));
+  const [nx, ny] = aPx(la, lo); [lat, lon] = aLatLon(nx - (sx - W / 2), ny - (sy - H / 2)); dibujar();
+}
+mapa.addEventListener('wheel', e => { e.preventDefault(); acercar(e.deltaY > 0 ? -0.35 : 0.35, e.clientX, e.clientY); }, { passive: false });
+addEventListener('resize', () => { W = innerWidth; H = innerHeight; dibujar(); });
+function fijarCentro() {
+  $('centro-txt').textContent = centro ? `Centro: ${centro[0].toFixed(5)}, ${centro[1].toFixed(5)} · ${forma === 'circulo' ? 'círculo' : 'rectángulo'} de ${2 * $('radio').value} m` : 'Sin centro: toca el mapa.';
+  $('craquear').disabled = !centro; $('ayuda').hidden = !!centro; dibujar();
+}
+for (const f of ['circulo', 'rectangulo']) $(f).onclick = () => { forma = f; $('circulo').setAttribute('aria-pressed', String(f === 'circulo')); $('rectangulo').setAttribute('aria-pressed', String(f === 'rectangulo')); fijarCentro(); };
+$('radio').oninput = fijarCentro;
+/* buscar (por el servidor, que le habla a Nominatim de OpenStreetMap) */
+async function buscar() {
+  const q = $('buscar').value.trim(); if (!q) return; const caja = $('resultados-busqueda'); caja.textContent = 'Buscando…';
+  try {
+    const r = await (await fetch('/api/buscar?q=' + encodeURIComponent(q))).json(); caja.textContent = r.length ? '' : 'No encontré ese lugar.';
+    for (const x of r) { const b = document.createElement('button'); b.textContent = x.nombre; b.onclick = () => { lat = x.lat; lon = x.lon; z = 16; centro = [x.lat, x.lon]; caja.textContent = ''; if (!$('nombre').value) $('nombre').value = nombreDe(x.nombre); fijarCentro(); }; caja.appendChild(b); }
+  } catch { caja.textContent = 'No se pudo buscar (¿sin conexión?).'; }
+}
+const nombreDe = t => t.split(',')[0].normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'mi-lugar';
+$('ir').onclick = buscar; $('buscar').addEventListener('keydown', e => { if (e.key === 'Enter') buscar(); });
+/* craquear: el servidor corre geo/craqueador.py; aquí se ve la bitácora y, al final, los resultados */
+$('craquear').onclick = async () => {
+  const id = ($('nombre').value.trim() || 'mi-lugar').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 60);
+  const salidas = [...document.querySelectorAll('.salidas input[value]')].filter(i => i.checked).map(i => i.value);
+  const cuerpo = { id, nombre: $('nombre').value.trim() || id, lat: centro[0], lon: centro[1], radio: Number($('radio').value), forma, relieve: $('relieve').value, curvas: Number($('curvas').value), estilo: $('estilo').value, salidas, video: $('video').checked };
+  const r = await fetch('/api/craquear', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }), d = await r.json();
+  if (!r.ok) { alert(d.error || 'no se pudo'); return; }
+  $('craquear').disabled = true; $('bitacora').hidden = false; $('resultado').textContent = ''; seguir(id);
+};
+async function seguir(id) {
+  const d = await (await fetch('/api/estado?id=' + id)).json(); $('bitacora').textContent = (d.lineas || []).join('\n'); $('bitacora').scrollTop = 1e9;
+  if (d.estado === 'craqueando' || d.estado === 'video') { $('craquear').textContent = d.estado === 'video' ? `Grabando el video… ${d.segundos} s` : `Craqueando… ${d.segundos} s`; setTimeout(() => seguir(id), 1200); return; }
+  $('craquear').textContent = 'Craquear'; $('craquear').disabled = !centro;
+  if (d.estado === 'listo') { mostrar(id); lista(); } else $('resultado').textContent = 'Algo falló: mira la bitácora.';
+}
+async function mostrar(id) {
+  const R = await (await fetch('/api/lista')).json(), x = R.find(e => e.id === id); if (!x) return; const A = x.archivos || {}, base = `/craqueos/${id}/`, cont = $('resultado');
+  cont.innerHTML = `<h2>${x.nombre || id}</h2><p class="sub">${x.edificios} edificios · ${x.vias} vías · ${x.arboles} árboles · ${x.curvas} curvas · relieve ${x.relieve} · ${x.segundos} s</p>`;
+  for (const f of ['mapa.png', 'figura-fondo.png', 'pixel.png']) if (A[f]) { const im = new Image(); im.src = base + f + '?' + Date.now(); im.alt = f; im.loading = 'lazy'; cont.appendChild(im); }
+  if (A['orbita.mp4'] || await fetch(base + 'orbita.mp4', { method: 'HEAD' }).then(r => r.ok)) { const v = document.createElement('video'); v.src = base + 'orbita.mp4'; v.controls = true; v.loop = true; v.muted = true; v.playsInline = true; cont.appendChild(v); }
+  const des = document.createElement('div'); des.className = 'descargas';
+  des.innerHTML = `<a href="${base}visor.html" target="_blank" rel="noopener">Ver en 3D</a>` + Object.keys(A).filter(f => !f.endsWith('.png')).map(f => `<a href="${base}${f}" download>${f}</a>`).join('');
+  cont.appendChild(des);
+}
+async function lista() {
+  const R = await (await fetch('/api/lista')).json(), c = $('anteriores'); c.textContent = R.length ? '' : 'Todavía ninguno.';
+  for (const x of R) { const b = document.createElement('button'); b.textContent = `${x.nombre || x.id} · ${x.medidas_m ? x.medidas_m.join(' × ') + ' m' : ''}`; b.onclick = () => { if (x.centro) { [lat, lon] = x.centro; centro = x.centro; $('radio').value = (x.medidas_m || [1000])[0] / 2; z = 15; fijarCentro(); } mostrar(x.id); }; c.appendChild(b); }
+}
+dibujar(); lista();
+</script>
+</body>
+</html>
