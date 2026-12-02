@@ -20,6 +20,7 @@
      node motor.mjs craquear --id ID (--centro=lat,lon --radio m | --bbox=… | --buscar "lugar") [--video]
                                                               Motor City 6 · El Craqueador: la maqueta de cualquier lugar en PNG, SVG, DXF, GLB, OBJ,
                                                               STL y DXF 3D, con su visor y el video de la órbita → salida/craqueos/ID/ (docs/CRAQUEADOR.md)
+     node motor.mjs craqueador [--puerto 8790]                la página del Craqueador: buscar, marcar el círculo o el rectángulo, craquear y ver
    Mapa 1.x (sigue igual, para los datos que hoy leen los juegos):
    ---------------------------------------------------------------------
    (Tubería 1.x) el mapa que hoy leen Juega EnCicla y El Metro.
@@ -67,6 +68,7 @@ else if (cmd === 'documento') nodo('herramientas/documento.mjs', args.slice(1));
 else if (cmd === 'capturas') nodo('herramientas/capturas.mjs', args.slice(1));
 else if (cmd === 'revisar-arte') nodo('herramientas/revisar-arte.mjs', args.slice(1));
 else if (cmd === 'exportar') nodo('herramientas/exportar.mjs', args.slice(1));
+else if (cmd === 'craqueador') nodo('herramientas/craqueador/servidor.mjs', args.slice(1));   /* la página del Craqueador (fase 2): el mapa, el área y los resultados */
 else if (cmd === 'craquear') {   /* Motor City 6 · El Craqueador (geo/craqueador.py y, con --video, herramientas/craqueador-video.mjs) */
   const resto = args.slice(1).filter(a => a !== '--video'), r = spawnSync('python3', [path.join(GEO, 'craqueador.py'), ...resto], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status || 1);

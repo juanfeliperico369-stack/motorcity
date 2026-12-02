@@ -8,7 +8,8 @@
   - las reglas del craqueo de Motor City: la soberanía vial, las vías a ras con el relieve igualado bajo ellas, la base de cada edificio en el suelo, los anchos por clase y las alturas medidas, por pisos o por clase;
   - `herramientas/craqueador/visor.html`: el visor three.js, que lee el GLB sin cargadores externos;
   - `herramientas/craqueador-video.mjs`: las vistas y el video de la órbita;
-  - `node motor.mjs craquear [--video]`.
+  - `node motor.mjs craquear [--video]`;
+  - **la página** (`herramientas/craqueador/`, `node motor.mjs craqueador`): un servidor pequeño, sin dependencias, con el mapa de OpenStreetMap. Busca en Nominatim desde el servidor; en el mapa se marca el círculo o el rectángulo, se eligen el relieve, el estilo y las salidas, y se craquea viendo la bitácora. Al final muestra los resultados, sus descargas y el visor 3D. Se probó con toques reales en Chromium: buscar el Parque de Bolívar, marcar el área, craquear y ver el resultado.
 - **Dos arreglos al probar:**
   - la cobertura del suelo de Overture viene generalizada por zoom (un «bosque» de media Suramérica pintaba el Centro de verde y sembraba 8 800 árboles falsos): solo va la de `max_zoom >= 13`;
   - el SRTM, en una ciudad plana como Yakarta, daba lomas de 20 m: el relieve se desenfoca 15 m.
