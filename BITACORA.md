@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 3-dic-2026 · Motor City 5.5.3 · Ceder el cruce al jugador
+
+- El tráfico comprueba el recorrido de entrada y salida antes de reservar un cruce. Un jugador presente en el trayecto hace esperar al carro antes de la transición.
+- La comprobación usa la forma del vehículo y la altura de la vía, preserva el filtro de prioridad del llamador y mantiene el barrido habitual mientras el vehículo se mueve.
+- `motor-v6/tests/choques-trafico.mjs` verifica la espera, la reanudación y el paso si el jugador está en otro nivel. Pasan también las pruebas de tráfico y reserva de red.
+- Falta comprobar el recorrido en un navegador con controles reales y medir el rendimiento en el juego. — Eón
+
 ## 2-dic-2026 · El Craqueador, fase 3: la lámina (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
 - **Lo que faltaba** (`docs/CRAQUEADOR.md` § 4, punto 1): los diagramas de análisis, como las láminas de los arquitectos y las de archiMap.
 - **Qué se hizo:** `lamina.svg` y `lamina.png` (2 400 × 1 870 px), con los seis planos del mismo lugar a la misma escala:
