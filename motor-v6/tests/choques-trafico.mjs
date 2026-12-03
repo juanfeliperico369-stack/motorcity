@@ -73,6 +73,19 @@ console.log('OK: los carros son cápsulas de su ancho real y nada queda trabado 
   assert.ok(estado.actores[0].s<=88,'espera antes de la transición');
   for(let i=0;i<1000;i++) estado=pasoProtegidoJugador(sim4,1/60,p(15,100));
   assert.ok(estado.cruces>0,'el carro continúa cuando se despeja');
+  const tardio=new RedTrafico(red);
+  tardio.agregar({id:'tardio',ruta:['entrada','salida'],s:87.9});
+  for(let i=0;i<600;i++){
+    estado=pasoProtegidoJugador(tardio,1/60,p(15,100));
+    if(estado.reservas.length)break;
+  }
+  assert.equal(estado.reservas.length,1,'obtiene la reserva con el cruce libre');
+  for(let i=0;i<300;i++) estado=pasoProtegidoJugador(tardio,1/60,p(0,100));
+  assert.equal(estado.reservas.length,0,'libera la reserva si el jugador entra');
+  assert.equal(estado.cruces,0);
+  assert.ok(estado.actores[0].s<90,'el carro espera antes de la transición');
+  for(let i=0;i<1000;i++) estado=pasoProtegidoJugador(tardio,1/60,p(15,100));
+  assert.ok(estado.cruces>0,'retoma cuando el jugador se aparta');
   const sim5=new RedTrafico(red);
   sim5.agregar({id:'puente',ruta:['entrada','salida'],s:70});
   for(let i=0;i<1000;i++) estado=pasoProtegidoJugador(sim5,1/60,p(0,100,10));

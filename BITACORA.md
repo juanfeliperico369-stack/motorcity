@@ -5,6 +5,7 @@
 - El tráfico comprueba el recorrido de entrada y salida antes de reservar un cruce. Un jugador presente en el trayecto hace esperar al carro antes de la transición.
 - La comprobación usa la forma del vehículo y la altura de la vía, preserva el filtro de prioridad del llamador y mantiene el barrido habitual mientras el vehículo se mueve.
 - `motor-v6/tests/choques-trafico.mjs` verifica la espera, la reanudación y el paso si el jugador está en otro nivel. Pasan también las pruebas de tráfico y reserva de red.
+- La reserva se vuelve a comprobar antes de entrar en la transición; si el jugador acaba de entrar, el carro espera y retoma al despejarse. Una regresión cubre esa secuencia.
 - Falta comprobar el recorrido en un navegador con controles reales y medir el rendimiento en el juego. — Eón
 
 ## 2-dic-2026 · El Craqueador, fase 3: la lámina (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
