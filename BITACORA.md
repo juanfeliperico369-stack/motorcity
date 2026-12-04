@@ -1,5 +1,10 @@
 # Bitácora de Motor City
 
+## 4-dic-2026 · 5.5.3 · Seguimiento vial curvo — Eón
+- `muestraVial` acepta una trayectoria poligonal precalculada, conserva el comportamiento de las rectas y calcula sentidos, altura y transición hacia los cruces. La creación de carriles curvos no se activa automáticamente.
+- Se probaron 1.800 pasos de una ruta curva con salida y reserva de cruce, ambos sentidos, continuidad y compatibilidad con rectas; además se muestrearon 53 polilíneas del Alto y 13 del aeropuerto. Eso no valida la huella completa del vehículo, su posición dentro de la calzada ni los obstáculos.
+- Pendiente: validar ancho, curvas, intersecciones y barridos sobre la red real antes de traerlo al juego; quedan pruebas de CI y prueba jugable con controles reales. — Eón
+
 ## 4-dic-2026 · 5.5.3 · Geometría para trayectorias viales curvas — Eón
 - Se agregó un módulo de geometría en `motor-v6/src/fisica/trayectoria-vial.js`, con distancia acumulada, muestreo lateral continuo y rumbo en ambos sentidos. No cambia todavía la simulación ni las carreteras usadas en el juego.
 - Pruebas deterministas para continuidad, extremos, sentidos y datos inválidos; se incluyeron en CI. Con datos del Alto y Rionegro se ensayaron 66 polilíneas, sin asumir que sean seguras para los vehículos.

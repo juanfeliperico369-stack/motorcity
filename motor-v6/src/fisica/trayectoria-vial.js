@@ -31,7 +31,7 @@ export function prepararTrayectoriaVial(puntos) {
   return { puntos: copia, distancias, normales, largo: distancias.at(-1) };
 }
 
-function puntoEnTrayectoria(g, distancia, offset) {
+export function puntoEnTrayectoria(g, distancia, offset) {
   const u = acotar(distancia, 0, g.largo);
   let lo = 0, hi = g.distancias.length - 1;
   while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (g.distancias[m] <= u) lo = m; else hi = m; }
