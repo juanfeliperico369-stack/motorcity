@@ -1,5 +1,10 @@
 # Bitácora de Motor City
 
+## 4-dic-2026 · 5.5.3 · Geometría para trayectorias viales curvas — Eón
+- Se agregó un módulo de geometría en `motor-v6/src/fisica/trayectoria-vial.js`, con distancia acumulada, muestreo lateral continuo y rumbo en ambos sentidos. No cambia todavía la simulación ni las carreteras usadas en el juego.
+- Pruebas deterministas para continuidad, extremos, sentidos y datos inválidos; se incluyeron en CI. Con datos del Alto y Rionegro se ensayaron 66 polilíneas, sin asumir que sean seguras para los vehículos.
+- Falta validar ancho, curvatura, huellas, pendientes y colisiones; integrar con la física y el juego; y probar con controles reales y rendimiento antes de habilitar tránsito en esas zonas. — Eón
+
 ## 2-dic-2026 · El Craqueador, fase 3: la lámina (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
 - **Lo que faltaba** (`docs/CRAQUEADOR.md` § 4, punto 1): los diagramas de análisis, como las láminas de los arquitectos y las de archiMap.
 - **Qué se hizo:** `lamina.svg` y `lamina.png` (2 400 × 1 870 px), con los seis planos del mismo lugar a la misma escala:
