@@ -60,3 +60,35 @@ import {cuerpoVehiculo} from '../src/fisica/choques-trafico.js';
   assert.ok(f.actores[0].z<60-2-.45&&f.actores[0].velocidad===0,'y para si el jugador está en su carril');
 }
 console.log('OK: los carros son cápsulas de su ancho real y nada queda trabado (se separan y se deslizan, no se acercan)');
+
+/* Ceder antes de la convergencia y seguir cuando el jugador despeja. */
+{
+  const carril=(id,desde,hasta,z)=>({id,tramo:id,sentido:1,ancho_m:3,offset_m:1.5,x:0,z,dx:0,dz:1,largo:100,y0:0,y1:0,nivel:0,desde,hasta,transicion_m:10});
+  const red={nodos:new Map(),carriles:new Map([['entrada',carril('entrada','a','b',0)],['salida',carril('salida','b','c',100)]])};
+  const sim4=new RedTrafico(red);
+  sim4.agregar({id:'cede',ruta:['entrada','salida'],s:70});
+  let estado; for(let i=0;i<1000;i++) estado=pasoProtegidoJugador(sim4,1/60,p(0,100));
+  assert.equal(estado.cruces,0);
+  assert.equal(estado.reservas.length,0,'no reserva un cruce ocupado');
+  assert.ok(estado.actores[0].s<=88,'espera antes de la transición');
+  for(let i=0;i<1000;i++) estado=pasoProtegidoJugador(sim4,1/60,p(15,100));
+  assert.ok(estado.cruces>0,'el carro continúa cuando se despeja');
+  const tardio=new RedTrafico(red);
+  tardio.agregar({id:'tardio',ruta:['entrada','salida'],s:87.9});
+  for(let i=0;i<600;i++){
+    estado=pasoProtegidoJugador(tardio,1/60,p(15,100));
+    if(estado.reservas.length)break;
+  }
+  assert.equal(estado.reservas.length,1,'obtiene la reserva con el cruce libre');
+  for(let i=0;i<300;i++) estado=pasoProtegidoJugador(tardio,1/60,p(0,100));
+  assert.equal(estado.reservas.length,0,'libera la reserva si el jugador entra');
+  assert.equal(estado.cruces,0);
+  assert.ok(estado.actores[0].s<90,'el carro espera antes de la transición');
+  for(let i=0;i<1000;i++) estado=pasoProtegidoJugador(tardio,1/60,p(15,100));
+  assert.ok(estado.cruces>0,'retoma cuando el jugador se aparta');
+  const sim5=new RedTrafico(red);
+  sim5.agregar({id:'puente',ruta:['entrada','salida'],s:70});
+  for(let i=0;i<1000;i++) estado=pasoProtegidoJugador(sim5,1/60,p(0,100,10));
+  assert.ok(estado.cruces>0,'el jugador en otro nivel no bloquea el cruce');
+}
+console.log('OK: ceder el cruce ocupado, reanudar y respetar alturas');
