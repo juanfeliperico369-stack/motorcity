@@ -1,0 +1,13 @@
+# Huellas SHA-256 de Run City 0.25.0 y Motor City 6 · 5-dic-2026 (UTC 21:11)
+# Cómo comprobar: sha256sum <archivo>  (en Windows: certutil -hashfile <archivo> SHA256)
+# El APK es el de la release de GitHub (el digest de GitHub coincide).
+
+## Commits publicados (main)
+Run-City  6176349612ccf02b171d665008e8aec1367f30d4  2026-12-05T21:08:09Z (Run City 0.25.0 «El valle entero», PR #121)
+motorcity  277a0da614c5da0a7cb4075f148a28637c26d4f4  2026-12-05T16:36:53Z (Motor City 5.5.5, con Motor City 6 en motor-v6/, PR #68)
+
+## Motor City 6 (la copia que lleva Run City)
+ca43f09d53f96a9d1c8b88e7727059e7be5e8af16bd4092fe225a1c2e2f1f222  Run-City/motor/VERSION.json (en 6176349612ccf02b171d665008e8aec1367f30d4: la huella de cada uno de los 58 archivos de motorcity/motor-v6/src en 277a0da)
+
+## APK
+1b771c350b3786434d52dfbfcbe400853ab7db007e896a29d4f0852f4f0c5827  RunCity.apk (Run City 0.25.0, release v0.25.0-6176349, 52030606 bytes)

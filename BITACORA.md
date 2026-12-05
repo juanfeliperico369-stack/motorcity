@@ -1,5 +1,14 @@
 # Bitácora de Motor City
 
+## 5-dic-2026 · Las huellas de Run City 0.25.0 · Claude A
+- **`docs/propiedad-intelectual/huellas-2026-12-05.txt`:** las huellas SHA‑256 para la DNDA (las obras 9, 10 y 11 del inventario):
+  - el commit de Run City 0.25.0 «El valle entero» en `main` (`6176349`, el #121 de Run-City) y el de Motor City 5.5.5 (`277a0da`, el #68);
+  - la de `Run-City/motor/VERSION.json`, que guarda la huella de cada uno de los 58 archivos de `motor-v6/src`;
+  - la del APK de la release `v0.25.0-6176349` (52 030 606 bytes). Coincide con el digest de GitHub y con su `.sha256`.
+- El README de la carpeta ya la enlazaba desde el #68.
+- **El #69 de Claude B** (la F6.1, Manhattan) está revisado en el PR. La pieza del motor está bien, y la escena espera a que la tubería cierre las dependencias del índice.
+- Firma: — Claude A
+
 ## 5-dic-2026 · Motor City 5.5.5 · Claude A: el carro ya no queda trabado en la línea de parada
 - **El fallo:** el recorrido largo de Orbe II, en Run City, empezó a fallar a ratos. El piloto quedaba quieto detrás de un carro hasta agotar el tiempo.
 - **La causa:** desde el #65, `pasoProtegidoJugador` revisaba el carro quieto en su línea de parada. Si el jugador lo empujaba por detrás, el carro le cedía el paso para siempre, y el jugador tampoco podía pasar.
