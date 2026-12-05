@@ -1,5 +1,26 @@
 # Bitácora de Motor City
 
+## 5-dic-2026 · Las huellas de Run City 0.25.0 · Claude A
+- **`docs/propiedad-intelectual/huellas-2026-12-05.txt`:** las huellas SHA‑256 para la DNDA (las obras 9, 10 y 11 del inventario):
+  - el commit de Run City 0.25.0 «El valle entero» en `main` (`baf9930`: el #121, el #120 y los documentos del #122 de Run-City) y el de Motor City 5.5.5 que lleva (`277a0da`, el #68);
+  - la de `Run-City/motor/VERSION.json`, que guarda la huella de cada uno de los 58 archivos de `motor-v6/src`;
+  - la del APK de la release `v0.25.0-baf9930` (52 030 602 bytes), la que baja el enlace fijo. Coincide con el digest de GitHub y con su `.sha256`.
+  - Las releases `v0.25.0-6176349` (la del #121) y `v0.25.0-e0b253f` (la del #120) tienen el mismo juego: después solo cambiaron documentos. Cada APK se compiló aparte y por eso tiene otra huella.
+- El README de la carpeta ya la enlazaba desde el #68.
+- **El #69 de Claude B** (la F6.1, Manhattan), unido en `e515389` después de la revisión: las dependencias del índice cumplen el contrato del motor, el East River y la bahía son agua, y la escena queda lista en 2 s y se camina con la W real.
+- **Run City sigue con el motor de `277a0da`.** El formato 2 que trajo el #69 (`motor-v6/src/mundo/sector-formato.js`) todavía no está en su copia, y no le hace falta: Run City decodifica sus sectores con su propio `comun/sector-formato.js`. Se trae en la F6.0, con `traer-motor` y Run City en verde.
+- **La prueba de «ciudad viva» ya no depende de lo rápida que vaya la máquina** (`pruebas/ciudad-viva.mjs`, la parte del navegador):
+  - falló dos veces seguidas en la CI de este PR, que solo cambiaba documentos, y antes había fallado a ratos en otras ramas: a veces nadie llamaba y no llegaba la ambulancia, y otras veces sí llamaban, pero el aviso no alcanzaba a llegar;
+  - la causa: la prueba esperaba segundos de reloj, pero el juego avanza a lo sumo 0,15 s por cuadro (`juegos/getaway/20-juego.js`). En la CI, con el 3D por software, unos segundos de reloj eran menos de medio segundo de juego. Las escenas de las bancas, que se revisan cada 0,5 s de juego alrededor del jugador, seguían siendo las del primer sitio: 11 personas en vez de 15, y faltaba la que llama. El aviso del testigo llega entre 3 y 6 s de juego después del atropello, y la prueba solo esperaba 10 s de reloj;
+  - ahora espera por el tiempo del juego, con un tope de reloj: 1 s de juego después de cada movida, hasta 9 s de juego para el testigo y hasta 20 s de juego para la ambulancia. El atropello se hace junto a alguien de las escenas, como decía el comentario, porque los de las rutinas caminan. Ninguna aserción cambió;
+  - aquí, con el hilo del navegador ocupado como en la CI (de dos maneras: 900 ms de cada 1000 y cada cuadro de 400 ms), la versión vieja armaba otro escenario con 11 personas en las bancas. La nueva da siempre el mismo: 15 personas, «ayuda, ayuda, mira, llama», el testigo avisa y la ambulancia llega, atiende y se va. Sin carga pasó 3 de 3, en unos 22 s.
+- **Y la de los retos del semáforo** (G5‑06, `pruebas/retos-semaforo.mjs`), que cayó después en la misma CI, por la misma causa:
+  - el gesto pide 0,6 s de juego, y la prueba lo sostenía 1,1 s de reloj. Así había fallado antes en otras ramas: no se ofrecía el reto;
+  - la cuenta 3‑2‑1 y la salida del rival no cabían en 15 s de reloj, y el rival iba en 6 m;
+  - ahora todas sus esperas son de tiempo de juego (`G.t`), con un tope de reloj. Los diálogos no pausan el juego. Ninguna aserción cambió;
+  - con cada cuadro de 400 o de 600 ms, la versión vieja falla (no alcanza a contar el truco) y la nueva pasa. Sin carga, 3 de 3 en unos 16 s.
+- Firma: — Claude A
+
 ## 5-dic-2026 · Turno Cero, F6.1 · Claude B: la primera escena jugable de Manhattan (escrita, sin probar)
 - **Qué es:** se camina, se corre y se maneja por la tanda 1, sobre motor-v6.
   - Está en `juegos/turno-cero/juego/`, con su `LEEME.md`.

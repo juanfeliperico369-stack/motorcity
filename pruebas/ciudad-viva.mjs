@@ -93,10 +93,16 @@ if (!process.argv.includes('--sin-navegador')) {
   await p.click('#bAbierto'); await p.waitForFunction(() => TURNO.M && !TURNO.transicion && TURNO.cuerpo, null, { timeout: 120000 });
   for (let i = 0; i < 8; i++) { const d = await p.$('.mcui .dialogo button'); if (!d) break; await d.click().catch(() => {}); await p.waitForTimeout(150); }
   await p.evaluate(async () => { const G = TURNO, M = G.M, C = G.cuerpo, espera = ms => new Promise(q => setTimeout(q, ms)), CV = MC.CiudadViva;
+    /* Se espera por estado, no por reloj (5‑dic‑2026): el juego avanza a lo sumo 0,15 s por cuadro (juegos/getaway/20-juego.js),
+       y en la CI, con el 3D por software, unos segundos de reloj pueden ser menos de medio segundo de juego. Así fallaba a ratos:
+       las escenas (que se revisan cada 0,5 s de juego alrededor del jugador) seguían siendo las del primer sitio, faltaba quien
+       llama, y el aviso del testigo (de 3 a 6 s de juego) no alcanzaba a llegar. `juego(s)` espera s segundos del reloj de
+       la ciudad viva, con un tope de reloj para no colgarse; si se acaba el tope, las aserciones de abajo fallan solas. */
+    const juego = async (s, tope = 120000) => { const t1 = CV.t, w1 = performance.now(); while (CV.t - t1 < s && performance.now() - w1 < tope) await espera(50); };
     for (const m of document.querySelectorAll('.mcui .menu, .mcui .dialogo')) m.remove();
     const o = M.buscar('parque berrio') || M.buscar('coltejer'), q = M.viaCercana(o.x, o.y, 150); Object.assign(C, { x: q.x, y: q.y, a: q.ang, v: 0 }); G.reloj.min = 11 * 60; G.reloj.vel = 0;
     MC.opciones.graficos = 'realistas'; G.vistas.motor3d = 'gl'; G.vistas.reiniciarGL(); G.vistaId = 'ciudad3d'; G.vistas.usar('ciudad3d', G.E); G.camara.zoom = 22;
-    await espera(2500); const e0 = G.Viva._esc[0]; if (e0) { const qv = M.viaCercana(e0.x, e0.y, 30); if (qv) Object.assign(C, { x: qv.x, y: qv.y, a: qv.ang, v: 0 }); } await espera(1500);
+    await espera(2500); await juego(1); const e0 = G.Viva._esc[0]; if (e0) { const qv = M.viaCercana(e0.x, e0.y, 30); if (qv) Object.assign(C, { x: qv.x, y: qv.y, a: qv.ang, v: 0 }); } await espera(1500); await juego(1);
     /* Un cambio a VistaTres puede tardar varios cuadros en inicializar su
        matriz de proyección bajo Chromium/SwiftShader. Exigir que esté lista,
        con espera limitada, sin relajar la comprobación de visibilidad. */
@@ -109,19 +115,20 @@ if (!process.argv.includes('--sin-navegador')) {
     const esc = G.Viva._esc.length, sentados = G.Viva._esc.filter(p => p.pose === 'sentado').length, pr = (x, y, z) => G.vistas.aPantalla(G.E, x, y, z), enPantalla = s => s && s[0] > 0 && s[0] < G.W && s[1] > 0 && s[1] < G.H;
     /* la proyección: el carro cae en la pantalla (en una loma) */
     const car = G.vistas.aPantalla(G.E, C.x, C.y, 0), cota = M.cota(C.x, C.y);
-    /* un atropello delante del carro: alguien de la escena a 3 m */
-    const cerca = G.E.peatones.slice().sort((a, b) => Math.hypot(a.x - C.x, a.y - C.y) - Math.hypot(b.x - C.x, b.y - C.y))[0];
-    const n0 = G.busq.nivel, h0 = G.busq.heat; window._h0 = h0; CV.emitir('atropello', cerca.x + 2, cerca.y, { grave: true }); G.caidos.push({ x: cerca.x + 2, y: cerca.y, a: 0 });
-    await espera(600); const reac = G.E.peatones.filter(p => p.reac).map(p => p.reac.tipo); CV._ultDicho = -99; const R0 = G.E.peatones.find(p => p.reac && enPantalla(pr(p.x, p.y, 2.7))) || G.E.peatones.find(p => enPantalla(pr(p.x, p.y, 2.7))) || cerca; CV.decir(R0, 'atropello', { reloj: G.reloj, tono: 'adulto' });
-    await espera(200); const dib = G.Viva.dibujados, dentro = CV.dichos.filter(D => enPantalla(pr(D.p.x, D.p.y, 2.7))).length;
+    /* un atropello delante del carro: alguien de la escena a 3 m (de las escenas, que son siempre las mismas; los de las rutinas caminan) */
+    const cerca = (G.Viva._esc.length ? G.Viva._esc : G.E.peatones).slice().sort((a, b) => Math.hypot(a.x - C.x, a.y - C.y) - Math.hypot(b.x - C.x, b.y - C.y))[0];
+    const n0 = G.busq.nivel, h0 = G.busq.heat; window._h0 = h0; window._tEv = CV.t; CV.emitir('atropello', cerca.x + 2, cerca.y, { grave: true }); G.caidos.push({ x: cerca.x + 2, y: cerca.y, a: 0 });
+    await espera(600); await juego(.6); const reac = G.E.peatones.filter(p => p.reac).map(p => p.reac.tipo); CV._ultDicho = -99; const R0 = G.E.peatones.find(p => p.reac && enPantalla(pr(p.x, p.y, 2.7))) || G.E.peatones.find(p => enPantalla(pr(p.x, p.y, 2.7))) || cerca; CV.decir(R0, 'atropello', { reloj: G.reloj, tono: 'adulto' });
+    await espera(200); await juego(.2); const dib = G.Viva.dibujados, dentro = CV.dichos.filter(D => enPantalla(pr(D.p.x, D.p.y, 2.7))).length;
     window._cv = { esc, sentados, car, cota, reac, dib, dentro, n0 }; return 1; });
   await p.screenshot({ path: path.join(RAIZ, 'reportes/ciudad-viva-5.2.jpg'), type: 'jpeg', quality: 80 });
   const r = await p.evaluate(async () => { const G = TURNO, espera = ms => new Promise(q => setTimeout(q, ms)), { esc, sentados, car, cota, reac, dib, dentro, n0 } = window._cv;
     /* el testigo (3 s) y la ambulancia */
-    let serv = null; for (let i = 0; i < 40 && !G.Viva.servicios.length; i++) await espera(250); serv = G.Viva.servicios[0];
+    /* quien llama avisa entre 3 y 6 s de juego después del atropello (js/26-vida-ciudad.js): se espera hasta 9 s de juego */
+    const CV = MC.CiudadViva; let serv = null; for (const w1 = performance.now(); !G.Viva.servicios.length && CV.t - window._tEv < 9 && performance.now() - w1 < 120000;) await espera(100); serv = G.Viva.servicios[0];
     const ruta = serv ? Math.round(serv.T.largo) : 0, nivel = G.busq.nivel, calor = G.busq.heat, h0 = window._h0;
     /* la ambulancia llega, atiende y se lleva al herido (se acelera el tiempo del servicio) */
-    let fases = new Set(); if (serv) { serv.s = Math.max(serv.s, serv.T.largo - 40); for (let i = 0; i < 80 && G.Viva.servicios.includes(serv) && serv.fase !== 'sale'; i++) { fases.add(serv.fase); if (serv.fase === 'atiende') serv.t = Math.max(serv.t, 10.5); await espera(150); } fases.add(serv.fase); }
+    let fases = new Set(); if (serv) { serv.s = Math.max(serv.s, serv.T.largo - 40); for (const t2 = CV.t, w2 = performance.now(); G.Viva.servicios.includes(serv) && serv.fase !== 'sale' && CV.t - t2 < 20 && performance.now() - w2 < 120000;) { fases.add(serv.fase); if (serv.fase === 'atiende') serv.t = Math.max(serv.t, 10.5); await espera(100); } fases.add(serv.fase); }
     const enTrafico = G.E.trafico.some(v => v.servicio === 'ambulancia');
     return { esc, sentados, car, cota, W: G.W, H: G.H, reac, dib, dentro, ruta, n0, nivel, calor, h0, fases: [...fases], caidos: G.caidos.length, enTrafico, err: (MC.fallas || []).slice(0, 3) }; });
   await b.close();
