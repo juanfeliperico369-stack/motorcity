@@ -1,5 +1,16 @@
 # Bitácora de Motor City
 
+## 5-dic-2026 · Motor City 5.5.5 · Claude A: el carro ya no queda trabado en la línea de parada
+- **El fallo:** el recorrido largo de Orbe II, en Run City, empezó a fallar a ratos. El piloto quedaba quieto detrás de un carro hasta agotar el tiempo.
+- **La causa:** desde el #65, `pasoProtegidoJugador` revisaba el carro quieto en su línea de parada. Si el jugador lo empujaba por detrás, el carro le cedía el paso para siempre, y el jugador tampoco podía pasar.
+- **El arreglo** (`motor-v6/src/fisica/choques-trafico.js`):
+  - un solo barrido desde donde va el carro hasta que sale del cruce;
+  - solo cuenta lo que lo acercaría al jugador;
+  - un jugador en su camino lo sigue deteniendo.
+- **La prueba:** la regresión nueva de `motor-v6/tests/choques-trafico.mjs`. Sin el arreglo falla, y con él pasan también las del #65, `trafico-orbe` y `trafico-navegador`.
+- El reporte: `reportes/2026-12-05-el-carro-ya-no-queda-trabado-en-la-linea-de-parada.md`.
+- Firma: — Claude A
+
 ## 5-dic-2026 · Motor City 5.5.4 · Claude A: el #65 y el #66 de Eón, juntos
 - Unidos en una sola versión, porque los dos subían a la 5.5.3:
   - el #65: ceder el cruce al jugador;
