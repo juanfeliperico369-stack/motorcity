@@ -1,0 +1,75 @@
+{
+ "tanda": 1,
+ "nombre": "el Bajo Manhattan, Chelsea y Gansevoort",
+ "release": "2026-11-18.0",
+ "caja": [
+  750,
+  2000,
+  4500,
+  8500
+ ],
+ "sectores": 207,
+ "nodos": 2688,
+ "tramos_viales": 3522,
+ "tramos_ciclovia": 102,
+ "tramos_de_una_via": 2994,
+ "tramos_de_doble_via": 461,
+ "puentes": 94,
+ "km_vial": 221.63,
+ "km_ciclovia": 8.67,
+ "sueltos_fuera": {
+  "vial": {
+   "tramos": 35,
+   "km": 1.71
+  },
+  "ciclovia": {
+   "tramos": 53,
+   "km": 2.32
+  }
+ },
+ "objetos": 14828,
+ "partes_de_edificio": 4546,
+ "altura_de": {
+  "estimada": 74,
+  "medida": 14712,
+  "pisos": 42
+ },
+ "hitos": [
+  "arena_33",
+  "ayuntamiento",
+  "edificio_atalaya",
+  "edificio_bolsa",
+  "edificio_catedral",
+  "edificio_proa",
+  "estacion_ala",
+  "iglesia_trinidad",
+  "memorial_11s",
+  "mercado_galletera",
+  "museo_ribera",
+  "torre_centinela"
+ ],
+ "parques": 233,
+ "barrios": 27,
+ "semaforos": 711,
+ "picos_del_3dep_quitados": 1904,
+ "altitud_m": [
+  -10.0,
+  22.9
+ ],
+ "sobre_el_tope_rcs1": {},
+ "dependencias": {
+  "total": 1009,
+  "maximo_por_celda": 8,
+  "regla": "los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)"
+ },
+ "peso": {
+  "sectores_kb": 4815.3,
+  "sectores_comprimidos_kb": 1179.8,
+  "indice_y_red_gps_kb": 198.4,
+  "indice_y_red_gps_comprimidos_kb": 64.8,
+  "total_mb": 5.13,
+  "total_comprimido_mb": 1.27,
+  "sector_max_kb": 53.8,
+  "nota": "comprimido: deflate nivel 9 por archivo, como en el APK"
+ }
+}

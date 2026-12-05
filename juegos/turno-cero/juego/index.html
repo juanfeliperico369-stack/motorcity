@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-CO"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11161D">
+<title>Turno Cero · Manhattan</title><link rel="icon" href="data:,">
+<!-- Turno Cero 6 · la primera escena jugable (F6.1): caminar, correr y manejar por la tanda 1 de Manhattan, sobre
+     motor-v6. Se sirve desde la raíz de motorcity (los módulos del motor están en /motor-v6/src). Ver LEEME.md. -->
+<style>
+:root{--panel:#11161dd9;--borde:#3a4452;--texto:#f6f3ee;--texto2:#c9d1dc;--foco:#ffd166;--primario:#243241;--accion:#c4452b;--ambar:#e0a43a;--abajo:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#9fb4c0;color:var(--texto);font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none}
+button{font:inherit;color:var(--texto);background:var(--primario);border:1px solid #66788c;border-radius:12px;min-width:48px;min-height:48px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--ambar);color:#17120a}button:disabled{background:#2c3642;color:#d9dee5;border-color:#5b6878}
+button:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.hud{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:3}
+.estado{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:6px 10px;min-width:0;max-width:58vw}
+.estado b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.estado small{display:block;font-weight:500;color:var(--texto2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.estado small:empty{display:none}
+.arriba{display:flex;gap:8px;pointer-events:auto}
+.gps{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 64px);transform:translateX(-50%);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:6px 12px;z-index:2;pointer-events:none}
+.gps span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#flecha{display:inline-block;font-size:22px;line-height:1;color:var(--ambar);transition:transform .2s ease-out}
+.acciones{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(16px + var(--abajo));display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:3}
+#subir{background:var(--ambar);color:#17120a;border-color:#ffe2a8;font-weight:700}
+#freno{background:var(--accion)}
+.panel{position:fixed;left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 64px);margin-left:auto;max-width:400px;background:#11161df5;border:1px solid var(--borde);border-radius:14px;padding:10px;z-index:5}
+.panel h2{margin:2px 4px 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rejilla .ancho{grid-column:1/-1}
+#listaDestinos{max-height:min(46dvh,330px);overflow:auto;touch-action:pan-y;padding:2px;margin-bottom:8px}#listaDestinos button{touch-action:pan-y;padding:4px 8px}
+#quitarDestino{width:100%}
+.creditos{margin:10px 4px 2px;font-size:11px;font-weight:500;color:var(--texto2)}
+.aviso{position:fixed;left:50%;bottom:calc(170px + var(--abajo));transform:translateX(-50%);width:min(380px,calc(100vw - 24px));background:#11161df5;border:1px solid var(--borde);border-radius:14px;padding:10px 12px;text-align:center;z-index:6}
+.aviso div{display:flex;gap:8px;justify-content:center;margin-top:8px}
+#carga{position:fixed;top:40%;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;z-index:4;text-align:center}#carga button{display:block;margin:10px auto 0}
+#velo{position:fixed;inset:0;background:#05090e80;pointer-events:none;z-index:1}
+.puerta{position:fixed;inset:0;display:grid;place-items:center;background:#0b0f14;z-index:10;padding:16px}
+.tarjeta{width:min(420px,100%);background:#141b24;border:1px solid var(--borde);border-radius:16px;padding:18px}
+.tarjeta h1{margin:0 0 10px;font-size:26px;letter-spacing:.02em}
+.tarjeta p{margin:0 0 10px;font-weight:500;line-height:1.4}.tarjeta .nota{font-size:13px;color:var(--texto2)}
+.botones{display:flex;flex-direction:column;gap:8px;margin:14px 0 6px}.botones .primario{background:var(--ambar);color:#17120a;border-color:#ffe2a8;font-weight:700}
+[hidden]{display:none!important}
+@media (orientation:landscape){.panel{top:8px;right:72px;left:auto;width:min(400px,calc(100vw - 160px))}.gps{top:max(8px,env(safe-area-inset-top));}}
+</style></head><body>
+<canvas id="cv" aria-label="Manhattan en 3D"></canvas>
+<div class="hud"><div class="estado" aria-live="polite"><b id="barrio">Manhattan</b><small id="calle"></small><small id="vel">Cargando Manhattan…</small></div>
+  <div class="arriba"><button id="destinos" aria-label="Elegir un destino">🧭</button><button id="pausa" aria-pressed="false" aria-label="Pausa">❚❚</button><button id="ajustes" aria-label="Opciones">⚙</button></div></div>
+<div id="gps" class="gps" hidden aria-live="polite"><span id="flecha" aria-hidden="true">⬆</span><span id="gpsTexto"></span></div>
+<div class="acciones">
+  <button id="subir" hidden aria-label="Subirse al vehículo">🚗 Subir</button>
+  <button id="correr" hidden aria-label="Correr (sostén)">🏃</button>
+  <button id="centrar" aria-label="Centrar la cámara">◎</button>
+  <button id="freno" hidden aria-label="Frenar">✋</button>
+</div>
+<div id="panelDestinos" class="panel" hidden role="dialog" aria-label="Destinos"><h2>Destino del GPS <button id="cerrarDestinos" aria-label="Cerrar los destinos">✕</button></h2>
+  <div id="listaDestinos" class="rejilla"></div><button id="quitarDestino" disabled>Quitar el destino</button></div>
+<div id="panelOpciones" class="panel" hidden role="dialog" aria-label="Opciones"><h2>Opciones <button id="cerrarOpciones" aria-label="Cerrar las opciones">✕</button></h2>
+  <div class="rejilla">
+    <button id="guardar">Guardar</button><button id="sonido" aria-pressed="false">Sonido: apagado</button>
+    <button id="oModo">Palanca: flotante</button><button id="oLado">Mano: izquierda</button>
+    <button id="oMenos">Palanca −</button><button id="oMas">Palanca +</button>
+    <button id="oEsquema">Vehículo: directo</button><button id="oSeguir" aria-pressed="true">Cámara sigue</button>
+    <button id="oMovimiento" aria-pressed="false">Menos movimiento</button><button id="oLenguaje" aria-pressed="false">Lenguaje: fuerte</button>
+    <button id="oCalidad" class="ancho">Calidad: automática</button>
+    <button id="oTerminal" class="ancho">Volver a la Terminal Whitehall</button>
+  </div>
+  <p class="creditos">Datos: Overture Maps Foundation, © colaboradores de OpenStreetMap (ODbL) y edificios de Microsoft; relieve: 3DEP del USGS.</p></div>
+<div id="aviso" class="aviso" role="status" hidden><span id="avisoTexto"></span><div id="avisoBotones"><button id="avisoSi">Usar</button><button id="avisoNo">Así está bien</button></div></div>
+<div id="carga" role="status"><span id="cargaTexto">Cargando Manhattan…</span><button id="reintentar" hidden>Reintentar</button></div>
+<div id="velo" hidden></div>
+<div id="puerta18" class="puerta" role="dialog" aria-modal="true" aria-labelledby="titulo18" hidden>
+  <div class="tarjeta">
+    <h1 id="titulo18">Turno Cero</h1>
+    <p><b>Solo para mayores de 18 años.</b> Tiene armas, persecuciones y lenguaje fuerte.</p>
+    <p class="nota">El lenguaje se puede suavizar ahora o cuando quieras, en las opciones. No se recoge ningún dato personal: este celular solo recuerda que aceptaste.</p>
+    <div class="botones"><button id="entrar18" class="primario">Tengo 18 años o más · Entrar</button><button id="suave18" aria-pressed="false">Lenguaje: fuerte</button><button id="salir18">Salir</button></div>
+    <p id="nota18" class="nota" aria-live="polite"></p>
+  </div>
+</div>
+<noscript><p style="padding:16px">Turno Cero necesita JavaScript.</p></noscript>
+<script type="module" src="./src/arranque.js"></script>
+</body></html>

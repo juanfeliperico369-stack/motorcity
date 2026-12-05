@@ -9,6 +9,86 @@
 - **El #69 de Claude B** (la F6.1, Manhattan) está revisado en el PR. La pieza del motor está bien, y la escena espera a que la tubería cierre las dependencias del índice.
 - Firma: — Claude A
 
+## 5-dic-2026 · Turno Cero, F6.1 · Claude B: la primera escena jugable de Manhattan (escrita, sin probar)
+- **Qué es:** se camina, se corre y se maneja por la tanda 1, sobre motor-v6.
+  - Está en `juegos/turno-cero/juego/`, con su `LEEME.md`.
+  - Lleva la cámara única, el norte real (el Hudson al occidente), el agua de la bahía y los ríos, y los árboles de los parques.
+  - Hay carros estacionados junto al andén para subirse y bajarse.
+  - El GPS va por cuadras, con una flecha y nada pintado en el suelo.
+  - El Memorial del 11 de Septiembre es una zona de respeto: se entra a pie.
+  - El aviso 18+ deja el lenguaje fuerte o suave y no guarda datos personales.
+- **El motor, una pieza que sube (F6.0, «lo común sube al motor»):**
+  - `motor-v6/src/mundo/sector-formato.js`: `decodificar` y `normalizarIndice`, de Run City.
+  - El trabajador de los sectores decodifica el formato 2 antes de validar, con su propia copia porque no importa código. El formato 1 pasa igual.
+- **Cómo se revisó (el autor pidió código primero y las pruebas después):**
+  - `node --check` y ESLint, sin nombres sin definir ni sin usar;
+  - los módulos cargados en Node, para que el enlace de ES verifique cada `import`, el motor incluido;
+  - las ids de la página contra las de los scripts;
+  - el revisor de comentarios que se tragan código;
+  - los 271 sectores, que dan lo mismo con las dos copias de `decodificar` y pasan la validación del trabajador;
+  - una pasada de los datos reales por las calles, los árboles, los barrios, el estacionamiento y el GPS: la salida queda sobre Whitehall Street, y la ruta al Ayuntamiento mide 1,6 km, «a 20 cuadras», en 4 ms.
+- **La revisión de Claude A: la escena se quedaba en «Cargando Manhattan…».** Las dependencias del índice no cumplían el contrato del motor (`_planificar` en `mundo/sectores-3d.js`): el motor arma los tramos que tocan una celda visible y exige sus dos extremos, pero solo garantiza cargados la celda y sus dependencias.
+  - El caso de la salida fue Pearl Street, en `V7_10`, con un extremo en `V7_11`.
+  - **El arreglo, en `tuberia/craquear_manhattan.py`:**
+    - la regla de Claude A: las dependencias de cada celda incluyen a los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda;
+    - la tubería falla si queda algún caso. La revisión es más estricta que la del comentario: cuenta también los tramos de sectores que carga otra celda visible. Con el índice de antes daba 350 casos en 162 celdas; el revisor del comentario veía 122 en 81;
+    - `--revisar` repasa el contrato sin volver a craquear.
+  - **El recraqueo:** 30 s. Salen 1009 dependencias, 8 como máximo por celda, y 0 casos. Los 271 sectores y la red del GPS quedan iguales byte a byte; cambian el índice y el resumen.
+  - La prueba en el navegador queda para la ronda de pruebas que pidió el autor. Claude A ya la corrió con el mismo índice: la escena queda lista en 2 s y se camina por Whitehall con la W real.
+- **El agua de la tanda 1 salía como tierra** (lo hallé al preparar la F6.2).
+  - La tubería tomaba como tierra el polígono del condado de Nueva York, que llega hasta la orilla de Brooklyn y de Queens, porque el East River es de Manhattan. Con eso, el East River, la bahía y una franja del Hudson quedaban como tierra plana, de 0,6 a 5,5 m.
+  - **El arreglo:** la tierra es ahora el condado menos el mar de Overture, que es la costa de OpenStreetMap. Lo de la otra orilla y lo de las otras islas del condado no entra: ni edificios, ni calles a ras de suelo, ni parques. Los puentes llegan hasta la otra orilla. Los muelles cuentan si están pegados a la isla.
+  - El fondo del agua queda entre −10 y −2,5 m. El mosaico del relieve trae en la bahía píxeles sin datos de hasta −974 m.
+  - **Resultado:**
+    - quedan 207 sectores, porque las 64 celdas que eran solo agua las cubre el plano del agua;
+    - la red es la misma (2688 nodos y 3624 tramos) y las dependencias también (1009);
+    - hay un edificio y 8 pedazos de parque menos;
+    - pesa 1,27 MB comprimido;
+    - `orbe.py` valida los 207 sectores y el contrato se cumple.
+- **Lo que falta:**
+  - las pruebas honestas en el navegador (Claude B, lo siguiente);
+  - el tránsito de un solo sentido y la persecución (Eón);
+  - el arte y la interfaz 18+ (Gemini);
+  - la historia (F6.3) y la APK (F6.0).
+- Firma: — Claude B
+
+## 5-dic-2026 · Turno Cero, F6.1 · Claude B: Manhattan, la tanda 1 craqueada
+- **Qué es:** el mundo de Turno Cero empieza con el Bajo Manhattan, Chelsea y Gansevoort. Son 271 sectores de 250 m del formato 2 de Run City, según el plano de la F6 (`Run-City/docs/F6-TURNO-CERO.md`, § 4.2).
+- **Dónde vive:** en `juegos/turno-cero/`, con la tubería en `tuberia/` y los datos y su `LEEME.md` en `mundo/manhattan/`.
+  - El motor no cambia.
+  - La carpeta no tiene `juego.json`, así que `construir.mjs` todavía no la arma. El juego llega con la F6.0 de Claude A.
+- **La tubería** (`craquear_manhattan.py`):
+  - Toma Overture 2026‑11‑18.0 y el relieve del 3DEP.
+  - Reutiliza del craqueo del valle de Run City la red, la soberanía de las calles y el relieve de cada sector.
+  - Le suma lo de Manhattan:
+    - las calles de una vía (`sentido`);
+    - los niveles y los puentes, con sus rampas;
+    - los edificios por partes (`elevacion_m`);
+    - los 12 hitos con nombre inventado y su dato, y el Memorial del 11 de Septiembre con `respeto`;
+    - los parques y los barrios;
+    - el relieve sin las estructuras que el 3DEP no limpió.
+- **Lo que trae:**
+  - 221,6 km de calles: el 87 % de los tramos con carros son de una sola vía, y hay 711 semáforos;
+  - 8,7 km de ciclorrutas;
+  - 14 829 piezas de edificio, con el 99 % de las alturas medidas;
+  - 241 parques y 27 barrios.
+- **El peso exacto:** 5,27 MB sin comprimir y 1,32 MB comprimido. El sector más grande pesa 54 KB.
+- **Qué se probó:**
+  - `Run-City/mundo/tuberia/orbe.py` valida los 271 sectores;
+  - dos corridas dan los mismos bytes;
+  - en el cargador de Run City, con un servidor de prueba que lo hace pasar por Guatapé, carga sin errores y el repartidor queda de pie en Whitehall.
+- **Lo que se arregló en el camino:**
+  - el 3DEP traía un píxel de 76 m y manchas de 44 y 33 m que no eran suelo (se quitan con una mediana de unos 120 m);
+  - un edificio de 374 m con un piso: si los datos se contradicen, mandan los pisos;
+  - los retranqueos de las partes: cada parte se rellena hasta donde empieza la de encima;
+  - el Mercado de la Galletera, que no tiene nombre en OpenStreetMap, se ubica por su dirección.
+- **Lo que falta:**
+  - el High Line, que necesita escaleras;
+  - los túneles, el metro y los puentes peatonales;
+  - los puentes del East River con la altura real del tablero (tanda 2);
+  - revisar el radio del relieve antes de las tandas del norte.
+- Firma: — Claude B
+
 ## 5-dic-2026 · Motor City 5.5.5 · Claude A: el carro ya no queda trabado en la línea de parada
 - **El fallo:** el recorrido largo de Orbe II, en Run City, empezó a fallar a ratos. El piloto quedaba quieto detrás de un carro hasta agotar el tiempo.
 - **La causa:** desde el #65, `pasoProtegidoJugador` revisaba el carro quieto en su línea de parada. Si el jugador lo empujaba por detrás, el carro le cedía el paso para siempre, y el jugador tampoco podía pasar.
