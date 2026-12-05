@@ -23,8 +23,11 @@ try{
  try{await page.waitForFunction(()=>{const e=window.bancoVida?.estado();return e?.mundo.listo&&e.plaza&&e.drawCalls>10;},undefined,{timeout:30000});}
  catch(e){console.error('inicio',await page.evaluate(()=>window.bancoVida?.estado()),errores);throw e;}
  const ini=await estado();assert.equal(ini.visual.muebles,27);assert.equal(ini.visual.senales.estados.length,11);assert.equal(ini.visual.obstaculos,38);assert.equal(ini.visual.adoquin,2463);assert.equal(ini.visual.coches.visibles,1);
- await page.waitForFunction(()=>window.bancoVida.estado().trafico.actores[0].estado==='obstaculo',undefined,{timeout:35000});
- const espera=await estado();assert.equal(espera.trafico.actores[0].velocidad,0);
+ /* el estado del mismo cuadro en que el jugador detuvo al carro (5‑dic). En los cuadros siguientes el carro puede avanzar unos
+    milímetros, hasta quedar justo junto al jugador (dos cuerpos que se tocan no se acercan más, pero sí se deslizan): leerlo en
+    otra llamada era una carrera, y a veces daba la velocidad de ese arrastre (0,037 m/s) */
+ const espera=await (await page.waitForFunction(()=>{const e=window.bancoVida.estado();return e.trafico.actores[0].estado==='obstaculo'&&e;},undefined,{timeout:35000})).jsonValue();
+ assert.equal(espera.trafico.actores[0].velocidad,0);
  const eje=espera.eje,signo=espera.jugador[eje]>=espera.trafico.actores[0][eje]?1:-1;
  const tecla=eje==='z'?(signo===1?'ArrowDown':'ArrowUp'):(signo===1?'ArrowRight':'ArrowLeft');
  await page.keyboard.down(tecla);

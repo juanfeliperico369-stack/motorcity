@@ -27,9 +27,12 @@
 
 1. **Un ZIP por software, solo con el código**, que es lo tuyo. Así no entran las skills de terceros ni los datos de OpenStreetMap, y el archivo queda liviano. Desde una terminal, en la carpeta de cada repositorio:
    ```bash
-   # desde motorcity/ (Motor City y Turno Cero; ~1,2 MB)
-   git archive --format=zip -o "Motor City.zip" HEAD -- js herramientas pruebas motor.mjs MOTOR.md VERSION.json
+   # desde motorcity/ (Motor City, ~0,75 MB sin Three.js, que no es tuyo; Motor City 6, ~0,25 MB; y Turno Cero)
+   git archive --format=zip -o "Motor City.zip" HEAD -- js herramientas pruebas motor.mjs MOTOR.md VERSION.json ':(exclude)js/vendor'
+   git archive --format=zip -o "Motor City 6.zip" HEAD -- motor-v6/src motor-v6/tests motor-v6/README.md
    git archive --format=zip -o "Turno Cero.zip" HEAD -- juegos/getaway docs/TURNO-CERO.md
+   # desde Run-City/ (Run City, ~1,2 MB: sin la copia del motor, que se registra aparte; sin los datos de OpenStreetMap ni Three.js)
+   git archive --format=zip -o "Run City.zip" HEAD -- juego comun mundo/tuberia herramientas pruebas contenido VERSION.json
    # desde BicicletasUno/ (Juega EnCicla, ~11 MB, y Motor del Valle, ~0,1 MB)
    git archive --format=zip -o "Juega EnCicla.zip" HEAD -- src tools tests
    git archive --format=zip -o "Motor del Valle.zip" HEAD -- motor-valle
@@ -40,7 +43,7 @@
    ```
    - **Sin computador:** en GitHub, entra a la carpeta del código (`js/`, `src/`…), usa «Code › Download ZIP» y sube solo esa carpeta.
    - **O la APK:** la DNDA también acepta la APK del juego como archivo del programa.
-2. **La huella de cada archivo** (SHA‑256): `sha256sum *.zip > huellas.txt`. Guárdala con el certificado. La huella une el archivo que registraste con la historia de GitHub. Las huellas de las versiones de hoy están en [`huellas-2026-11-26.txt`](huellas-2026-11-26.txt).
+2. **La huella de cada archivo** (SHA‑256): `sha256sum *.zip > huellas.txt`. Guárdala con el certificado. La huella une el archivo que registraste con la historia de GitHub. Las huellas de las versiones del 26‑nov están en [`huellas-2026-11-26.txt`](huellas-2026-11-26.txt), y las de Run City 0.25 y Motor City 6 (5‑dic) en [`huellas-2026-12-05.txt`](huellas-2026-12-05.txt).
 3. **El PDF de tus documentos** de diseño, visión y misión (documento 1, § 1.3).
 4. **El título del archivo** debe ser **idéntico** al título de la obra en el formulario. Por ejemplo, la obra «Motor City» va con el archivo `Motor City.zip`.
 
@@ -48,7 +51,7 @@
 
 1. Entra a **www.derechodeautor.gov.co › Registro de obras**. El registro en línea de la DNDA queda en **registroenlinea.gov.co**, o en el portal nuevo **registro.derechodeautor.gov.co** si la página te manda allá.
 2. Crea tu cuenta con **«Regístrese»**: datos personales, correo y contraseña. Es a nombre tuyo, como persona natural.
-3. Escoge la categoría **«Software»** (o «Soporte lógico») para las obras 1 a 6 del inventario. Después, **«Obra literaria»** para la 7 y la 8.
+3. Escoge la categoría **«Software»** (o «Soporte lógico») para las obras 1 a 6, 9 y 10 del inventario. Después, **«Obra literaria»** para la 7, la 8 y la 11.
 4. **Solicitante:** marca que actúas **en nombre propio**.
 5. **Autor:** tú, con `[TU NOMBRE COMPLETO]`, `[CÉDULA]`, nacionalidad y dirección. Si alguien más hizo parte de la obra como persona, también va.
 6. **Productor o titular:** tú (persona natural). Si después creas una empresa, podrás licenciarle las obras (documento 4).
@@ -64,8 +67,9 @@
 **Orden recomendado, antes de cualquier reunión:**
 1. **Motor City**, porque es la base de todo;
 2. **Juega EnCicla** y **El Metro**;
-3. **Motor del Valle**, **Turno Cero** y **Run Scooter**;
-4. los **documentos** (obra literaria).
+3. **Run City** y **Motor City 6**, el juego central y su motor;
+4. **Motor del Valle**, **Turno Cero** y **Run Scooter**;
+5. los **documentos** y las **historias** (obra literaria).
 
 **Cada versión grande** (por ejemplo, la próxima con la fase E) se puede volver a registrar como una nueva versión de la obra.
 

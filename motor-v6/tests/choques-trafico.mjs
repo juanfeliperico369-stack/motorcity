@@ -92,3 +92,24 @@ console.log('OK: los carros son cápsulas de su ancho real y nada queda trabado 
   assert.ok(estado.cruces>0,'el jugador en otro nivel no bloquea el cruce');
 }
 console.log('OK: ceder el cruce ocupado, reanudar y respetar alturas');
+
+/* Nada queda trabado en la línea de parada (5‑dic). El jugador llega por detrás, en el mismo carril, y sigue empujando contra
+   la defensa del carro que espera el verde. Al cambiar el semáforo, el carro entra al cruce (se aleja del jugador) y el jugador
+   lo sigue. Antes se revisaba el carro quieto en su línea de parada: el carro cedía el paso para siempre al jugador pegado
+   detrás, y el piloto de Orbe II se quedaba quieto en el recorrido largo. */
+{
+  const carril=(id,desde,hasta,z)=>({id,tramo:id,sentido:1,ancho_m:3,offset_m:1.5,x:0,z,dx:0,dz:1,largo:100,y0:0,y1:0,nivel:0,desde,hasta,transicion_m:10});
+  const red={nodos:new Map(),carriles:new Map([['entrada',carril('entrada','a','b',0)],['salida',carril('salida','b','c',100)]])};
+  const sim=new RedTrafico(red);sim.agregar({id:'delante',ruta:['entrada','salida'],s:60});
+  let e=sim.estado(),t=0,pegado=0,cruzo=null;const j={x:e.actores[0].x,y:0,z:e.actores[0].z-30,radio:.45,alto:1.72};
+  for(let i=0;i<60*30;i++){
+    const dt=1/60,quiere={...j,z:j.z+8*dt};t+=dt;
+    if(bloqueaJugador(e.actores,j,quiere))pegado++;else j.z=quiere.z;   // «avanza»: siempre hacia adelante
+    e=pasoProtegidoJugador(sim,dt,j,{verde:()=>t>6});                       // rojo los primeros 6 s
+    if(e.cruces&&cruzo===null)cruzo=t;
+  }
+  assert.ok(pegado>60,'el jugador sí quedó pegado detrás del carro que esperaba el verde');
+  assert.ok(cruzo!==null&&cruzo<12,`con el verde, el carro entra al cruce aunque el jugador lo empuje por detrás (cruzó a los ${cruzo} s)`);
+  assert.ok(j.z>110,'y el jugador lo sigue por el cruce');
+}
+console.log('OK: el jugador pegado detrás no traba al carro en la línea de parada');
