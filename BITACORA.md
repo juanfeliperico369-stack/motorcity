@@ -14,6 +14,11 @@
   - la causa: la prueba esperaba segundos de reloj, pero el juego avanza a lo sumo 0,15 s por cuadro (`juegos/getaway/20-juego.js`). En la CI, con el 3D por software, unos segundos de reloj eran menos de medio segundo de juego. Las escenas de las bancas, que se revisan cada 0,5 s de juego alrededor del jugador, seguían siendo las del primer sitio: 11 personas en vez de 15, y faltaba la que llama. El aviso del testigo llega entre 3 y 6 s de juego después del atropello, y la prueba solo esperaba 10 s de reloj;
   - ahora espera por el tiempo del juego, con un tope de reloj: 1 s de juego después de cada movida, hasta 9 s de juego para el testigo y hasta 20 s de juego para la ambulancia. El atropello se hace junto a alguien de las escenas, como decía el comentario, porque los de las rutinas caminan. Ninguna aserción cambió;
   - aquí, con el hilo del navegador ocupado como en la CI (de dos maneras: 900 ms de cada 1000 y cada cuadro de 400 ms), la versión vieja armaba otro escenario con 11 personas en las bancas. La nueva da siempre el mismo: 15 personas, «ayuda, ayuda, mira, llama», el testigo avisa y la ambulancia llega, atiende y se va. Sin carga pasó 3 de 3, en unos 22 s.
+- **Y la de los retos del semáforo** (G5‑06, `pruebas/retos-semaforo.mjs`), que cayó después en la misma CI, por la misma causa:
+  - el gesto pide 0,6 s de juego, y la prueba lo sostenía 1,1 s de reloj. Así había fallado antes en otras ramas: no se ofrecía el reto;
+  - la cuenta 3‑2‑1 y la salida del rival no cabían en 15 s de reloj, y el rival iba en 6 m;
+  - ahora todas sus esperas son de tiempo de juego (`G.t`), con un tope de reloj. Los diálogos no pausan el juego. Ninguna aserción cambió;
+  - con cada cuadro de 400 o de 600 ms, la versión vieja falla (no alcanza a contar el truco) y la nueva pasa. Sin carga, 3 de 3 en unos 16 s.
 - Firma: — Claude A
 
 ## 5-dic-2026 · Turno Cero, F6.1 · Claude B: la primera escena jugable de Manhattan (escrita, sin probar)
