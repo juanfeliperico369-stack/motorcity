@@ -24,8 +24,15 @@ La DNDA pide registrar un videojuego **por partes**:
 | 6 | **Run Scooter** | Software | Corredor sin fin en 3D por la ciclovía, con 9 vehículos y la estética de la revista EMSAY, en la ciudad de Orbe. | `RunRunZero` (`src/`) | 4‑nov‑2026 | 21‑nov‑2026 |
 | 7 | **Documentos de diseño, visión y misión de Motor City y sus juegos** | Obra literaria | Tus pedidos palabra por palabra, la misión y la visión, las reglas de diseño, las fases y los planes. | `motorcity/docs/` (ver § 1.3) | — | — |
 | 8 | **Historias y personajes propios** | Obra literaria | Rosalba (El Metro), Orbe y la editorial EMSAY (Run Scooter), y el argumento y los personajes de Turno Cero. | `MetroZero/arte/`, `RunRunZero/README.md`, `motorcity/docs/TURNO-CERO.md` | — | — |
+| 9 | **Run City** | Software | El juego central, sin marcas: un mundo abierto en 3D que empieza en Orbe y sigue en el Valle de Aburrá real, de Caldas a Barbosa, y en Guatapé. Tiene más de 20 vehículos, el transporte público, mentores, encargos y logros. Se juega en la web y en el APK de Android. | `Run-City` (`juego/`, `comun/`, `mundo/tuberia/`, `herramientas/`, `pruebas/`, `contenido/`) | 27‑nov‑2026 | 28‑nov‑2026 |
+| 10 | **Motor City 6** | Software | La sexta versión del motor, rehecha desde cero sobre Three.js. Arma el mundo abierto 3D por sectores, con la cámara única, la física arcade, el tráfico y la vida urbana. Run City la lleva como copia exportada en `motor/`. | `motorcity/motor-v6/` (`src/`, `tests/`) | 27‑nov‑2026 | 28‑nov‑2026, dentro de Run City |
+| 11 | **Run City: historia, personajes y mundo** | Obra literaria | El cartero de EMSAY, el Señor Lugares, los tres actos, los ocho mentores, el rival El Relámpago de la Tinta, las páginas perdidas de la revista y la gente del valle. | `Run-City/contenido/run-city/` y `Run-City/docs/PLAN-RUN-CITY.md` | 28‑nov‑2026 | 28‑nov‑2026 |
 
-**Las marcas propias** que puedes registrar en la **Superintendencia de Industria y Comercio (SIC)**: Motor City, Motor del Valle, Turno Cero, Run Scooter y EMSAY, si EMSAY es tuya. Antes, busca que no estén ya registradas (ver el documento 2, § 2.4). «Motor City» es también el apodo de Detroit; es probable que haya marcas parecidas, así que ten pensada una variante.
+**Las marcas propias** que puedes registrar en la **Superintendencia de Industria y Comercio (SIC)**: Motor City, Motor del Valle, Turno Cero, Run Scooter, Run City y EMSAY, si EMSAY es tuya. Antes, busca que no estén ya registradas (ver el documento 2, § 2.4).
+- «Motor City» es también el apodo de Detroit; es probable que haya marcas parecidas, así que ten pensada una variante.
+- «Run City» son dos palabras comunes en inglés; búscala con cuidado.
+
+> **Run City y Motor City 6 (agregadas el 5‑dic‑2026, para la F7).** La guía de lo que falta para publicar en Google Play está en `Run-City/docs/F7-PULIR-Y-PUBLICAR.md`.
 
 ## 1.2 Descripciones listas para el formulario (máximo 500 caracteres)
 
@@ -41,6 +48,12 @@ La DNDA pide registrar un videojuego **por partes**:
 
 **Run Scooter.** Videojuego de corredor sin fin en 3D, para todo público, en un solo HTML y APK. El jugador reparte las revistas de la editorial EMSAY por Orbe, «la ciudad donde caben todas las ciudades», con 9 vehículos.
 
+**Run City.** Videojuego de mundo abierto en 3D para todo público, para la web y para Android. El jugador es cartero de la editorial EMSAY: empieza en Orbe, una isla inventada, y sigue en el Valle de Aburrá real, de Caldas a Barbosa, armado con datos abiertos: el relieve, el río, las vías y los edificios. Tiene más de 20 vehículos, el transporte público, Guatapé, mentores, encargos y logros, y una cámara cenital única que se acerca hasta casi tercera persona. Corre sobre el motor Motor City 6.
+
+**Motor City 6.** Sexta versión del motor de videojuegos Motor City, rehecha desde cero en JavaScript sobre Three.js. Arma mundos abiertos en 3D por sectores que se cargan y se sueltan según la distancia, con relieve, vías, edificios con fachadas, tráfico que cede en los cruces, vida urbana, física arcade de vehículos, una cámara cenital única que se acerca hasta casi tercera persona, controles táctiles personalizables, sonido y guardado versionado. Es la base de Run City y de sus juegos derivados.
+
+**Run City: historia, personajes y mundo.** La historia de un cartero de la editorial EMSAY que reparte en Orbe, «la ciudad donde caben todas las ciudades», y viaja al Valle de Aburrá, donde el Señor Lugares le enseña la ciudad. Incluye los tres actos, los ocho mentores con sus habilidades y su agenda, el rival El Relámpago de la Tinta, las páginas perdidas de la revista, las personalidades de la gente del valle y los encargos de barrio.
+
 ## 1.3 Los documentos que son 100 % tuyos (la obra literaria n.º 7)
 
 Arma un PDF con estos archivos, en este orden. Ábrelos en GitHub y usa «Imprimir › Guardar como PDF».
@@ -49,6 +62,13 @@ Arma un PDF con estos archivos, en este orden. Ábrelos en GitHub y usa «Imprim
 3. `MetroZero/arte/06-guia-unica-ia.md`, solo el Bloque 1: tu misión y tu visión de El Metro.
 4. `BicicletasUno/docs/GUIA.md`, solo el § 1.
 5. `motorcity/docs/TURNO-CERO.md` y `RunRunZero/README.md`.
+6. `Run-City/docs/PLAN-RUN-CITY.md`, el § 1 (lo que pediste, palabra por palabra) y el § 2 (tus decisiones), y `Run-City/README.md`.
+
+**Para la obra literaria n.º 11 (Run City: historia, personajes y mundo)** va otro PDF:
+- el guion, las páginas perdidas, los mentores y la gente del valle de `Run-City/contenido/run-city/` (`guion.json`, `paginas.json`, `personalidades-valle.json` y los actos);
+- con el § 1 y el § 2 del plan delante, que muestran tu dirección.
+
+Varios de esos textos los redactó una IA siguiendo tus pedidos (ver § 1.5): lo que se registra es tu parte, es decir, la idea, los personajes que pediste, la selección y el orden.
 
 Esos textos recogen **tus decisiones creativas**: qué juego, para quién, con qué reglas, qué se ve y qué no. Son la prueba más fuerte de que la dirección creativa es tuya (ver § 1.5).
 
@@ -59,6 +79,8 @@ Esos textos recogen **tus decisiones creativas**: qué juego, para quién, con q
 | Las marcas **EnCicla**, **Metro de Medellín**, **Metrocable**, **Metroplús**, **Cívica** y **Cultura Metro**, sus logos y sus colores de marca | Sus titulares: el Área Metropolitana del Valle de Aburrá (EnCicla), la Empresa de Transporte Masivo del Valle de Aburrá Ltda. (Metro de Medellín y sus signos) y Metroplús S.A. Confirma cada una en la SIC. | No las registres ni las vendas. Úsalas solo con su permiso. Para vender por tu cuenta, cambia el nombre (ver documento 4, § 4.3). |
 | Los datos del mapa de **OpenStreetMap**, vía Overture Maps | Sus colaboradores, con licencia **ODbL** | Mantén la atribución («© colaboradores de OpenStreetMap»). El mapa saneado es una base de datos derivada: si la entregas a otros, va con la misma licencia ODbL. El juego como obra sí es tuyo. |
 | El relieve **SRTM** | Dominio público (NASA/USGS) | Se usa libre, con la cita. |
+| Las huellas de edificios de **Google Open Buildings** y **Microsoft ML Building Footprints**, vía Overture Maps, y los **datos abiertos** de la Alcaldía de Medellín y de Itagüí, Envigado y Sabaneta | Sus titulares, con licencia **CC BY 4.0** (Google), **ODbL** (Microsoft) y las de cada alcaldía | Mantén la atribución. Run City la muestra en «Ajustes › Créditos y datos» desde la 0.25. |
+| **Three.js**, la librería 3D que usan Motor City 6 y Run City | Sus autores, con licencia **MIT** | Mantén su aviso de licencia. No va en los ZIP del registro: queda en `js/vendor/` (motorcity) y en `motor/vendor/` (Run City), y los comandos del documento 2 la dejan por fuera. |
 | Los **hechos** reales: nombres de estaciones y sitios, fechas, recorridos | Nadie (los hechos no tienen dueño) | Se usan libres. Lo tuyo es cómo los cuentas. |
 | La **lámina «Un día en EnCicla»** (apertura y cierre) y sus personajes: Buen Servicio Gómez, Linda Amable Palacio y Jorge Descuido | Muy probablemente, de EnCicla o de su operador | No la registres. Antes de meterla al juego, pide permiso por escrito. |
 | Las **skills y plugins de terceros** (`.claude/`, `.agents/`: Hallmark, Modern Web Guidance, Playwright y otros) | Sus autores, con sus licencias (MIT o Apache‑2.0) | No van en el ZIP del registro (el documento 2 explica cómo sacarlas). |

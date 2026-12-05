@@ -1,4 +1,4 @@
-# Propiedad intelectual de Motor City y sus juegos (26‑nov‑2026)
+# Propiedad intelectual de Motor City y sus juegos (26‑nov‑2026; Run City y Motor City 6 agregados el 5‑dic‑2026)
 
 > Lo pidió el autor: «hazme los documentos de derechos de autor para hacerlos validar en el derechos de autor de Colombia, coloca todo de lo cual soy dueño y lo que es posible patentar con los videojuegos de EnCicla y el Metro, obviamente excluyendo el uso de su marca… lo crucial es crear alguna forma de amarrarme si me roban la idea una vez apenas les presente el proyecto a ellos, y me dices cómo debo hacer el proceso de diligencias para el sistema de derechos de autor. También patenta el motor».
 
@@ -8,10 +8,11 @@
 | [2 · Guía DNDA y protección](02-GUIA-DNDA-Y-PROTECCION.md) | Por qué no hay patente y qué hay en su lugar; el registro en la DNDA paso a paso; la marca en la SIC; cómo «amarrarte» antes de presentar; qué hacer si te copian |
 | [3 · Modelos](03-MODELOS-CONFIDENCIALIDAD-Y-ACTAS.md) | Acuerdo de confidencialidad y de no uso, carta para radicar, acta de presentación y declaración de creación independiente |
 | [4 · Negocios y derechos](04-NEGOCIOS-Y-DERECHOS.md) | De qué te puedes valer, tus posibilidades de negocio y cómo hacerlas, qué debe decir un contrato, y tus derechos y las leyes |
-| [Huellas SHA‑256](huellas-2026-11-26.txt) | La huella de cada versión publicada hoy, para unir el registro con GitHub |
+| [Huellas SHA‑256](huellas-2026-11-26.txt) | La huella de cada versión publicada el 26‑nov, para unir el registro con GitHub |
+| [Huellas del 5‑dic](huellas-2026-12-05.txt) | Las de Run City 0.25 y Motor City 6 |
 
 **Lo urgente, en orden, antes de presentar el proyecto:**
-1. Registra en la DNDA, en línea y gratis: Motor City, Juega EnCicla y El Metro (documento 2, § 2.3).
+1. Registra en la DNDA, en línea y gratis: Motor City, Juega EnCicla y El Metro (documento 2, § 2.3). Después, Run City y Motor City 6 (agregadas el 5‑dic‑2026).
 2. Firma tu declaración de creación independiente (documento 3, modelo D).
 3. Radica la carta con la propuesta (modelo B) y lleva a la reunión el acuerdo de confidencialidad (modelo A) y el acta (modelo C).
 4. Busca tus marcas propias en la SIC y pídelas (documento 2, § 2.4).
