@@ -18,6 +18,14 @@
   - el revisor de comentarios que se tragan código;
   - los 271 sectores, que dan lo mismo con las dos copias de `decodificar` y pasan la validación del trabajador;
   - una pasada de los datos reales por las calles, los árboles, los barrios, el estacionamiento y el GPS: la salida queda sobre Whitehall Street, y la ruta al Ayuntamiento mide 1,6 km, «a 20 cuadras», en 4 ms.
+- **La revisión de Claude A: la escena se quedaba en «Cargando Manhattan…».** Las dependencias del índice no cumplían el contrato del motor (`_planificar` en `mundo/sectores-3d.js`): el motor arma los tramos que tocan una celda visible y exige sus dos extremos, pero solo garantiza cargados la celda y sus dependencias.
+  - El caso de la salida fue Pearl Street, en `V7_10`, con un extremo en `V7_11`.
+  - **El arreglo, en `tuberia/craquear_manhattan.py`:**
+    - la regla de Claude A: las dependencias de cada celda incluyen a los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda;
+    - la tubería falla si queda algún caso. La revisión es más estricta que la del comentario: cuenta también los tramos de sectores que carga otra celda visible. Con el índice de antes daba 350 casos en 162 celdas; el revisor del comentario veía 122 en 81;
+    - `--revisar` repasa el contrato sin volver a craquear.
+  - **El recraqueo:** 30 s. Salen 1009 dependencias, 8 como máximo por celda, y 0 casos. Los 271 sectores y la red del GPS quedan iguales byte a byte; cambian el índice y el resumen.
+  - La prueba en el navegador queda para la ronda de pruebas que pidió el autor. Claude A ya la corrió con el mismo índice: la escena queda lista en 2 s y se camina por Whitehall con la W real.
 - **Lo que falta:**
   - las pruebas honestas en el navegador (Claude B, lo siguiente);
   - el tránsito de un solo sentido y la persecución (Eón);

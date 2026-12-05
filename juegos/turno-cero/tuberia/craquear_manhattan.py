@@ -22,6 +22,8 @@ Lo propio de Manhattan:
   - los edificios con marca registrada llevan un nombre inventado (lo decidió el autor el 5‑dic). Las calles, los barrios, los
     puentes y los parques son reales. Un lugar de memoria lleva `respeto: true`: allí no van misiones ni persecuciones.
 Uso: python3 juegos/turno-cero/tuberia/craquear_manhattan.py [--run-city ../Run-City] [--tanda 1] [--salida juegos/turno-cero/mundo/manhattan]
+     python3 juegos/turno-cero/tuberia/craquear_manhattan.py --revisar   (solo el contrato de las dependencias de lo que ya está en --salida)
+Las dependencias del índice siguen el contrato del motor (ver «el contrato de las dependencias», abajo): si queda un caso, falla.
 Necesita: pip install duckdb shapely pillow numpy pyarrow. Los datos se bajan una vez a geo/cache/manhattan (no se suben).
 """
 import argparse, json, math, re, sys, time, unicodedata, urllib.request, zlib
@@ -113,6 +115,91 @@ def de_latlon(lat, lon): return (lon - LON0) * KXM, (lat - LATS) * KYM
 def a_metros(g): return shapely.transform(g, lambda c: np.column_stack([(c[:, 0] - LON0) * KXM, (c[:, 1] - LATS) * KYM]))
 def slug(s): return re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()).strip('_')
 def avisar(*a): print(*a, file=sys.stderr, flush=True)
+
+
+# ---------------- el contrato de las dependencias con el motor ----------------
+# motor-v6/src/mundo/sectores-3d.js, `_planificar`: de cada celda visible V se arman también los tramos de los sectores cargados
+# (V y sus dependencias, de todas las celdas visibles) cuya caja con medio ancho toca la celda, y los dos extremos de cada uno
+# tienen que estar cargados; si falta uno, queda una omisión y la escena nunca está lista. El cargador solo garantiza
+# {V} ∪ dependencias(V): las dependencias de las dependencias no se cargan. La regla que lo cumple (Claude A, en la revisión del
+# #69 de motorcity): las dependencias de V incluyen a los dueños de los extremos de todo tramo, de cualquier sector, cuya caja
+# toque la celda de V. Una celda con sus dependencias tiene que caber en la caché de sectores de la escena.
+TOPE_CACHE = 44   # juegos/turno-cero/juego/src/escena.js: opcionesCarga.tope
+
+
+def caja_tramo(t):
+    """la caja del tramo con medio ancho, como caja(puntos, ancho_m / 2) del motor"""
+    r = t['ancho_m'] / 2; xs = [p[0] for p in t['puntos']]; zs = [p[1] for p in t['puntos']]
+    return min(xs) - r, min(zs) - r, max(xs) + r, max(zs) + r
+
+
+def celdas_que_toca(b, tam, ids):
+    """las celdas del índice (ids) que tocan la caja b, con los bordes incluidos, como toca() y celda() del motor"""
+    x0, z0, x1, z1 = b
+    for i in range(math.floor(x0 / tam) - 1, math.floor(x1 / tam) + 2):
+        for j in range(math.floor(z0 / tam) - 1, math.floor(z1 / tam) + 2):
+            k = f'V{i}_{j}'
+            if k in ids and x0 <= (i + 1) * tam and x1 >= i * tam and z0 <= (j + 1) * tam and z1 >= j * tam: yield k
+
+
+def ligero(s):
+    """de un sector ya decodificado (el formato 1, el que lee el motor): los ids de sus nodos y, de cada tramo, su id, sus
+    extremos y su caja"""
+    return [n['id'] for n in s['nodos']], [(t['id'], t['desde'], t['hasta'], caja_tramo(t)) for t in s['tramos']]
+
+
+def dependencias_del_contrato(sectores, tam):
+    """las dependencias de cada celda con la regla del contrato. sectores: {id: ligero(sector)}, todos los del índice"""
+    dueno = {n: k for k, (nn, _) in sectores.items() for n in nn}
+    deps = {k: set() for k in sectores}
+    for _, tt in sectores.values():
+        for _, a, b, caja in tt:
+            duenos = {dueno[a], dueno[b]}
+            for V in celdas_que_toca(caja, tam, deps): deps[V] |= duenos - {V}
+    return {k: sorted(v) for k, v in deps.items()}
+
+
+def revisar_contrato(sectores, dependencias, tam):
+    """Los casos que rompen el contrato, para cualquier conjunto de celdas visibles:
+      - un tramo del sector S que toca la celda V con un extremo fuera de {S, V} ∪ dependencias(V). Si el tramo se arma, S ya
+        está cargado (es V, una dependencia de V o la de otra celda visible), y de lo demás solo se garantiza {V} ∪ dependencias(V);
+      - un nodo en dos sectores o un tramo con un extremo que no está en ningún sector;
+      - una dependencia que no está en el índice, o la celda misma;
+      - una celda que no cabe en la caché de la escena con sus dependencias (no se vería nunca).
+    sectores: {id: ligero(sector)}; dependencias: {id: [ids]}. Devuelve la lista de casos; vacía, se cumple."""
+    casos, dueno = [], {}
+    for k, (nn, _) in sectores.items():
+        for n in nn:
+            if n in dueno: casos.append(('nodo en dos sectores', n, dueno[n], k))
+            dueno[n] = k
+    for V, d in dependencias.items():
+        fuera = [x for x in d if x not in sectores or x == V]
+        if fuera: casos.append(('dependencia fuera del índice', V, fuera))
+        if 1 + len(d) > TOPE_CACHE: casos.append(('no cabe en la caché de la escena', V, 1 + len(d)))
+    for k, (_, tt) in sectores.items():
+        for tid, a, b, caja in tt:
+            if a not in dueno or b not in dueno: casos.append(('extremo sin sector', k, tid)); continue
+            for V in celdas_que_toca(caja, tam, dependencias):
+                falta = sorted({dueno[a], dueno[b]} - {k, V, *dependencias[V]})
+                if falta: casos.append(('extremo fuera de las dependencias', V, k, tid, falta))
+    return casos
+
+
+def revisar_carpeta(carpeta, decodificar):
+    """la revisión de lo escrito, como lo lee el motor: el índice y cada sector, decodificado. Devuelve (casos, dependencias)"""
+    carpeta = Path(carpeta); ind = json.loads((carpeta / 'indice.json').read_text(encoding='utf-8')); tam = ind.get('tamano_m', 250)
+    deps, urls = {}, {}
+    for e in ind['sectores']:
+        e = {'id': e} if isinstance(e, str) else e
+        deps[e['id']] = list(e.get('dependencias', [])); urls[e['id']] = e.get('url', e['id'] + '.json')
+    sectores = {k: ligero(decodificar(json.loads((carpeta / u).read_text(encoding='utf-8')))) for k, u in urls.items()}
+    return revisar_contrato(sectores, deps, tam), deps
+
+
+def fallar_contrato(casos):
+    for c in casos[:12]: avisar('  ', c)
+    raise SystemExit(f'✗ {len(casos)} casos rompen el contrato de las dependencias del motor (motor-v6/src/mundo/sectores-3d.js, '
+                     '_planificar): con uno solo, la escena se queda cargando')
 
 
 # ---------------- los datos: Overture y el relieve, bajados una vez a la caché ----------------
@@ -487,12 +574,19 @@ def main():
     ap.add_argument('--salida', default=str(RAIZ / 'juegos' / 'turno-cero' / 'mundo' / 'manhattan'))
     ap.add_argument('--cache', default=str(RAIZ / 'geo' / 'cache' / 'manhattan'))
     ap.add_argument('--release', default=RELEASE)
+    ap.add_argument('--revisar', action='store_true', help='solo revisa el contrato de las dependencias de lo que ya está en --salida, sin craquear')
     a = ap.parse_args()
     rc = Path(a.run_city).resolve()
     sys.path[:0] = [str(rc / 'mundo' / 'tuberia' / 'valle'), str(rc / 'mundo' / 'tuberia')]
     import craquear as V   # noqa: E402  las reglas del valle de Run City
     import red_gps, sector_formato   # noqa: E402
     from empaquetar import json_canonico, LIMITE as LIMITE_RCS1   # noqa: E402
+    if a.revisar:
+        casos, deps = revisar_carpeta(a.salida, sector_formato.decodificar)
+        if casos: fallar_contrato(casos)
+        print(f'el contrato de las dependencias se cumple: {len(deps)} celdas, {sum(map(len, deps.values()))} dependencias '
+              f'y {max(map(len, deps.values()), default=0)} como máximo por celda')
+        return
     V.TIPOS.update(TIPOS_NY); V.PRIORIDAD.update(PRIORIDAD_NY); TIPOS = V.TIPOS; TAM = V.TAM; TOPE = LIMITE_RCS1 - 1000
     fuente = FUENTE.format(r=a.release); cache = Path(a.cache); sal = Path(a.salida)
     D = bajar(cache, a.release)
@@ -614,7 +708,6 @@ def main():
                         'nota': pu['nota'], 'lat': pu['lat'], 'lon': pu['lon']})
     p0 = next(pu for pu in puertas if pu['id'] == INICIO)
     # el índice, como el del valle, con el agua en el relieve y la costa real
-    deps = {k: sorted({sid(*nodos[t[e]]['posicion']) for t in s['tramos'] for e in ('desde', 'hasta')} - {k}) for k, s in por.items()}
     orilla = tierra.union(firme).intersection(zona.forma)
     orilla = max(getattr(orilla, 'geoms', [orilla]), key=lambda g: g.area).simplify(2.0)
     nombre_tanda = ' + '.join(TANDAS[k]['nombre'] for k in range(1, a.tanda + 1))
@@ -631,7 +724,8 @@ def main():
               'barrios': [{k: v for k, v in b.items() if k != 'forma'} for b in barrios], 'sectores': []}
     sal.mkdir(parents=True, exist_ok=True)
     for f in sal.glob('V*.json'): f.unlink()   # una tanda nueva reescribe todo (los ids son estables: lo que no cambió sale igual)
-    pesos, comprimidos, recortes = [], [], {}
+    (sal / 'indice.json').unlink(missing_ok=True)   # y si falla a mitad de camino, no queda un índice viejo con sectores nuevos
+    pesos, comprimidos, recortes, ligeros = [], [], {}, {}
     for i, j in celdas:
         ox, oz = i * TAM, j * TAM; k = f'V{i}_{j}'; s = por[k]; celda = box(ox, oz, ox + TAM, oz + TAM)
         barrio = max(barrios, key=lambda b: (b['forma'].intersection(celda).area, b['id'])) if barrios else None
@@ -645,8 +739,17 @@ def main():
             recortes[k] = len(json_canonico(sector))
         texto = json.dumps(sector_formato.codificar(sector), ensure_ascii=False, separators=(',', ':')).encode('utf-8')
         (sal / f'{k}.json').write_bytes(texto); pesos.append(len(texto)); comprimidos.append(len(zlib.compress(texto, 9)))
-        indice['sectores'].append({'id': k, 'x': ox + TAM / 2, 'z': oz + TAM / 2, 'url': f'{k}.json', 'dependencias': deps.get(k, [])})
+        ligeros[k] = ligero(sector_formato.decodificar(json.loads(texto)))   # lo que lee el motor, de los mismos bytes
+        indice['sectores'].append({'id': k, 'x': ox + TAM / 2, 'z': oz + TAM / 2, 'url': f'{k}.json'})
+    # las dependencias con la regla del contrato del motor; la tubería falla si queda algún caso, antes de escribir el índice
+    deps = dependencias_del_contrato(ligeros, TAM)
+    for e in indice['sectores']: e['dependencias'] = deps[e['id']]
+    casos = revisar_contrato(ligeros, deps, TAM)
+    if casos: fallar_contrato(casos)
     (sal / 'indice.json').write_text(json.dumps(sector_formato.compactar_indice(indice), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    casos, _ = revisar_carpeta(sal, sector_formato.decodificar)   # y otra vez, leyendo lo escrito
+    if casos: (sal / 'indice.json').unlink(); fallar_contrato(casos)
+    avisar(f'el contrato de las dependencias se cumple: {sum(map(len, deps.values()))} dependencias, {max(map(len, deps.values()))} como máximo por celda')
     r = red_gps.escribir(sal)
     extra = sum(len(f.read_bytes()) for f in (sal / 'indice.json', sal / red_gps.ARCHIVO))
     extra_z = sum(len(zlib.compress(f.read_bytes(), 9)) for f in (sal / 'indice.json', sal / red_gps.ARCHIVO))
@@ -663,6 +766,8 @@ def main():
                'semaforos': sum(1 for s in por.values() for n in s['nodos'] if n['cruce'] == 'semaforo'),
                'picos_del_3dep_quitados': relieve.picos, 'altitud_m': [round(min(min(r[2]) for r in rejillas.values()), 1), round(max(max(r[2]) for r in rejillas.values()), 1)],
                'sobre_el_tope_rcs1': recortes,
+               'dependencias': {'total': sum(map(len, deps.values())), 'maximo_por_celda': max(map(len, deps.values())),
+                                'regla': 'los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)'},
                'peso': {'sectores_kb': round(sum(pesos) / 1024, 1), 'sectores_comprimidos_kb': round(sum(comprimidos) / 1024, 1),
                         'indice_y_red_gps_kb': round(extra / 1024, 1), 'indice_y_red_gps_comprimidos_kb': round(extra_z / 1024, 1),
                         'total_mb': round((sum(pesos) + extra) / 1e6, 2), 'total_comprimido_mb': round((sum(comprimidos) + extra_z) / 1e6, 2),

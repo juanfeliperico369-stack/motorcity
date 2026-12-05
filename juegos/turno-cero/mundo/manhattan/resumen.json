@@ -57,12 +57,17 @@
   22.9
  ],
  "sobre_el_tope_rcs1": {},
+ "dependencias": {
+  "total": 1009,
+  "maximo_por_celda": 8,
+  "regla": "los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)"
+ },
  "peso": {
   "sectores_kb": 4962.5,
   "sectores_comprimidos_kb": 1224.1,
-  "indice_y_red_gps_kb": 185.7,
-  "indice_y_red_gps_comprimidos_kb": 61.0,
-  "total_mb": 5.27,
+  "indice_y_red_gps_kb": 191.2,
+  "indice_y_red_gps_comprimidos_kb": 61.7,
+  "total_mb": 5.28,
   "total_comprimido_mb": 1.32,
   "sector_max_kb": 53.8,
   "nota": "comprimido: deflate nivel 9 por archivo, como en el APK"

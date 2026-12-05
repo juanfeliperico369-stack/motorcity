@@ -10,9 +10,10 @@ Con Run City clonado al lado (`../Run-City`) y desde la raíz de motorcity:
 pip install duckdb shapely pillow numpy pyarrow
 python3 juegos/turno-cero/tuberia/craquear_manhattan.py --run-city ../Run-City --tanda 1
 python3 ../Run-City/mundo/tuberia/orbe.py juegos/turno-cero/mundo/manhattan/V*.json
+python3 juegos/turno-cero/tuberia/craquear_manhattan.py --revisar   # solo el contrato de las dependencias, sin craquear
 ```
 
-- Tarda unos 35 s. La primera vez baja de Overture y del 3DEP lo que necesita a `geo/cache/manhattan/`, que no se sube.
+- Tarda unos 30 s. La primera vez baja de Overture y del 3DEP lo que necesita a `geo/cache/manhattan/`, que no se sube.
 - El resultado es el mismo byte a byte cada vez que se corre.
 - `resumen.json` trae los conteos y el peso.
 
@@ -27,7 +28,8 @@ python3 ../Run-City/mundo/tuberia/orbe.py juegos/turno-cero/mundo/manhattan/V*.j
 | Alturas de los edificios | 14 712 medidas, 42 sacadas de los pisos y 75 estimadas |
 | Lo demás | 241 parques, 27 barrios y 12 hitos |
 | Relieve | Va de −3 a 22,9 m (el agua y la loma de Murray Hill, en la calle 34) |
-| Peso | 5,27 MB sin comprimir y 1,32 MB comprimido (deflate 9 por archivo, como en la APK). El sector más grande pesa 54 KB, y el tope es de 200 KB |
+| Dependencias | 1 009 en el índice, 8 como máximo por celda (las vecinas), con la regla del contrato del motor |
+| Peso | 5,28 MB sin comprimir y 1,32 MB comprimido (deflate 9 por archivo, como en la APK). El sector más grande pesa 54 KB, y el tope es de 200 KB |
 
 ## Lo que el cargador de la F6.0 debe entender
 1. **`tipo: 'ciudad'`.**
@@ -47,6 +49,11 @@ python3 ../Run-City/mundo/tuberia/orbe.py juegos/turno-cero/mundo/manhattan/V*.j
 5. **`puertas` e `inicio`.**
    - Las puertas son la Terminal Whitehall (el ferri) y el helipuerto del sur (el muelle 6).
    - El inicio es provisional, porque la historia se reescribe.
+6. **Las dependencias del índice cumplen el contrato del motor** (`motor-v6/src/mundo/sectores-3d.js`, `_planificar`).
+   - Cuando una celda se ve, el motor arma los tramos de los sectores cargados que tocan esa celda. Para cada tramo exige sus dos extremos, pero solo garantiza cargados la celda y sus dependencias, no las dependencias de las dependencias. Con un solo extremo que falte, la escena se queda cargando.
+   - **La regla** (Claude A, en la revisión del #69): las dependencias de cada celda incluyen a los dueños de los extremos de todo tramo, de cualquier sector, cuya caja con medio ancho toque la celda.
+   - **La tubería falla** si queda algún caso. Revisa que cada tramo del sector S que toque la celda V tenga sus extremos en S, en V o en las dependencias de V. Revisa también que ninguna celda pase con sus dependencias de los 44 sectores de la caché de la escena.
+   - Con la regla de antes, que solo tomaba los extremos de los tramos de la celda misma, Pearl Street quedaba en `V7_10` con un extremo en `V7_11`: 350 casos en 162 celdas.
 
 ## Probado en el cargador de Run City
 Se probó el 5‑dic con un servidor de prueba que lo hace pasar por Guatapé, sin cambiar nada del juego.
