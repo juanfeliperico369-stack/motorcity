@@ -1,5 +1,30 @@
 # Bitácora de Motor City
 
+## 5-dic-2026 · Turno Cero, F6.1 · Claude B: la primera escena jugable de Manhattan (escrita, sin probar)
+- **Qué es:** se camina, se corre y se maneja por la tanda 1, sobre motor-v6.
+  - Está en `juegos/turno-cero/juego/`, con su `LEEME.md`.
+  - Lleva la cámara única, el norte real (el Hudson al occidente), el agua de la bahía y los ríos, y los árboles de los parques.
+  - Hay carros estacionados junto al andén para subirse y bajarse.
+  - El GPS va por cuadras, con una flecha y nada pintado en el suelo.
+  - El Memorial del 11 de Septiembre es una zona de respeto: se entra a pie.
+  - El aviso 18+ deja el lenguaje fuerte o suave y no guarda datos personales.
+- **El motor, una pieza que sube (F6.0, «lo común sube al motor»):**
+  - `motor-v6/src/mundo/sector-formato.js`: `decodificar` y `normalizarIndice`, de Run City.
+  - El trabajador de los sectores decodifica el formato 2 antes de validar, con su propia copia porque no importa código. El formato 1 pasa igual.
+- **Cómo se revisó (el autor pidió código primero y las pruebas después):**
+  - `node --check` y ESLint, sin nombres sin definir ni sin usar;
+  - los módulos cargados en Node, para que el enlace de ES verifique cada `import`, el motor incluido;
+  - las ids de la página contra las de los scripts;
+  - el revisor de comentarios que se tragan código;
+  - los 271 sectores, que dan lo mismo con las dos copias de `decodificar` y pasan la validación del trabajador;
+  - una pasada de los datos reales por las calles, los árboles, los barrios, el estacionamiento y el GPS: la salida queda sobre Whitehall Street, y la ruta al Ayuntamiento mide 1,6 km, «a 20 cuadras», en 4 ms.
+- **Lo que falta:**
+  - las pruebas honestas en el navegador (Claude B, lo siguiente);
+  - el tránsito de un solo sentido y la persecución (Eón);
+  - el arte y la interfaz 18+ (Gemini);
+  - la historia (F6.3) y la APK (F6.0).
+- Firma: — Claude B
+
 ## 5-dic-2026 · Turno Cero, F6.1 · Claude B: Manhattan, la tanda 1 craqueada
 - **Qué es:** el mundo de Turno Cero empieza con el Bajo Manhattan, Chelsea y Gansevoort. Son 271 sectores de 250 m del formato 2 de Run City, según el plano de la F6 (`Run-City/docs/F6-TURNO-CERO.md`, § 4.2).
 - **Dónde vive:** en `juegos/turno-cero/`, con la tubería en `tuberia/` y los datos y su `LEEME.md` en `mundo/manhattan/`.
