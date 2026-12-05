@@ -14,7 +14,11 @@ Las reglas son las del craqueo del valle (Run-City/mundo/tuberia/valle/craquear.
     de ese relieve bajo su huella.
 Lo propio de Manhattan:
   - el agua está en el relieve: el río queda bajo −0,15 m, como en Guatapé (el índice lo dice en `agua_por_relieve`), y la costa
-    del índice es la orilla real, con los muelles;
+    del índice es la orilla real, con los muelles. La tierra es el condado de Nueva York menos el mar de Overture (la costa de
+    OpenStreetMap): el condado llega hasta la orilla de Brooklyn y de Queens, porque el East River es de Manhattan, y sin
+    quitarle el mar el río y la bahía salían como tierra;
+  - lo de la otra orilla (Brooklyn, Queens, el Bronx y Nueva Jersey) y lo de las otras islas del condado no entra: ni sus
+    edificios, ni sus calles, ni sus parques. Los puentes llegan hasta la otra orilla;
   - los edificios con partes (los rascacielos escalonados) salen por partes, cada una con la altura a la que arranca;
   - el sentido de cada calle (`sentido`: el tramo va de `desde` a `hasta`, o al revés) y las vías cerradas a los carros
     (`restringido`), para el tráfico;
@@ -53,8 +57,10 @@ CAJA_ISLA = (-74.03, 40.68, -73.90, 40.885)   # lon0, lat0, lon1, lat1: la isla 
 TANDAS = {1: {'nombre': 'el Bajo Manhattan, Chelsea y Gansevoort', 'poligono': [
     (40.7623, -74.0200), (40.7566, -74.0050), (40.7465, -73.9781), (40.7393, -73.9833), (40.7334, -73.9876), (40.7287, -73.9908),
     (40.7246, -73.9922), (40.7138, -73.9979), (40.7069, -73.9965), (40.6990, -74.0000), (40.6950, -74.0200), (40.7100, -74.0250)]}}
-# el agua en el relieve: la tierra nunca queda bajo TIERRA_MIN, los muelles quedan a MUELLE_M (la cubierta) y el agua bajo AGUA_MAX
-TIERRA_MIN, MUELLE_M, AGUA_MAX = 0.6, 2.0, -2.5
+# el agua en el relieve: la tierra nunca queda bajo TIERRA_MIN, los muelles quedan a MUELLE_M (la cubierta) y el agua entre
+# AGUA_FONDO y AGUA_MAX. El fondo tiene tope porque el mosaico del relieve trae en la bahía y en el East River píxeles sin datos
+# de hasta −974 m; bajo el plano del agua no se ve, y un fondo parejo pesa menos
+TIERRA_MIN, MUELLE_M, AGUA_MAX, AGUA_FONDO = 0.6, 2.0, -2.5, -10.0
 # los tipos de vía de Manhattan (códigos propios, que se suman a los del valle): red, tipo del juego, andén nominal (m). El andén
 # real llega hasta la fachada (la soberanía vial); en Manhattan los andenes son anchos: de 3 a 5 m
 TIPOS_NY = {30: ('vial', 'carretera', 0.5),    # las autopistas (FDR Drive, West Street), cada sentido por aparte
@@ -216,10 +222,11 @@ def bajar(cache, release):
         'divisiones': "SELECT id, subtype, class, names.primary AS nombre, ST_AsWKB(geometry) AS g FROM {s} WHERE {d} AND country = 'US' "
                       "AND subtype IN ('locality', 'county')",
         'barrios': "SELECT id, subtype, names.primary AS nombre, ST_X(geometry) AS lon, ST_Y(geometry) AS lat FROM {s} WHERE {d} "
-                   "AND country = 'US' AND subtype = 'neighborhood'"}
+                   "AND country = 'US' AND subtype = 'neighborhood'",
+        'agua': "SELECT id, subtype, class, names.primary AS nombre, is_salt, ST_AsWKB(geometry) AS g FROM {s} WHERE {d}"}
     temas = {'vias': ('transportation', 'segment'), 'edificios': ('buildings', 'building'), 'partes': ('buildings', 'building_part'),
              'uso': ('base', 'land_use'), 'infra': ('base', 'infrastructure'), 'divisiones': ('divisions', 'division_area'),
-             'barrios': ('divisions', 'division')}
+             'barrios': ('divisions', 'division'), 'agua': ('base', 'water')}
     faltan = [k for k in consultas if not (cache / f'{k}.parquet').exists()]
     if faltan:
         import duckdb
@@ -294,7 +301,8 @@ class Relieve:
 
 
 class Suelo:
-    """el suelo con el agua: en la tierra, el 3DEP (nunca bajo TIERRA_MIN); en los muelles, su cubierta; en el río, bajo AGUA_MAX"""
+    """el suelo con el agua: en la tierra, el 3DEP (nunca bajo TIERRA_MIN); en los muelles, su cubierta; en el río, entre
+    AGUA_FONDO y AGUA_MAX"""
     def __init__(self, relieve, tierra, muelles):
         self.relieve, self.tierra, self.muelles = relieve, tierra, muelles
         shapely.prepare(tierra); shapely.prepare(muelles)
@@ -302,7 +310,7 @@ class Suelo:
     def __call__(self, x, z):
         x = np.atleast_1d(np.asarray(x, np.float64)); z = np.atleast_1d(np.asarray(z, np.float64)); h = self.relieve(x, z)
         t = shapely.contains_xy(self.tierra, x, z); m = shapely.contains_xy(self.muelles, x, z) & ~t
-        return np.where(t, np.maximum(h, TIERRA_MIN), np.where(m, MUELLE_M, np.minimum(h, AGUA_MAX)))
+        return np.where(t, np.maximum(h, TIERRA_MIN), np.where(m, MUELLE_M, np.clip(h, AGUA_FONDO, AGUA_MAX)))
 
 
 # ---------------- la zona: las celdas de 250 m de la tanda que tienen algo (tierra, muelle, edificio o vía) ----------------
@@ -365,8 +373,10 @@ def acceso_en(reglas, m):
 def alto_de_capa(c): return 0.0 if c <= 0 else (6.5 if c == 1 else 3.5 + 3.0 * c)   # 1: un puente sobre la calle; 2: el High Line
 
 
-def trozos_de_vias(filas, cerca):
-    """cada vía de Overture partida donde cambian su nivel o sus banderas; sin túneles, sin lo de adentro ni lo que está en obra"""
+def trozos_de_vias(filas, cerca, otra, lejos):
+    """cada vía de Overture partida donde cambian su nivel o sus banderas; sin túneles, sin lo de adentro ni lo que está en obra.
+    Lo de la capa 0 se corta en la otra tierra (la otra orilla y las otras islas del condado); los puentes y los viaductos, solo en
+    la tierra lejana (los otros condados): así cruzan la isla Roosevelt y llegan hasta la otra orilla"""
     trozos = []
     for r in filas:
         k = clase_k(r['class'], r['subclass'])
@@ -384,9 +394,15 @@ def trozos_de_vias(filas, cerca):
             if nivel < 0 or fl & {'is_tunnel', 'is_indoor', 'is_under_construction'}: continue
             p = substring(g, a, b, normalized=True) if (a, b) != (0.0, 1.0) else g
             if p.geom_type != 'LineString' or p.length < 0.5: continue
+            fuera = otra if int(nivel) == 0 else lejos
+            piezas = [p]
+            if fuera.intersects(p):
+                q = p.difference(fuera); piezas = [x for x in getattr(q, 'geoms', [q]) if x.geom_type == 'LineString']
             sentido, cerrada = acceso_en(acceso, m)
-            trozos.append({'k': k, 'nombre': r['nombre'] or '', 'ancho': CALZADA[k], 'capa': int(nivel), 'linea': p,
-                           'sentido': sentido if TIPOS_NY[k][0] == 'vial' and TIPOS_NY[k][1] != 'peatonal' else 0, 'cerrada': cerrada})
+            for pieza in piezas:
+                if pieza.length < 0.5: continue
+                trozos.append({'k': k, 'nombre': r['nombre'] or '', 'ancho': CALZADA[k], 'capa': int(nivel), 'linea': pieza,
+                               'sentido': sentido if TIPOS_NY[k][0] == 'vial' and TIPOS_NY[k][1] != 'peatonal' else 0, 'cerrada': cerrada})
     return trozos
 
 
@@ -445,7 +461,7 @@ def limpiar(g):
     return q if pol.is_valid and pol.area >= 12 else None
 
 
-def edificios_de_la_zona(V, filas, partes, zona):
+def edificios_de_la_zona(V, filas, partes, zona, fuera):
     """cada edificio con su punto representativo en la zona. Los que tienen partes (los rascacielos escalonados) salen por partes,
     cada una con `elevacion_m` (la altura a la que arranca). Lo que ninguna parte cubre a ras de piso se rellena hasta donde
     arranca la parte de encima (la base de 5 pisos del edificio de la calle 34 está así en los datos); sin parte encima, hasta la
@@ -462,7 +478,7 @@ def edificios_de_la_zona(V, filas, partes, zona):
         if r['is_underground']: continue
         g = shapely.from_wkb(r['g'])
         c = a_metros(g.representative_point())
-        if not zona.dentro(c.x, c.y): continue
+        if not zona.dentro(c.x, c.y) or fuera.contains(c): continue
         q = poligono(r['g'])
         if q is None: continue
         h, pisos, cls = r['height'], r['num_floors'], (r['class'] or '').lower()
@@ -508,7 +524,7 @@ def edificios_de_la_zona(V, filas, partes, zona):
 
 
 # ---------------- los parques y los barrios ----------------
-def parques_de_la_zona(filas, zona, objetos, tramos, sid, TIPOS):
+def parques_de_la_zona(filas, zona, objetos, tramos, sid, TIPOS, fuera):
     """los parques con nombre (Overture, land_use «park»), sin las calzadas ni los edificios, partidos por sector como en el valle:
     cada trozo lleva el id del parque con `__<sector>` y se dibuja con su sector"""
     obst = [shapely.Polygon(o['huella']).buffer(1.0) for o in objetos if not o.get('elevacion_m')] + \
@@ -518,7 +534,7 @@ def parques_de_la_zona(filas, zona, objetos, tramos, sid, TIPOS):
         if r['subtype'] != 'park' or r['class'] not in ('park', 'garden', 'dog_park') or not r['nombre']: continue
         g = a_metros(shapely.from_wkb(r['g']))
         if not g.intersects(zona.forma): continue
-        g = g.intersection(zona.forma)
+        g = g.intersection(zona.forma).difference(fuera)
         cerca = [obst[i] for i in arbol_o.query(g, predicate='intersects')]
         if cerca: g = g.difference(shapely.unary_union(cerca))
         base = 'parque_' + slug(r['nombre']); vistos[base] += 1
@@ -590,17 +606,31 @@ def main():
     V.TIPOS.update(TIPOS_NY); V.PRIORIDAD.update(PRIORIDAD_NY); TIPOS = V.TIPOS; TAM = V.TAM; TOPE = LIMITE_RCS1 - 1000
     fuente = FUENTE.format(r=a.release); cache = Path(a.cache); sal = Path(a.salida)
     D = bajar(cache, a.release)
-    # la tierra de Manhattan (la isla, sin las otras islas del condado) y los muelles
-    tierra = shapely.unary_union([a_metros(shapely.from_wkb(r['g'])) for r in D['divisiones'] if r['nombre'] == 'Manhattan' and r['subtype'] == 'locality' and r['class'] == 'land'])
+    # el mar (la costa de OpenStreetMap en Overture: el océano, los ríos, las bahías y los estrechos), la tierra de Manhattan (el
+    # condado menos el mar: la isla, sin las otras islas del condado ni Marble Hill), la otra tierra (la otra orilla y esas islas),
+    # la tierra lejana (los otros condados) y los muelles pegados a la isla
+    (lo0, la0, lo1, la1) = CAJA_ISLA; caja = box(*de_latlon(la0, lo0), *de_latlon(la1, lo1))
+    def poligonos(filas):
+        gs = (a_metros(shapely.from_wkb(r['g'])) for r in filas)
+        return shapely.unary_union([g for g in gs if g.geom_type in ('Polygon', 'MultiPolygon')]).intersection(caja)
+    mar = poligonos(r for r in D['agua'] if r['subtype'] in ('ocean', 'river') or r['class'] in ('bay', 'strait', 'tidal_channel'))
+    tierra = poligonos(r for r in D['divisiones'] if r['nombre'] == 'Manhattan' and r['subtype'] == 'locality' and r['class'] == 'land').difference(mar)
     tierra = max(getattr(tierra, 'geoms', [tierra]), key=lambda g: g.area)
+    condados = [r for r in D['divisiones'] if r['subtype'] == 'county' and r['class'] == 'land']
+    otra = poligonos(condados).difference(mar).difference(tierra)
+    lejos = poligonos(r for r in condados if r['nombre'] != 'New York County').difference(mar)
+    shapely.prepare(otra); shapely.prepare(lejos)
     muelles = [a_metros(shapely.from_wkb(r['g'])) for r in D['infra'] if r['class'] == 'pier']
-    muelles = shapely.unary_union([m if m.geom_type in ('Polygon', 'MultiPolygon') else m.buffer(2.5) for m in muelles]).intersection(tierra.buffer(800))
-    avisar(f'la isla: {tierra.area / 1e6:.1f} km² de tierra y {muelles.area / 1e4:.1f} ha de muelles')
+    muelles = shapely.unary_union([m if m.geom_type in ('Polygon', 'MultiPolygon') else m.buffer(2.5) for m in muelles])
+    orilla15 = tierra.buffer(15); shapely.prepare(orilla15)
+    muelles = shapely.unary_union([m for m in getattr(muelles, 'geoms', [muelles]) if orilla15.intersects(m)])   # los de la isla
+    avisar(f'la isla: {tierra.area / 1e6:.1f} km² de tierra y {muelles.area / 1e4:.1f} ha de muelles; la otra tierra en la caja: {otra.area / 1e6:.1f} km²')
     # la zona: las celdas de la tanda con algo adentro
-    cosas = [tierra, muelles] + [a_metros(shapely.from_wkb(r['g'])).representative_point() for r in D['edificios'] if not r['is_underground']]
+    puntos = [a_metros(shapely.from_wkb(r['g'])).representative_point() for r in D['edificios'] if not r['is_underground']]
+    cosas = [tierra, muelles] + [c for c in puntos if not otra.contains(c)]
     zona0 = armar_zona(V, a.tanda, cosas)
     cerca = zona0.forma.buffer(120)
-    trozos = trozos_de_vias(D['vias'], cerca)
+    trozos = trozos_de_vias(D['vias'], cerca, otra, lejos)
     zona = armar_zona(V, a.tanda, cosas + [t['linea'] for t in trozos if t['k'] != 39])
     x0, z0, x1, z1 = zona.caja; sid = zona.sid
     avisar(f'la zona de la tanda {a.tanda}: {len(zona.celdas)} celdas de {TAM} m')
@@ -608,7 +638,7 @@ def main():
     lon_a, lat_a = LON0 + (x0 - 300) / KXM, LATS + (z0 - 300) / KYM; lon_b, lat_b = LON0 + (x1 + 300) / KXM, LATS + (z1 + 300) / KYM
     relieve = Relieve(bajar_relieve(cache, (lon_a, lat_a, lon_b, lat_b)))
     avisar(f'el relieve: {relieve.picos} píxeles del 3DEP que no eran suelo, igualados a su vecindad')
-    edificios, nombres = edificios_de_la_zona(V, D['edificios'], D['partes'], zona)
+    edificios, nombres = edificios_de_la_zona(V, D['edificios'], D['partes'], zona, otra)
     sobre_agua = [shapely.Polygon(o['huella']).buffer(1.5) for o in edificios if not tierra.contains(Point(o['huella'][0]))]
     firme = shapely.unary_union([muelles] + sobre_agua)
     suelo = Suelo(relieve, tierra, firme)
@@ -645,7 +675,7 @@ def main():
             h.update({'tipo': 'plaza', 'respeto': True})
             for o in partes: o['respeto'] = True
         hitos.append(h)
-    parques = parques_de_la_zona(D['uso'], zona, objetos, tramos, sid, TIPOS)
+    parques = parques_de_la_zona(D['uso'], zona, objetos, tramos, sid, TIPOS, otra)
     barrios = barrios_de_la_zona(D['barrios'], tierra.intersection(zona.forma))
     # los sectores: los nodos, los tramos (con su id del punto medio, estable), los objetos, los hitos y los parques
     por = defaultdict(lambda: {'nodos': [], 'tramos': [], 'objetos': [], 'hitos': [], 'agua': []})

@@ -3,12 +3,12 @@
  "nombre": "el Bajo Manhattan, Chelsea y Gansevoort",
  "release": "2026-11-18.0",
  "caja": [
-  500,
-  1750,
+  750,
+  2000,
   4500,
-  8750
+  8500
  ],
- "sectores": 271,
+ "sectores": 207,
  "nodos": 2688,
  "tramos_viales": 3522,
  "tramos_ciclovia": 102,
@@ -27,10 +27,10 @@
    "km": 2.32
   }
  },
- "objetos": 14829,
+ "objetos": 14828,
  "partes_de_edificio": 4546,
  "altura_de": {
-  "estimada": 75,
+  "estimada": 74,
   "medida": 14712,
   "pisos": 42
  },
@@ -48,12 +48,12 @@
   "museo_ribera",
   "torre_centinela"
  ],
- "parques": 241,
+ "parques": 233,
  "barrios": 27,
  "semaforos": 711,
  "picos_del_3dep_quitados": 1904,
  "altitud_m": [
-  -3.0,
+  -10.0,
   22.9
  ],
  "sobre_el_tope_rcs1": {},
@@ -63,12 +63,12 @@
   "regla": "los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)"
  },
  "peso": {
-  "sectores_kb": 4962.5,
-  "sectores_comprimidos_kb": 1224.1,
-  "indice_y_red_gps_kb": 191.2,
-  "indice_y_red_gps_comprimidos_kb": 61.7,
-  "total_mb": 5.28,
-  "total_comprimido_mb": 1.32,
+  "sectores_kb": 4815.3,
+  "sectores_comprimidos_kb": 1179.8,
+  "indice_y_red_gps_kb": 198.4,
+  "indice_y_red_gps_comprimidos_kb": 64.8,
+  "total_mb": 5.13,
+  "total_comprimido_mb": 1.27,
   "sector_max_kb": 53.8,
   "nota": "comprimido: deflate nivel 9 por archivo, como en el APK"
  }

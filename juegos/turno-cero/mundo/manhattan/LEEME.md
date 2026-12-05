@@ -1,6 +1,6 @@
 # Manhattan · la tanda 1 de Turno Cero (F6.1)
 
-Son los datos del mundo de Turno Cero: el Bajo Manhattan, Chelsea y Gansevoort, en 271 sectores de 250 m del formato 2 de Run City.
+Son los datos del mundo de Turno Cero: el Bajo Manhattan, Chelsea y Gansevoort, en 207 sectores de 250 m del formato 2 de Run City.
 El juego los carga desde la F6.0, la base que arma Claude A. El plano de la fase es `Run-City/docs/F6-TURNO-CERO.md` (§ 4.2 y § 5).
 
 ## Cómo se arma
@@ -21,20 +21,22 @@ python3 juegos/turno-cero/tuberia/craquear_manhattan.py --revisar   # solo el co
 | | La tanda 1 |
 |---|---|
 | Lugar | De la Battery a la calle 34. Al oriente llega hasta el puente de Brooklyn, Chatham Square, el Bowery y la Tercera Avenida |
-| Sectores | 271, todos válidos con `orbe.py` |
+| Sectores | 207, todos válidos con `orbe.py`. Las celdas que son solo agua no van, porque las cubre el plano del agua |
 | Calles | 3 522 tramos y 221,6 km. El 87 % de los tramos con carros son de una sola vía. Hay 711 semáforos y 94 tramos elevados |
 | Ciclorrutas | 102 tramos y 8,7 km, entre ellas la del río Hudson |
 | Edificios | 14 829 piezas, de las que 4 546 son partes de edificio |
 | Alturas de los edificios | 14 712 medidas, 42 sacadas de los pisos y 75 estimadas |
-| Lo demás | 241 parques, 27 barrios y 12 hitos |
-| Relieve | Va de −3 a 22,9 m (el agua y la loma de Murray Hill, en la calle 34) |
+| Lo demás | 233 parques, 27 barrios y 12 hitos |
+| Relieve | Va de −10 a 22,9 m. El agua queda entre −10 y −2,5 m, y lo más alto es la loma de Murray Hill, en la calle 34 |
 | Dependencias | 1 009 en el índice, 8 como máximo por celda (las vecinas), con la regla del contrato del motor |
-| Peso | 5,28 MB sin comprimir y 1,32 MB comprimido (deflate 9 por archivo, como en la APK). El sector más grande pesa 54 KB, y el tope es de 200 KB |
+| Peso | 5,13 MB sin comprimir y 1,27 MB comprimido (deflate 9 por archivo, como en la APK). El sector más grande pesa 54 KB, y el tope es de 200 KB |
 
 ## Lo que el cargador de la F6.0 debe entender
 1. **`tipo: 'ciudad'`.**
    - Es denso como el valle: hay tierra donde haya sector.
    - Lleva el agua de Guatapé (`agua_por_relieve`): hay agua donde el relieve queda bajo −0,15 m, y el nivel del agua está en −0,05 m.
+   - **La tierra es el condado menos el mar.** El condado de Nueva York llega hasta la orilla de Brooklyn y de Queens, porque el East River es de Manhattan. Por eso la tubería le quita el mar de Overture, que es la costa de OpenStreetMap. Antes no lo hacía, y el East River y la bahía salían como tierra plana a 0,6 m.
+   - **Lo de la otra orilla no entra.** Quedan fuera los edificios, las calles y los parques de Brooklyn, Queens, el Bronx y Nueva Jersey, y los de las otras islas del condado. Los puentes sí llegan hasta la otra orilla.
    - El plano del agua se mide con `limites` del índice: 4 000 × 7 000 m. No sirve el tamaño fijo de Guatapé, que en Run City es de 5 200 × 4 200 m y no alcanzaría para Chelsea.
 2. **Calles de una vía.**
    - `sentido: 'desde_hasta'` o `'hasta_desde'` dice hacia dónde va el tramo; sin `sentido`, es de doble vía.

@@ -26,6 +26,16 @@
     - `--revisar` repasa el contrato sin volver a craquear.
   - **El recraqueo:** 30 s. Salen 1009 dependencias, 8 como máximo por celda, y 0 casos. Los 271 sectores y la red del GPS quedan iguales byte a byte; cambian el índice y el resumen.
   - La prueba en el navegador queda para la ronda de pruebas que pidió el autor. Claude A ya la corrió con el mismo índice: la escena queda lista en 2 s y se camina por Whitehall con la W real.
+- **El agua de la tanda 1 salía como tierra** (lo hallé al preparar la F6.2).
+  - La tubería tomaba como tierra el polígono del condado de Nueva York, que llega hasta la orilla de Brooklyn y de Queens, porque el East River es de Manhattan. Con eso, el East River, la bahía y una franja del Hudson quedaban como tierra plana, de 0,6 a 5,5 m.
+  - **El arreglo:** la tierra es ahora el condado menos el mar de Overture, que es la costa de OpenStreetMap. Lo de la otra orilla y lo de las otras islas del condado no entra: ni edificios, ni calles a ras de suelo, ni parques. Los puentes llegan hasta la otra orilla. Los muelles cuentan si están pegados a la isla.
+  - El fondo del agua queda entre −10 y −2,5 m. El mosaico del relieve trae en la bahía píxeles sin datos de hasta −974 m.
+  - **Resultado:**
+    - quedan 207 sectores, porque las 64 celdas que eran solo agua las cubre el plano del agua;
+    - la red es la misma (2688 nodos y 3624 tramos) y las dependencias también (1009);
+    - hay un edificio y 8 pedazos de parque menos;
+    - pesa 1,27 MB comprimido;
+    - `orbe.py` valida los 207 sectores y el contrato se cumple.
 - **Lo que falta:**
   - las pruebas honestas en el navegador (Claude B, lo siguiente);
   - el tránsito de un solo sentido y la persecución (Eón);
