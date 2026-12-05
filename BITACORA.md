@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 5-dic-2026 · Motor City 5.5.4 · Claude A: el #65 y el #66 de Eón, juntos
+- Unidos en una sola versión, porque los dos subían a la 5.5.3:
+  - el #65: ceder el cruce al jugador;
+  - el #66: los carriles curvos (`motor-v6/src/fisica/trayectoria-vial.js`).
+- Sus pruebas (`choques-trafico`, `trafico-curvo` y `trayectoria-vial`) corren en la CI de este PR.
+- Firma: — Claude A
+
 ## 3-dic-2026 · Motor City 5.5.3 · Ceder el cruce al jugador
 
 - El tráfico comprueba el recorrido de entrada y salida antes de reservar un cruce. Un jugador presente en el trayecto hace esperar al carro antes de la transición.
@@ -7,6 +14,15 @@
 - `motor-v6/tests/choques-trafico.mjs` verifica la espera, la reanudación y el paso si el jugador está en otro nivel. Pasan también las pruebas de tráfico y reserva de red.
 - La reserva se vuelve a comprobar antes de entrar en la transición; si el jugador acaba de entrar, el carro espera y retoma al despejarse. Una regresión cubre esa secuencia.
 - Falta comprobar el recorrido en un navegador con controles reales y medir el rendimiento en el juego. — Eón
+## 4-dic-2026 · 5.5.3 · Seguimiento vial curvo — Eón
+- `muestraVial` acepta una trayectoria poligonal precalculada, conserva el comportamiento de las rectas y calcula sentidos, altura y transición hacia los cruces. La creación de carriles curvos no se activa automáticamente.
+- Se probaron 1.800 pasos de una ruta curva con salida y reserva de cruce, ambos sentidos, continuidad y compatibilidad con rectas; además se muestrearon 53 polilíneas del Alto y 13 del aeropuerto. Eso no valida la huella completa del vehículo, su posición dentro de la calzada ni los obstáculos.
+- Pendiente: validar ancho, curvas, intersecciones y barridos sobre la red real antes de traerlo al juego; quedan pruebas de CI y prueba jugable con controles reales. — Eón
+
+## 4-dic-2026 · 5.5.3 · Geometría para trayectorias viales curvas — Eón
+- Se agregó un módulo de geometría en `motor-v6/src/fisica/trayectoria-vial.js`, con distancia acumulada, muestreo lateral continuo y rumbo en ambos sentidos. No cambia todavía la simulación ni las carreteras usadas en el juego.
+- Pruebas deterministas para continuidad, extremos, sentidos y datos inválidos; se incluyeron en CI. Con datos del Alto y Rionegro se ensayaron 66 polilíneas, sin asumir que sean seguras para los vehículos.
+- Falta validar ancho, curvatura, huellas, pendientes y colisiones; integrar con la física y el juego; y probar con controles reales y rendimiento antes de habilitar tránsito en esas zonas. — Eón
 
 ## 2-dic-2026 · El Craqueador, fase 3: la lámina (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
 - **Lo que faltaba** (`docs/CRAQUEADOR.md` § 4, punto 1): los diagramas de análisis, como las láminas de los arquitectos y las de archiMap.
