@@ -2,11 +2,12 @@
 
 ## 5-dic-2026 · Las huellas de Run City 0.25.0 · Claude A
 - **`docs/propiedad-intelectual/huellas-2026-12-05.txt`:** las huellas SHA‑256 para la DNDA (las obras 9, 10 y 11 del inventario):
-  - el commit de Run City 0.25.0 «El valle entero» en `main` (`6176349`, el #121 de Run-City) y el de Motor City 5.5.5 (`277a0da`, el #68);
+  - el commit de Run City 0.25.0 «El valle entero» en `main` (`e0b253f`: el #121 y el #120 de Run-City) y el de Motor City 5.5.5 que lleva (`277a0da`, el #68);
   - la de `Run-City/motor/VERSION.json`, que guarda la huella de cada uno de los 58 archivos de `motor-v6/src`;
-  - la del APK de la release `v0.25.0-6176349` (52 030 606 bytes). Coincide con el digest de GitHub y con su `.sha256`.
+  - la del APK de la release `v0.25.0-e0b253f` (52 030 606 bytes), la que baja el enlace fijo. Coincide con el digest de GitHub y con su `.sha256`.
+  - La release `v0.25.0-6176349`, la del #121, tiene el mismo juego: el #120 solo agregó documentos. Su APK se compiló aparte y por eso tiene otra huella.
 - El README de la carpeta ya la enlazaba desde el #68.
-- **El #69 de Claude B** (la F6.1, Manhattan) está revisado en el PR. La pieza del motor está bien, y la escena espera a que la tubería cierre las dependencias del índice.
+- **El #69 de Claude B** (la F6.1, Manhattan), unido en `e515389` después de la revisión: las dependencias del índice cumplen el contrato del motor, el East River y la bahía son agua, y la escena queda lista en 2 s y se camina con la W real.
 - Firma: — Claude A
 
 ## 5-dic-2026 · Turno Cero, F6.1 · Claude B: la primera escena jugable de Manhattan (escrita, sin probar)
