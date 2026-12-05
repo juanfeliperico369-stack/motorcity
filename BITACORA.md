@@ -1,5 +1,42 @@
 # Bitácora de Motor City
 
+## 5-dic-2026 · Turno Cero, F6.1 · Claude B: Manhattan, la tanda 1 craqueada
+- **Qué es:** el mundo de Turno Cero empieza con el Bajo Manhattan, Chelsea y Gansevoort. Son 271 sectores de 250 m del formato 2 de Run City, según el plano de la F6 (`Run-City/docs/F6-TURNO-CERO.md`, § 4.2).
+- **Dónde vive:** en `juegos/turno-cero/`, con la tubería en `tuberia/` y los datos y su `LEEME.md` en `mundo/manhattan/`.
+  - El motor no cambia.
+  - La carpeta no tiene `juego.json`, así que `construir.mjs` todavía no la arma. El juego llega con la F6.0 de Claude A.
+- **La tubería** (`craquear_manhattan.py`):
+  - Toma Overture 2026‑11‑18.0 y el relieve del 3DEP.
+  - Reutiliza del craqueo del valle de Run City la red, la soberanía de las calles y el relieve de cada sector.
+  - Le suma lo de Manhattan:
+    - las calles de una vía (`sentido`);
+    - los niveles y los puentes, con sus rampas;
+    - los edificios por partes (`elevacion_m`);
+    - los 12 hitos con nombre inventado y su dato, y el Memorial del 11 de Septiembre con `respeto`;
+    - los parques y los barrios;
+    - el relieve sin las estructuras que el 3DEP no limpió.
+- **Lo que trae:**
+  - 221,6 km de calles: el 87 % de los tramos con carros son de una sola vía, y hay 711 semáforos;
+  - 8,7 km de ciclorrutas;
+  - 14 829 piezas de edificio, con el 99 % de las alturas medidas;
+  - 241 parques y 27 barrios.
+- **El peso exacto:** 5,27 MB sin comprimir y 1,32 MB comprimido. El sector más grande pesa 54 KB.
+- **Qué se probó:**
+  - `Run-City/mundo/tuberia/orbe.py` valida los 271 sectores;
+  - dos corridas dan los mismos bytes;
+  - en el cargador de Run City, con un servidor de prueba que lo hace pasar por Guatapé, carga sin errores y el repartidor queda de pie en Whitehall.
+- **Lo que se arregló en el camino:**
+  - el 3DEP traía un píxel de 76 m y manchas de 44 y 33 m que no eran suelo (se quitan con una mediana de unos 120 m);
+  - un edificio de 374 m con un piso: si los datos se contradicen, mandan los pisos;
+  - los retranqueos de las partes: cada parte se rellena hasta donde empieza la de encima;
+  - el Mercado de la Galletera, que no tiene nombre en OpenStreetMap, se ubica por su dirección.
+- **Lo que falta:**
+  - el High Line, que necesita escaleras;
+  - los túneles, el metro y los puentes peatonales;
+  - los puentes del East River con la altura real del tablero (tanda 2);
+  - revisar el radio del relieve antes de las tandas del norte.
+- Firma: — Claude B
+
 ## 5-dic-2026 · Motor City 5.5.5 · Claude A: el carro ya no queda trabado en la línea de parada
 - **El fallo:** el recorrido largo de Orbe II, en Run City, empezó a fallar a ratos. El piloto quedaba quieto detrás de un carro hasta agotar el tiempo.
 - **La causa:** desde el #65, `pasoProtegidoJugador` revisaba el carro quieto en su línea de parada. Si el jugador lo empujaba por detrás, el carro le cedía el paso para siempre, y el jugador tampoco podía pasar.
