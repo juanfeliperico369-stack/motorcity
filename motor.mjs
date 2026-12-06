@@ -11,6 +11,7 @@
      node motor.mjs nuevo juego|modulo NOMBRE                  arma un juego o un módulo nuevo desde plantillas
      node motor.mjs reporte "título"                           abre un reporte de cambios para la IA del motor
      node motor.mjs documento                                  arma dist/MOTOR-CITY-TODO.md (el documento único + anexos)
+     node motor.mjs historial [--sin-releases]                 el anexo 6 de propiedad intelectual: la cronología de cada obra desde git y GitHub
      node motor.mjs capturas [--web]                           las fotos estándar de Mandados en dist/capturas/ (revisión visual)
      node motor.mjs revisar-arte arte/ID                       revisa un paquete de arte contra las reglas (§10)
      node motor.mjs exportar ID [--centro x,y --lado m]       el mundo en glTF (GLB), alturas RAW 16 y escena JSON (Godot, Unity, Unreal…)
@@ -65,6 +66,7 @@ else if (cmd === 'sincronizar') nodo('herramientas/sincronizar.mjs', args.slice(
 else if (cmd === 'nuevo') nodo('herramientas/nuevo.mjs', args.slice(1));
 else if (cmd === 'reporte') nodo('herramientas/reporte.mjs', args.slice(1));
 else if (cmd === 'documento') nodo('herramientas/documento.mjs', args.slice(1));
+else if (cmd === 'historial') nodo('herramientas/historial-obra.mjs', args.slice(1));   /* 6-dic: el historial de la obra para la DNDA */
 else if (cmd === 'capturas') nodo('herramientas/capturas.mjs', args.slice(1));
 else if (cmd === 'revisar-arte') nodo('herramientas/revisar-arte.mjs', args.slice(1));
 else if (cmd === 'exportar') nodo('herramientas/exportar.mjs', args.slice(1));
