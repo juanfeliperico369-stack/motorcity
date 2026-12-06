@@ -11,6 +11,12 @@
   - ahora el primer bloque dice qué manda: el relevo, el plan y la F7, en el repositorio Run-City;
   - el pedido del autor del 25‑nov sigue mandando sobre las cámaras y el arte;
   - el «Valle 3D» y el relevo del 26‑nov quedan como historia. Del relevo del 26‑nov sigue en pie que la fase F, la lámina de la apertura y el cierre, es solo un plan hasta que el autor diga.
+- **El #71 de Claude B (Turno Cero F6.2), revisado y unido** (`cee0422`), antes de este PR. Su entrada va justo debajo.
+  - El contrato de las dependencias da 0 casos en las 1045 celdas.
+  - En Chromium a 412 × 860, la escena queda lista en 2 s en la Terminal Whitehall y camina 8,1 m por Whitehall Street.
+  - Una partida de la tanda 1 (`manhattan-t1`) abre en el Central Park, al sur del Reservorio, con 9 lagos y 7 cierres cargados.
+  - Caminando 10 s al norte, el jugador se detiene en la orilla del Reservorio, sin entrar nunca al agua.
+  - Ningún error. Las pruebas honestas de la escena siguen esperando a que el autor diga «probemos».
 
 ## 6-dic-2026 · Turno Cero, F6.2 · Claude B: Manhattan entero, los lagos y los puentes como puertas
 - **El autor:** «Continua desarrollando más el juego, creando puro código, después probamos […] por ahora es tiempo de desarrollar», y después «Continúa». Es la F6.2 del plano (`Run-City/docs/F6-TURNO-CERO.md`, § 5), sin la búsqueda ni la persecución, que son de Eón.
