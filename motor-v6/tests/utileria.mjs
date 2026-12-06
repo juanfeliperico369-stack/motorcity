@@ -115,14 +115,25 @@ const cono = golpe('cono', 10);
   ok(Object.keys(TIPOS_UTILERIA).length === 3, 'tres tipos: cono, caja y matera');
 }
 
-/* ---- el dibujo: una malla por parte, y solo se rehace lo que cambió ---- */
+/* ---- el dibujo: una malla por tipo (5.6.1), con sus partes juntas, y solo se rehace lo que cambió ---- */
 {
   const { CapaUtileria } = await import('../src/render/utileria.js');
   const u = new Utileria([{ id: 'a', tipo: 'cono', x: 0, z: 5 }, { id: 'b', tipo: 'caja', x: 20, z: 5 }, { id: 'c', tipo: 'matera', x: 40, z: 5 }, { id: 'd', tipo: 'cono', x: 60, z: 5 }]);
   const capa = new CapaUtileria(u);
   const mallas = capa.raiz.children;
-  ok(mallas.length === 5 && mallas.every(m => m.isInstancedMesh), `cinco mallas por instancias: el cono y su base, la caja, la matera y su arbusto (${mallas.length})`);
-  ok(capa.lotes.cono[0].count === 2 && capa.lotes.caja[0].count === 1 && capa.lotes.matera[1].count === 1, 'una instancia por pieza');
+  ok(mallas.length === 3 && mallas.every(m => m.isInstancedMesh) && new Set(mallas.map(m => m.material)).size === 1 && mallas[0].material.vertexColors,
+    `tres mallas por instancias, una por tipo, con un solo material de colores por vértice (${mallas.length})`);
+  ok(capa.lotes.cono[0].count === 2 && capa.lotes.caja[0].count === 1 && capa.lotes.matera[0].count === 1, 'una instancia por pieza');
+  /* las partes, juntas en la geometría de su tipo: el cono con su base va del suelo a la punta, y cada parte trae su color */
+  const caja3 = g => { g.computeBoundingBox(); return g.boundingBox; }, colores = g => { const c = g.attributes.color, v = new Set(); for (let i = 0; i < c.count; i++) v.add([c.getX(i), c.getY(i), c.getZ(i)].map(x => x.toFixed(3)).join()); return v.size; };
+  const bc = caja3(capa.lotes.cono[0].geometry), bm = caja3(capa.lotes.matera[0].geometry);
+  ok(Math.abs(bc.min.y + TIPOS_UTILERIA.cono.alto / 2) < 1e-3 && Math.abs(bc.max.y - TIPOS_UTILERIA.cono.alto / 2) < 1e-3, `el cono va de la base a la punta: de ${bc.min.y.toFixed(3)} a ${bc.max.y.toFixed(3)} m del centro`);
+  ok(Math.abs(bm.min.y + TIPOS_UTILERIA.matera.alto / 2) < 1e-3 && Math.abs(bm.max.y - TIPOS_UTILERIA.matera.alto / 2) < 1e-3, `la matera con su arbusto, de ${bm.min.y.toFixed(3)} a ${bm.max.y.toFixed(3)} m`);
+  ok(colores(capa.lotes.cono[0].geometry) === 3 && colores(capa.lotes.matera[0].geometry) === 2 && colores(capa.lotes.caja[0].geometry) === 1, 'los colores de las partes: naranja, blanco y la base del cono; la matera y su arbusto; la caja');
+  /* el arbusto de la matera, facetado: sus triángulos tienen la misma normal en los tres vértices */
+  { const g = capa.lotes.matera[0].geometry, n = g.attributes.normal, c = g.attributes.color, verde = new (capa.material.color.constructor)(0x4d7a3a); let planos = 0, total = 0;
+    for (let i = 0; i < n.count; i += 3) if (Math.abs(c.getX(i) - verde.r) < 1e-4 && Math.abs(c.getY(i) - verde.g) < 1e-4) { total++; if ([1, 2].every(j => Math.abs(n.getX(i) - n.getX(i + j)) + Math.abs(n.getY(i) - n.getY(i + j)) + Math.abs(n.getZ(i) - n.getZ(i + j)) < 1e-6)) planos++; }
+    ok(total === 80 && planos === total, `el arbusto es facetado: ${planos} de sus ${total} triángulos planos`); }
   const matriz = (malla, k) => { const m = new (capa._o.matrix.constructor)(); malla.getMatrixAt(k, m); return m.elements.slice(); };
   const antesA = matriz(capa.lotes.cono[0], 0), antesD = matriz(capa.lotes.cono[0], 1);
   ok(Math.abs(antesA[13] - TIPOS_UTILERIA.cono.alto / 2) < 0.03, `de pie, el cono está apoyado en el suelo (centro a ${antesA[13].toFixed(2)} m)`);
@@ -158,7 +169,8 @@ const cono = golpe('cono', 10);
   ok(a2.estado !== E.QUIETA && u.lanzadas === 3, 'y se puede golpear');
 }
 
-/* ---- el dibujo con piezas que entran y salen: reusa los lugares y crece sin cambiar de geometría ni de material ---- */
+/* ---- el dibujo con piezas que entran y salen: reusa los lugares (el más bajo primero), crece sin cambiar de geometría
+   ni de material, y la cuenta baja cuando se sueltan los de más arriba ---- */
 {
   const { CapaUtileria } = await import('../src/render/utileria.js');
   const u = new Utileria([{ id: 'c0', tipo: 'cono', x: 0, z: 0 }, { id: 'c1', tipo: 'cono', x: 3, z: 0 }]);
@@ -168,23 +180,37 @@ const cono = golpe('cono', 10);
   ok(capa.actualizar() === 30, 'treinta conos nuevos se dibujan');
   const cono = capa.lotes.cono[0];
   ok(cono.count === 32 && capa.capacidad.cono >= 32 && cono.instanceMatrix.count >= 32, `la malla creció (${capa.capacidad.cono} lugares, ${cono.count} en uso)`);
-  ok(cono.geometry === geo && cono.material === mat && capa.raiz.children.length === 5, 'con la misma geometría y el mismo material, y siguen siendo cinco mallas');
+  ok(cono.geometry === geo && cono.material === mat && capa.raiz.children.length === 3, 'con la misma geometría y el mismo material, y siguen siendo tres mallas');
+  ok(capa.lotes.caja[0].count === 0 && capa.lotes.matera[0].count === 0, 'un tipo sin piezas no se dibuja (cuenta cero)');
   ok(Math.abs(matriz(cono, 0)[13] - TIPOS_UTILERIA.cono.alto / 2) < 0.03, 'lo que ya estaba dibujado se conserva al crecer');
   const k5 = capa.lugar[u.porId.get('n5').i].k;
-  u.quitar(['n5', 'n6', 'c1']);
+  u.quitar(['c1', 'n5', 'n6']);   // en este orden, el último que se suelta no es el más bajo
   ok(capa.actualizar() === 3, 'tres que se quitan');
   ok(matriz(cono, k5)[0] === 0 && matriz(cono, k5)[5] === 0 && matriz(cono, k5)[10] === 0, 'su lugar queda en escala cero, sin dibujarse');
   ok(cono.count === 32, 'la cuenta no baja: los lugares libres se reusan');
   u.agregar([{ id: 'm', tipo: 'matera', x: 9, z: 9 }, { id: 'n5', tipo: 'cono', x: 70, z: 20 }]);
   capa.actualizar();
   ok(cono.count === 32 && capa.lotes.matera[0].count === 1, 'el cono nuevo ocupa un lugar libre y la matera va en su malla');
+  ok(capa.lugar[u.porId.get('n5').i].k === 1, 'el más bajo de los libres: el que dejó c1');
   ok(Math.abs(matriz(cono, capa.lugar[u.porId.get('n5').i].k)[12] - 70) < 1e-6, 'y queda donde debe');
   /* una pieza quitada y otra de otro tipo en su mismo lugar, en el mismo paso */
   const im = u.porId.get('m').i;
   u.quitar(['m']); const [caja] = u.agregar([{ id: 'k', tipo: 'caja', x: 5, z: 5 }]);
   capa.actualizar();
   ok(caja.i === im && capa.lugar[im].tipo === 'caja' && capa.lotes.caja[0].count === 1, 'la caja toma el lugar de la matera en la física, y su propio lugar en su malla');
-  ok(matriz(capa.lotes.matera[0], 0)[0] === 0, 'y la matera quitada deja de verse');
+  ok(matriz(capa.lotes.matera[0], 0)[0] === 0 && capa.lotes.matera[0].count === 0, 'y la matera quitada deja de verse: sin materas, su malla no se dibuja');
+  /* los conos se van: si se suelta el de más arriba, la cuenta baja hasta el último tomado; sin conos, la malla no se dibuja */
+  const arriba = [...u.porId.values()].filter(q => q.tipo === 'cono').sort((a, b) => capa.lugar[b.i].k - capa.lugar[a.i].k);
+  ok(capa.lugar[arriba[0].i].k === 31, 'el cono de más arriba está en el lugar 31');
+  u.quitar([arriba[0].id]); capa.actualizar();
+  ok(cono.count === 31, `al quitar el de más arriba, la cuenta baja (${cono.count})`);
+  u.quitar(arriba.slice(1, 6).map(q => q.id)); capa.actualizar();
+  ok(cono.count === capa.lugar[arriba[6].i].k + 1 && capa.libres.cono.every(k => k < cono.count), `y sigue bajando hasta el último tomado (${cono.count}), sin libres de más arriba`);
+  u.quitar([...u.porId.values()].filter(q => q.tipo === 'cono').map(q => q.id)); capa.actualizar();
+  ok(cono.count === 0 && capa.libres.cono.length === 0 && capa.alto.cono === 0, 'sin conos, su malla no se dibuja');
+  ok(capa.lotes.caja[0].count === 1, 'la caja sigue');
+  u.agregar([{ id: 'otra', tipo: 'cono', x: 1, z: 1 }]); capa.actualizar();
+  ok(cono.count === 1 && capa.lugar[u.porId.get('otra').i].k === 0 && Math.abs(matriz(cono, 0)[12] - 1) < 1e-6, 'un cono nuevo vuelve a empezar en el lugar 0');
   capa.cerrar();
   ok(capa.raiz.children.length === 0, 'al cerrar, suelta las mallas');
 }
