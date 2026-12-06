@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Las tres pruebas que esperaban por el reloj · Claude A
+- **Las pruebas de la historieta, los anillos y la medición ya esperan por el tiempo del juego** (`pruebas/historieta.mjs`, `pruebas/anillos.mjs` y `pruebas/medir.mjs`). Son las tres que quedaban, después de ciudad-viva y retos-semaforo del #70. Ninguna aserción cambió:
+  - **historieta:** falló en la CI porque `msUltimoCuadro` se medía en el primer cuadro del pase, el que compila los sombreadores (de 600 a 820 ms en la CI, y la prueba pide menos de 16). Ahora espera el pase por estado, con un tope de 14 s de juego, y mide un cuadro ya asentado (0,3 s de juego después). Las demás esperas también son de juego (`TURNO.t`);
+  - **anillos:** las esperas de Mandados, EnCicla y el vuelo son de tiempo de juego (`G.t`). La espera de la fase 0 de EnCicla no tenía tope y podía colgar la prueba: ahora tiene 20 s de juego. El despegue y el descenso de la avioneta tienen 6 s de juego. Todo con un tope de reloj de 2 minutos;
+  - **medir:** el informe se copiaba al portapapeles y se leía una sola vez, 600 ms después. Ahora se lee cada 100 ms, hasta 30 s, hasta que trae el total.
+- **Comprobado aquí con cuadros de 400 ms**, como los de la CI con el 3D por software: la versión vieja de anillos falla y la nueva pasa. Las tres nuevas pasan con cuadros normales (16 s, 9 s y 28 s) y con cuadros lentos (43 s, 25 s y 94 s).
+
 ## 5-dic-2026 · Las huellas de Run City 0.25.0 · Claude A
 - **`docs/propiedad-intelectual/huellas-2026-12-05.txt`:** las huellas SHA‑256 para la DNDA (las obras 9, 10 y 11 del inventario):
   - el commit de Run City 0.25.0 «El valle entero» en `main` (`baf9930`: el #121, el #120 y los documentos del #122 de Run-City) y el de Motor City 5.5.5 que lleva (`277a0da`, el #68);

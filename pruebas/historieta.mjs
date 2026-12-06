@@ -25,6 +25,13 @@ if (!fs.existsSync(tc)) {
 const b = await chromium.launch({
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
 });
+/* (6-dic-2026) Las esperas van por el tiempo del juego (TURNO.t), con un tope de reloj: en la CI, con el 3D por software,
+   cada cuadro tarda mucho y unos segundos de reloj son bastante menos tiempo de juego (el juego avanza 0,15 s por cuadro
+   como mucho). Así se mide lo mismo que en una máquina rápida */
+const juegoP = (s, tope = 120000) => p.evaluate(async ([s, tope]) => {
+  const t1 = TURNO.t, w1 = performance.now();
+  while (TURNO.t - t1 < s && performance.now() - w1 < tope) await new Promise(q => setTimeout(q, 50));
+}, [s, tope]);
 const p = await b.newPage({ viewport: { width: 412, height: 860 } });
 const errs = [], red = [];
 p.on('pageerror', e => errs.push('pageerror ' + e.message));
@@ -98,19 +105,24 @@ await p.evaluate(() => {
   G.vistas.usar('cenital', G.E);
   for (let i = 0; i < 30; i++) G.camara.actualizar(1 / 60, G.cuerpo);
 });
-await p.waitForTimeout(4500);
+await juegoP(4.5);
 if (dirCap) await p.screenshot({ path: path.join(dirCap, 'historieta_antes_412x860.png') });
 
 /* 3. Activar 'historieta' desde MC.Flex (⚙️ Gráficos → historieta) en caliente (sin destruir regiones 3D) */
 const resHist = await p.evaluate(async () => {
   const G = TURNO, espera = ms => new Promise(q => setTimeout(q, ms));
+  const juego = async (s, tope = 120000) => { const t1 = G.t, w1 = performance.now(); while (G.t - t1 < s && performance.now() - w1 < tope) await espera(50); };
   const defGraf = MC.Flex.DEF.find(d => d[0] === 'graficos');
   const tieneOpcion = !!(defGraf && defGraf[2].some(o => o[0] === 'historieta'));
   G.flex = MC.Flex.aplicar(Object.assign({}, G.flex, { graficos: 'historieta', calidad: 1 }), { vistas: G.vistas });
   G.vistas.motor3d = 'gl';
   for (let i = 0; i < 40; i++) G.camara.actualizar(1 / 60, G.cuerpo);
-  await espera(1200);
-  for (let i = 0; i < 70 && !(MC.Historieta && MC.Historieta.metricas.activo && MC.Historieta.metricas.gpu); i++) await espera(200);   /* 5.5.1: en la CI lenta el pase de historieta tarda más en arrancar; se le da hasta 14 s más */
+  await juego(1.2);
+  /* 5.5.1: en la CI lenta el pase de historieta tarda más en arrancar; se le dan hasta 14 s más (6-dic: de juego, con tope de reloj) */
+  for (const t1 = G.t, w1 = performance.now(); !(MC.Historieta && MC.Historieta.metricas.activo && MC.Historieta.metricas.gpu) && G.t - t1 < 14 && performance.now() - w1 < 120000;) await espera(200);
+  /* 6-dic: el primer cuadro del pase compila sus sombreadores (en la CI tardó de 600 a 820 ms y la prueba falló por eso:
+     msUltimoCuadro < 16); se mide un cuadro ya asentado, como pasa en una máquina rápida */
+  await juego(.3);
 
   const M = MC.Historieta ? MC.Historieta.metricas : {};
   const C = G.E.camara;
@@ -162,6 +174,7 @@ const resHist = await p.evaluate(async () => {
 /* 3b. Segunda pasada (G5-01-b): verificar noche, lluvia y primera persona en GPU a 412×860 */
 const resExtra = await p.evaluate(async () => {
   const G = TURNO, espera = ms => new Promise(q => setTimeout(q, ms));
+  const juego = async (s, tope = 120000) => { const t1 = G.t, w1 = performance.now(); while (G.t - t1 < s && performance.now() - w1 < tope) await espera(50); };
   const medirEscena = async (hora, clima, vista) => {
     G.reloj.min = hora * 60;
     if (G.clima && G.clima.forzar) { G.clima.forzar(clima || null); G.clima.actualizar(G.reloj, 2); }
@@ -169,7 +182,7 @@ const resExtra = await p.evaluate(async () => {
     G.vistas.usar(vista, G.E);
     if (vista === 'primera') G.camara.usarPerfil('primera');
     for (let i = 0; i < 20; i++) G.camara.actualizar(1 / 60, G.cuerpo);
-    await espera(700);
+    await juego(.7);
     const cv = document.querySelector('canvas');
     const ctx = cv.getContext('2d');
     const d = ctx.getImageData(0, Math.floor(cv.height * .15), cv.width, Math.floor(cv.height * .7)).data;
@@ -207,11 +220,11 @@ const resExtra = await p.evaluate(async () => {
 if (dirCap) {
   await p.screenshot({ path: path.join(dirCap, 'historieta_despues_dia_412x860.png') });
   await p.evaluate(() => { TURNO.reloj.min = 21 * 60; });
-  await p.waitForTimeout(800);
+  await juegoP(.8);
   await p.screenshot({ path: path.join(dirCap, 'historieta_despues_noche_412x860.png') });
   await p.setViewportSize({ width: 860, height: 412 });
   await p.evaluate(() => { TURNO.reloj.min = 16.5 * 60; });
-  await p.waitForTimeout(800);
+  await juegoP(.8);
   await p.screenshot({ path: path.join(dirCap, 'historieta_despues_dia_860x412.png') });
   await p.setViewportSize({ width: 412, height: 860 });
 }
@@ -219,10 +232,11 @@ if (dirCap) {
 /* 4. Volver en caliente a 'realistas' y verificar que el efecto y los cascos se apagan limpiamente */
 const vuelta = await p.evaluate(async () => {
   const G = TURNO, espera = ms => new Promise(q => setTimeout(q, ms));
+  const juego = async (s, tope = 120000) => { const t1 = G.t, w1 = performance.now(); while (G.t - t1 < s && performance.now() - w1 < tope) await espera(50); };
   G.flex = MC.Flex.aplicar(Object.assign({}, G.flex, { graficos: 'realistas' }), { vistas: G.vistas });
   G.vistas.motor3d = 'gl';
   for (let i = 0; i < 30; i++) G.camara.actualizar(1 / 60, G.cuerpo);
-  await espera(600);
+  await juego(.6);
   return {
     activo: !!(MC.Historieta && MC.Historieta.metricas.activo),
     cascoVis: !!(G.vistas.gl && G.vistas.gl._cascoDyn && G.vistas.gl._cascoDyn.visible)
