@@ -1,12 +1,18 @@
 # Instrucciones para agentes (Codex, Gemini, Claude, Cursor…)
 
-> **PLAN VIGENTE (28‑nov‑2026): Run City.** Está en el repositorio **`Run-City`**: `docs/PLAN-RUN-CITY.md`, `docs/RELEVOS.md` y `docs/PROMPTS-ARRANQUE.md`. Run City es el juego central, sin marcas: el nuevo Run Scooter. Empieza en la isla de Orbe y sigue en el Valle de Aburrá, sobre **Motor City 6**, que vive aquí en `motor-v6/` y se rehace desde cero con los planos (`Run-City/docs/planos/motor-city.md`). Después vienen EnCicla y El Metro sobre el mismo mundo, y al final Turno Cero. El plan «Valle 3D» (`docs/valle3d/`) quedó **reemplazado**. **Nadie sube directo a `main`.**
-
-> **Plan vigente (27‑nov‑2026): `docs/valle3d/PLAN-VALLE-3D.md`.** Es un solo mundo 3D del Valle de Aburrá: las zonas del autor detalladas, el resto genérico y todo el valle libre. Sobre él van los **gemelos mejorados de EnCicla y El Metro**: el mismo mapa, cambian los modos, la campaña y la marca. La cámara única es lo crucial. Relevos: Claude central, EnCicla y El Metro en `docs/valle3d/RELEVOS-CLAUDE.md`; Gemini en `docs/valle3d/PROMPT-GEMINI-ANTIGRAVITY.md`; Codex en `docs/valle3d/PROMPT-CHATGPT-CODEX.md`. Si Claude no puede seguir: `docs/valle3d/RELEVO-DE-RESPALDO.md`. **Nadie sube directo a `main`.**
-
-> **Pedido vigente del autor (25‑nov‑2026), manda sobre lo demás: `docs/PEDIDO-DEL-AUTOR-2026-11-25.md`.** Pide el mundo 3D cenital con **una sola cámara**: centrada, se mueve, se acerca hasta casi tercera persona, y las demás cámaras se eliminaron. Pide también que **nada quede pintado en el suelo**, el 2D y el pixel solo en los modos ya establecidos, la carga del mundo sin huecos, la fluidez y los controles a gusto. Está palabra por palabra, con lo hecho y las fases que faltan. Léelo antes de tocar cámaras, vistas o el arte del mundo.
-
-> **Relevo vigente (26‑nov‑2026): `docs/PROMPT-RELEVO.md`.** Lo primero son **las muestras del autor (hacia el 28‑nov)**: pulir y probar sin romper. Después vienen las fases B–E del pedido (fluidez, controles, nada pintado en el suelo y EnCicla en 3D). La fase F, la lámina de la apertura y el cierre, **es solo un plan hasta que el autor diga**. Ya están hechas y publicadas: la cámara única, el guardián del sonido, la fase A y el 🧭 modo turismo (EnCicla 3.11.0, El Metro 3.12.0 y Motor City 5.5.1). La propiedad intelectual (lo que es del autor, el registro en la DNDA y los modelos) está en `docs/propiedad-intelectual/`, y el aviso en `AVISO-LEGAL.md`. El relevo anterior, el «renacimiento cenital» con sus 5 fases, quedó en `docs/relevos/`. La misión y la visión están en `docs/VISION-Y-MISION.md`.
+> **Lo vigente (6‑dic‑2026) está en el repositorio `Run-City`. Si lo de abajo choca con esto, manda esto** (las rutas que empiezan por `Run-City/` son de ese repositorio; las demás, de este):
+> - **El relevo:** `Run-City/docs/RELEVO-5DIC.md`, con lo hecho, lo que falta y el trabajo de cada IA, con sus prompts.
+> - **El plan:** `Run-City/docs/PLAN-RUN-CITY.md`. Run City es el juego central, sin marcas: el nuevo Run Scooter, en la isla de Orbe y el Valle de Aburrá. Va sobre **Motor City 6**, que vive aquí en `motor-v6/` y se hace con sus planos (`Run-City/docs/planos/motor-city.md`). Sobre el mismo mundo van EnCicla y El Metro, y después Turno Cero.
+> - **La F7, pulir y publicar:** `Run-City/docs/F7-PULIR-Y-PUBLICAR.md`.
+> - **Nadie sube directo a `main`.**
+>
+> **El pedido del autor del 25‑nov sigue mandando** sobre las cámaras, las vistas y el arte del mundo: `docs/PEDIDO-DEL-AUTOR-2026-11-25.md`. Pide una sola cámara, que se acerca hasta casi tercera persona, y que nada quede pintado en el suelo. El plan de Run City lo conserva. Léelo antes de tocar cámaras, vistas o el arte del mundo.
+>
+> **Ya no mandan, son historia:**
+> - el plan «Valle 3D» del 27‑nov (`docs/valle3d/`): Run City lo reemplazó y conserva su mundo, su cámara y sus reglas;
+> - el relevo del 26‑nov (`docs/PROMPT-RELEVO.md`). De él sigue en pie una cosa: **la fase F, la lámina de la apertura y el cierre, es solo un plan hasta que el autor diga.**
+>
+> Lo que no cambió: la propiedad intelectual está en `docs/propiedad-intelectual/`, el aviso en `AVISO-LEGAL.md` y la misión y la visión en `docs/VISION-Y-MISION.md`.
 
 > **5.0 · El plan es `docs/PLAN-5.0.md`.** ChatGPT y Codex (lo fuerte): **`docs/PEDIDOS-CHATGPT-5.0.md`**. Gemini y Antigravity (lo fácil y mediano): **`docs/PEDIDOS-GEMINI-5.0.md`**.
 > **Primero lee `CONTEXTO-RELEVO.md`:** el relevo entre IAs (plan, lo hecho, lo que falta y el protocolo `coord/`). Al terminar tu turno, **deja tu entrada en su § 8** y tu ficha en `coord/agentes/`. Pídele lo mismo a la IA que siga.
