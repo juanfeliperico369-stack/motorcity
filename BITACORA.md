@@ -1,5 +1,13 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Motor City 5.6.1: la utilería en una malla por tipo · Claude A
+- **Por qué:** Run City 0.28.0 pone la utilería en Orbe, y no en el valle, porque el Centro va cerca de su tope de 45 llamadas de dibujo y la utilería sumaba hasta 5. Es la M‑10 de `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
+- **Qué cambió** (`motor-v6/src/render/utileria.js`):
+  - las partes de cada pieza van en una sola geometría con colores por vértice, y los tres tipos comparten un material. Son tres llamadas de dibujo como mucho, antes cinco;
+  - un tipo sin piezas no se dibuja: al soltar los lugares de más arriba, la cuenta baja, y con cero piezas no gasta su llamada, ni en la sombra;
+  - los lugares libres se reusan del más bajo al más alto.
+- **La prueba:** `motor-v6/tests/utileria.mjs`, con 66 casos (antes 54). Siete cambios a propósito en el dibujo la hicieron fallar, los siete.
+- El reporte: `reportes/2026-12-06-la-utileria-en-una-malla-por-tipo.md`.
 ## 6-dic-2026 · Motor City 5.6.0: la cámara que mira adelante y la utilería que sale volando · Claude A
 - **El autor pidió el 6‑dic** seguir desarrollando los motores con licencias creativas. Lo que no ha podido contestar quedó en `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
 - **A‑P2 de PAKO 2, la cámara mira adelante** (`motor-v6/src/camara/camara.js`): en «lo justo» mira 0,8 s adelante (unos 6 m a 8 m/s y hasta 13 m), y al ir rápido se abre hasta un 20 %. El jugador queda siempre arriba de los controles de la pantalla. Con «menos movimiento» no se abre.
