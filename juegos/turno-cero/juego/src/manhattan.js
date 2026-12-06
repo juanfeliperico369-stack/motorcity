@@ -6,7 +6,9 @@
      (siempre el mismo) y las partes de un mismo edificio comparten el tono.
    - Los árboles salen de los parques que trae cada sector (sus polígonos), lejos de las vías y de los edificios, y nunca
      sobre el agua ni en un parque elevado (el High Line va sobre un viaducto: sus árboles caerían a la calle).
-   - El agua: donde el relieve queda bajo el nivel del índice menos 0,1 m (el Hudson, el East River y la bahía).
+   - El agua: donde el relieve queda bajo el nivel del índice menos 0,1 m (el Hudson, el East River y la bahía), y los lagos
+     de los parques, que llegan con su sector (crearLagunas).
+   - Los puentes como puertas (F6.2): en la punta de cada puente, una valla de obra cierra el paso a la otra orilla.
    Nada se pinta en el suelo (pedido del autor del 25‑nov). */
 import { dentroPoligono } from '../../../../motor-v6/src/camara/geometria.js';
 
@@ -90,6 +92,116 @@ export function arbolesDeParques(s, agua = -0.15, { separacion = 11, maximo = 16
     }
   }
   return out;
+}
+
+/** Los lagos de los parques (F6.2): el Reservorio, The Lake y el Harlem Meer del Central Park, y los estanques de los demás.
+ *  Llegan con cada sector como lagunas (s.agua, tipo 'laguna': su polígono y su nivel, como las de Orbe en Run City). Cada
+ *  sector cargado tiene su grupo de mallas planas a la altura de su nivel, que se va cuando el sector sale de la caché; en(x, z)
+ *  dice si un punto cae en el agua de un lago (el relieve queda 1 m bajo el nivel: no se camina ahí). THREE llega de afuera,
+ *  para que este archivo siga sin depender del dibujo. */
+export function crearLagunas(THREE, padre, material, tam = 250) {
+  const porSector = new Map();
+  const llave = (x, z) => `V${Math.floor(x / tam)}_${Math.floor(z / tam)}`;
+  return {
+    poner(id, s) {
+      this.quitar(id);
+      const piezas = [];
+      for (const w of s?.agua || []) {
+        if (w?.tipo !== 'laguna' || !Array.isArray(w.poligono) || w.poligono.length < 3 || !Number.isFinite(w.nivel_m)) continue;
+        let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+        for (const [x, z] of w.poligono) { x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x); z1 = Math.max(z1, z); }
+        piezas.push({ poligono: w.poligono, nivel: w.nivel_m, caja: [x0, z0, x1, z1], nombre: w.nombre || null });
+      }
+      if (!piezas.length) return;
+      const grupo = new THREE.Group(); grupo.name = 'lagunas ' + id;
+      for (const p of piezas) {
+        /* la forma en el plano xy con y = −z: al girarla −90° en x queda tendida, con la cara hacia arriba y z al norte */
+        const forma = new THREE.Shape(p.poligono.map(([x, z]) => new THREE.Vector2(x, -z)));
+        const malla = new THREE.Mesh(new THREE.ShapeGeometry(forma).rotateX(-Math.PI / 2).translate(0, p.nivel + 0.02, 0), material);
+        malla.receiveShadow = true; grupo.add(malla);
+      }
+      padre.add(grupo); porSector.set(id, { grupo, piezas });
+    },
+    quitar(id) {
+      const l = porSector.get(id); if (!l) return;
+      l.grupo.removeFromParent(); l.grupo.traverse(m => { if (m.isMesh) m.geometry.dispose(); }); porSector.delete(id);
+    },
+    /** La laguna en (x, z), o null. Solo mira el sector de ese punto: cada trozo de un lago va en el sector que lo cortó. */
+    en(x, z) {
+      const l = porSector.get(llave(x, z)); if (!l) return null;
+      for (const p of l.piezas) if (x >= p.caja[0] && x <= p.caja[2] && z >= p.caja[1] && z <= p.caja[3] && dentroPoligono(x, z, p.poligono)) return p;
+      return null;
+    },
+    get total() { let n = 0; for (const l of porSector.values()) n += l.piezas.length; return n; },
+  };
+}
+
+/** Los puentes como puertas (F6.2). Cada puente del índice (`puertas` de tipo 'puente') llega hasta la punta en la otra orilla,
+    donde empezarán las carreteras largas y el viaje rápido (F6.4). Mientras tanto, el paso está cerrado por obras: una valla de
+    lado a lado del tablero, a `antes` metros de la punta hacia Manhattan (el rumbo de la puerta). Aquí, sin dibujo: dónde va
+    cada valla, su huella para lo que choca y el nombre de la orilla para el aviso. */
+export function cierresDePuentes(puertas = [], { ancho = 16, antes = 8 } = {}) {
+  const lista = [];
+  for (const p of puertas || []) {
+    if (p?.tipo !== 'puente' || !Array.isArray(p.posicion) || !Number.isFinite(p.altura_m)) continue;
+    const rumbo = (Number(p.rumbo_grados) || 0) * Math.PI / 180, dx = Math.sin(rumbo), dz = Math.cos(rumbo);
+    const x = p.posicion[0] + dx * antes, z = p.posicion[1] + dz * antes, y = p.altura_m;
+    /* de lado a lado (perpendicular al rumbo) y 0,7 m de grueso a lo largo */
+    const a = ancho / 2, e = 0.35, px = dz, pz = -dx;
+    const huella = [[x - px * a - dx * e, z - pz * a - dz * e], [x + px * a - dx * e, z + pz * a - dz * e],
+      [x + px * a + dx * e, z + pz * a + dz * e], [x - px * a + dx * e, z - pz * a + dz * e]];
+    lista.push({ id: p.id, nombre: p.nombre || 'El puente', orilla: p.orilla || 'la otra orilla', x, y, z, rumbo, ancho,
+      obstaculo: { id: 'cierre_' + p.id, huella, base: y - 1.5, tope: y + 1.4 } });
+  }
+  return lista;
+}
+
+/** Las vallas de los cierres en la escena: una sola malla por valla, con los colores en los vértices (una llamada de dibujo),
+    que solo se ve cerca. marco: el MarcoTerritorial (el norte real); escena: donde van los modelos con lado. */
+export function crearCierres(THREE, marco, escena, cierres = []) {
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55 });
+  const geometrias = new Map();
+  const mallas = cierres.map(c => {
+    if (!geometrias.has(c.ancho)) geometrias.set(c.ancho, vallaDeObra(THREE, c.ancho));
+    const m = new THREE.Mesh(geometrias.get(c.ancho), material);
+    m.name = 'cierre ' + c.id; m.castShadow = true; m.receiveShadow = true; m.visible = false;
+    marco.colocarModelo(m, { x: c.x, y: c.y, z: c.z }, c.rumbo); escena.add(m);
+    return m;
+  });
+  return {
+    /** Se ven solo a menos de `lejos` metros: la niebla esconde lo demás y no se gasta en dibujarlas. */
+    mostrar(x, z, lejos = 700) { cierres.forEach((c, i) => { mallas[i].visible = Math.hypot(c.x - x, c.z - z) < lejos; }); },
+    /** El cierre a menos de `radio` metros y a la altura de su tablero (no el que pasa por debajo, por el agua), o null. */
+    cerca(x, y, z, radio = 70) {
+      for (const c of cierres) if (Math.abs(y - c.y) < 5 && Math.hypot(c.x - x, c.z - z) < radio) return c;
+      return null;
+    },
+  };
+}
+
+/** Una valla de obra de `ancho` metros: dos largueros de franjas rojas y blancas de 1 m y los postes, a lo largo del eje x
+    local, con el frente hacia +z (Manhattan). Cajas unidas en una geometría con colores por vértice. */
+function vallaDeObra(THREE, ancho) {
+  const ROJO = [0.78, 0.1, 0.08], BLANCO = [0.92, 0.92, 0.88], GRIS = [0.22, 0.23, 0.25], cajas = [];
+  const n = Math.max(2, Math.round(ancho)), paso = ancho / n;
+  for (const alto of [0.55, 1.05]) {
+    for (let i = 0; i < n; i++) cajas.push({ w: paso, h: 0.22, d: 0.08, x: -ancho / 2 + paso * (i + 0.5), y: alto, z: 0, color: i % 2 ? BLANCO : ROJO });
+  }
+  const postes = Math.max(2, Math.round(ancho / 4) + 1);
+  for (let i = 0; i < postes; i++) cajas.push({ w: 0.12, h: 1.5, d: 0.12, x: -ancho / 2 + ancho * i / (postes - 1), y: 0.45, z: -0.1, color: GRIS });
+  const pos = [], nor = [], col = [];
+  for (const c of cajas) {
+    const g = new THREE.BoxGeometry(c.w, c.h, c.d).translate(c.x, c.y, c.z).toNonIndexed();
+    const p = g.attributes.position.array, q = g.attributes.normal.array;
+    for (let i = 0; i < p.length; i += 3) { pos.push(p[i], p[i + 1], p[i + 2]); nor.push(q[i], q[i + 1], q[i + 2]); col.push(c.color[0], c.color[1], c.color[2]); }
+    g.dispose();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeBoundingSphere();
+  return g;
 }
 
 /** Los barrios del índice (polígonos), para decir en cuál está el jugador. */

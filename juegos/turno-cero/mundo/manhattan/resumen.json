@@ -1,75 +1,182 @@
 {
- "tanda": 1,
- "nombre": "el Bajo Manhattan, Chelsea y Gansevoort",
+ "tanda": 5,
+ "nombre": "el Bajo Manhattan, Chelsea y Gansevoort + el Lower East Side, el East Village y el East River + Midtown + el norte hasta el puente George Washington + Fort Tryon e Inwood, hasta la punta de la isla",
  "release": "2026-11-18.0",
  "caja": [
   750,
   2000,
-  4500,
-  8500
+  10250,
+  22250
  ],
- "sectores": 207,
- "nodos": 2688,
- "tramos_viales": 3522,
- "tramos_ciclovia": 102,
- "tramos_de_una_via": 2994,
- "tramos_de_doble_via": 461,
- "puentes": 94,
- "km_vial": 221.63,
- "km_ciclovia": 8.67,
+ "sectores": 1045,
+ "nodos": 11067,
+ "tramos_viales": 14510,
+ "tramos_ciclovia": 154,
+ "tramos_de_una_via": 11405,
+ "tramos_de_doble_via": 2848,
+ "puentes": 875,
+ "km_vial": 998.93,
+ "km_ciclovia": 14.24,
  "sueltos_fuera": {
   "vial": {
-   "tramos": 35,
-   "km": 1.71
+   "tramos": 143,
+   "km": 9.34
   },
   "ciclovia": {
-   "tramos": 53,
-   "km": 2.32
+   "tramos": 578,
+   "km": 45.69
   }
  },
- "objetos": 14828,
- "partes_de_edificio": 4546,
+ "objetos": 55707,
+ "partes_de_edificio": 12558,
  "altura_de": {
-  "estimada": 74,
-  "medida": 14712,
-  "pisos": 42
+  "estimada": 284,
+  "medida": 55323,
+  "pisos": 100
  },
  "hitos": [
   "arena_33",
   "ayuntamiento",
+  "biblioteca_leones",
+  "casa_naciones",
+  "castillo_belvedere",
+  "catedral_san_juan",
+  "catedral_san_patricio",
+  "claustros_norte",
+  "edificio_aguja",
   "edificio_atalaya",
+  "edificio_bola",
   "edificio_bolsa",
   "edificio_catedral",
   "edificio_proa",
   "estacion_ala",
+  "faro_rojito",
+  "granja_hamilton",
+  "iglesia_riverside",
+  "iglesia_san_marcos",
   "iglesia_trinidad",
+  "mansion_morris_jumel",
   "memorial_11s",
   "mercado_galletera",
+  "museo_caracol",
+  "museo_historia_natural",
+  "museo_parque",
   "museo_ribera",
-  "torre_centinela"
+  "sala_57",
+  "sinagoga_eldridge",
+  "teatro_125",
+  "terminal_42",
+  "torre_centinela",
+  "torre_lapiz",
+  "torre_mirador",
+  "torre_pista",
+  "torre_pluma",
+  "tumba_grant"
  ],
- "parques": 233,
- "barrios": 27,
- "semaforos": 711,
- "picos_del_3dep_quitados": 1904,
+ "parques": 919,
+ "barrios": 55,
+ "semaforos": 3388,
+ "picos_del_3dep_quitados": 6407,
+ "relieve_respetado_en_los_parques_del_norte": 265,
+ "lagos": [
+  {
+   "id": "lago_memorial_south_pool",
+   "nombre": "Memorial South Pool",
+   "nivel_m": -0.88,
+   "area_m2": 2941
+  },
+  {
+   "id": "lago_memorial_north_pool",
+   "nombre": "Memorial North Pool",
+   "nivel_m": -0.23,
+   "area_m2": 2941
+  },
+  {
+   "id": "lago_5174_7689",
+   "nombre": "",
+   "nivel_m": 13.54,
+   "area_m2": 1046
+  },
+  {
+   "id": "lago_the_pond",
+   "nombre": "The Pond",
+   "nivel_m": 7.39,
+   "area_m2": 15331
+  },
+  {
+   "id": "lago_conservatory_water",
+   "nombre": "Conservatory Water",
+   "nivel_m": 13.73,
+   "area_m2": 7694
+  },
+  {
+   "id": "lago_the_lake",
+   "nombre": "The Lake",
+   "nivel_m": 16.81,
+   "area_m2": 71737
+  },
+  {
+   "id": "lago_turtle_pond",
+   "nombre": "Turtle Pond",
+   "nivel_m": 32.0,
+   "area_m2": 8415
+  },
+  {
+   "id": "lago_jacqueline_kennedy_onassis_reservoir",
+   "nombre": "Jacqueline Kennedy Onassis Reservoir",
+   "nivel_m": 36.87,
+   "area_m2": 387651
+  },
+  {
+   "id": "lago_the_pool",
+   "nombre": "The Pool",
+   "nivel_m": 16.64,
+   "area_m2": 6573
+  },
+  {
+   "id": "lago_harlem_meer",
+   "nombre": "Harlem Meer",
+   "nivel_m": 5.61,
+   "area_m2": 40224
+  },
+  {
+   "id": "lago_morningside_pond",
+   "nombre": "Morningside Pond",
+   "nivel_m": 11.64,
+   "area_m2": 1629
+  }
+ ],
+ "lagunas_por_sector": 47,
+ "puertas": [
+  "terminal_whitehall",
+  "helipuerto_sur",
+  "estacion_42",
+  "puente_george_washington",
+  "puente_brooklyn",
+  "puente_manhattan",
+  "puente_williamsburg",
+  "puente_queensboro",
+  "puente_rfk",
+  "puente_henry_hudson"
+ ],
  "altitud_m": [
   -10.0,
-  22.9
+  80.1
  ],
  "sobre_el_tope_rcs1": {},
  "dependencias": {
-  "total": 1009,
-  "maximo_por_celda": 8,
+  "total": 5482,
+  "maximo_por_celda": 9,
   "regla": "los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)"
  },
  "peso": {
-  "sectores_kb": 4815.3,
-  "sectores_comprimidos_kb": 1179.8,
-  "indice_y_red_gps_kb": 198.4,
-  "indice_y_red_gps_comprimidos_kb": 64.8,
-  "total_mb": 5.13,
-  "total_comprimido_mb": 1.27,
-  "sector_max_kb": 53.8,
+  "sectores_kb": 19664.8,
+  "sectores_comprimidos_kb": 5023.7,
+  "indice_y_red_gps_kb": 857.5,
+  "indice_y_red_gps_comprimidos_kb": 264.8,
+  "total_mb": 21.01,
+  "total_comprimido_mb": 5.42,
+  "sector_max_kb": 55.9,
   "nota": "comprimido: deflate nivel 9 por archivo, como en el APK"
  }
 }
