@@ -45,11 +45,79 @@
       "para": "Videos de lanzamiento y tráileres de los juegos hechos con HTML (subtítulos, música, movimiento), a partir de capturas reales del juego (node motor.mjs capturas).",
       "no_para": "Nada que vaya dentro del HTML del juego (el juego sigue sin librerías).",
       "quien": ["ChatGPT/Codex (astra)"]
+    },
+    {
+      "id": "game-feel",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "game-feel",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "La vibra arcade del pedido del autor del 6-dic, sobre todo en EnCicla: que cada acción responda, con sacudida por «trauma», un congelado corto en el golpe, interpolaciones suaves, estirar y aplastar, y retroceso. Va encima de una mecánica que ya funciona, con la skill propia run-city-arcade.",
+      "no_para": "La física de los saltos, la entrada, la cámara, el sonido o los sombreadores (para eso están camera-systems y audio-design). Con «Menos movimiento» (A-2 de la F7) nada sacude.",
+      "quien": ["Claude", "ChatGPT/Codex (astra)", "Antigravity/Gemini (hydrogen)"]
+    },
+    {
+      "id": "level-design",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "level-design",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "Diseñar y ampliar los modos (oficios, turnos, capítulos y retos): metas que se puedan medir, ritmo y dificultad, y que nadie quede trabado sin salida (su revisión de «soft-lock»).",
+      "no_para": "El mapa real del valle, que es de motor-city-territorio. Aquí se diseña el modo sobre el mundo que ya existe.",
+      "quien": ["Claude", "Antigravity/Gemini (hydrogen)"]
+    },
+    {
+      "id": "game-ui-ux",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "game-ui-ux",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "El HUD, los menús y los paneles de los modos: jerarquía, foco con control o teclado y accesibilidad, sin cambiar la identidad de cada juego.",
+      "no_para": "Las páginas web de los juegos (eso es de hallmark) ni los colores de marca, que ya fijó la F7 (A-3).",
+      "quien": ["Antigravity/Gemini (hydrogen)", "Claude"]
+    },
+    {
+      "id": "camera-systems",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "camera-systems",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "Las cámaras de los modos nuevos: la cabina del Metro en primera persona, la vista por la ventanilla y la cámara lenta de los miradores, que son la contemplación de El Metro. Siempre con la cámara única del pedido del 25-nov.",
+      "no_para": "Cambiar la cámara principal del motor (§ 5): eso se pide en motorcity.",
+      "quien": ["Claude", "ChatGPT/Codex (astra)"]
+    },
+    {
+      "id": "audio-design",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "audio-design",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "El sonido de los modos: el ambiente de los miradores, el zumbido del tren, la mezcla que baja la música con los avisos y la variedad de los efectos, con Web Audio y sin archivos de internet.",
+      "no_para": "Música o sonidos de terceros. Los sonidos de Run City son propios (contenido/run-city/sonidos-run-city.json).",
+      "quien": ["Claude", "Antigravity/Gemini (hydrogen)"]
+    },
+    {
+      "id": "three-best-practices",
+      "repo": "emalorenzo/three-agent-skills",
+      "skill": "three-best-practices",
+      "commit": "f950f95ae3b13581546e6d6d8b2f88a08eb3e577",
+      "licencia": "MIT (según su README; el repositorio no trae el archivo LICENSE)",
+      "plugin": null,
+      "para": "El rendimiento y el render con Three.js, para la pasada de optimización del 6-dic: más de 120 reglas en 18 temas, como la memoria y el dispose, el bucle de dibujo, las geometrías, los materiales, los sombreadores, la carga y los celulares.",
+      "no_para": "React Three Fiber, porque los juegos no usan React. Tampoco sus mapas de importación desde un CDN: los juegos no usan internet y traen Three.js 0.170.0 en motor/vendor, así que sus ejemplos (escritos para la 0.182) se revisan contra esa versión. Las reglas de WebGPU, TSL y WebXR no aplican: el motor dibuja con WebGL2 en celulares modestos.",
+      "quien": ["Claude", "ChatGPT/Codex (astra)"]
     }
   ],
   "solo_idea": [
     { "id": "mirofish", "repo": "666ghj/MiroFish", "licencia": "AGPL-3.0", "por_que_no": "Es una aplicación aparte (Python + servidor + llaves de IA), no una skill. Se toma la idea: probar con un público simulado (MC.Publico, jugadores con perfiles)." },
-    { "id": "playwright", "repo": "microsoft/playwright", "licencia": "Apache-2.0", "por_que_no": "Ya está: la skill webapp-testing y las pruebas con Chromium (node motor.mjs prueba --navegador)." }
+    { "id": "playwright", "repo": "microsoft/playwright", "licencia": "Apache-2.0", "por_que_no": "Ya está: la skill webapp-testing y las pruebas con Chromium (node motor.mjs prueba --navegador)." },
+    { "id": "threejs-perf", "repo": "PlayableIntelligence/game-creator", "licencia": "MIT según su README (lo que usa @strudel/web es AGPL-3.0)", "por_que_no": "Tiene 805 instalaciones, menos de las 1.000 que pide find-skills. Se toma la idea: InstancedMesh para lo quieto y para lo que se mueve, medido antes y después." },
+    { "id": "three-webgl-game", "repo": "openai/plugins", "licencia": "no se encontró", "por_que_no": "El repositorio no muestra licencia, así que no se instala ni se copia." }
   ],
   "descartado": [
     { "que": "un «system prompt» filtrado de otra empresa (video de referencia)", "por_que": "Es material filtrado y confidencial de un tercero: no se copia ni se usa." }
