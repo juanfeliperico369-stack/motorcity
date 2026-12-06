@@ -9,21 +9,21 @@
   22250
  ],
  "sectores": 1045,
- "nodos": 11067,
- "tramos_viales": 14510,
+ "nodos": 11435,
+ "tramos_viales": 14878,
  "tramos_ciclovia": 154,
- "tramos_de_una_via": 11405,
- "tramos_de_doble_via": 2848,
- "puentes": 875,
+ "tramos_de_una_via": 11756,
+ "tramos_de_doble_via": 2865,
+ "puentes": 1247,
  "km_vial": 998.93,
  "km_ciclovia": 14.24,
  "sueltos_fuera": {
   "vial": {
-   "tramos": 143,
+   "tramos": 164,
    "km": 9.34
   },
   "ciclovia": {
-   "tramos": 578,
+   "tramos": 696,
    "km": 45.69
   }
  },
@@ -164,18 +164,121 @@
   80.1
  ],
  "sobre_el_tope_rcs1": {},
+ "puentes_altos": {
+  "puente_george_washington": {
+   "trozos": 5,
+   "nucleo": 4,
+   "capa_base": 1,
+   "tablero_centro_m": 67.6,
+   "tablero_orilla_m": 62.6,
+   "mitad_m": 525,
+   "galibo_m": 64.6
+  },
+  "puente_brooklyn": {
+   "trozos": 3,
+   "nucleo": 3,
+   "capa_base": 3,
+   "tablero_centro_m": 41.7,
+   "tablero_orilla_m": 36.7,
+   "mitad_m": 280,
+   "galibo_m": 38.7
+  },
+  "puente_manhattan": {
+   "trozos": 4,
+   "nucleo": 4,
+   "capa_base": 2,
+   "tablero_centro_m": 43.8,
+   "tablero_orilla_m": 38.8,
+   "mitad_m": 262,
+   "galibo_m": 40.8
+  },
+  "puente_williamsburg": {
+   "trozos": 5,
+   "nucleo": 5,
+   "capa_base": 2,
+   "tablero_centro_m": 43.5,
+   "tablero_orilla_m": 38.5,
+   "mitad_m": 281,
+   "galibo_m": 40.5
+  },
+  "puente_queensboro": {
+   "trozos": 6,
+   "nucleo": 6,
+   "capa_base": 2,
+   "tablero_centro_m": 42.6,
+   "tablero_orilla_m": 37.6,
+   "mitad_m": 368,
+   "galibo_m": 39.6
+  },
+  "puente_rfk": {
+   "trozos": 3,
+   "nucleo": 2,
+   "capa_base": 2,
+   "tablero_centro_m": 10.3,
+   "tablero_orilla_m": 10.3,
+   "mitad_m": 362,
+   "galibo_m": 7.3
+  },
+  "puente_henry_hudson": {
+   "trozos": 3,
+   "nucleo": 2,
+   "capa_base": 1,
+   "tablero_centro_m": 46.6,
+   "tablero_orilla_m": 44.6,
+   "mitad_m": 81,
+   "galibo_m": 43.6
+  },
+  "puente_washington": {
+   "trozos": 3,
+   "nucleo": 3,
+   "capa_base": 3,
+   "tablero_centro_m": 43.8,
+   "tablero_orilla_m": 42.4,
+   "mitad_m": 57,
+   "galibo_m": 40.8
+  },
+  "puente_alexander_hamilton": {
+   "trozos": 2,
+   "nucleo": 2,
+   "capa_base": 2,
+   "tablero_centro_m": 34.4,
+   "tablero_orilla_m": 32.9,
+   "mitad_m": 60,
+   "galibo_m": 31.4
+  },
+  "puente_high_bridge": {
+   "trozos": 1,
+   "nucleo": 1,
+   "capa_base": 2,
+   "tablero_centro_m": 37.7,
+   "tablero_orilla_m": 36.4,
+   "mitad_m": 54,
+   "galibo_m": 34.7
+  }
+ },
+ "rampas_que_bajan_de_un_puente": 21,
+ "cruces_en_un_tablero": 0,
+ "silueta": {
+  "paso_m": 80,
+  "nx": 146,
+  "nz": 280,
+  "bloques": 1045,
+  "torres": 188,
+  "mas_alta_m": 185.6,
+  "kb": 174.1
+ },
  "dependencias": {
-  "total": 5482,
+  "total": 5455,
   "maximo_por_celda": 9,
   "regla": "los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)"
  },
  "peso": {
-  "sectores_kb": 19664.8,
-  "sectores_comprimidos_kb": 5023.7,
-  "indice_y_red_gps_kb": 857.5,
-  "indice_y_red_gps_comprimidos_kb": 264.8,
-  "total_mb": 21.01,
-  "total_comprimido_mb": 5.42,
+  "sectores_kb": 19793.5,
+  "sectores_comprimidos_kb": 5044.6,
+  "indice_y_red_gps_kb": 1045.7,
+  "indice_y_red_gps_comprimidos_kb": 305.6,
+  "total_mb": 21.34,
+  "total_comprimido_mb": 5.48,
   "sector_max_kb": 55.9,
   "nota": "comprimido: deflate nivel 9 por archivo, como en el APK"
  }

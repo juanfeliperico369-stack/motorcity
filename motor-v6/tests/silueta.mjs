@@ -10,7 +10,9 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 const base = { x0: 0, z0: 0, paso: 50, nx: 4, nz: 3, alturas_m: [-3, 0.5, 2, 1, 4, 30, 120, 5, 6, 200, 240, 8] };
 
 /* 1. los datos que no sirven se dicen, y no se dibuja nada raro */
-for (const [malo, que] of [[null, 'sin datos'], [{ ...base, paso: 0 }, 'paso 0'], [{ ...base, nx: 1 }, 'rejilla de 1'], [{ ...base, alturas_m: [1, 2] }, 'alturas cortas'], [{ ...base, alturas_m: base.alturas_m.map((h, i) => i === 3 ? NaN : h) }, 'una altura NaN'], [{ ...base, bloques: [{ x: 0, z: 0, ancho: 10, largo: 10, alto: -1 }] }, 'un bloque sin alto']])
+for (const [malo, que] of [[null, 'sin datos'], [{ ...base, paso: 0 }, 'paso 0'], [{ ...base, nx: 1 }, 'rejilla de 1'], [{ ...base, alturas_m: [1, 2] }, 'alturas cortas'], [{ ...base, alturas_m: base.alturas_m.map((h, i) => i === 3 ? NaN : h) }, 'una altura NaN'], [{ ...base, bloques: [{ x: 0, z: 0, ancho: 10, largo: 10, alto: -1 }] }, 'un bloque sin alto'],
+  [{ ...base, tintas: [] }, 'tintas vacías'], [{ ...base, tintas: [[0, '#888888'], [0, '#999999']] }, 'tintas sin orden'], [{ ...base, tintas: [[0, 'gris']] }, 'una tinta sin color'],
+  [{ ...base, colores: { muro: 'rojo' } }, 'un muro sin color']])
   ok(motivoSiluetaInvalida(malo) !== null, 'no sirve: ' + que);
 ok(motivoSiluetaInvalida(base) === null, 'la rejilla de 4 × 3 sirve');
 assert.throws(() => crearSilueta({ ...base, paso: -1 }), /Silueta inválida/); n++;
@@ -28,6 +30,18 @@ const centro = new THREE.Vector3(75, 11, 50);
 ok(Array.from({ length: 10 }, (_, k) => 12 + k).every(t => { const a = new THREE.Vector3().fromArray(p, I[t * 3] * 3); return normal(t).dot(a.clone().sub(centro)) > 0; }), 'las caras del bloque miran hacia afuera');
 ok(m.userData.silueta.celdas === 6 && m.userData.silueta.bloques === 1, 'cuenta sus celdas y sus bloques');
 soltarSilueta(m); n++;
+
+/* 2b. una ciudad grande trae sus colores: la tierra urbana en gris, el agua en su azul y los muros de concreto */
+{
+  const ciudad = crearSilueta({ ...base, tintas: [[-1e9, '#2f5566'], [0, '#8b8f86'], [30, '#5f7048']], colores: { muro: '#a9adb0', techo: '#4f5459' }, bloques: [bloque] });
+  const C = ciudad.geometry.attributes.color.array, color = k => new THREE.Color(C[k * 3], C[k * 3 + 1], C[k * 3 + 2]).getHexString();
+  ok(color(0) === '2f5566' && color(1) === '8b8f86' && color(5) === '5f7048', 'el agua, la tierra urbana y la loma con las tintas de la ciudad');
+  ok(color(12) === 'a9adb0' && color(12 + 16) === '4f5459', 'los bloques con los muros y los techos de la ciudad');
+  soltarSilueta(ciudad);
+  const orbe = crearSilueta({ ...base, bloques: [bloque] }), O = orbe.geometry.attributes.color.array;
+  ok(new THREE.Color(O[3], O[4], O[5]).getHexString() === 'cdbf98', 'sin tintas, como Orbe: la playa');
+  soltarSilueta(orbe);
+}
 
 /* 3. el presupuesto: Orbe II entera, cada 40 m, cabe en una llamada y menos de 32 000 triángulos */
 const nx = 138, nz = 113, grande = crearSilueta({ x0: 0, z0: 0, paso: 40, nx, nz, alturas_m: new Array(nx * nz).fill(10) });
