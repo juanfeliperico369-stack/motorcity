@@ -1,5 +1,23 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Las tres pruebas que esperaban por el reloj y un solo aviso vigente · Claude A
+- **Las pruebas de la historieta, los anillos y la medición ya esperan por el tiempo del juego** (`pruebas/historieta.mjs`, `pruebas/anillos.mjs` y `pruebas/medir.mjs`). Son las tres que quedaban, después de ciudad-viva y retos-semaforo del #70. Ninguna aserción cambió:
+  - **historieta:** falló en la CI porque `msUltimoCuadro` se medía en el primer cuadro del pase, el que compila los sombreadores (de 600 a 820 ms en la CI, y la prueba pide menos de 16). Ahora espera el pase por estado, con un tope de 14 s de juego, y mide un cuadro ya asentado (0,3 s de juego después). Las demás esperas también son de juego (`TURNO.t`);
+  - **anillos:** las esperas de Mandados, EnCicla y el vuelo son de tiempo de juego (`G.t`). La espera de la fase 0 de EnCicla no tenía tope y podía colgar la prueba: ahora tiene 20 s de juego. El despegue y el descenso de la avioneta tienen 6 s de juego. Todo con un tope de reloj de 2 minutos;
+  - **medir:** el informe se copiaba al portapapeles y se leía una sola vez, 600 ms después. Ahora se lee cada 100 ms, hasta 30 s, hasta que trae el total.
+- **Comprobado aquí con cuadros de 400 ms**, como los de la CI con el 3D por software: la versión vieja de anillos falla y la nueva pasa. Las tres nuevas pasan con cuadros normales (16 s, 9 s y 28 s) y con cuadros lentos (43 s, 25 s y 94 s).
+- **Un solo aviso «vigente» en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`:**
+  - tenían cuatro avisos que se contradecían: el plan de Run City del 28‑nov decía que el «Valle 3D» quedaba reemplazado, y justo debajo el «Valle 3D» del 27‑nov seguía diciendo «plan vigente»;
+  - ahora el primer bloque dice qué manda: el relevo, el plan y la F7, en el repositorio Run-City;
+  - el pedido del autor del 25‑nov sigue mandando sobre las cámaras y el arte;
+  - el «Valle 3D» y el relevo del 26‑nov quedan como historia. Del relevo del 26‑nov sigue en pie que la fase F, la lámina de la apertura y el cierre, es solo un plan hasta que el autor diga.
+- **El #71 de Claude B (Turno Cero F6.2), revisado y unido** (`cee0422`), antes de este PR. Su entrada va justo debajo.
+  - El contrato de las dependencias da 0 casos en las 1045 celdas.
+  - En Chromium a 412 × 860, la escena queda lista en 2 s en la Terminal Whitehall y camina 8,1 m por Whitehall Street.
+  - Una partida de la tanda 1 (`manhattan-t1`) abre en el Central Park, al sur del Reservorio, con 9 lagos y 7 cierres cargados.
+  - Caminando 10 s al norte, el jugador se detiene en la orilla del Reservorio, sin entrar nunca al agua.
+  - Ningún error. Las pruebas honestas de la escena siguen esperando a que el autor diga «probemos».
+
 ## 6-dic-2026 · Turno Cero, F6.2 · Claude B: Manhattan entero, los lagos y los puentes como puertas
 - **El autor:** «Continua desarrollando más el juego, creando puro código, después probamos […] por ahora es tiempo de desarrollar», y después «Continúa». Es la F6.2 del plano (`Run-City/docs/F6-TURNO-CERO.md`, § 5), sin la búsqueda ni la persecución, que son de Eón.
 - **La tubería** (`juegos/turno-cero/tuberia/craquear_manhattan.py`):

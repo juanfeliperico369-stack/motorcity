@@ -59,19 +59,23 @@ const enCarro = await p.evaluate(() => {
 /* 2. Probar anillos de recoger y entregar en 📦 Mandados */
 const mandados = await p.evaluate(async () => {
   const G = TURNO, M = G.Modos, espera = ms => new Promise(q => setTimeout(q, ms));
+  /* (6-dic-2026) Las esperas van por el tiempo del juego (G.t), con un tope de reloj: en la CI, con el 3D por software, cada
+     cuadro tarda mucho y unos segundos de reloj son bastante menos tiempo de juego (el juego avanza 0,15 s por cuadro como
+     mucho). Así pasa lo mismo que en una máquina rápida */
+  const juego = async (s, tope = 120000) => { const t1 = G.t, w1 = performance.now(); while (G.t - t1 < s && performance.now() - w1 < tope) await espera(50); };
   if (!M.empezar('mandados')) return { ok: false };
   const m = M.m;
   /* Acercarse al anillo de recoger (fase 0) y medir vértices proyectados y progreso */
   Object.assign(G.cuerpo, { x: m.o.x + 3, y: m.o.y, v: 0 });
   G.camara.x = m.o.x; G.camara.y = m.o.y;
-  await espera(450);
+  await juego(.45);
   const recoger = Object.assign({}, G.AnillosVuelo.estado);
   /* Completar la recogida para pasar a entregar (fase 1) */
   Object.assign(G.cuerpo, { x: m.o.x, y: m.o.y, v: 0 });
-  await espera(1100);
+  await juego(1.1);
   Object.assign(G.cuerpo, { x: m.d.x + 4, y: m.d.y, v: 0 });
   G.camara.x = m.d.x; G.camara.y = m.d.y;
-  await espera(450);
+  await juego(.45);
   const entregar = Object.assign({}, G.AnillosVuelo.estado);
   return { ok: true, recoger, entregar };
 });
@@ -80,16 +84,18 @@ if (dirCap) await p.screenshot({ path: path.join(dirCap, 'anillo_mandados_412x86
 /* 3. Probar anillos de recoger y entregar en 🚲 EnCicla */
 const encicla = await p.evaluate(async () => {
   const G = TURNO, M = G.Modos, espera = ms => new Promise(q => setTimeout(q, ms));
+  const juego = async (s, tope = 120000) => { const t1 = G.t, w1 = performance.now(); while (G.t - t1 < s && performance.now() - w1 < tope) await espera(50); };
   if (!M.empezar('encicla')) return { ok: false };
   const m = M.m;
   Object.assign(G.cuerpo, { x: m.o.x + 2, y: m.o.y, v: 0 });
   G.camara.x = m.o.x; G.camara.y = m.o.y;
-  await espera(260);
+  await juego(.26);
   const recoger = Object.assign({}, G.AnillosVuelo.estado);
-  while (M.m === m && m.fase === 0) await espera(60);
+  /* por estado, con topes: 20 s de juego y 2 minutos de reloj (antes no tenía tope y podía colgarse) */
+  for (const t1 = G.t, w1 = performance.now(); M.m === m && m.fase === 0 && G.t - t1 < 20 && performance.now() - w1 < 120000;) await espera(60);
   Object.assign(G.cuerpo, { x: m.d.x + 2, y: m.d.y, v: 0 });
   G.camara.x = m.d.x; G.camara.y = m.d.y;
-  await espera(240);
+  await juego(.24);
   const entregar = Object.assign({}, G.AnillosVuelo.estado);
   M.terminar(null);
   return { ok: true, recoger, entregar };
@@ -98,6 +104,7 @@ const encicla = await p.evaluate(async () => {
 /* 4. Probar botones 🔼 Subir y 🔽 Bajar con el 🚀 Jetpack y la 🛩️ Avioneta */
 const vuelo = await p.evaluate(async () => {
   const G = TURNO, C = G.cuerpo, espera = ms => new Promise(q => setTimeout(q, ms));
+  const juego = async (s, tope = 120000) => { const t1 = G.t, w1 = performance.now(); while (G.t - t1 < s && performance.now() - w1 < tope) await espera(50); };
   for (const m of document.querySelectorAll('.mcui .menu, .mcui .dialogo, .mcui .aviso')) m.remove();
 
   /* Verificar que avioneta y avion están en el catálogo del motor y el menú de Laboratorio */
@@ -107,7 +114,7 @@ const vuelo = await p.evaluate(async () => {
   C.setVeh('jetpack');
   C.z = 0; C.vz = 0; C.v = 0;
   G.AnillosVuelo.actualizarHUD();
-  await espera(120);
+  await juego(.12);
 
   const bS = document.getElementById('bSube'), bB = document.getElementById('bBaja');
   const rS = bS.getBoundingClientRect(), rB = bB.getBoundingClientRect();
@@ -131,13 +138,13 @@ const vuelo = await p.evaluate(async () => {
 
   /* Mantener oprimido 🔼 Subir en jetpack */
   bS.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-  await espera(900);
+  await juego(.9);
   const zJetpackSube = +C.z.toFixed(2);
   bS.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
   /* Mantener oprimido 🔽 Bajar en jetpack */
   bB.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-  await espera(550);
+  await juego(.55);
   const zJetpackBaja = +C.z.toFixed(2);
   bB.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
@@ -149,16 +156,16 @@ const vuelo = await p.evaluate(async () => {
   Object.assign(C, { x: pista.p[0], y: pista.p[1], a: Math.atan2(pista.p[3] - pista.p[1], pista.p[2] - pista.p[0]) });
   C.z = 0; C.vz = 0; C.v = 0;
   G.AnillosVuelo.actualizarHUD();
-  /* por estado, no por tiempo: se mantiene 🔼 hasta que despega (más de 1,2 m), con un tope de 6 s */
+  /* por estado, no por tiempo: se mantiene 🔼 hasta que despega (más de 1,2 m), con un tope de 6 s de juego (y 2 min de reloj) */
   bS.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-  for (const t0 = performance.now(); C.z <= 1.2 && performance.now() - t0 < 6000;) await espera(50);
+  for (const t1 = G.t, w1 = performance.now(); C.z <= 1.2 && G.t - t1 < 6 && performance.now() - w1 < 120000;) await espera(50);
   const zAvionetaSube = +C.z.toFixed(2), vAvioneta = +C.v.toFixed(1);
   bS.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
   /* y con 🔽 tiene que perder altura desde lo más alto que llegó (por la inercia sube un poco después de soltar) */
   bB.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
   let zAvionetaPico = C.z;
-  for (const t0 = performance.now(); performance.now() - t0 < 6000;) { zAvionetaPico = Math.max(zAvionetaPico, C.z); if (C.z < zAvionetaPico - 0.2) break; await espera(50); }
+  for (const t1 = G.t, w1 = performance.now(); G.t - t1 < 6 && performance.now() - w1 < 120000;) { zAvionetaPico = Math.max(zAvionetaPico, C.z); if (C.z < zAvionetaPico - 0.2) break; await espera(50); }
   const zAvionetaBaja = +C.z.toFixed(2); zAvionetaPico = +zAvionetaPico.toFixed(2);
   bB.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
