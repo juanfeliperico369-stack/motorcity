@@ -9,6 +9,8 @@
    - Quieta en el suelo 1,2 s, se encoge en 0,25 s y desaparece. Vuelve a su lugar al cabo de 6 s, creciendo en 0,3 s,
      cuando no hay nadie a menos de 4 m de su casa.
    - Determinista: sin Math.random; el giro y el lado salen de un hash del id.
+   - Las piezas entran y salen con los sectores: agregar() y quitar() (el juego suma las de un sector al armarlo y las quita al
+     soltarlo). El lugar de una pieza quitada queda en this.piezas como null hasta que otra lo ocupa.
    Sin Three.js ni DOM: lo dibuja render/utileria.js. Convención de rumbo de la física: 0 avanza hacia +z, π/2 hacia +x. */
 
 export const TIPOS_UTILERIA = Object.freeze({
@@ -30,18 +32,41 @@ export class Utileria {
   constructor(piezas, { terreno = null, perfil = PERFIL_UTILERIA } = {}) {
     if (!Array.isArray(piezas)) throw new TypeError('La utilería necesita una lista de piezas');
     this.p = perfil; this.terreno = terreno;
+    this.piezas = []; this.porId = new Map(); this.libres = []; this.rejilla = new Map();
+    this.vuelan = []; this.fuera = []; this.cambiadas = new Set(); this.quitadas = new Set(); this.golpes = []; this.revisadas = 0; this.lanzadas = 0;
+    this.agregar(piezas); this.cambiadas.clear();
+  }
+  /** Suma piezas (las de un sector que se acaba de armar, por ejemplo). Un id que ya está, o una pieza mal hecha, lanza un
+      error y no se suma nada. Devuelve las piezas nuevas. Su lugar en this.piezas puede ser el de una que se quitó. */
+  agregar(piezas) {
+    if (!Array.isArray(piezas)) throw new TypeError('La utilería necesita una lista de piezas');
     const ids = new Set();
-    this.piezas = piezas.map((q, i) => {
-      const t = TIPOS_UTILERIA[q.tipo];
-      if (!t || typeof q.id !== 'string' || !q.id || ids.has(q.id) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) throw new RangeError(`Pieza de utilería inválida (${i})`);
+    piezas.forEach((q, n) => {
+      if (!TIPOS_UTILERIA[q?.tipo] || typeof q.id !== 'string' || !q.id || ids.has(q.id) || this.porId.has(q.id) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) throw new RangeError(`Pieza de utilería inválida (${n})`);
       ids.add(q.id);
-      const y = this._suelo(q.x, q.z), rumbo = Number.isFinite(q.rumbo) ? q.rumbo : hash(q.id) * Math.PI * 2;
-      return { i, id: q.id, tipo: q.tipo, t, casa: { x: q.x, y, z: q.z, rumbo }, x: q.x, y, z: q.z, rumbo, vx: 0, vy: 0, vz: 0,
-        eje: 0, giro: 0, inclinacion: 0, escala: 1, estado: ESTADOS.QUIETA, reloj: 0, quieta: 0, lado: hash(q.id + '·') < 0.5 ? -1 : 1 };
     });
-    this.rejilla = new Map();
-    for (const q of this.piezas) { const k = this._llave(q.casa.x, q.casa.z); let c = this.rejilla.get(k); if (!c) this.rejilla.set(k, (c = [])); c.push(q); }
-    this.vuelan = []; this.fuera = []; this.cambiadas = new Set(); this.golpes = []; this.revisadas = 0; this.lanzadas = 0;
+    return piezas.map(q => {
+      const t = TIPOS_UTILERIA[q.tipo], i = this.libres.length ? this.libres.pop() : this.piezas.length;
+      const y = this._suelo(q.x, q.z), rumbo = Number.isFinite(q.rumbo) ? q.rumbo : hash(q.id) * Math.PI * 2;
+      const pieza = { i, id: q.id, tipo: q.tipo, t, casa: { x: q.x, y, z: q.z, rumbo }, x: q.x, y, z: q.z, rumbo, vx: 0, vy: 0, vz: 0,
+        eje: 0, giro: 0, inclinacion: 0, escala: 1, estado: ESTADOS.QUIETA, reloj: 0, quieta: 0, lado: hash(q.id + '·') < 0.5 ? -1 : 1 };
+      this.piezas[i] = pieza; this.porId.set(q.id, pieza); this.cambiadas.add(i);
+      const k = this._llave(q.x, q.z); let c = this.rejilla.get(k); if (!c) this.rejilla.set(k, (c = [])); c.push(pieza);
+      return pieza;
+    });
+  }
+  /** Quita piezas por su id (las de un sector que se suelta), también si van volando o esperan su vuelta. Su lugar queda libre
+      para la próxima que se sume, y el dibujo se entera por tomarQuitadas(). Devuelve cuántas quitó. */
+  quitar(ids) {
+    let n = 0;
+    for (const id of ids) {
+      const q = this.porId.get(id); if (!q) continue;
+      const k = this._llave(q.casa.x, q.casa.z), c = this.rejilla.get(k);
+      if (c) { c.splice(c.indexOf(q), 1); if (!c.length) this.rejilla.delete(k); }
+      for (const lista of [this.vuelan, this.fuera]) { const j = lista.indexOf(q); if (j >= 0) lista.splice(j, 1); }
+      this.porId.delete(id); this.piezas[q.i] = null; this.libres.push(q.i); this.cambiadas.delete(q.i); this.quitadas.add(q.i); n++;
+    }
+    return n;
   }
   _suelo(x, z) { const h = this.terreno ? this.terreno(x, z) : 0; return Number.isFinite(h) ? h : 0; }
   _llave(x, z) { const c = this.p.celda; return Math.floor(x / c) + ',' + Math.floor(z / c); }
@@ -130,12 +155,15 @@ export class Utileria {
   }
 
   /** Las piezas que cambiaron desde la última vez (para el dibujo). Vacía la lista. */
-  tomarCambios() { const c = [...this.cambiadas].map(i => this.piezas[i]); this.cambiadas.clear(); return c; }
+  tomarCambios() { const c = [...this.cambiadas].map(i => this.piezas[i]).filter(Boolean); this.cambiadas.clear(); return c; }
+
+  /** Los lugares de las piezas que se quitaron desde la última vez (para que el dibujo los suelte). Vacía la lista. */
+  tomarQuitadas() { const q = [...this.quitadas]; this.quitadas.clear(); return q; }
 
   estado() {
     const cuenta = { quietas: 0, vuelan: 0, ausentes: 0 };
-    for (const q of this.piezas) { if (q.estado === ESTADOS.QUIETA) cuenta.quietas++; else if (q.estado === ESTADOS.AUSENTE) cuenta.ausentes++; else cuenta.vuelan++; }
-    return { piezas: this.piezas.length, ...cuenta, lanzadas: this.lanzadas, revisadas: this.revisadas };
+    for (const q of this.piezas) { if (!q) continue; if (q.estado === ESTADOS.QUIETA) cuenta.quietas++; else if (q.estado === ESTADOS.AUSENTE) cuenta.ausentes++; else cuenta.vuelan++; }
+    return { piezas: this.porId.size, ...cuenta, lanzadas: this.lanzadas, revisadas: this.revisadas };
   }
 }
 

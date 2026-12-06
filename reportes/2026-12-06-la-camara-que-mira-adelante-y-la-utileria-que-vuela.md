@@ -14,7 +14,21 @@
   - quieta no cuesta: una rejilla de 8 m, y cada paso revisa solo las piezas vecinas de quien se mueve. Solo las que vuelan se integran, con un tope de 24 (la piscina). El dibujo es por instancias y solo rehace las piezas que cambiaron;
   - determinista, sin `Math.random`;
   - a 10 m/s el cono cae a 10,6 m y sube 0,65 m; la caja y la matera llegan menos lejos;
-  - la prueba (`motor-v6/tests/utileria.mjs`, en la CI de componentes) tiene 32 casos: que no se mueva sola, que caminando no la lance, el vuelo, el suelo en una ladera, la vuelta, la piscina con 60 golpes, 2000 piezas con una revisión de 40 como mucho por paso, el determinismo y el dibujo.
+  - **las piezas entran y salen con los sectores** (`agregar()` y `quitar()`), porque un mundo por sectores las arma y las suelta mientras el jugador se mueve:
+    - quitar suelta la pieza aunque vaya volando o espere su vuelta;
+    - el lugar que deja lo ocupa la próxima que se sume, y el dibujo se entera por `tomarQuitadas()`;
+    - un id repetido no suma nada, ni siquiera las piezas buenas de la misma lista;
+  - **en el dibujo, cada pieza ocupa un lugar en la malla de su tipo:**
+    - el lugar de una pieza quitada queda en escala cero y se reusa;
+    - si la malla se llena, crece al doble con la misma geometría y el mismo material, así que no recompila sombreadores ni vuelve a subir la geometría;
+  - la prueba (`motor-v6/tests/utileria.mjs`, en la CI de componentes) tiene 54 casos:
+    - que no se mueva sola y que caminando no la lance;
+    - el vuelo, el suelo en una ladera y la vuelta;
+    - la piscina con 60 golpes;
+    - 2000 piezas con una revisión de 40 como mucho por paso;
+    - el determinismo y el dibujo;
+    - sumar y quitar piezas, también en pleno vuelo, con el lugar libre reusado por otro tipo en el mismo paso;
+    - el dibujo que crece de 2 a 32 conos sin cambiar de geometría ni de material.
 - **Lo que falta, en Run City:** traer el motor con `node herramientas/traer-motor.mjs` y poner la utilería en Orbe, con el golpe en el sonido y una prueba honesta en el navegador. Las marcas de llanta del derrape (A‑P4) siguen esperando al autor (M‑3 de `Run-City/docs/PREGUNTAS-PENDIENTES.md`; mientras tanto, el derrape, si se hace, va sin marcas en el suelo).
 
 — Claude A

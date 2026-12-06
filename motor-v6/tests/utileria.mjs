@@ -135,4 +135,58 @@ const cono = golpe('cono', 10);
   ok(capa.raiz.children.length === 0 && capa.actualizar() === 0, 'al cerrar, suelta las mallas');
 }
 
+/* ---- las piezas entran y salen con los sectores: agregar() y quitar() ---- */
+{
+  const u = new Utileria([{ id: 'a', tipo: 'cono', x: 0, z: 5 }]);
+  const [b] = u.agregar([{ id: 'b', tipo: 'caja', x: 0, z: 25 }]);
+  ok(u.estado().piezas === 2 && b.i === 1 && u.porId.get('b') === b, 'agregar suma la pieza con su lugar');
+  assert.throws(() => u.agregar([{ id: 'c', tipo: 'cono', x: 1, z: 1 }, { id: 'a', tipo: 'cono', x: 2, z: 2 }]), /inválida/);
+  ok(u.estado().piezas === 2 && !u.porId.has('c'), 'un id repetido no suma nada, ni las piezas buenas de la misma lista');
+  /* el jugador golpea las dos; quitar la que vuela la saca de la lista de las que vuelan */
+  let z = 0; for (let i = 0; i < 60 * 2.2; i++) { z += 12 * dt; u.paso(dt, [{ x: 0, z, vx: 0, vz: 12 }]); }
+  ok(u.lanzadas === 2 && u.vuelan.length + u.fuera.length === 2, `las dos salen (${u.lanzadas})`);
+  u.tomarCambios();
+  ok(u.quitar(['a', 'nadie']) === 1 && u.estado().piezas === 1 && u.piezas[0] === null, 'quitar suelta la pieza aunque vaya volando, y la que no existe se ignora');
+  ok(!u.vuelan.some(q => q.id === 'a') && !u.fuera.some(q => q.id === 'a'), 'la quitada ya no vuela ni espera su vuelta');
+  ok(JSON.stringify(u.tomarQuitadas()) === '[0]' && u.tomarQuitadas().length === 0, 'el dibujo se entera una sola vez del lugar que quedó libre');
+  for (let i = 0; i < 60 * 10; i++) u.paso(dt, [{ x: 50, z: 50, vx: 0, vz: 0 }]);
+  ok(b.estado === E.QUIETA && b.x === 0 && b.z === 25, 'la otra sigue su vida y vuelve a su casa');
+  const [a2] = u.agregar([{ id: 'a', tipo: 'matera', x: 0, z: 40 }]);
+  ok(a2.i === 0 && u.piezas[0] === a2 && u.estado().piezas === 2, 'una pieza nueva ocupa el lugar libre, y el id quitado se puede volver a usar');
+  ok(u.rejilla.get(u._llave(0, 5)) === undefined, 'la celda de la quitada quedó vacía');
+  z = 30; for (let i = 0; i < 60 * 2; i++) { z += 12 * dt; u.paso(dt, [{ x: 0, z, vx: 0, vz: 12 }]); }
+  ok(a2.estado !== E.QUIETA && u.lanzadas === 3, 'y se puede golpear');
+}
+
+/* ---- el dibujo con piezas que entran y salen: reusa los lugares y crece sin cambiar de geometría ni de material ---- */
+{
+  const { CapaUtileria } = await import('../src/render/utileria.js');
+  const u = new Utileria([{ id: 'c0', tipo: 'cono', x: 0, z: 0 }, { id: 'c1', tipo: 'cono', x: 3, z: 0 }]);
+  const capa = new CapaUtileria(u), geo = capa.lotes.cono[0].geometry, mat = capa.lotes.cono[0].material;
+  const matriz = (malla, k) => { const m = new (capa._o.matrix.constructor)(); malla.getMatrixAt(k, m); return m.elements; };
+  u.agregar(Array.from({ length: 30 }, (_, i) => ({ id: 'n' + i, tipo: 'cono', x: i * 2, z: 20 })));
+  ok(capa.actualizar() === 30, 'treinta conos nuevos se dibujan');
+  const cono = capa.lotes.cono[0];
+  ok(cono.count === 32 && capa.capacidad.cono >= 32 && cono.instanceMatrix.count >= 32, `la malla creció (${capa.capacidad.cono} lugares, ${cono.count} en uso)`);
+  ok(cono.geometry === geo && cono.material === mat && capa.raiz.children.length === 5, 'con la misma geometría y el mismo material, y siguen siendo cinco mallas');
+  ok(Math.abs(matriz(cono, 0)[13] - TIPOS_UTILERIA.cono.alto / 2) < 0.03, 'lo que ya estaba dibujado se conserva al crecer');
+  const k5 = capa.lugar[u.porId.get('n5').i].k;
+  u.quitar(['n5', 'n6', 'c1']);
+  ok(capa.actualizar() === 3, 'tres que se quitan');
+  ok(matriz(cono, k5)[0] === 0 && matriz(cono, k5)[5] === 0 && matriz(cono, k5)[10] === 0, 'su lugar queda en escala cero, sin dibujarse');
+  ok(cono.count === 32, 'la cuenta no baja: los lugares libres se reusan');
+  u.agregar([{ id: 'm', tipo: 'matera', x: 9, z: 9 }, { id: 'n5', tipo: 'cono', x: 70, z: 20 }]);
+  capa.actualizar();
+  ok(cono.count === 32 && capa.lotes.matera[0].count === 1, 'el cono nuevo ocupa un lugar libre y la matera va en su malla');
+  ok(Math.abs(matriz(cono, capa.lugar[u.porId.get('n5').i].k)[12] - 70) < 1e-6, 'y queda donde debe');
+  /* una pieza quitada y otra de otro tipo en su mismo lugar, en el mismo paso */
+  const im = u.porId.get('m').i;
+  u.quitar(['m']); const [caja] = u.agregar([{ id: 'k', tipo: 'caja', x: 5, z: 5 }]);
+  capa.actualizar();
+  ok(caja.i === im && capa.lugar[im].tipo === 'caja' && capa.lotes.caja[0].count === 1, 'la caja toma el lugar de la matera en la física, y su propio lugar en su malla');
+  ok(matriz(capa.lotes.matera[0], 0)[0] === 0, 'y la matera quitada deja de verse');
+  capa.cerrar();
+  ok(capa.raiz.children.length === 0, 'al cerrar, suelta las mallas');
+}
+
 console.log(`✓ la utilería que sale volando (A‑P5, A‑P15): ${n} pruebas · el cono cae a ${cono.lejos.toFixed(1)} m y sube ${cono.alto.toFixed(2)} m a 10 m/s`);

@@ -3,8 +3,8 @@
 ## 6-dic-2026 · Motor City 5.6.0: la cámara que mira adelante y la utilería que sale volando · Claude A
 - **El autor pidió el 6‑dic** seguir desarrollando los motores con licencias creativas. Lo que no ha podido contestar quedó en `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
 - **A‑P2 de PAKO 2, la cámara mira adelante** (`motor-v6/src/camara/camara.js`): en «lo justo» mira 0,8 s adelante (unos 6 m a 8 m/s y hasta 13 m), y al ir rápido se abre hasta un 20 %. El jugador queda siempre arriba de los controles de la pantalla. Con «menos movimiento» no se abre.
-- **A‑P5 y A‑P15, la utilería que sale volando** (`motor-v6/src/fisica/utileria.js` y `motor-v6/src/render/utileria.js`): conos, cajas y materas que el jugador o un carro lanzan a 2,5 m/s o más. Caen, se acuestan, se encogen y vuelven a su lugar a los 6 s. Quieta no cuesta, y la piscina tiene un tope de 24.
-- **Las pruebas:** `motor-v6/tests/camara.mjs` (57 casos) y `motor-v6/tests/utileria.mjs` (32 casos, nuevo, en la CI de componentes).
+- **A‑P5 y A‑P15, la utilería que sale volando** (`motor-v6/src/fisica/utileria.js` y `motor-v6/src/render/utileria.js`): conos, cajas y materas que el jugador o un carro lanzan a 2,5 m/s o más. Caen, se acuestan, se encogen y vuelven a su lugar a los 6 s. Quieta no cuesta, y la piscina tiene un tope de 24. Las piezas entran y salen con los sectores (`agregar()` y `quitar()`), y el dibujo reusa los lugares libres y crece sin recompilar.
+- **Las pruebas:** `motor-v6/tests/camara.mjs` (57 casos) y `motor-v6/tests/utileria.mjs` (54 casos, nuevo, en la CI de componentes). Pasan las 39 pruebas de componentes de la CI.
 - El reporte: `reportes/2026-12-06-la-camara-que-mira-adelante-y-la-utileria-que-vuela.md`.
 - **Las huellas de Run City 0.26.0 «Puertas abiertas»** (`docs/propiedad-intelectual/huellas-2026-12-06.txt`), para la DNDA (las obras 9, 10 y 11 del inventario):
   - el commit publicado en `main` de Run-City (`9d8a7dc`, el #123) y el de Motor City que lleva su copia del motor (`277a0da`: no cambió desde la 0.25.0);
