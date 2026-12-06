@@ -15,6 +15,6 @@
   - determinista, sin `Math.random`;
   - a 10 m/s el cono cae a 10,6 m y sube 0,65 m; la caja y la matera llegan menos lejos;
   - la prueba (`motor-v6/tests/utileria.mjs`, en la CI de componentes) tiene 32 casos: que no se mueva sola, que caminando no la lance, el vuelo, el suelo en una ladera, la vuelta, la piscina con 60 golpes, 2000 piezas con una revisión de 40 como mucho por paso, el determinismo y el dibujo.
-- **Lo que falta, en Run City:** traer el motor con `node herramientas/traer-motor.mjs` y poner la utilería en Orbe, con el golpe en el sonido y una prueba honesta en el navegador. Las marcas de llanta del derrape (A‑P4) siguen esperando al autor (P‑10 de `Run-City/docs/PREGUNTAS-PENDIENTES.md`).
+- **Lo que falta, en Run City:** traer el motor con `node herramientas/traer-motor.mjs` y poner la utilería en Orbe, con el golpe en el sonido y una prueba honesta en el navegador. Las marcas de llanta del derrape (A‑P4) siguen esperando al autor (M‑3 de `Run-City/docs/PREGUNTAS-PENDIENTES.md`; mientras tanto, el derrape, si se hace, va sin marcas en el suelo).
 
 — Claude A
