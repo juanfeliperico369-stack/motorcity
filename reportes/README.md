@@ -41,3 +41,4 @@ Para abrir uno: `node motor.mjs reporte "Título corto" --juego elmetro --autor 
 | 2026-12-05 | [El carro ya no queda trabado en la línea de parada](2026-12-05-el-carro-ya-no-queda-trabado-en-la-linea-de-parada.md) | Run City | Claude A | integrado en 5.5.5 |
 | 2026-12-06 | [La cámara que mira adelante y la utilería que sale volando](2026-12-06-la-camara-que-mira-adelante-y-la-utileria-que-vuela.md) | Run City | Claude A | integrado en 5.6.0 |
 | 2026-12-06 | [La utilería en una malla por tipo](2026-12-06-la-utileria-en-una-malla-por-tipo.md) | Run City | Claude A | integrado en 5.6.1 |
+| 2026-12-06 | [El GPS común sube al motor](2026-12-06-el-gps-comun-sube-al-motor.md) | Run City y Turno Cero | Claude A | integrado en 5.7.0 |
