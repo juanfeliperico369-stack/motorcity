@@ -1,6 +1,6 @@
 # 6 · Anexo: la cronología de cada obra, sacada de git y de GitHub
 
-> **Archivo generado** por `node motor.mjs historial` (herramientas/historial-obra.mjs) el 2026-12-06T19:33:40Z. No lo edites a mano: vuelve a correr el comando. Lo que significa, lo que es tuyo y lo que se lleva a la DNDA está en el [documento 5](05-HISTORIAL-DE-LA-OBRA.md).
+> **Archivo generado** por `node motor.mjs historial` (herramientas/historial-obra.mjs) el 2026-12-06T20:19:25Z. No lo edites a mano: vuelve a correr el comando. Lo que significa, lo que es tuyo y lo que se lleva a la DNDA está en el [documento 5](05-HISTORIAL-DE-LA-OBRA.md).
 >
 > **Cómo se lee.** Las fechas son las de git, en UTC o en la zona del equipo que hizo el commit. «Primera aparición» es el primer commit, en cualquier rama, cuyo mensaje abre esa versión. Las huellas SHA‑256 son las que GitHub calcula para cada archivo de una release; se comprueban con `sha256sum ARCHIVO` (en Windows, `certutil -hashfile ARCHIVO SHA256`).
 >
@@ -13,8 +13,8 @@
 | `BicicletasUno` | Juega EnCicla | 2026-11-04 (`31a3180`) | 166 | 25 (17) | 47 (0.1.0 → 3.11.1) | 14 (14 con APK) | 2026-12-02 (`6fc6faa`) |
 | `MetroZero` | El Metro | 2026-11-15 (`723c1c0`) | 153 | 26 (16) | 36 (0.1.0 → 3.13.0) | 10 (10 con APK) | 2026-12-02 (`b13e4e7`) |
 | `RunRunZero` | Run Scooter | 2026-11-04 (`9881123`) | 63 | 8 (7) | 14 (1.0.0 → 2.5.1) | 0 (0 con APK) | 2026-11-29 (`aec61ec`) |
-| `motorcity` | Motor City (con Motor City 6 en motor-v6/ y Turno Cero en juegos/getaway/) | 2026-11-19 (`00d50dd`) | 316 | 50 (32) | 44 (2.0.0 → 5.7.0) | 13 (13 con APK) | 2026-12-06 (`81508d7`) |
-| `Run-City` | Run City | 2026-11-27 (`0017acc`) | 585 | 74 (74) | 32 (0.3.0 → 0.29.0) | 47 (47 con APK) | 2026-12-06 (`1576d49`) |
+| `motorcity` | Motor City (con Motor City 6 en motor-v6/ y Turno Cero en juegos/getaway/) | 2026-11-19 (`00d50dd`) | 319 | 51 (33) | 44 (2.0.0 → 5.7.0) | 13 (13 con APK) | 2026-12-06 (`4412f18`) |
+| `Run-City` | Run City | 2026-11-27 (`0017acc`) | 588 | 75 (75) | 32 (0.3.0 → 0.29.0) | 48 (48 con APK) | 2026-12-06 (`ba5576c`) |
 
 **Quién firmó los commits de main** (sin contar ninguna unión):
 
@@ -23,8 +23,8 @@
 | `BicicletasUno` | 54 | 75 | 1 | 0 | 0 |
 | `MetroZero` | 35 | 89 | 0 | 0 | 0 |
 | `RunRunZero` | 10 | 45 | 0 | 0 | 0 |
-| `motorcity` | 147 | 105 | 0 | 0 | 0 |
-| `Run-City` | 210 | 226 | 0 | 0 | 0 |
+| `motorcity` | 147 | 107 | 0 | 0 | 0 |
+| `Run-City` | 210 | 228 | 0 | 0 | 0 |
 
 ## 6.2 Juega EnCicla · `BicicletasUno`
 
@@ -194,7 +194,7 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 ## 6.5 Motor City (con Motor City 6 en motor-v6/ y Turno Cero en juegos/getaway/) · `motorcity`
 
 - **Primer commit:** 2026-11-19T07:43:47-05:00 (`00d50dd20d18621bde9a95308006c03255774bb2`), «Initial commit».
-- **Hoy:** 316 commits en `origin/main`; 50 uniones entraron a la rama principal, 32 de ellas hechas con tu cuenta; el último commit, 2026-12-06T05:49:51-05:00 (`81508d751180d6aea979abf395fc60e6e0729c08`).
+- **Hoy:** 319 commits en `origin/main`; 51 uniones entraron a la rama principal, 33 de ellas hechas con tu cuenta; el último commit, 2026-12-06T14:35:13-05:00 (`4412f18412c2c97ba616cd2924c12de3ca2af8a0`).
 - **Etiquetas:** 10, de v4.7.0 (2026-11-22) a v5.5.2 (2026-11-27).
 
 **Las versiones** (primera aparición de cada una):
@@ -270,8 +270,8 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 ## 6.6 Run City · `Run-City`
 
 - **Primer commit:** 2026-11-27T17:52:53-05:00 (`0017acc49e4d96c74e4bf9f44357b4682d5fa2a3`), «Initial commit».
-- **Hoy:** 585 commits en `origin/main`; 74 uniones entraron a la rama principal, 74 de ellas hechas con tu cuenta; el último commit, 2026-12-06T13:46:04-05:00 (`1576d4991225665be71bb82de40f9b5f15227cdd`).
-- **Etiquetas:** 46, de v0.3.0-9f09aee (2026-11-29) a v0.27.0-48d85a0 (2026-12-06).
+- **Hoy:** 588 commits en `origin/main`; 75 uniones entraron a la rama principal, 75 de ellas hechas con tu cuenta; el último commit, 2026-12-06T15:05:47-05:00 (`ba5576cf8ae66ba455d7195028c7f9e510a788bd`).
+- **Etiquetas:** 48, de v0.3.0-9f09aee (2026-11-29) a v0.29.0-ba5576c (2026-12-06).
 
 **Las versiones** (primera aparición de cada una):
 
@@ -361,6 +361,7 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 | v0.26.0-9d8a7dc | 2026-12-06 | RunCity.apk | 52145044 | `18adac562000fb214e8c38aa94d10dea477600272e718c95f3b95f08ac0ed33e` |
 | v0.27.0-48d85a0 | 2026-12-06 | RunCity.apk | 52157565 | `ea369bde3ed1be2e91b0f31774fc9bfdb1ab47872b5f8927280efdf7a47ab63d` |
 | v0.28.0-1576d49 | 2026-12-06 | RunCity.apk | 52174623 | `2fe5198671e93b32e35dbfb2af3048f108b32952eb73968acda69025889d708c` |
+| v0.29.0-ba5576c | 2026-12-06 | RunCity.apk | 52180405 | `eeeaa74d8e66412ac4f690c41d5baf5ea0143ee2b800866393258559c18cf866` |
 
 ---
 

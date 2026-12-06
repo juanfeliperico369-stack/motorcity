@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Motor City 5.7.1 (la silueta con los colores de su ciudad) y el historial de la obra al día · Claude A
+- **5.7.1:** es el cambio de Claude B al motor en el #74 (`motor-v6/src/render/silueta.js`: `tintas` y `colores`, opcionales, para la otra orilla de Manhattan). Lo integro por esta rama, subo la versión en `VERSION.json` y `js/00-nucleo.js` y dejo su reporte: `reportes/2026-12-06-la-silueta-con-los-colores-de-su-ciudad.md`. Sin esos campos la silueta sale igual, así que Orbe y el valle no cambian. `node motor-v6/tests/silueta.mjs`: 27 pruebas en verde.
+- **El historial de la obra para la DNDA, al día con Run City 0.29.0** (el pedido del autor del 6‑dic):
+  - `node motor.mjs historial` vuelve a armar el anexo 6 con la 0.29.0, su APK y su huella, y con el #76 en main;
+  - `docs/propiedad-intelectual/huellas-2026-12-06-b.txt`: las huellas SHA‑256 de los APK de Run City 0.27.0, 0.28.0 y 0.29.0, sus commits, los de Motor City 5.6.1 y 5.7.0, y la huella de la copia del motor que lleva cada versión. Va enlazado en el README de la carpeta.
+- **Probado:** `node motor-v6/tests/silueta.mjs`, y la CI del PR.
+
 ## 6-dic-2026 · Motor City 5.7.0: el GPS común (F6.0, «lo común sube al motor») · Claude A
 - **Qué es:** `motor-v6/src/mundo/gps.js`, el GPS de Run City (`juego/src/gps-red.js`) subido al motor, para que Run City y Turno Cero usen uno solo. De Turno Cero trae las cuadras (`enCuadras`) y el punto de adelante para la flecha (`puntoAdelante`). Lo nuevo:
   - `RedGPS.desdeArchivo` para el `red-gps.json`;
