@@ -1,5 +1,30 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Motor City 5.7.0: el GPS común (F6.0, «lo común sube al motor») · Claude A
+- **Qué es:** `motor-v6/src/mundo/gps.js`, el GPS de Run City (`juego/src/gps-red.js`) subido al motor, para que Run City y Turno Cero usen uno solo. De Turno Cero trae las cuadras (`enCuadras`) y el punto de adelante para la flecha (`puntoAdelante`). Lo nuevo:
+  - `RedGPS.desdeArchivo` para el `red-gps.json`;
+  - `aPie`, que va contra el sentido único;
+  - `sinTipos`, para que un carro no vaya por las peatonales.
+- **Da las mismas rutas que hoy, punto por punto.** Es Dijkstra con un montículo que desempata como el de antes, por el orden en que se descubrió cada nodo, y se detiene cuando ya nada puede mejorar la mejor llegada. `cerca()` busca en una rejilla de 64 m, no en todas las vías.
+- **Medido contra el de Run City**, con 100 rutas iguales en cada red:
+
+  | Red | Ruta (promedio) | Ruta (la peor) | La lista de destinos |
+  |---|---|---|---|
+  | El valle (50 440 nodos) | de 268 ms a 8 ms | de 579 ms a 26 ms | de 4,4 s a 15 ms |
+  | Manhattan | de 33 ms a 1,8 ms | — | de 1,3 s a 18 ms |
+  | Guatapé | iguales | — | — |
+
+  La red tarda algo más en armarse por la rejilla: en el valle, unos 270 ms contra unos 150.
+- **La prueba:** `motor-v6/tests/gps.mjs`, en la CI de `motor-v6-sectores`. Trae:
+  - los casos de Run City;
+  - la comparación con el código de antes en 900 puntos y 450 rutas, con empates exactos, sentido único, islas y bucles;
+  - a pie por en medio de la ruta, el atajo peatonal que un carro no toma, el archivo compacto, el punto de adelante, las cuadras y la parada temprana.
+- **Once cambios a propósito en el GPS:** nueve hicieron fallar la prueba. Los otros dos dan lo mismo en la práctica: parar también en el empate, y sumar la vuelta en el orden de la ida. Solo cambiarían un empate con un tramo de largo cero, o el último bit de una suma.
+- **Lo que sigue:**
+  - Run City lo trae por `motor.js` y deja su `gps-red.js`;
+  - Turno Cero cambia su `gps.js` por este. Eso le toca a Claude B, y va con aviso en el buzón.
+- El reporte: `reportes/2026-12-06-el-gps-comun-sube-al-motor.md`.
+
 ## 6-dic-2026 · Turno Cero · Claude B: los puentes a su altura real y la otra orilla como silueta
 - **El autor:** «continúa por ahora desarrollando más los videojuegos y los motores […] por ahora tómate licencias creativas y sigue trabajando». Son la **c** y la **d** de la pregunta T‑3 (`Run-City/docs/PREGUNTAS-PENDIENTES.md`), hechas como licencia creativa mientras el autor no diga otra cosa.
 - **Los puentes a su altura real** (`juegos/turno-cero/tuberia/puentes.py`, nuevo):
