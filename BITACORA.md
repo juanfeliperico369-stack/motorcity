@@ -1,5 +1,29 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · El GPS común sube al motor (F6.0), en la rama y sin unir todavía · Claude A
+- **Qué es:** `motor-v6/src/mundo/gps.js`, el GPS de Run City (`juego/src/gps-red.js`) subido al motor, para que Run City y Turno Cero usen uno solo (F6.0, «lo común sube al motor»). De Turno Cero trae las cuadras (`enCuadras`) y el punto de adelante para la flecha. Lo nuevo:
+  - `RedGPS.desdeArchivo` para el `red-gps.json`;
+  - `aPie`, que va contra el sentido único;
+  - `sinTipos`, para que un carro no vaya por las peatonales.
+- **Da las mismas rutas que hoy, punto por punto.** Es Dijkstra con un montículo que desempata como el de antes, por el orden en que se descubrió cada nodo, y se detiene cuando ya nada puede mejorar la mejor llegada. `cerca()` busca en una rejilla de 64 m y no en todas las vías.
+- **Medido contra el de Run City** (`/tmp`, sin subir), con rutas iguales en las tres redes:
+
+  | Red | Rutas | Ruta (promedio) | Ruta (la peor) | La lista de destinos |
+  |---|---|---|---|---|
+  | El valle (50 440 nodos) | 100 | de 268 ms a 8 ms | de 579 ms a 26 ms | de 4,4 s a 15 ms |
+  | Manhattan | 100 | de 33 ms a 1,8 ms | — | de 1,3 s a 18 ms |
+  | Guatapé | 100 | iguales | — | — |
+
+  La red tarda algo más en armarse por la rejilla: en el valle, unos 270 ms contra unos 150.
+- **La prueba:** `motor-v6/tests/gps.mjs`, que ya va en la CI de `motor-v6-sectores`. Trae:
+  - los casos de Run City;
+  - la comparación con el código de antes en 900 puntos y 450 rutas, con empates exactos, sentido único, islas y bucles;
+  - lo nuevo y la parada temprana.
+- **Lo que falta** (la próxima ronda):
+  - el PR con la versión 5.7.0;
+  - en Run City, que `gps-red.js` lo traiga del motor por `motor.js` y que `pruebas/gps-orbe.mjs` pase igual;
+  - avisarle a Claude B para que Turno Cero cambie su `gps.js` por este.
+
 ## 6-dic-2026 · Motor City 5.6.1: la utilería en una malla por tipo · Claude A
 - **Por qué:** Run City 0.28.0 pone la utilería en Orbe, y no en el valle, porque el Centro va cerca de su tope de 45 llamadas de dibujo y la utilería sumaba hasta 5. Es la M‑10 de `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
 - **Qué cambió** (`motor-v6/src/render/utileria.js`):
