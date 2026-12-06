@@ -99,14 +99,27 @@ assert.ok(conRuta >= rutas * 0.4, 'la comparación no queda vacía: hay camino e
 console.log(`GPS del motor: igual al de antes en ${cercas} puntos cercanos y ${rutas} rutas (${conRuta} con camino), con empates exactos, sentido único, islas y bucles`);
 
 /* ── 3. lo nuevo ── */
-/* a pie se puede ir contra el sentido único; un carro no va por las peatonales */
+/* a pie se puede ir contra el sentido único, también por en medio de la ruta */
 assert.equal(una.ruta([80, 0], [20, 0], { aPie: true }).metros, 60, 'a pie, contra el sentido único');
-const mixta = new RedGPS([{ tramos: [{ ...t('ca', 'a', 'b', [[0, 0], [0, 100]]), tipo: 'avenida' }, { ...t('pe', 'a', 'b', [[0, 0], [10, 50], [0, 100]]), tipo: 'peatonal' }, { ...t('l1', 'b', 'c', [[0, 100], [300, 100]]), tipo: 'avenida' }, { ...t('l2', 'a', 'c', [[0, 0], [300, 0], [300, 100]]), tipo: 'local' }] }]);
-const porPeatonal = mixta.ruta([12, 50], [150, 100]), sinPeatonal = mixta.ruta([12, 50], [150, 100], { sinTipos: ['peatonal'] });
-assert.ok(Math.abs(porPeatonal.acceso_inicio - Math.hypot(2, 0)) < 0.5, 'sin filtro, se entra por la peatonal');
-assert.equal(sinPeatonal.acceso_inicio, 12, 'sin peatonales, se entra por la avenida');
-assert.ok(sinPeatonal.puntos.every(p => !(p[0] > 0.5 && p[0] < 11 && p[1] > 1 && p[1] < 99)), 'y la ruta no pisa la peatonal');
-assert.equal(mixta.ruta([12, 50], [150, 100], { sinTipos: new Set(['peatonal']) }).metros, sinPeatonal.metros, 'sinTipos también acepta un conjunto');
+const calle = new RedGPS([{ tramos: [t('ab', 'a', 'b', [[0, 0], [100, 0]]), { ...t('bc', 'b', 'c', [[100, 0], [200, 0]]), sentido: 'unico' }, t('cd', 'c', 'd', [[200, 0], [300, 0]])] }]);
+assert.equal(calle.ruta([250, 0], [50, 0]), null, 'en carro, la de un solo sentido no se toma al revés');
+const caminando = calle.ruta([250, 0], [50, 0], { aPie: true });
+assert.equal(caminando.metros, 200, 'a pie sí, por en medio'); assert.deepEqual(caminando.puntos, [[250, 0], [200, 0], [100, 0], [50, 0]]);
+assert.equal(calle.ruta([50, 0], [250, 0]).metros, 200, 'y en su sentido, cualquiera');
+/* un carro no va por las peatonales, aunque sean el atajo */
+const mixta = new RedGPS([{ tramos: [
+  { ...t('s0', 's', 'a', [[0, -100], [0, 0]]), tipo: 'local' },
+  { ...t('pe', 'a', 'b', [[0, 0], [0, 100]]), tipo: 'peatonal' },                   // el atajo: 100 m
+  { ...t('ca', 'a', 'b', [[0, 0], [-40, 50], [0, 100]]), tipo: 'avenida' },        // la vuelta: 128 m
+  { ...t('l1', 'b', 'c', [[0, 100], [300, 100]]), tipo: 'avenida' }] }]);
+const atajo = mixta.ruta([0, -50], [150, 100]), sinPeatonal = mixta.ruta([0, -50], [150, 100], { sinTipos: ['peatonal'] });
+assert.equal(atajo.metros, 300, 'sin filtro, por el atajo');
+assert.ok(Math.abs(sinPeatonal.metros - (50 + 2 * Math.hypot(40, 50) + 150)) < 1e-9, 'sin peatonales, por la avenida');
+assert.ok(sinPeatonal.puntos.some(p => p[0] === -40), 'la ruta pasa por la curva de la avenida');
+assert.ok(Math.abs(mixta.ruta([2, 50], [150, 100]).acceso_inicio - 2) < 1e-9, 'sin filtro, se entra por la peatonal');
+assert.ok(mixta.ruta([2, 50], [150, 100], { sinTipos: ['peatonal'] }).acceso_inicio > 20, 'sin peatonales, se entra por la avenida');
+assert.equal(mixta.ruta([0, -50], [150, 100], { sinTipos: new Set(['peatonal']) }).metros, sinPeatonal.metros, 'sinTipos también acepta un conjunto');
+assert.equal(mixta.ruta([0, -50], [150, 100], { sinTipos: [] }).metros, 300, 'una lista vacía no quita nada');
 assert.equal(mixta.ruta([5, 50], [5, 60], { sinTipos: ['peatonal', 'avenida', 'local'] }), null, 'sin ninguna vía no hay ruta');
 /* el archivo compacto (red-gps.json) */
 assert.deepEqual(puntosCompactos([9, 9, 5, 6, 10, 20, -3, 1], 2), [[5, 6], [15, 26], [12, 27]]);
