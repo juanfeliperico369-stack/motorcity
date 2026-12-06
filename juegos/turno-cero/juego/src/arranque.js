@@ -1,5 +1,5 @@
 /* Turno Cero · juego/src/arranque.js — la entrada: primero el aviso 18+ y después Manhattan.
-   Los datos llegan por ?datos= (por defecto, la tanda 1 de este repositorio: juegos/turno-cero/mundo/manhattan/). Solo
+   Los datos llegan por ?datos= (por defecto, la isla de este repositorio: juegos/turno-cero/mundo/manhattan/). Solo
    se aceptan del mismo sitio que la página. */
 import { pedirEntrada } from './aviso-18.js';
 import { iniciar } from './escena.js';

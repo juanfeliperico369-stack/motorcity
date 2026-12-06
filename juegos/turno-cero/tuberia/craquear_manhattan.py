@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turno Cero · F6.1: Manhattan craqueado en sectores de 250 m del formato 2 (los mismos de Run City), por tandas.
+"""Turno Cero · F6.1 y F6.2: Manhattan craqueado en sectores de 250 m del formato 2 (los mismos de Run City), por tandas (la 5 es la isla entera).
 
 Fuentes abiertas, las mismas del valle de Run City:
   - Overture Maps (por defecto la versión 2026-11-18.0): las vías (OpenStreetMap), los edificios y sus partes (OpenStreetMap y
@@ -24,7 +24,9 @@ Lo propio de Manhattan:
     (`restringido`), para el tráfico;
   - los puentes y los viaductos suben con su rampa; los túneles, los pasos bajo tierra y lo que está en construcción no entran;
   - los edificios con marca registrada llevan un nombre inventado (lo decidió el autor el 5‑dic). Las calles, los barrios, los
-    puentes y los parques son reales. Un lugar de memoria lleva `respeto: true`: allí no van misiones ni persecuciones.
+    puentes y los parques son reales. Un lugar de memoria lleva `respeto: true`: allí no van misiones ni persecuciones;
+  - los lagos de los parques (el Reservorio, The Lake, el Harlem Meer…) van en el `agua` de cada sector, como las lagunas de
+    Orbe, y el relieve baja 1 m bajo su nivel; los puentes son puertas (F6.2: «los puentes como puertas»).
 Uso: python3 juegos/turno-cero/tuberia/craquear_manhattan.py [--run-city ../Run-City] [--tanda 1] [--salida juegos/turno-cero/mundo/manhattan]
      python3 juegos/turno-cero/tuberia/craquear_manhattan.py --revisar   (solo el contrato de las dependencias de lo que ya está en --salida)
 Las dependencias del índice siguen el contrato del motor (ver «el contrato de las dependencias», abajo): si queda un caso, falla.
@@ -51,12 +53,31 @@ _F = math.radians(LATR)
 KYM = round(111132.954 - 559.822 * math.cos(2 * _F) + 1.175 * math.cos(4 * _F), 3)
 KXM = round(111412.84 * math.cos(_F) - 93.5 * math.cos(3 * _F) + 0.118 * math.cos(5 * _F), 3)
 CAJA_ISLA = (-74.03, 40.68, -73.90, 40.885)   # lon0, lat0, lon1, lat1: la isla entera, con agua alrededor
-# las tandas (F6 · Turno Cero, § 4.2): cada una suma a las anteriores, como en el valle. La 1 es el occidente y el sur de la isla
-# hasta la calle 34; su borde oriental sigue el Puente de Brooklyn, la plaza Chatham, el Bowery y la Tercera Avenida. Lo que
-# queda al oriente (el Lower East Side, el East Village y el East River) es la tanda 2
+# las tandas (F6 · Turno Cero, § 4.2): cada una suma a las anteriores, como en el valle, y la 5 es la isla entera. La 1 es el
+# occidente y el sur de la isla hasta la calle 34; su borde oriental sigue el Puente de Brooklyn, la plaza Chatham, el Bowery y
+# la Tercera Avenida. Las otras se tocan sin huecos y se meten en los ríos: lo de la otra orilla no entra (`otra` y `lejos`, en
+# main), así que el borde en el agua solo decide hasta dónde llegan los puentes. Los bordes:
+#   - de la 2 con la 3, la calle 34 hasta el East River;
+#   - de la 3 con la 4, la calle 59: el borde sur del Central Park, de Columbus Circle a la Quinta Avenida;
+#   - de la 4 con la 5, una línea un poco al norte del puente George Washington (calle 181 en el Harlem River).
 TANDAS = {1: {'nombre': 'el Bajo Manhattan, Chelsea y Gansevoort', 'poligono': [
-    (40.7623, -74.0200), (40.7566, -74.0050), (40.7465, -73.9781), (40.7393, -73.9833), (40.7334, -73.9876), (40.7287, -73.9908),
-    (40.7246, -73.9922), (40.7138, -73.9979), (40.7069, -73.9965), (40.6990, -74.0000), (40.6950, -74.0200), (40.7100, -74.0250)]}}
+              (40.7623, -74.0200), (40.7566, -74.0050), (40.7465, -73.9781), (40.7393, -73.9833), (40.7334, -73.9876), (40.7287, -73.9908),
+              (40.7246, -73.9922), (40.7138, -73.9979), (40.7069, -73.9965), (40.6990, -74.0000), (40.6950, -74.0200), (40.7100, -74.0250)]},
+          2: {'nombre': 'el Lower East Side, el East Village y el East River', 'poligono': [
+              (40.7465, -73.9781), (40.7440, -73.9500), (40.7000, -73.9500), (40.6990, -74.0000), (40.7069, -73.9965), (40.7138, -73.9979),
+              (40.7246, -73.9922), (40.7287, -73.9908), (40.7334, -73.9876), (40.7393, -73.9833)]},
+          3: {'nombre': 'Midtown', 'poligono': [
+              (40.7623, -74.0200), (40.7810, -74.0080), (40.7737, -73.9938), (40.7681, -73.9819), (40.7644, -73.9730), (40.7608, -73.9645),
+              (40.7600, -73.9580), (40.7620, -73.9400), (40.7440, -73.9400), (40.7440, -73.9500), (40.7465, -73.9781), (40.7566, -74.0050)]},
+          4: {'nombre': 'el norte hasta el puente George Washington', 'poligono': [
+              (40.7810, -74.0080), (40.8560, -73.9720), (40.8545, -73.9450), (40.8480, -73.9270), (40.8470, -73.9100), (40.8000, -73.9100),
+              (40.7650, -73.9350), (40.7620, -73.9400), (40.7600, -73.9580), (40.7608, -73.9645), (40.7644, -73.9730), (40.7681, -73.9819),
+              (40.7737, -73.9938)]},
+          5: {'nombre': 'Fort Tryon e Inwood, hasta la punta de la isla', 'poligono': [
+              (40.8560, -73.9720), (40.8900, -73.9400), (40.8900, -73.9000), (40.8470, -73.9100), (40.8480, -73.9270), (40.8545, -73.9450)]}}
+# al norte de la calle 59 la isla tiene rocas y riscos de verdad (Fort Tryon, Highbridge, Marcus Garvey, Inwood Hill, las rocas del
+# Central Park): en sus parques no se quitan picos del relieve (sin_picos). El borde es el sur del Central Park
+NORTE_DE_LA_59 = 40.7635
 # el agua en el relieve: la tierra nunca queda bajo TIERRA_MIN, los muelles quedan a MUELLE_M (la cubierta) y el agua entre
 # AGUA_FONDO y AGUA_MAX. El fondo tiene tope porque el mosaico del relieve trae en la bahía y en el East River píxeles sin datos
 # de hasta −974 m; bajo el plano del agua no se ve, y un fondo parejo pesa menos
@@ -78,8 +99,13 @@ FUENTE = ('Overture Maps Foundation (versión {r}): © colaboradores de OpenStre
           'relieve: AWS Terrain Tiles (3DEP del USGS)')
 # los nombres de los barrios: el real, y en español los que tienen uno de uso común
 NOMBRES_ES = {'Chinatown': 'Barrio Chino', 'Little Italy': 'Pequeña Italia', 'Financial District': 'Distrito Financiero',
-              'Garment District': 'Distrito de la Confección', 'Flower District': 'Distrito de las Flores'}
-BARRIOS_FUERA = re.compile(r'Community Board|^Chelsea District$|^University Village$|^Washington Square Village$|^Midtown South$')
+              'Garment District': 'Distrito de la Confección', 'Flower District': 'Distrito de las Flores',
+              'Theater District': 'Distrito de los Teatros', 'Diamond District': 'Distrito de los Diamantes', 'Koreatown': 'Barrio Coreano',
+              'East Harlem': 'El Barrio'}   # así le dicen a East Harlem sus vecinos puertorriqueños desde los años cuarenta
+# lo que no es un barrio: las juntas comunales, las plazas y los cruces con nombre (con nombres de personas o de grupos, como
+# una esquina del Lower East Side), la isla entera y los conjuntos de vivienda
+BARRIOS_FUERA = re.compile(r'Community Board|^Chelsea District$|^University Village$|^Washington Square Village$|^Midtown South$|'
+                           r'^Manhattan$|^(Beastie Boys|Duffy|Foley|Greeley) Square$|^Columbus Circle$|^Urban Plaza$|^Plaza of the')
 # los hitos de la tanda 1: (id, el nombre en Overture, el nombre en el juego, el dato). Los edificios públicos e históricos van con
 # su nombre real; los que tienen el nombre o la silueta registrados como marca, con uno inventado (lo decidió el autor el 5‑dic)
 HITOS = [
@@ -104,16 +130,97 @@ HITOS = [
      'Es de 1812: el ayuntamiento más antiguo de Estados Unidos que todavía funciona como tal.'),
     ('iglesia_trinidad', r'^Trinity Church$', 'Iglesia de la Trinidad',
      'Con su aguja de 86 m, fue lo más alto de la ciudad hasta 1890.'),
+    # la tanda 2
+    ('iglesia_san_marcos', r"^Saint Mark's in-the-Bowery$", 'Iglesia de San Marcos en el Bowery',
+     'Es de 1799, la segunda iglesia más antigua de Manhattan. Ahí está enterrado Peter Stuyvesant, el último gobernador holandés.'),
+    ('sinagoga_eldridge', r'^Museum at Eldridge Street$', 'Sinagoga de la Calle Eldridge',
+     'Abrió en 1887: fue de las primeras que construyeron en Estados Unidos los judíos de Europa del Este. Hoy es un museo.'),
+    # la tanda 3: Midtown
+    ('edificio_aguja', r'^Chrysler Building$', 'Edificio Aguja',
+     'Su aguja de acero se armó a escondidas dentro del edificio y se subió en unos 90 minutos, en 1929: así le ganó a otro '
+     'rascacielos el título del más alto del mundo.'),
+    ('terminal_42', r'^Grand Central Terminal$', 'Terminal de la Calle 42',
+     'El cielo de estrellas de su vestíbulo está pintado al revés. Al restaurarlo dejaron un cuadrito sin limpiar, para que se viera '
+     'el hollín de tantos años de humo de cigarrillo.'),
+    ('torre_pista', r'^30 Rockefeller Plaza$', 'Torre de la Pista',
+     'La costumbre del árbol de Navidad de la plaza empezó en 1931: los obreros que la construían pusieron uno pequeño en el barro de la obra.'),
+    ('biblioteca_leones', r'^Stephen A\. Schwarzman Building$', 'Biblioteca de los Leones',
+     'Sus dos leones de mármol se llaman Paciencia y Fortaleza: así los bautizó el alcalde en los años treinta, para darle ánimo a la '
+     'ciudad en la Gran Depresión.'),
+    ('catedral_san_patricio', r'^Saint Patrick[’\']s Cathedral$', 'Catedral de San Patricio',
+     'Se empezó en 1858, la obra se paró durante la guerra civil de Estados Unidos y abrió en 1879. Sus torres de 101 m se terminaron en 1888.'),
+    ('casa_naciones', r'^United Nations Secretariat Building$', 'Casa de las Naciones',
+     'El terreno, a orillas del East River, era una zona de mataderos. Se compró en 1946 con una donación de 8,5 millones de dólares.'),
+    ('edificio_bola', r'^One Times Square$', 'Edificio de la Bola',
+     'Desde 1907, una bola luminosa baja por su mástil para recibir el año nuevo. Por dentro está casi vacío: la plata la dejan los '
+     'avisos de su fachada.'),
+    ('sala_57', r'^Carnegie Hall$', 'Sala de la Calle 57',
+     'Se inauguró en 1891, y un compositor ruso muy famoso vino a dirigir en el concierto de apertura: Chaikovski.'),
+    ('torre_pluma', r'^Steinway Tower$', 'Torre Pluma',
+     'Mide 435 m de alto y apenas 18 m de ancho: es el rascacielos más delgado del mundo.'),
+    ('torre_mirador', r'^Central Park Tower$', 'Torre Mirador',
+     'Su techo, a 472 m, es el más alto de la ciudad: la Torre Centinela solo la pasa con la aguja.'),
+    ('torre_lapiz', r'^432 Park Avenue$', 'Torre Lápiz',
+     'Una torre cuadrada de 426 m de alto y 28 m de lado, con todas sus ventanas de 3 × 3 m.'),
+    # la tanda 4: el Central Park, Harlem y el norte hasta el puente George Washington
+    ('museo_parque', r'^The Metropolitan Museum of Art$', 'Gran Museo del Parque',
+     'Su primer edificio, de 1880, quedó encerrado dentro del de hoy: una de sus fachadas de ladrillo se ve desde una de las salas.'),
+    ('museo_caracol', r'^Guggenheim Museum$', 'Museo del Caracol',
+     'Se recorre por una sola rampa en espiral de casi 400 m. Su arquitecto murió seis meses antes de que abriera, en 1959.'),
+    ('museo_historia_natural', r'^American Museum of Natural History$', 'Museo de Historia Natural',
+     'De una de sus salas cuelga desde 1969 una ballena azul de 29 m. Es de fibra de vidrio.'),
+    ('castillo_belvedere', r'^Belvedere Castle$', 'Castillo Belvedere',
+     'Desde 1919 hay ahí una estación del tiempo: la temperatura «del Central Park» que dan las noticias se mide a sus pies.'),
+    ('teatro_125', r'^Apollo Theater$', 'Teatro de la Calle 125',
+     'Sus noches de aficionados empezaron en 1934 y siguen cada miércoles: el público decide, con aplausos o abucheos, quién sigue.'),
+    ('iglesia_riverside', r'^Riverside Church$', 'Iglesia de Riverside',
+     'Su carillón tiene 74 campanas. La más grande pesa más de 18 toneladas: es la campana de carillón más grande del mundo.'),
+    ('catedral_san_juan', r'^Cathedral of Saint John the Divine$', 'Catedral de San Juan el Divino',
+     'La empezaron en 1892 y todavía no la terminan: en la ciudad le dicen «San Juan el Inconcluso».'),
+    ('mansion_morris_jumel', r'^Morris-Jumel Mansion$', 'Mansión Morris-Jumel',
+     'Es la casa más antigua de Manhattan: de 1765. En el otoño de 1776, George Washington la usó como cuartel.'),
+    ('granja_hamilton', r'^Hamilton Grange National Memorial$', 'La Granja de Hamilton',
+     'La casa de campo de Alexander Hamilton se ha mudado dos veces: en 2008 la levantaron entera y la llevaron rodando hasta el parque.'),
+    ('faro_rojito', r'^Little Red Lighthouse$', 'El Faro Rojito',
+     'Un cuento infantil de 1942 lo salvó: cuando lo iban a rematar, en 1951, niños de todo el país escribieron para que no lo quitaran.'),
+    # la tanda 5
+    ('claustros_norte', r'^The Cloisters$', 'Los Claustros del Norte',
+     'Se armó con piezas de cinco claustros medievales de Francia. Para cuidar la vista, quien pagó la obra compró también los '
+     'acantilados de enfrente, en Nueva Jersey, y los regaló como parque.'),
 ]
 # los hitos que Overture no nombra: el edificio que contiene el punto (lat, lon)
 PUNTO_HITO = {'mercado_galletera': (40.74245, -74.00605)}   # el número 75 de la Novena Avenida: la manzana entera
-# los lugares de memoria: se ven y se nombran, pero el juego no pone ahí misiones, persecuciones ni peleas
-RESPETO = [('memorial_11s', r'9/11 Memorial|National September 11 Memorial', 'Memorial del 11 de Septiembre')]
-# las puertas: por donde se llega a la isla en el viaje rápido (F6, § 4.2). La historia se reescribe: el inicio es provisional
-PUERTAS = [{'id': 'terminal_whitehall', 'nombre': 'La Terminal Whitehall · el ferri', 'lat': 40.70135, 'lon': -74.01310,
+# los lugares de memoria: se ven y se nombran, pero el juego no pone ahí misiones, persecuciones ni peleas.
+# (id, el nombre en Overture, el nombre en el juego, el tipo del hito, el dato)
+RESPETO = [('memorial_11s', r'9/11 Memorial|National September 11 Memorial', 'Memorial del 11 de Septiembre', 'plaza', None),
+           ('tumba_grant', r'^General Grant National Memorial$', 'La Tumba de Grant', 'edificio',
+            'Es el mausoleo más grande de Norteamérica. La vieja adivinanza «¿quién está enterrado en la tumba de Grant?» tiene trampa: '
+            'nadie, porque los dos sarcófagos están sobre el suelo.')]
+# las puertas: por donde se llega a la isla (F6, § 4.2). La historia se reescribe: el inicio es provisional.
+#   - las del viaje rápido (barco, helicóptero y tren) quedan en la calle de carros más cercana a su punto;
+#   - las de los puentes (F6.2: «los puentes como puertas») quedan en la punta del puente en la otra orilla, donde el puente se corta
+#     y empezará la carretera larga (F6.4). Es el nodo sin salida del puente más cercano a su punto, del carril que entra a la isla,
+#     con el rumbo hacia Manhattan. Su punto (lat, lon) es aproximado: solo sirve para elegir el puente
+PUERTAS = [{'id': 'terminal_whitehall', 'tipo': 'barco', 'nombre': 'La Terminal Whitehall · el ferri', 'lat': 40.70135, 'lon': -74.01310,
             'nota': 'en la punta sur de la isla: aquí llega el viaje rápido en barco'},
-           {'id': 'helipuerto_sur', 'nombre': 'El helipuerto del sur · el muelle 6', 'lat': 40.70115, 'lon': -74.00900,
-            'nota': 'sobre el East River, al pie de Wall Street: aquí llega el viaje rápido en helicóptero'}]
+           {'id': 'helipuerto_sur', 'tipo': 'helicoptero', 'nombre': 'El helipuerto del sur · el muelle 6', 'lat': 40.70115, 'lon': -74.00900,
+            'nota': 'sobre el East River, al pie de Wall Street: aquí llega el viaje rápido en helicóptero'},
+           {'id': 'estacion_42', 'tipo': 'tren', 'nombre': 'La Terminal de la Calle 42 · el tren', 'lat': 40.75265, 'lon': -73.97720,
+            'nota': 'en Midtown, sobre la avenida Park: aquí llega el viaje rápido en tren'},
+           {'id': 'puente_george_washington', 'tipo': 'puente', 'nombre': 'El puente George Washington', 'orilla': 'Nueva Jersey', 'lat': 40.8540, 'lon': -73.9595,
+            'nota': 'la punta de Nueva Jersey: por aquí sale y entra la carretera del occidente'},
+           {'id': 'puente_brooklyn', 'tipo': 'puente', 'nombre': 'El puente de Brooklyn', 'orilla': 'Brooklyn', 'lat': 40.7030, 'lon': -73.9925,
+            'nota': 'la punta de Brooklyn: por aquí sale y entra la carretera del sur'},
+           {'id': 'puente_manhattan', 'tipo': 'puente', 'nombre': 'El puente de Manhattan', 'orilla': 'Brooklyn', 'lat': 40.7030, 'lon': -73.9885,
+            'nota': 'la punta de Brooklyn, junto al puente de Brooklyn'},
+           {'id': 'puente_williamsburg', 'tipo': 'puente', 'nombre': 'El puente de Williamsburg', 'orilla': 'Brooklyn', 'lat': 40.7120, 'lon': -73.9670,
+            'nota': 'la punta de Brooklyn, en Williamsburg: por aquí sale y entra la carretera del oriente'},
+           {'id': 'puente_queensboro', 'tipo': 'puente', 'nombre': 'El puente de Queensboro', 'orilla': 'Queens', 'lat': 40.7553, 'lon': -73.9505,
+            'nota': 'la punta de Queens: pasa por encima de la isla Roosevelt'},
+           {'id': 'puente_rfk', 'tipo': 'puente', 'nombre': 'El puente Robert F. Kennedy', 'orilla': 'la isla Randalls', 'lat': 40.8010, 'lon': -73.9290,
+            'nota': 'la orilla de la isla Randalls, rumbo a Queens y al Bronx'},
+           {'id': 'puente_henry_hudson', 'tipo': 'puente', 'nombre': 'El puente Henry Hudson', 'orilla': 'el Bronx', 'lat': 40.8790, 'lon': -73.9215,
+            'nota': 'la punta del Bronx, en Spuyten Duyvil: por aquí sale y entra la carretera del norte'}]
 INICIO = 'terminal_whitehall'
 
 
@@ -269,8 +376,10 @@ def sin_picos(M, r=8, tolerancia=8.0, filas=16):
     Foley Square, sobre un suelo de 9 m; una mancha de 44 m y 60 m de ancho en la orilla del East River, a 75 m del puente de
     Brooklyn; y dos de 33 m, en la Battery y en Foley Square. Donde el relieve sube más de `tolerancia` sobre la mediana de su
     vecindad de (2r + 1)² píxeles (unos 120 m), queda esa mediana. Con r = 4 (65 m) quedaban las tres manchas. Una loma suave,
-    como las del sur de la isla, no cambia; en las tandas del norte, con los riscos de Washington Heights y de Inwood, hay
-    que revisar el radio antes de craquear."""
+    como las del sur de la isla, no cambia. Al norte de la calle 59 (F6.2) sí recortaba rocas de verdad: la loma de Fort Tryon
+    (de 79 a 68 m), el risco de Highbridge (de 40 a 19 m), el monte Morris de Marcus Garvey y las rocas del Central Park. Por
+    eso Relieve no lo aplica en los parques de allá (`protegidos`); fuera de ellos quita lo que debe, como el viaducto de
+    Riverside Drive en Manhattanville. El punto más alto queda donde es: 80,2 m junto a Bennett Park (el natural mide 80,8)."""
     P = np.pad(M, r, mode='edge'); S = np.empty_like(M)
     for a in range(0, M.shape[0], filas):
         b = min(a + filas, M.shape[0])
@@ -281,8 +390,8 @@ def sin_picos(M, r=8, tolerancia=8.0, filas=16):
 
 
 class Relieve:
-    """el relieve del 3DEP (terrarium), bilineal sobre el mosaico (sin picos), en el marco de Manhattan"""
-    def __init__(self, carpeta, Z=14):
+    """el relieve del 3DEP (terrarium), bilineal sobre el mosaico (sin picos, salvo en `protegidos`), en el marco de Manhattan"""
+    def __init__(self, carpeta, Z=14, protegidos=None):
         tiles = {}
         for f in carpeta.glob(f'{Z}_*.png'):
             _, x, y = map(int, f.stem.split('_')); a = np.asarray(Image.open(f).convert('RGB')).astype(np.float64)
@@ -290,7 +399,16 @@ class Relieve:
         xs, ys = [k[0] for k in tiles], [k[1] for k in tiles]; self.X0, self.Y0, self.Z = min(xs), min(ys), Z
         self.mos = np.zeros(((max(ys) - self.Y0 + 1) * 256, (max(xs) - self.X0 + 1) * 256))
         for (x, y), a in tiles.items(): self.mos[(y - self.Y0) * 256:(y - self.Y0 + 1) * 256, (x - self.X0) * 256:(x - self.X0 + 1) * 256] = a
-        self.mos, self.picos = sin_picos(self.mos)
+        crudo = self.mos
+        self.mos, self.picos = sin_picos(crudo); self.respetados = 0
+        if protegidos is not None and not protegidos.is_empty:   # en los parques del norte queda el relieve de verdad
+            J, I = np.nonzero(self.mos != crudo)
+            if len(J):
+                n = 2 ** Z * 256; lon = (I + 0.5 + self.X0 * 256) / n * 360 - 180
+                lat = np.degrees(np.arctan(np.sinh(math.pi * (1 - 2 * (J + 0.5 + self.Y0 * 256) / n))))
+                dentro = shapely.contains_xy(protegidos, (lon - LON0) * KXM, (lat - LATS) * KYM)
+                self.mos[J[dentro], I[dentro]] = crudo[J[dentro], I[dentro]]
+                self.respetados = int(dentro.sum()); self.picos -= self.respetados
 
     def __call__(self, x, z):
         x = np.asarray(x, dtype=np.float64); z = np.asarray(z, dtype=np.float64)
@@ -302,15 +420,72 @@ class Relieve:
 
 class Suelo:
     """el suelo con el agua: en la tierra, el 3DEP (nunca bajo TIERRA_MIN); en los muelles, su cubierta; en el río, entre
-    AGUA_FONDO y AGUA_MAX"""
-    def __init__(self, relieve, tierra, muelles):
-        self.relieve, self.tierra, self.muelles = relieve, tierra, muelles
+    AGUA_FONDO y AGUA_MAX; en los lagos de los parques, FONDO_LAGO bajo su nivel (el agua de los lagos la dibuja el juego, con
+    las lagunas de cada sector)"""
+    def __init__(self, relieve, tierra, muelles, lagos=()):
+        self.relieve, self.tierra, self.muelles, self.lagos = relieve, tierra, muelles, [(L['forma'], L['nivel_m']) for L in lagos]
         shapely.prepare(tierra); shapely.prepare(muelles)
+        for g, _ in self.lagos: shapely.prepare(g)
 
     def __call__(self, x, z):
         x = np.atleast_1d(np.asarray(x, np.float64)); z = np.atleast_1d(np.asarray(z, np.float64)); h = self.relieve(x, z)
         t = shapely.contains_xy(self.tierra, x, z); m = shapely.contains_xy(self.muelles, x, z) & ~t
-        return np.where(t, np.maximum(h, TIERRA_MIN), np.where(m, MUELLE_M, np.clip(h, AGUA_FONDO, AGUA_MAX)))
+        s = np.where(t, np.maximum(h, TIERRA_MIN), np.where(m, MUELLE_M, np.clip(h, AGUA_FONDO, AGUA_MAX)))
+        for g, nivel in self.lagos: s = np.where(shapely.contains_xy(g, x, z), nivel - FONDO_LAGO, s)
+        return s
+
+
+# ---------------- los lagos de los parques: el Reservorio, The Lake, el Harlem Meer… ----------------
+FONDO_LAGO = 1.0   # m bajo el nivel del agua: el fondo de los lagos (bajo el plano de la laguna, que el juego dibuja encima)
+
+
+def lagos_de_la_isla(filas, tierra, mar, relieve):
+    """los lagos y los estanques de la isla: los polígonos de agua de Overture que no son del mar ni de los ríos, ni piscinas, ni
+    fuentes, ni espejos de agua (los del Memorial se quedan como están), de 1000 m² o más y casi enteros sobre la tierra. Las
+    ensenadas de un lago se le juntan: Bank Rock Bay y Wagner Cove son brazos de The Lake. El nivel es la mediana del 3DEP sobre
+    el agua, que el lidar deja plana"""
+    piezas = []
+    for r in filas:
+        if r['subtype'] in ('ocean', 'river', 'stream', 'canal', 'human_made', 'spring') or r['class'] in ('swimming_pool', 'wastewater', 'reflecting_pool', 'fountain'):
+            continue
+        if re.search(r'fountain', r['nombre'] or '', re.I): continue
+        g = a_metros(shapely.from_wkb(r['g']))
+        if g.geom_type not in ('Polygon', 'MultiPolygon') or g.area < 1000 or g.intersects(mar): continue
+        if g.intersection(tierra).area < 0.8 * g.area: continue
+        piezas.append((g, r['nombre'] or ''))
+    if not piezas: return []
+    union = shapely.unary_union([g for g, _ in piezas]); lagos, ids = [], set()
+    for g in sorted(getattr(union, 'geoms', [union]), key=lambda g: (round(g.bounds[1], 1), round(g.bounds[0], 1))):
+        if g.geom_type != 'Polygon' or g.area < 1000: continue
+        nombres = sorted(((gg.intersection(g).area, n) for gg, n in piezas if n and gg.intersects(g)), reverse=True)
+        nombre = nombres[0][1] if nombres else ''
+        x0, z0, x1, z1 = g.bounds; X, Z = np.meshgrid(np.arange(x0 + 2.5, x1, 5.0), np.arange(z0 + 2.5, z1, 5.0))
+        X, Z = X.ravel(), Z.ravel(); dentro = shapely.contains_xy(g, X, Z)
+        p = g.representative_point(); alturas = relieve(X[dentro], Z[dentro]) if dentro.any() else relieve(p.x, p.y)
+        base = 'lago_' + (slug(nombre) or f'{round(p.x)}_{round(p.y)}'); ident = base
+        while ident in ids: ident += 'b'
+        ids.add(ident)
+        lagos.append({'id': ident, 'nombre': nombre, 'forma': g, 'nivel_m': round(float(np.median(alturas)), 2), 'area_m2': round(g.area)})
+    return lagos
+
+
+def lagunas_por_sector(lagos, zona, tam):
+    """cada lago partido por las celdas de la zona, como el agua del valle: cada trozo es una laguna de su sector (el formato de las
+    lagunas de Orbe: id, tipo, nivel_m y polígono) y lleva el id del lago con `__<sector>`"""
+    salida = []
+    for L in lagos:
+        bx = L['forma'].bounds
+        for i, j in sorted(c for c in zona.celdas if bx[0] // tam <= c[0] <= bx[2] // tam and bx[1] // tam <= c[1] <= bx[3] // tam):
+            f = L['forma'].intersection(box(i * tam, j * tam, (i + 1) * tam, (j + 1) * tam))
+            partes = sorted((p for p in getattr(f, 'geoms', [f]) if p.geom_type == 'Polygon' and p.area > 4), key=lambda p: -p.area)
+            for n, p in enumerate(partes):
+                q = shapely.Polygon(p.exterior).simplify(0.4)
+                if q.is_empty or not q.is_valid or q.area < 4: continue
+                w = {'id': f"{L['id']}__V{i}_{j}" + (f'_{n + 1}' if n else ''), 'tipo': 'laguna', 'nivel_m': L['nivel_m'],
+                     'poligono': [[round(x, 1), round(z, 1)] for x, z in list(q.exterior.coords)[:-1]], '_sector': f'V{i}_{j}'}
+                if L['nombre']: w['nombre'] = L['nombre']
+                salida.append(w)
+    return salida
 
 
 # ---------------- la zona: las celdas de 250 m de la tanda que tienen algo (tierra, muelle, edificio o vía) ----------------
@@ -461,7 +636,7 @@ def limpiar(g):
     return q if pol.is_valid and pol.area >= 12 else None
 
 
-def edificios_de_la_zona(V, filas, partes, zona, fuera):
+def edificios_de_la_zona(V, filas, partes, zona, de_aqui):
     """cada edificio con su punto representativo en la zona. Los que tienen partes (los rascacielos escalonados) salen por partes,
     cada una con `elevacion_m` (la altura a la que arranca). Lo que ninguna parte cubre a ras de piso se rellena hasta donde
     arranca la parte de encima (la base de 5 pisos del edificio de la calle 34 está así en los datos); sin parte encima, hasta la
@@ -478,7 +653,7 @@ def edificios_de_la_zona(V, filas, partes, zona, fuera):
         if r['is_underground']: continue
         g = shapely.from_wkb(r['g'])
         c = a_metros(g.representative_point())
-        if not zona.dentro(c.x, c.y) or fuera.contains(c): continue
+        if not zona.dentro(c.x, c.y) or not de_aqui(c): continue
         q = poligono(r['g'])
         if q is None: continue
         h, pisos, cls = r['height'], r['num_floors'], (r['class'] or '').lower()
@@ -524,23 +699,26 @@ def edificios_de_la_zona(V, filas, partes, zona, fuera):
 
 
 # ---------------- los parques y los barrios ----------------
-def parques_de_la_zona(filas, zona, objetos, tramos, sid, TIPOS, fuera):
-    """los parques con nombre (Overture, land_use «park»), sin las calzadas ni los edificios, partidos por sector como en el valle:
-    cada trozo lleva el id del parque con `__<sector>` y se dibuja con su sector"""
+def parques_de_la_zona(filas, zona, objetos, tramos, sid, TIPOS, fuera, de_aqui, lagos=()):
+    """los parques con nombre (Overture, land_use «park»), sin las calzadas, los edificios ni los lagos, partidos por sector como en
+    el valle: cada trozo lleva el id del parque con `__<sector>` y se dibuja con su sector. Lo que queda sobre el agua más cerca de la
+    otra orilla no es de Manhattan (los muelles del parque del puente de Brooklyn)"""
     obst = [shapely.Polygon(o['huella']).buffer(1.0) for o in objetos if not o.get('elevacion_m')] + \
-           [LineString(t['puntos']).buffer(t['t'].ancho / 2 + 0.6) for t in tramos if TIPOS[t['t'].k][0] == 'vial' and TIPOS[t['t'].k][1] != 'peatonal' and t['t'].capa == 0]
+           [LineString(t['puntos']).buffer(t['t'].ancho / 2 + 0.6) for t in tramos if TIPOS[t['t'].k][0] == 'vial' and TIPOS[t['t'].k][1] != 'peatonal' and t['t'].capa == 0] + \
+           [L['forma'] for L in lagos]
     arbol_o = STRtree(obst); hitos, vistos = [], defaultdict(int)
     for r in filas:
         if r['subtype'] != 'park' or r['class'] not in ('park', 'garden', 'dog_park') or not r['nombre']: continue
         g = a_metros(shapely.from_wkb(r['g']))
         if not g.intersects(zona.forma): continue
         g = g.intersection(zona.forma).difference(fuera)
+        if g.is_empty or not de_aqui(g.representative_point()): continue
         cerca = [obst[i] for i in arbol_o.query(g, predicate='intersects')]
         if cerca: g = g.difference(shapely.unary_union(cerca))
         base = 'parque_' + slug(r['nombre']); vistos[base] += 1
         if vistos[base] > 1: base += f'_{vistos[base]}'
         if g.is_empty: continue
-        bx = g.bounds; respeto = any(re.search(p, r['nombre']) for _, p, _ in RESPETO)
+        bx = g.bounds; respeto = any(re.search(r_[1], r['nombre']) for r_ in RESPETO)
         for i, j in sorted(c for c in zona.celdas if bx[0] // 250 <= c[0] <= bx[2] // 250 and bx[1] // 250 <= c[1] <= bx[3] // 250):
             celda = box(i * 250, j * 250, (i + 1) * 250, (j + 1) * 250)
             if not g.intersects(celda): continue
@@ -606,20 +784,30 @@ def main():
     V.TIPOS.update(TIPOS_NY); V.PRIORIDAD.update(PRIORIDAD_NY); TIPOS = V.TIPOS; TAM = V.TAM; TOPE = LIMITE_RCS1 - 1000
     fuente = FUENTE.format(r=a.release); cache = Path(a.cache); sal = Path(a.salida)
     D = bajar(cache, a.release)
-    # el mar (la costa de OpenStreetMap en Overture: el océano, los ríos, las bahías y los estrechos), la tierra de Manhattan (el
-    # condado menos el mar: la isla, sin las otras islas del condado ni Marble Hill), la otra tierra (la otra orilla y esas islas),
-    # la tierra lejana (los otros condados) y los muelles pegados a la isla
+    # el mar (la costa de OpenStreetMap en Overture: el océano y los ríos, con las bahías y los estrechos que los tocan; Bank Rock
+    # Bay y Wagner Cove son brazos de The Lake, en el Central Park, y no son del mar), la tierra de Manhattan (el condado menos el
+    # mar: la isla, sin las otras islas del condado ni Marble Hill), la otra tierra (la otra orilla y esas islas), la tierra lejana
+    # (los otros condados) y los muelles pegados a la isla
     (lo0, la0, lo1, la1) = CAJA_ISLA; caja = box(*de_latlon(la0, lo0), *de_latlon(la1, lo1))
     def poligonos(filas):
         gs = (a_metros(shapely.from_wkb(r['g'])) for r in filas)
         return shapely.unary_union([g for g in gs if g.geom_type in ('Polygon', 'MultiPolygon')]).intersection(caja)
-    mar = poligonos(r for r in D['agua'] if r['subtype'] in ('ocean', 'river') or r['class'] in ('bay', 'strait', 'tidal_channel'))
+    mar = poligonos(r for r in D['agua'] if r['subtype'] in ('ocean', 'river'))
+    bahias = poligonos(r for r in D['agua'] if r['subtype'] not in ('ocean', 'river') and r['class'] in ('bay', 'strait', 'tidal_channel'))
+    shapely.prepare(mar)
+    mar = shapely.unary_union([mar] + [g for g in getattr(bahias, 'geoms', [bahias]) if mar.intersects(g)])
     tierra = poligonos(r for r in D['divisiones'] if r['nombre'] == 'Manhattan' and r['subtype'] == 'locality' and r['class'] == 'land').difference(mar)
     tierra = max(getattr(tierra, 'geoms', [tierra]), key=lambda g: g.area)
     condados = [r for r in D['divisiones'] if r['subtype'] == 'county' and r['class'] == 'land']
     otra = poligonos(condados).difference(mar).difference(tierra)
     lejos = poligonos(r for r in condados if r['nombre'] != 'New York County').difference(mar)
-    shapely.prepare(otra); shapely.prepare(lejos)
+    shapely.prepare(otra); shapely.prepare(lejos); shapely.prepare(tierra)
+    def de_aqui(p):
+        """¿es de Manhattan? En la tierra de la isla, sí; en la otra tierra, no; sobre el agua, si queda más cerca de la isla que
+        de la otra orilla: los edificios y los parques de los muelles de Nueva Jersey y de Brooklyn no son de Manhattan"""
+        if tierra.contains(p): return True
+        if otra.contains(p): return False
+        return tierra.distance(p) <= otra.distance(p)
     muelles = [a_metros(shapely.from_wkb(r['g'])) for r in D['infra'] if r['class'] == 'pier']
     muelles = shapely.unary_union([m if m.geom_type in ('Polygon', 'MultiPolygon') else m.buffer(2.5) for m in muelles])
     orilla15 = tierra.buffer(15); shapely.prepare(orilla15)
@@ -627,7 +815,7 @@ def main():
     avisar(f'la isla: {tierra.area / 1e6:.1f} km² de tierra y {muelles.area / 1e4:.1f} ha de muelles; la otra tierra en la caja: {otra.area / 1e6:.1f} km²')
     # la zona: las celdas de la tanda con algo adentro
     puntos = [a_metros(shapely.from_wkb(r['g'])).representative_point() for r in D['edificios'] if not r['is_underground']]
-    cosas = [tierra, muelles] + [c for c in puntos if not otra.contains(c)]
+    cosas = [tierra, muelles] + [c for c in puntos if de_aqui(c)]
     zona0 = armar_zona(V, a.tanda, cosas)
     cerca = zona0.forma.buffer(120)
     trozos = trozos_de_vias(D['vias'], cerca, otra, lejos)
@@ -636,12 +824,20 @@ def main():
     avisar(f'la zona de la tanda {a.tanda}: {len(zona.celdas)} celdas de {TAM} m')
     # el relieve y el suelo (con los muelles y los edificios sobre el agua como suelo firme)
     lon_a, lat_a = LON0 + (x0 - 300) / KXM, LATS + (z0 - 300) / KYM; lon_b, lat_b = LON0 + (x1 + 300) / KXM, LATS + (z1 + 300) / KYM
-    relieve = Relieve(bajar_relieve(cache, (lon_a, lat_a, lon_b, lat_b)))
-    avisar(f'el relieve: {relieve.picos} píxeles del 3DEP que no eran suelo, igualados a su vecindad')
-    edificios, nombres = edificios_de_la_zona(V, D['edificios'], D['partes'], zona, otra)
+    # los parques del norte de la calle 59 guardan su relieve (sin_picos): allá las rocas y los riscos son de verdad
+    z59 = (NORTE_DE_LA_59 - LATS) * KYM
+    protegidos = shapely.unary_union([g for g in (a_metros(shapely.from_wkb(r['g'])) for r in D['uso'] if r['subtype'] == 'park')
+                                      if g.geom_type in ('Polygon', 'MultiPolygon') and g.bounds[1] >= z59]).intersection(tierra)
+    shapely.prepare(protegidos)
+    relieve = Relieve(bajar_relieve(cache, (lon_a, lat_a, lon_b, lat_b)), protegidos=protegidos)
+    avisar(f'el relieve: {relieve.picos} píxeles del 3DEP que no eran suelo, igualados a su vecindad; '
+           f'{relieve.respetados} se quedan como estaban, en los parques del norte de la calle 59')
+    lagos = [L for L in lagos_de_la_isla(D['agua'], tierra, mar, relieve) if zona.forma.intersects(L['forma'])]
+    avisar(f'los lagos: {len(lagos)}, ' + ', '.join(f"{L['nombre'] or L['id']} ({L['nivel_m']} m)" for L in lagos if L['area_m2'] >= 5000))
+    edificios, nombres = edificios_de_la_zona(V, D['edificios'], D['partes'], zona, de_aqui)
     sobre_agua = [shapely.Polygon(o['huella']).buffer(1.5) for o in edificios if not tierra.contains(Point(o['huella'][0]))]
     firme = shapely.unary_union([muelles] + sobre_agua)
-    suelo = Suelo(relieve, tierra, firme)
+    suelo = Suelo(relieve, tierra, firme, lagos)
     # la red
     tiras = tiras_de_trozos(V, trozos, suelo)
     nodos, tramos, sueltos = V.armar_red(V.red_de_la_zona(tiras, zona), zona.caja)
@@ -654,7 +850,8 @@ def main():
     hitos = []
     por_nombre = defaultdict(list)
     for o in objetos: por_nombre[nombres.get(o['id'], '')].append(o)
-    for hid, patron, nombre, dato in HITOS + [(h, p, n, None) for h, p, n in RESPETO]:
+    tipos_respeto = {r[0]: r[3] for r in RESPETO}
+    for hid, patron, nombre, dato in HITOS + [(h, p, n, d) for h, p, n, _, d in RESPETO]:
         cand = [o for n, os_ in por_nombre.items() if n and re.search(patron, n) for o in os_]
         if not cand and hid in PUNTO_HITO:
             P = Point(de_latlon(*PUNTO_HITO[hid]))
@@ -671,11 +868,12 @@ def main():
         h = {'id': hid, 'nombre': nombre, 'tipo': 'edificio', 'posicion': [round(rp.x, 1), round(rp.y, 1)], 'fuente': 'la huella de Overture (OpenStreetMap)',
              'huella': base['huella'], 'altura_m': round(alto, 1)}
         if dato: h['dato'] = dato
-        if any(hid == r[0] for r in RESPETO):
-            h.update({'tipo': 'plaza', 'respeto': True})
+        if hid in tipos_respeto:
+            h.update({'tipo': tipos_respeto[hid], 'respeto': True})
             for o in partes: o['respeto'] = True
         hitos.append(h)
-    parques = parques_de_la_zona(D['uso'], zona, objetos, tramos, sid, TIPOS, otra)
+    parques = parques_de_la_zona(D['uso'], zona, objetos, tramos, sid, TIPOS, otra, de_aqui, lagos)
+    lagunas = lagunas_por_sector(lagos, zona, TAM)
     barrios = barrios_de_la_zona(D['barrios'], tierra.intersection(zona.forma))
     # los sectores: los nodos, los tramos (con su id del punto medio, estable), los objetos, los hitos y los parques
     por = defaultdict(lambda: {'nodos': [], 'tramos': [], 'objetos': [], 'hitos': [], 'agua': []})
@@ -714,6 +912,7 @@ def main():
         c = shapely.Polygon(o['huella']).representative_point(); por[sid(c.x, c.y)]['objetos'].append(o)
     for h in hitos: por[sid(*h['posicion'])]['hitos'].append(h)
     for h in parques: por[h.pop('_sector')]['hitos'].append(h)
+    for w in lagunas: por[w.pop('_sector')]['agua'].append(w)   # cada trozo de un lago, en la celda que lo cortó
     # el relieve de cada sector (igualado a la rasante bajo las vías de la capa 0) y la base de cada edificio
     celdas = sorted(zona.celdas, key=lambda c: (c[1], c[0])); rejillas = {}; t0 = time.time()
     for i, j in celdas:
@@ -725,16 +924,42 @@ def main():
         i, j = int(u), int(v); fu, fv = u - i, v - j
         return A[j * n_r + i] * (1 - fu) * (1 - fv) + A[j * n_r + i + 1] * fu * (1 - fv) + A[(j + 1) * n_r + i] * (1 - fu) * fv + A[(j + 1) * n_r + i + 1] * fu * fv
     for o in objetos: o['base_m'] = round(min(altura_final(x, z) for x, z in o['huella']) + o.get('elevacion_m', 0.0), 2)
-    # las puertas y el inicio: en la calle de carros más cercana, sobre su eje y con su altura
-    calles = [(LineString(t['puntos']), t) for t in tramos if TIPOS[t['t'].k][0] == 'vial' and TIPOS[t['t'].k][1] != 'peatonal' and t['t'].capa == 0]
+    # las puertas y el inicio. Las del viaje rápido, en la calle de carros más cercana, sobre su eje y con su altura. Las de los
+    # puentes, en la punta del puente en la otra orilla: el nodo sin salida de un tramo elevado, mejor el del carril que entra a la
+    # isla (80 m de ventaja), con el rumbo hacia Manhattan
+    viales = [t for t in tramos if TIPOS[t['t'].k][0] == 'vial' and TIPOS[t['t'].k][1] != 'peatonal']
+    calles = [(LineString(t['puntos']), t) for t in viales if t['t'].capa == 0]
     arbol_calles = STRtree([l for l, _ in calles]); puertas = []
+    grado = defaultdict(int)
+    for t in viales: grado[t['desde']] += 1; grado[t['hasta']] += 1
+    def sale_de(t, n):
+        """¿un carro puede salir del nodo n por el tramo t? Si es de una vía, solo en su sentido (como `sentido`, abajo)"""
+        s_ = t['t'].sentido
+        if not s_: return True
+        q = t['puntos']; a0, a1 = t['t'].linea.project(Point(q[0])), t['t'].linea.project(Point(q[-1]))
+        return ((a1 > a0) == (s_ > 0)) == (n == t['desde'])
+    puntas = [(n, t) for t in viales if t['t'].capa > 0 for n in (t['desde'], t['hasta']) if grado[n] == 1]
     for pu in PUERTAS:
         x, z = de_latlon(pu['lat'], pu['lon']); P = Point(x, z)
+        base = {'id': pu['id'], 'tipo': pu['tipo'], 'nombre': pu['nombre'], **({'orilla': pu['orilla']} if pu.get('orilla') else {})}
+        if pu['tipo'] == 'puente':
+            cand = [(math.dist(nodos[n]['posicion'], (x, z)) + (0 if sale_de(t, n) else 80), n, t) for n, t in puntas]
+            cand = [c for c in cand if c[0] < 450]
+            if not cand:
+                cerca = sorted((round(math.dist(nodos[n]['posicion'], (x, z))), n, grado[n], t['t'].capa) for t in viales if t['t'].capa > 0
+                               for n in (t['desde'], t['hasta']) if math.dist(nodos[n]['posicion'], (x, z)) < 900)[:6]
+                avisar('⚠ la puerta', pu['id'], 'no tiene la punta de un puente a menos de 450 m: se omite. Lo elevado más cerca (m, nodo, grado, capa):', cerca); continue
+            _, n, t = min(cand, key=lambda c: (c[0], c[1]))
+            q = t['puntos']; pa, pb = (q[0], q[1]) if n == t['desde'] else (q[-1], q[-2])
+            puertas.append({**base, 'posicion': [round(v, 2) for v in nodos[n]['posicion']], 'altura_m': round(nodos[n]['altura_m'], 2),
+                            'rumbo_grados': round(math.degrees(math.atan2(pb[0] - pa[0], pb[1] - pa[1])) % 360, 1), 'nodo': n,
+                            'nota': pu['nota'], 'lat': pu['lat'], 'lon': pu['lon']})
+            continue
         cand = [calles[i] for i in arbol_calles.query(P, predicate='dwithin', distance=400)]
         if not cand: avisar('⚠ la puerta', pu['id'], 'no tiene una calle a menos de 400 m: se omite'); continue
         l, t = min(cand, key=lambda c: (c[0].distance(P), c[0].coords[0])); dd = l.project(P); q = l.interpolate(dd)
         ha, hb = nodos[t['desde']]['altura_m'], nodos[t['hasta']]['altura_m']
-        puertas.append({'id': pu['id'], 'nombre': pu['nombre'], 'posicion': [round(q.x, 2), round(q.y, 2)], 'altura_m': round(ha + (hb - ha) * dd / l.length, 2),
+        puertas.append({**base, 'posicion': [round(q.x, 2), round(q.y, 2)], 'altura_m': round(ha + (hb - ha) * dd / l.length, 2),
                         'nota': pu['nota'], 'lat': pu['lat'], 'lon': pu['lon']})
     p0 = next(pu for pu in puertas if pu['id'] == INICIO)
     # el índice, como el del valle, con el agua en el relieve y la costa real
@@ -742,7 +967,7 @@ def main():
     orilla = max(getattr(orilla, 'geoms', [orilla]), key=lambda g: g.area).simplify(2.0)
     nombre_tanda = ' + '.join(TANDAS[k]['nombre'] for k in range(1, a.tanda + 1))
     indice = {'version': 1, 'tamano_m': TAM, 'tipo': 'ciudad', 'zona': f'tanda_{a.tanda}', 'nombre': 'Manhattan · ' + nombre_tanda,
-              'estado': 'F6.1 de Turno Cero: los datos del mundo; el juego los carga desde la F6.0',
+              'estado': 'F6.2 de Turno Cero: la isla por tandas, con los lagos y los puentes como puertas; el juego los carga desde la F6.0',
               'descripcion': f'Manhattan craqueado de datos reales (F6 · Turno Cero, § 4.2), la tanda {a.tanda}. ' + fuente,
               'atribucion': fuente + '. Barrios: los puntos de barrio de Overture (divisiones).',
               'marco': {'origen': [LON0, LATS], 'escala_m_por_grado': [KXM, KYM], 'latitud_media': LATR, 'ejes': 'x al oriente y z al norte, en metros',
@@ -760,11 +985,12 @@ def main():
         ox, oz = i * TAM, j * TAM; k = f'V{i}_{j}'; s = por[k]; celda = box(ox, oz, ox + TAM, oz + TAM)
         barrio = max(barrios, key=lambda b: (b['forma'].intersection(celda).area, b['id'])) if barrios else None
         barrio = barrio['nombre'] if barrio and barrio['forma'].intersects(celda) else 'Manhattan'
-        for clave_l in ('tramos', 'objetos', 'hitos'): s[clave_l].sort(key=lambda e: (e['id'], json.dumps(e, sort_keys=True)))
+        for clave_l in ('tramos', 'objetos', 'hitos', 'agua'): s[clave_l].sort(key=lambda e: (e['id'], json.dumps(e, sort_keys=True)))
         sector = {'id': k, 'version': 1, 'unidad': 'm', 'origen': [ox, oz], 'tamano_m': TAM, 'nombre': 'Manhattan', 'barrio': barrio, 'zona': 'zona_01',
-                  'fuente': fuente, 'nodos': s['nodos'], 'tramos': s['tramos'], 'objetos': s['objetos'], 'hitos': s['hitos'], 'agua': [],
+                  'fuente': fuente, 'nodos': s['nodos'], 'tramos': s['tramos'], 'objetos': s['objetos'], 'hitos': s['hitos'], 'agua': s['agua'],
                   'relieve': {'nx': n_r, 'nz': n_r, 'alturas_m': rejillas[k][2],
-                              'fuente': 'AWS Terrain Tiles (3DEP del USGS), igualado a la rasante bajo las vías de la capa 0; el agua, bajo −2,5 m'}}
+                              'fuente': 'AWS Terrain Tiles (3DEP del USGS), igualado a la rasante bajo las vías de la capa 0; el agua, bajo −2,5 m'
+                                        + ('; los lagos, 1 m bajo su nivel' if s['agua'] else '')}}   # así, lo que no cambió sale igual
         if len(json_canonico(sector)) > TOPE:   # el tope del paquete RCS1, como en el valle: se avisa (no debería pasar en Manhattan)
             recortes[k] = len(json_canonico(sector))
         texto = json.dumps(sector_formato.codificar(sector), ensure_ascii=False, separators=(',', ':')).encode('utf-8')
@@ -794,7 +1020,9 @@ def main():
                'sueltos_fuera': sueltos, 'objetos': len(objetos), 'partes_de_edificio': sum(1 for o in objetos if 'parte_de' in o),
                'altura_de': dict(alt), 'hitos': sorted(h['id'] for h in hitos), 'parques': len(parques), 'barrios': len(barrios),
                'semaforos': sum(1 for s in por.values() for n in s['nodos'] if n['cruce'] == 'semaforo'),
-               'picos_del_3dep_quitados': relieve.picos, 'altitud_m': [round(min(min(r[2]) for r in rejillas.values()), 1), round(max(max(r[2]) for r in rejillas.values()), 1)],
+               'picos_del_3dep_quitados': relieve.picos, 'relieve_respetado_en_los_parques_del_norte': relieve.respetados,
+               'lagos': [{'id': L['id'], 'nombre': L['nombre'], 'nivel_m': L['nivel_m'], 'area_m2': L['area_m2']} for L in lagos],
+               'lagunas_por_sector': len(lagunas), 'puertas': [pu['id'] for pu in puertas], 'altitud_m': [round(min(min(r[2]) for r in rejillas.values()), 1), round(max(max(r[2]) for r in rejillas.values()), 1)],
                'sobre_el_tope_rcs1': recortes,
                'dependencias': {'total': sum(map(len, deps.values())), 'maximo_por_celda': max(map(len, deps.values())),
                                 'regla': 'los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)'},

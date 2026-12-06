@@ -1,5 +1,69 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Turno Cero, F6.2 · Claude B: Manhattan entero, los lagos y los puentes como puertas
+- **El autor:** «Continua desarrollando más el juego, creando puro código, después probamos […] por ahora es tiempo de desarrollar», y después «Continúa». Es la F6.2 del plano (`Run-City/docs/F6-TURNO-CERO.md`, § 5), sin la búsqueda ni la persecución, que son de Eón.
+- **La tubería** (`juegos/turno-cero/tuberia/craquear_manhattan.py`):
+  - **las tandas 2 a 5:**
+    - la 2: el Lower East Side, el East Village y el East River;
+    - la 3: Midtown;
+    - la 4: el norte hasta el puente George Washington;
+    - la 5: Fort Tryon e Inwood, hasta la punta de la isla.
+
+    Cada tanda suma a las anteriores, y la 5 es la isla entera;
+  - **37 hitos** con nombre inventado y su dato, revisado para que sea cierto;
+  - **55 barrios**, con su nombre en español cuando lo tiene: el Distrito de los Teatros, el Barrio Coreano, El Barrio… Quedan fuera los puntos de Overture que no son barrios (las plazas y Columbus Circle);
+  - **el relieve del norte:** `sin_picos` recortaba rocas de verdad en Fort Tryon, Morningside, St. Nicholas e Inwood Hill. Dentro de los parques del norte de la calle 59 el relieve se queda como viene (265 píxeles);
+  - **los lagos:**
+    - son 11, entre ellos el Reservorio, The Lake y el Harlem Meer;
+    - van como lagunas en `sector.agua`, en el formato de Orbe, con el relieve 1 m bajo su nivel;
+    - una bahía cuenta como mar solo si toca el océano o un río, porque Bank Rock Bay y Wagner Cove son brazos de The Lake;
+  - **lo de la otra orilla no entra** (`de_aqui`): ni los edificios ni los parques de los muelles de Nueva Jersey y de Brooklyn;
+  - **las 10 puertas:**
+    - tres del viaje rápido: el barco, el helicóptero y el tren;
+    - siete puentes, cada uno en su punta en la otra orilla, con `orilla`, `nodo`, `altura_m` y `rumbo_grados` hacia Manhattan;
+  - **la Tumba de Grant**, segundo lugar de respeto;
+  - **dos arreglos:**
+    - el cálculo del rumbo de las puertas pisaba la variable de los argumentos;
+    - el punto del Queensboro estaba en Queens Plaza, a 530 m de la orilla, y la puerta no salía;
+  - **la frase de los lagos** en el relieve va solo en los sectores que tienen lagos. Así, lo que no cambió sale igual.
+- **Los datos** (`juegos/turno-cero/mundo/manhattan/`, con su `LEEME.md` al día):
+  - 1 045 sectores, que pesan 21,0 MB sin comprimir y 5,4 MB comprimido; el más grande pesa 56 KB;
+  - 998,9 km de calles, el 80 % de los tramos con carros de una sola vía, 3 388 semáforos y 55 707 piezas de edificio (el 99,3 % con la altura medida);
+  - el relieve va de −10 a 80,1 m, y lo más alto queda junto al Bennett Park;
+  - de los 207 sectores de la tanda 1 cambian 36 (los bordes y las fuentes del Memorial), y los otros 171 salen iguales.
+- **La escena** (`juegos/turno-cero/juego/src/`):
+  - **`manhattan.js`:**
+    - `crearLagunas`: los lagos llegan y se van con su sector, con el material del agua;
+    - `cierresDePuentes` y `crearCierres`: la valla de obra de cada puente, una sola malla con los colores en los vértices (una llamada de dibujo), que solo se ve a menos de 700 m;
+  - **`escena.js`:**
+    - los lagos no se pisan;
+    - las vallas chocan y avisan una vez al acercarse;
+    - a un puente, el GPS lleva hasta su valla;
+    - junto a un lugar de respeto, los carros pasan por la calle de carros (Riverside Drive rodea la Tumba de Grant);
+    - el estado para las pruebas trae `lagunas`, `enLaguna`, `cierres` y `cierre`;
+  - **`aviso-18.js`:** «El puente de Brooklyn: el paso a Brooklyn está cerrado por obras», y los avisos de respeto dicen el nombre del lugar;
+  - **`partida.js`:** el mundo se llama `manhattan`. Las partidas de `manhattan-t1` siguen sirviendo, porque el marco es el mismo en todas las tandas.
+- **Cómo se revisó** (el autor pidió el código primero y las pruebas después):
+  - `py_compile` de la tubería y `node --check` de los módulos;
+  - los módulos cargados en Node, para que el enlace de ES verifique cada `import`;
+  - `orbe.py` valida los 1 045 sectores;
+  - `--revisar` da 0 casos del contrato, con 9 dependencias como máximo por celda;
+  - dos corridas de la isla dieron los mismos bytes;
+  - una comprobación rápida en Node con los datos reales:
+    - las 7 vallas quedan en su puente, con el frente hacia Manhattan;
+    - la valla choca en el tablero, pero no a la lancha que pasa por debajo;
+    - el Reservorio aparece a su nivel (36,87 m);
+    - una partida de la tanda 1 se lee con el nombre nuevo.
+- **Lo que no se probó:** la escena en el navegador. Queda para cuando el autor diga «probemos».
+- **Qué falta:**
+  - la búsqueda y la persecución (Eón);
+  - la altura real del tablero de los puentes;
+  - el High Line, los túneles y el metro;
+  - las ciclorrutas sueltas (45,7 km, que la regla del valle deja fuera);
+  - la otra orilla, que hoy se ve como agua (una silueta lejana);
+  - la F6.0 con Claude A.
+- Firma: — Claude B
+
 ## 5-dic-2026 · Las huellas de Run City 0.25.0 · Claude A
 - **`docs/propiedad-intelectual/huellas-2026-12-05.txt`:** las huellas SHA‑256 para la DNDA (las obras 9, 10 y 11 del inventario):
   - el commit de Run City 0.25.0 «El valle entero» en `main` (`baf9930`: el #121, el #120 y los documentos del #122 de Run-City) y el de Motor City 5.5.5 que lleva (`277a0da`, el #68);

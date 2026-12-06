@@ -1,5 +1,5 @@
-/* Turno Cero · juego/src/escena.js — la primera escena jugable de Turno Cero 6 (F6.1): caminar, correr y manejar por la
-   tanda 1 de Manhattan (el Bajo Manhattan, Chelsea y Gansevoort), sobre Motor City 6 (motor-v6/, el mismo motor de Run City):
+/* Turno Cero · juego/src/escena.js — la escena jugable de Turno Cero 6 (F6.1 y F6.2): caminar, correr y manejar por
+   Manhattan (la isla entera, craqueada por tandas), sobre Motor City 6 (motor-v6/, el mismo motor de Run City):
    - el mundo por sectores del motor (mundo/sectores-3d.js), con el formato 2 que el trabajador ya decodifica;
    - el norte real (mundo/marco-territorial.js): el Hudson queda al occidente y el East River al oriente, sin espejo;
    - la cámara única del § 5 (camara/camara.js), la palanca y los gestos (entrada/), la física arcade (fisica/arcade.js),
@@ -7,7 +7,10 @@
    - el agua de la bahía y los ríos: un plano al nivel del índice, del tamaño de sus límites (no el de Guatapé);
    - los carros estacionados junto al andén, para subirse y bajarse (F o el botón), y el GPS por cuadras, con una flecha
      (nada se pinta en el suelo);
-   - el Memorial del 11 de Septiembre es una zona de respeto: se entra a pie, despacio.
+   - el Memorial del 11 de Septiembre y la Tumba de Grant son zonas de respeto: se entra a pie, despacio;
+   - los lagos de los parques (el Reservorio, The Lake, el Harlem Meer…) llegan con su sector y no se pisan;
+   - los puentes son las puertas de la isla (F6.2): en su punta, en la otra orilla, una valla cierra el paso por obras hasta
+     que lleguen las carreteras largas y el viaje rápido (F6.4).
    El tránsito de un solo sentido y la persecución son de Eón; el arte y la interfaz 18+ de Gemini; la historia llega con
    el guion aprobado (F6.3). Este archivo no sabe nada de Run City: nada de Turno Cero entra a los juegos de la familia. */
 import * as THREE from '../../../../motor-v6/src/render/three.js';
@@ -30,7 +33,7 @@ import { guardian } from '../../../../motor-v6/src/sonido/guardian.js';
 import { PIE, ESTACIONABLES, IDS, PINTURAS, porId, aPie, conMotor, perfil, cuerpo, huella } from './vehiculos.js';
 import { crearModelo, animarPersona, sentar } from './modelos.js';
 import { partida, MUNDO } from './partida.js';
-import { PALETAS, vestirSector, arbolesDeParques, crearBarrios, nivelAgua, zonasDeRespeto, enZona, tono } from './manhattan.js';
+import { PALETAS, vestirSector, arbolesDeParques, crearBarrios, crearLagunas, cierresDePuentes, crearCierres, nivelAgua, zonasDeRespeto, enZona, tono } from './manhattan.js';
 import { Calles } from './calles.js';
 import { crearGPS, seguirRuta, enCuadras } from './gps.js';
 import { texto, lenguajeSuave, fijarLenguaje } from './aviso-18.js';
@@ -50,8 +53,14 @@ export async function iniciar({ datos }) {
   const AGUA = nivelAgua(indice), [LX0, LZ0, LX1, LZ1] = indice.limites;
   const ini = indice.inicio?.posicion || [(LX0 + LX1) / 2, (LZ0 + LZ1) / 2];
   const SALIDA = Object.freeze({ x: ini[0], z: ini[1], rumbo: (indice.inicio?.rumbo_grados || 0) * Math.PI / 180 });
+  /* los puentes como puertas (F6.2): el paso a la otra orilla está cerrado por obras hasta las carreteras largas (F6.4) */
+  const CIERRES = cierresDePuentes(indice.puertas), cierrePor = new Map(CIERRES.map(c => [c.id, c]));
   const DESTINOS = [
-    ...(indice.puertas || []).filter(p => Array.isArray(p.posicion)).map(p => ({ id: p.id, nombre: p.nombre, x: p.posicion[0], z: p.posicion[1] })),
+    /* a un puente se llega hasta su valla, no hasta la punta que queda detrás */
+    ...(indice.puertas || []).filter(p => Array.isArray(p.posicion)).map(p => {
+      const c = cierrePor.get(p.id);
+      return { id: p.id, nombre: p.nombre, x: c ? c.x : p.posicion[0], z: c ? c.z : p.posicion[1] };
+    }),
     ...(gps ? gps.hitos.filter(h => !h.id.startsWith('parque')) : []),
   ];
 
@@ -83,7 +92,8 @@ export async function iniciar({ datos }) {
   const oc = crearOclusion(THREE);
   const mundo = new MundoSectores({
     indice, paletas: PALETAS, maxVerticesLote: 500000,   /* las cuadras densas del Distrito Financiero pasan de los 120 000 vértices */
-    opcionesCarga: { baseURL: base, tope: Math.min(44, indice.sectores.length), concurrencia: 3, alCargar: (id, s) => { vestirSector(s); } },
+    opcionesCarga: { baseURL: base, tope: Math.min(44, indice.sectores.length), concurrencia: 3,
+      alCargar: (id, s) => { vestirSector(s); lagunas.poner(id, s); }, alExpulsar: id => lagunas.quitar(id) },
     generico: ({ sector }) => ({ objetos: [], arboles: arbolesDeParques(sector, AGUA) }),
     alCrearMalla: (tipo, malla) => { if (tipo === 'edificio') oc.fantasma(malla); },
   });
@@ -94,6 +104,10 @@ export async function iniciar({ datos }) {
     new THREE.MeshStandardMaterial({ color: '#3d6577', roughness: 0.32, metalness: 0.05 }));
   agua.position.set((LX0 + LX1) / 2, AGUA + 0.1, (LZ0 + LZ1) / 2); agua.receiveShadow = true; agua.name = 'agua';
   mundoEscena.add(agua);
+  /* los lagos de los parques (el Reservorio, The Lake, el Harlem Meer…): llegan y se van con su sector, con el mismo material */
+  const lagunas = crearLagunas(THREE, mundoEscena, agua.material, indice.tamano_m || 250);
+  /* las vallas de los puentes: modelos con lado, fuera de la raíz reflejada, colocados con el marco */
+  const cierres = crearCierres(THREE, marco, escena, CIERRES);
 
   /* ---- el jugador ---- */
   const ids = IDS, guardado = partida(ids, { limites: indice.limites });
@@ -106,7 +120,7 @@ export async function iniciar({ datos }) {
     destino = DESTINOS.find(d => d.id === previa.destino) || null; recorrido = previa.recorrido || 0;
   }
   let listo = false, jugo = false, primerSuelo = true, porValidar = !!previa, estadoMundo = { listo: false }, buscarEn = 0;
-  let choques = 0, avisoChoque = -10, enRespeto = null, pausa = false, cuadros = 0, guardadoEn = 0;
+  let choques = 0, avisoChoque = -10, enRespeto = null, cierreAvisado = null, pausa = false, cuadros = 0, guardadoEn = 0;
   const avatar = new THREE.Group(); avatar.name = 'jugador'; escena.add(avatar);
   let persona = null;
   const conSombra = o => o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -133,6 +147,7 @@ export async function iniciar({ datos }) {
     revisionObst = mundo.revision; obst.limpiar(); troncos.limpiar();
     const objetos = [...mundo.objetos()];
     for (const o of objetos) if (Number.isFinite(o.base_m) && Number.isFinite(o.altura_m) && o.altura_m > 0) obst.agregar(o);
+    for (const c of CIERRES) obst.agregar(c.obstaculo);
     for (const a of mundo.arboles()) troncos.agregar({ huella: [[a.x - 0.3, a.z - 0.3], [a.x + 0.3, a.z - 0.3], [a.x + 0.3, a.z + 0.3], [a.x - 0.3, a.z + 0.3]], base: a.y - 0.5, tope: a.y + 2.2 });
     zonas = zonasDeRespeto(objetos);
     calles.reconstruir(mundo.cargador.cache.values());
@@ -150,7 +165,7 @@ export async function iniciar({ datos }) {
       if (!mejor || d < mejor.d - 1e-6) mejor = { y: yy, nivel, via, d };
     };
     for (const v of calles.bajo(x, z, suelo)) considerar(v.y, v.nivel, v.via);
-    if (Number.isFinite(suelo) && suelo >= AGUA) considerar(suelo, 0, null);
+    if (Number.isFinite(suelo) && suelo >= AGUA && !lagunas.en(x, z)) considerar(suelo, 0, null);
     return mejor;
   }
   const piso = (x, z, ref) => pisoInfo(x, z, ref)?.y;
@@ -224,7 +239,8 @@ export async function iniciar({ datos }) {
     if (pausa || !listo) return;
     if (aPie(V)) {
       const e = cercano(); if (!e) return;
-      if (enZona(zonas, e.x, e.z)) { avisar(texto('respetoVehiculo')); return; }
+      const zr = enZona(zonas, e.x, e.z);
+      if (zr) { avisar(texto('respetoVehiculo', { lugar: zr.nombre })); return; }
       quitarEstacionado(e);
       V = e.v; pintura = e.color;
       estado = { x: e.x, z: e.z, rumbo: e.rumbo, velocidad: 0, w: 0 }; anterior = { ...estado }; y = yAnterior = e.y;
@@ -265,18 +281,25 @@ export async function iniciar({ datos }) {
     if (!listo || mundo.cargador.fatal) { estado = { ...estado, velocidad: 0 }; cam.paso(dt, objetivo()); return; }
     const t = bucle.t, zona = enZona(zonas, estado.x, estado.z);
     /* la zona se compara por su nombre: al cargar otro sector se rehacen las zonas (objetos nuevos), y el aviso no se repite */
-    if (zona && aPie(V) && enRespeto !== zona.nombre) avisar(texto('respeto'));
+    if (zona && aPie(V) && enRespeto !== zona.nombre) avisar(texto('respeto', { lugar: zona.nombre }));
     enRespeto = zona ? zona.nombre : null;
+    /* el cierre de un puente: el aviso una vez al acercarse (a 70 m) y otra vez solo después de alejarse más de 140 m */
+    const cierre = cierres.cerca(estado.x, y, estado.z, cierreAvisado ? 140 : 70);
+    if (!cierre) cierreAvisado = null;
+    else if (cierreAvisado !== cierre.id) { cierreAvisado = cierre.id; avisar(texto('puenteCerrado', { puente: cierre.nombre, orilla: cierre.orilla })); }
     const frenar = frenoTactil || (c.accion && !aPie(V));
     const P = perfil(V, { correr: (c.correr || correrTactil) && !zona });
     const nuevo = moverArcade(estado, frenar ? { ...c.mover, freno: true } : c.mover, dt, P);
     /* el suelo y lo que choca: no al agua, no escalones de más de medio metro, y se desliza por las paredes. En un vehículo
-       no se entra a la zona de respeto (si ya se estaba dentro, se puede salir) */
+       no se entra a la zona de respeto (si ya se estaba dentro, se puede salir), salvo por la calle de carros que pasa al lado:
+       Riverside Drive se abre en dos alrededor de la Tumba de Grant */
     const intento = (x, z, rumbo) => {
       const info = pisoInfo(x, z); if (!info) return null;
       const h = info.y, salto = Math.abs(h - y), d = Math.hypot(x - estado.x, z - estado.z);
       if (salto > Math.max(0.5, d * 0.65)) return null;
-      if (!aPie(V) && !zona && enZona(zonas, x, z)) { if (t - avisoChoque > 4) { avisoChoque = t; avisar(texto('respetoVehiculo')); } return null; }
+      const porLaCalle = info.via && info.via.red === 'vial' && info.via.tipo !== 'peatonal' && !info.via.restringido;
+      const zr = !aPie(V) && !zona && !porLaCalle ? enZona(zonas, x, z) : null;
+      if (zr) { if (t - avisoChoque > 4) { avisoChoque = t; avisar(texto('respetoVehiculo', { lugar: zr.nombre })); } return null; }
       return choca(x, h, z, rumbo) ? null : h;
     };
     let h = intento(nuevo.x, nuevo.z, nuevo.rumbo);
@@ -335,7 +358,7 @@ export async function iniciar({ datos }) {
     const radioVisible = Math.max(260, Math.min(560, (cam.estado().distancia || 36) * 3 + 160));
     if (mundo.cargador.fatal) estadoMundo = mundo.estado();
     else { mundo.actualizar({ x: estado.x, z: estado.z, rumbo: estado.rumbo, radio: radioVisible + 250, radioVisible }); estadoMundo = mundo.procesar({ maxLotes: listo ? 2 : 4 }); }
-    actualizarObstaculos();
+    actualizarObstaculos(); cierres.mostrar(estado.x, estado.z);
     const h = piso(estado.x, estado.z, porValidar || primerSuelo ? null : y);
     listo = estadoMundo.listo && h !== undefined;
     /* el primer suelo (y la partida guardada): si cae en el agua o en un edificio, al sitio libre más cercano; si no hay,
@@ -478,6 +501,7 @@ export async function iniciar({ datos }) {
       destino: destino ? { id: destino.id, nombre: destino.nombre } : null, gps: guia ? { restante: guia.restante, fuera: guia.fuera, flecha: hud.flecha } : null,
       camara: cam.estado(), cuadros, pasos: bucle.pasos, fallos: bucle.fallos || 0, calidad: calidad.valor, luz: luz.nivel, calidadFija, carga: estadoMundo,
       obstaculos: obst.tamano, arboles: troncos.tamano, autos: autos.tamano, calles: { tramos: calles.tramos, segmentos: calles.segmentos }, zonas: zonas.length,
+      lagunas: lagunas.total, enLaguna: !!lagunas.en(estado.x, estado.z), cierres: CIERRES.length, cierre: cierreAvisado,
       lenguaje: lenguajeSuave() ? 'suave' : 'fuerte', sonido: sonido.activo, palanca: controles.tactil.vector(), ajustes: ajustes.valores,
     }),
     tiempos: () => [...medidas.tiempos],
