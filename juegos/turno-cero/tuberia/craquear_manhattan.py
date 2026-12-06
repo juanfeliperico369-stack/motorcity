@@ -22,7 +22,11 @@ Lo propio de Manhattan:
   - los edificios con partes (los rascacielos escalonados) salen por partes, cada una con la altura a la que arranca;
   - el sentido de cada calle (`sentido`: el tramo va de `desde` a `hasta`, o al revés) y las vías cerradas a los carros
     (`restringido`), para el tráfico;
-  - los puentes y los viaductos suben con su rampa; los túneles, los pasos bajo tierra y lo que está en construcción no entran;
+  - los puentes y los viaductos suben con su rampa; los túneles, los pasos bajo tierra y lo que está en construcción no entran.
+    Los puentes altos (el George Washington, los del East River, los del río Harlem…) van a su altura de verdad, la del gálibo de
+    las cartas de navegación (puentes.py), y lo que sube se parte cada 60 m para que el motor lo dibuje en curva;
+  - la otra orilla (Nueva Jersey, Brooklyn, Queens, el Bronx y las islas del río) va en la silueta lejana del índice: el relieve
+    cada 80 m y sus edificios en bloques, con los colores de una ciudad (motor-v6/src/render/silueta.js);
   - los edificios con marca registrada llevan un nombre inventado (lo decidió el autor el 5‑dic). Las calles, los barrios, los
     puentes y los parques son reales. Un lugar de memoria lleva `respeto: true`: allí no van misiones ni persecuciones;
   - los lagos de los parques (el Reservorio, The Lake, el Harlem Meer…) van en el `agua` de cada sector, como las lagunas de
@@ -45,6 +49,8 @@ from PIL import Image
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[2]   # motorcity/
+if str(AQUI) not in sys.path: sys.path.insert(0, str(AQUI))
+import puentes   # noqa: E402  los tableros de los puentes altos (6‑dic): su altura real
 RELEASE = '2026-11-18.0'
 # el marco de Manhattan: x al oriente y z al norte, en metros, desde la esquina suroccidental de la caja de la isla. La escala es
 # la del elipsoide WGS84 a la latitud media de la isla (40,78°): sobre los 21 km de la isla, el error es de pocos metros
@@ -548,6 +554,16 @@ def acceso_en(reglas, m):
 def alto_de_capa(c): return 0.0 if c <= 0 else (6.5 if c == 1 else 3.5 + 3.0 * c)   # 1: un puente sobre la calle; 2: el High Line
 
 
+def nivel_del_hueco(niveles, a, b):
+    """el nivel de un hueco de las reglas de nivel en medio de un puente: Overture deja huecos sin nivel en vías que son puente de
+    punta a punta (la calzada del puente de Brooklyn tiene tres, sobre el agua: el puente bajaba al río). Con un nivel antes y otro
+    después, va el mayor; si no, el hueco es una punta, en la orilla, y se queda en la capa 0"""
+    antes = [x for x in niveles if x.get('between') and x['between'][1] <= a + 1e-6 and x['value'] >= 1]
+    despues = [x for x in niveles if x.get('between') and x['between'][0] >= b - 1e-6 and x['value'] >= 1]
+    if not antes or not despues: return 0
+    return max(max(antes, key=lambda x: x['between'][1])['value'], min(despues, key=lambda x: x['between'][0])['value'])
+
+
 def trozos_de_vias(filas, cerca, otra, lejos):
     """cada vía de Overture partida donde cambian su nivel o sus banderas; sin túneles, sin lo de adentro ni lo que está en obra.
     Lo de la capa 0 se corta en la otra tierra (la otra orilla y las otras islas del condado); los puentes y los viaductos, solo en
@@ -566,6 +582,7 @@ def trozos_de_vias(filas, cerca, otra, lejos):
             m = (a + b) / 2
             nivel = next((x['value'] for x in reversed(niveles) if not x.get('between') or x['between'][0] <= m <= x['between'][1]), 0)
             fl = {v for x in flags if not x.get('between') or x['between'][0] <= m <= x['between'][1] for v in x['values']}
+            if nivel == 0 and 'is_bridge' in fl: nivel = nivel_del_hueco(niveles, a, b)
             if nivel < 0 or fl & {'is_tunnel', 'is_indoor', 'is_under_construction'}: continue
             p = substring(g, a, b, normalized=True) if (a, b) != (0.0, 1.0) else g
             if p.geom_type != 'LineString' or p.length < 0.5: continue
@@ -581,10 +598,12 @@ def trozos_de_vias(filas, cerca, otra, lejos):
     return trozos
 
 
-def tiras_de_trozos(V, trozos, suelo):
+def tiras_de_trozos(V, trozos, suelo, orillas=None):
     """las tiras del valle (una capa y su rasante) con lo de Manhattan: la rasante sale del suelo, suavizada a lo largo de la vía,
     nunca bajo el agua; los puentes y los viaductos van a la altura de su capa y bajan en rampa donde se juntan con una capa más
-    baja. La tira se parte en lo alto de cada rampa, para que la red tenga ahí un nodo con su altura"""
+    baja. La tira se parte en lo alto de cada rampa, para que la red tenga ahí un nodo con su altura. Con `orillas` (la tierra
+    firme de las dos orillas: Manhattan y los otros condados), los puentes altos y lo que llega a ellos suben a su altura real
+    (puentes.py) y se parten cada 60 m. Devuelve (tiras, el informe de los puentes o None)"""
     class Tira(V.Tira):
         __slots__ = ('sentido', 'cerrada')
     clave = lambda p: (round(p[0], 2), round(p[1], 2))
@@ -592,31 +611,35 @@ def tiras_de_trozos(V, trozos, suelo):
     for i, t in enumerate(trozos):
         c = t['linea'].coords
         for p in (c[0], c[-1]): en_punta[clave(p)].append(i)
-    tiras = []
-    for i, t in enumerate(trozos):
-        L = t['linea'].length; capa = t['capa']; H = alto_de_capa(capa)
+    def puntas_de(i):
+        """la altura de la capa del trozo y la de cada punta: baja a la de una capa más baja que llegue ahí"""
+        capa = trozos[i]['capa']; H = alto_de_capa(capa)
         def punta(p):
             otras = {trozos[j]['capa'] for j in en_punta[clave(p)] if j != i}
             if not otras or capa in otras or capa == 0: return H
             bajas = [c for c in otras if c < capa]
             return alto_de_capa(max(bajas)) if bajas else H
-        c = t['linea'].coords; h0, h1 = punta(c[0]), punta(c[-1])
-        R0 = 0.0 if h0 == H else min(90.0, L * (0.45 if h1 != H else 0.9))
-        R1 = 0.0 if h1 == H else min(90.0, L * (0.45 if h0 != H else 0.9))
+        c = trozos[i]['linea'].coords
+        return H, punta(c[0]), punta(c[-1])
+    puntas = [puntas_de(i) for i in range(len(trozos))]
+    alzados, informe = ({}, None) if orillas is None else \
+        puentes.alzar(trozos, puntas, suelo, orillas, de_latlon, alto_de_capa, TIERRA_MIN, clave)
+    tiras = []
+    for i, t in enumerate(trozos):
+        L = t['linea'].length; capa = t['capa']; H, h0, h1 = puntas[i]; R0, R1 = puentes.rampas(L, H, h0, h1)
         cortes = sorted({0.0, L} | ({R0} if 0 < R0 < L else set()) | ({L - R1} if 0 < L - R1 < L else set()))
+        alzado = alzados.get(i)
+        if alzado is not None: cortes = puentes.cortes_cada(cortes)   # lo que sube, cada 60 m: el motor dibuja recto entre nodos
         for a, b in zip(cortes, cortes[1:]):
             if b - a < 0.05: continue
             p = substring(t['linea'], a, b) if (a, b) != (0.0, L) else t['linea']
             q = np.asarray(shapely.segmentize(p, 5.0).coords); d = a + np.concatenate([[0], np.cumsum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 1])))])
-            piso = np.maximum(suelo(q[:, 0], q[:, 1]), TIERRA_MIN)
-            if len(piso) > 2:   # suavizada en unos 30 m: el 3DEP tiene ruido de un metro entre cuadras
-                w = 3; piso = np.convolve(np.pad(piso, w, mode='edge'), np.ones(2 * w + 1) / (2 * w + 1), mode='valid')
-            extra = np.full(len(d), H)
-            if R0 > 0: extra = np.where(d < R0, h0 + (H - h0) * d / R0, extra)
-            if R1 > 0: extra = np.where(d > L - R1, h1 + (H - h1) * (L - d) / R1, extra)
-            nueva = Tira(t['k'], t['nombre'], t['ancho'], capa, q[:, 0], q[:, 1], piso + extra)
+            if alzado is not None: alturas = alzado.rasante(d, q[:, 0], q[:, 1])
+            else:   # como siempre: el piso suavizado en unos 30 m (el 3DEP tiene ruido de un metro entre cuadras) y la capa
+                alturas = puentes.suavizar(np.maximum(suelo(q[:, 0], q[:, 1]), TIERRA_MIN)) + puentes.extra_en(d, L, H, h0, h1, R0, R1)
+            nueva = Tira(t['k'], t['nombre'], t['ancho'], capa, q[:, 0], q[:, 1], alturas)
             nueva.sentido = t['sentido']; nueva.cerrada = t['cerrada']; tiras.append(nueva)
-    return tiras
+    return tiras, informe
 
 
 # ---------------- los edificios: la huella o sus partes, con su altura ----------------
@@ -760,6 +783,67 @@ def barrios_de_la_zona(filas, tierra):
     return sorted(salida, key=lambda b: b['id'])
 
 
+# ---------------- la silueta lejana: la otra orilla (T‑3 d de las preguntas del autor) ----------------
+# Más allá de lo cargado, el motor dibuja la silueta del índice en una sola malla (motor-v6/src/render/silueta.js), 0,6 m por debajo
+# del relieve de los sectores. En Manhattan lleva lo que no tiene sectores: Nueva Jersey con sus acantilados (los Palisades), Brooklyn,
+# Queens, el Bronx y las islas del río (Roosevelt, Randalls, Governors), con su relieve y sus edificios en bloques. Lo de la isla va
+# hundido bajo sus propios sectores (lo más bajo de su relieve a menos de SIL_PASO, y 0,4 m más), para que nunca se asome por una
+# calle; desde lejos se ve como el suelo de la isla sin edificios, como en Orbe. Los bloques: las torres (SIL_TORRE o más) una por una
+# y lo demás por manzanas de SIL_MANZANA, hasta SIL_VISTA de la isla (la niebla del motor se cierra a los 1150 m)
+SIL_PASO, SIL_MARGEN, SIL_MANZANA, SIL_TORRE, SIL_VISTA = 80, 1000, 160, 45.0, 1300.0
+SIL_TINTAS = [[-1e9, '#33596b'], [0.3, '#8e9089'], [15, '#818a78'], [40, '#6a7a5b'], [75, '#77735f']]   # el agua, la ciudad, las lomas, el bosque de los Palisades, la roca
+SIL_COLORES = {'muro': '#aaa69c', 'techo': '#5c6066'}   # el concreto, el ladrillo claro y los techos de brea vistos de lejos
+
+
+def silueta_lejana(caja, relieve, rejillas, n_r, paso_r, tierra, mar, otra, filas):
+    """la silueta del índice: {x0, z0, paso, nx, nz, alturas_m, bloques, tintas, colores, fuente} y un resumen"""
+    x0 = math.floor((caja[0] - SIL_MARGEN) / SIL_PASO) * SIL_PASO; x1 = math.ceil((caja[2] + SIL_MARGEN) / SIL_PASO) * SIL_PASO
+    z0 = math.floor((caja[1] - SIL_MARGEN) / SIL_PASO) * SIL_PASO; z1 = math.ceil((caja[3] + SIL_MARGEN) / SIL_PASO) * SIL_PASO
+    nx, nz = (x1 - x0) // SIL_PASO + 1, (z1 - z0) // SIL_PASO + 1
+    X, Z = np.meshgrid(x0 + np.arange(nx) * SIL_PASO, z0 + np.arange(nz) * SIL_PASO); X, Z = X.ravel().astype(float), Z.ravel().astype(float)
+    H = np.where(shapely.contains_xy(mar, X, Z), -4.0, np.maximum(relieve(X, Z), TIERRA_MIN))   # el agua, bajo el plano del agua
+    # lo de la isla: lo más bajo del relieve de sus sectores (cada paso_r m) a menos de SIL_PASO, 0,4 m más abajo
+    cx0, cz0 = caja[0], caja[1]; R = np.full((int((caja[3] - cz0) // paso_r) + 1, int((caja[2] - cx0) // paso_r) + 1), np.nan)
+    for ox, oz, A in rejillas.values():
+        j, i = int(round((oz - cz0) / paso_r)), int(round((ox - cx0) / paso_r)); R[j:j + n_r, i:i + n_r] = np.asarray(A).reshape(n_r, n_r)
+    cerca = shapely.contains_xy(tierra.buffer(SIL_PASO), X, Z); k = np.flatnonzero(cerca); r = SIL_PASO // paso_r
+    ci = np.rint((X[k] - cx0) / paso_r).astype(int); cj = np.rint((Z[k] - cz0) / paso_r).astype(int); bajo = np.full(len(k), np.inf)
+    for dj in range(-r, r + 1):
+        for di in range(-r, r + 1):
+            jj, ii = cj + dj, ci + di; ok = (jj >= 0) & (jj < R.shape[0]) & (ii >= 0) & (ii < R.shape[1])
+            v = np.full(len(k), np.inf); v[ok] = R[jj[ok], ii[ok]]; bajo = np.fmin(bajo, np.where(np.isnan(v), np.inf, v))
+    con = np.isfinite(bajo); H[k[con]] = np.maximum(bajo[con], -4.0) - 0.4
+    # los edificios de enfrente: los que no son de la isla, a menos de SIL_VISTA de ella y dentro de la rejilla
+    # (el marco es afín: el centroide y el área pasan de grados a metros sin transformar cada polígono)
+    vista = tierra.buffer(SIL_VISTA); shapely.prepare(vista); torres, manzanas = [], defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
+    vivas = [f for f in filas if not f['is_underground']]; G = shapely.from_wkb([f['g'] for f in vivas]); C = shapely.centroid(G)
+    cx = (shapely.get_x(C) - LON0) * KXM; cz = (shapely.get_y(C) - LATS) * KYM; area = shapely.area(G) * KXM * KYM
+    ok = np.isin(shapely.get_type_id(G), [3, 6]) & (area >= 30) & (cx >= x0) & (cx <= x1) & (cz >= z0) & (cz <= z1)
+    ok[ok] = shapely.contains_xy(vista, cx[ok], cz[ok]) & shapely.contains_xy(otra, cx[ok], cz[ok])
+    for n in np.flatnonzero(ok):
+        f, x, z, a = vivas[n], float(cx[n]), float(cz[n]), float(area[n])
+        h = float(f['height']) if f['height'] and f['height'] > 2 else (float(f['num_floors']) * 3.4 + 1.0 if f['num_floors'] else 9.0)
+        if h >= SIL_TORRE: torres.append((x, z, min(80.0, math.sqrt(a)), h)); continue
+        m = manzanas[(int(x // SIL_MANZANA), int(z // SIL_MANZANA))]
+        m[0] += a; m[1] += a * h; m[2] += a * x; m[3] += a * z
+    def base(x, z, lado):   # lo más bajo del suelo bajo el bloque, en la silueta (0,6 m bajo el relieve)
+        xs = np.array([x - lado / 2, x + lado / 2, x - lado / 2, x + lado / 2, x]); zs = np.array([z - lado / 2, z - lado / 2, z + lado / 2, z + lado / 2, z])
+        return round(float(np.maximum(relieve(xs, zs), TIERRA_MIN).min()) - 0.6, 1)
+    bloques = []
+    for (i, j), (a, ah, ax, az) in sorted(manzanas.items()):
+        if a < 600: continue
+        lado = min(0.9 * SIL_MANZANA, 1.25 * math.sqrt(a)); x, z = ax / a, az / a
+        bloques.append({'x': round(x), 'z': round(z), 'ancho': round(lado), 'largo': round(lado), 'alto': round(max(4.0, ah / a) * 2) / 2, 'base': base(x, z, lado)})
+    for x, z, lado, h in sorted(torres):
+        bloques.append({'x': round(x), 'z': round(z), 'ancho': max(8, round(lado)), 'largo': max(8, round(lado)), 'alto': round(h * 2) / 2, 'base': base(x, z, lado)})
+    s = {'x0': x0, 'z0': z0, 'paso': SIL_PASO, 'nx': int(nx), 'nz': int(nz), 'alturas_m': [int(v) for v in np.floor(H)],
+         'bloques': bloques, 'tintas': SIL_TINTAS, 'colores': SIL_COLORES,
+         'fuente': f'el relieve (3DEP) cada {SIL_PASO} m, con lo de la isla bajo sus sectores; los edificios de la otra orilla (Overture), '
+                   f'las torres de {SIL_TORRE:.0f} m o más una por una y lo demás por manzanas de {SIL_MANZANA} m'}
+    return s, {'paso_m': SIL_PASO, 'nx': int(nx), 'nz': int(nz), 'bloques': len(bloques), 'torres': len(torres),
+               'mas_alta_m': round(max((t[3] for t in torres), default=0), 1), 'kb': round(len(json.dumps(s, separators=(',', ':'))) / 1024, 1)}
+
+
 # ---------------- el craqueo ----------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
@@ -838,8 +922,16 @@ def main():
     sobre_agua = [shapely.Polygon(o['huella']).buffer(1.5) for o in edificios if not tierra.contains(Point(o['huella'][0]))]
     firme = shapely.unary_union([muelles] + sobre_agua)
     suelo = Suelo(relieve, tierra, firme, lagos)
-    # la red
-    tiras = tiras_de_trozos(V, trozos, suelo)
+    # la red, con los puentes altos a su altura real (puentes.py): la tierra firme de las dos orillas son Manhattan y los otros
+    # condados; las islas del condado (Roosevelt, Randalls) cuentan como agua, y el puente de Queensboro pasa alto sobre la Roosevelt
+    tiras, informe_puentes = tiras_de_trozos(V, trozos, suelo, orillas=shapely.unary_union([tierra, lejos]))
+    for pid, ip in informe_puentes['puentes'].items():
+        avisar(f"el puente {pid}: {ip['trozos']} trozos ({ip['nucleo']} con su nombre), tablero a {ip['tablero_centro_m']} m en el centro "
+               f"y a {ip['tablero_orilla_m']} m en la orilla (gálibo {ip['galibo_m']} m, capa {ip['capa_base']})")
+    avisar(f"lo elevado que baja de un puente: {informe_puentes['rampas_que_bajan_de_un_puente']} trozos")
+    if informe_puentes['cruces_en_el_tablero']:
+        avisar(f"⚠ {len(informe_puentes['cruces_en_el_tablero'])} vías de la misma capa cruzan un tablero por la mitad (el motor las noda): "
+               + '; '.join(f'{c[0]}: {c[1]} × {c[2]} a {c[3]} m' for c in informe_puentes['cruces_en_el_tablero'][:8]))
     nodos, tramos, sueltos = V.armar_red(V.red_de_la_zona(tiras, zona), zona.caja)
     avisar(f'la red: {len(nodos)} nodos y {len(tramos)} tramos; quedan fuera, sueltos: {json.dumps(sueltos, ensure_ascii=False)}')
     tiras0 = [t for t in tiras if t.capa == 0]; arbol = STRtree([t.linea for t in tiras0])
@@ -962,12 +1054,17 @@ def main():
         puertas.append({**base, 'posicion': [round(q.x, 2), round(q.y, 2)], 'altura_m': round(ha + (hb - ha) * dd / l.length, 2),
                         'nota': pu['nota'], 'lat': pu['lat'], 'lon': pu['lon']})
     p0 = next(pu for pu in puertas if pu['id'] == INICIO)
+    # la silueta lejana: la otra orilla con su relieve y sus edificios en bloques
+    silueta, resumen_silueta = silueta_lejana(zona.caja, relieve, rejillas, n_r, V.PASO_RELIEVE, tierra, mar, otra, D['edificios'])
+    avisar(f"la silueta lejana: {resumen_silueta['nx']} × {resumen_silueta['nz']} puntos cada {SIL_PASO} m y {resumen_silueta['bloques']} bloques "
+           f"({resumen_silueta['torres']} torres, la más alta de {resumen_silueta['mas_alta_m']} m): {resumen_silueta['kb']} KB")
     # el índice, como el del valle, con el agua en el relieve y la costa real
     orilla = tierra.union(firme).intersection(zona.forma)
     orilla = max(getattr(orilla, 'geoms', [orilla]), key=lambda g: g.area).simplify(2.0)
     nombre_tanda = ' + '.join(TANDAS[k]['nombre'] for k in range(1, a.tanda + 1))
     indice = {'version': 1, 'tamano_m': TAM, 'tipo': 'ciudad', 'zona': f'tanda_{a.tanda}', 'nombre': 'Manhattan · ' + nombre_tanda,
-              'estado': 'F6.2 de Turno Cero: la isla por tandas, con los lagos y los puentes como puertas; el juego los carga desde la F6.0',
+              'estado': 'F6.2 de Turno Cero: la isla por tandas, con los lagos, los puentes a su altura real y como puertas, y la otra orilla en la '
+                        'silueta lejana; el juego los carga desde la F6.0',
               'descripcion': f'Manhattan craqueado de datos reales (F6 · Turno Cero, § 4.2), la tanda {a.tanda}. ' + fuente,
               'atribucion': fuente + '. Barrios: los puntos de barrio de Overture (divisiones).',
               'marco': {'origen': [LON0, LATS], 'escala_m_por_grado': [KXM, KYM], 'latitud_media': LATR, 'ejes': 'x al oriente y z al norte, en metros',
@@ -976,7 +1073,7 @@ def main():
               'limites': [x0, z0, x1, z1], 'costa': [[round(x, 1), round(z, 1)] for x, z in list(orilla.exterior.coords)[:-1]],
               'inicio': {'posicion': p0['posicion'], 'rumbo_grados': 0, 'nota': p0['nombre'] + ': ' + p0['nota']},
               'puertas': puertas, 'estaciones': [], 'lineas': {}, 'escenas': [],
-              'barrios': [{k: v for k, v in b.items() if k != 'forma'} for b in barrios], 'sectores': []}
+              'barrios': [{k: v for k, v in b.items() if k != 'forma'} for b in barrios], 'silueta': silueta, 'sectores': []}
     sal.mkdir(parents=True, exist_ok=True)
     for f in sal.glob('V*.json'): f.unlink()   # una tanda nueva reescribe todo (los ids son estables: lo que no cambió sale igual)
     (sal / 'indice.json').unlink(missing_ok=True)   # y si falla a mitad de camino, no queda un índice viejo con sectores nuevos
@@ -1024,6 +1121,8 @@ def main():
                'lagos': [{'id': L['id'], 'nombre': L['nombre'], 'nivel_m': L['nivel_m'], 'area_m2': L['area_m2']} for L in lagos],
                'lagunas_por_sector': len(lagunas), 'puertas': [pu['id'] for pu in puertas], 'altitud_m': [round(min(min(r[2]) for r in rejillas.values()), 1), round(max(max(r[2]) for r in rejillas.values()), 1)],
                'sobre_el_tope_rcs1': recortes,
+               'puentes_altos': informe_puentes['puentes'], 'rampas_que_bajan_de_un_puente': informe_puentes['rampas_que_bajan_de_un_puente'],
+               'cruces_en_un_tablero': len(informe_puentes['cruces_en_el_tablero']), 'silueta': resumen_silueta,
                'dependencias': {'total': sum(map(len, deps.values())), 'maximo_por_celda': max(map(len, deps.values())),
                                 'regla': 'los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda (el contrato del motor)'},
                'peso': {'sectores_kb': round(sum(pesos) / 1024, 1), 'sectores_comprimidos_kb': round(sum(comprimidos) / 1024, 1),
