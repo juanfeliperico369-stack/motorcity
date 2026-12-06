@@ -55,6 +55,7 @@ jobs:
           node motor-v6/tests/choques-trafico.mjs
           node motor-v6/tests/rutas-viales.mjs
           node motor-v6/tests/mobiliario.mjs
+          node motor-v6/tests/utileria.mjs
           node motor-v6/tests/adoquin.mjs
           node motor-v6/tests/semaforos.mjs
       - name: Instalar Playwright fuera del repositorio

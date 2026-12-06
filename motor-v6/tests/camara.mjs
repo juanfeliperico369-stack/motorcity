@@ -3,7 +3,7 @@
    prometido, no tiembla y el pellizco llega a sus extremos. Más: quieto no gira, la zona muerta, la espera de 2,5 s, centrar,
    la transición a la carrera en 0,8 s, la velocidad que se siente y el fov según la pantalla. Todo en el paso fijo del bucle. */
 import assert from 'node:assert/strict';
-import { Camara, PERFIL_CAMARA as P } from '../src/camara/camara.js';
+import { Camara, PERFIL_CAMARA as P, PERSPECTIVAS } from '../src/camara/camara.js';
 import { Obstaculos, proyectar, angDif, entradaPrisma, dentroPoligono } from '../src/camara/geometria.js';
 import { Bucle } from '../src/nucleo/bucle.js';
 
@@ -132,6 +132,25 @@ function girando({ error, rapidez = 6, seg = 3, antes }) {
   ok(fovA(12).fov > fovA(0).fov && fovA(12).estado().distancia > fovA(0).estado().distancia, 'al ir rápido se abre un poco');
   const q = new Camara(); q.menosMovimiento = true; q.colocar({ x: 0, y: 0, z: 0, rumbo: 0 }); q.paso(dt, { x: 0, y: 0, z: 0, rumbo: 0, rapidez: 12 });
   cerca(q.fov, fovA(0).fov, 1e-12, 'con «menos movimiento» no se abre');
+}
+
+/* ---- la anticipación de PAKO 2 (A‑P2): mira de 6 a 14 m adelante y se abre del 18 al 25 %, con el jugador arriba de los
+   controles (la palanca y los botones ocupan la franja de abajo, por debajo de y = −0,5 en la pantalla) ---- */
+{
+  const aspecto = 412 / 860;
+  const andar = (zoom, v) => {
+    const c = new Camara({ aspecto }); c.colocar({ x: 0, y: 0, z: 0, rumbo: 0 }); c.zoom = c.zoomObj = zoom;
+    let z = 0; for (let i = 0; i < 60 * 6; i++) { z += v * dt; c.paso(dt, { x: 0, y: 0, z, rumbo: 0, rapidez: v }); }
+    return { adelanto: Math.hypot(c.adelanto.x, c.adelanto.z), distancia: c.estado().distancia, y: proyectar(c.pose(1), { x: 0, y: 0.9, z }, aspecto).y };
+  };
+  const quieto = andar(PERSPECTIVAS.justa, 0), a8 = andar(PERSPECTIVAS.justa, 8), a16 = andar(PERSPECTIVAS.justa, 16);
+  ok(a8.adelanto >= 6 && a8.adelanto <= 8, `en «lo justo» a 8 m/s mira ${a8.adelanto.toFixed(1)} m adelante (de 6 a 8)`);
+  ok(a16.adelanto >= 12 && a16.adelanto <= 14, `a 16 m/s mira ${a16.adelanto.toFixed(1)} m adelante (de 12 a 14)`);
+  const abre = andar(PERSPECTIVAS.justa, 14).distancia / quieto.distancia - 1;
+  ok(abre >= 0.18 && abre <= 0.25, `a 14 m/s la cámara se abre un ${(abre * 100).toFixed(0)} % (del 18 al 25)`);
+  let peor = 0;
+  for (const zoom of Object.values(PERSPECTIVAS)) for (const v of [4, 8, 12, 16, 22, 30]) peor = Math.min(peor, andar(zoom, v).y);
+  ok(peor > -0.5, `en las tres perspectivas y hasta 30 m/s, el jugador queda arriba de los controles (y más baja ${peor.toFixed(2)})`);
 }
 
 /* ---- la ciudad: nunca dentro de un edificio y el jugador siempre se ve ---- */

@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Motor City 5.6.0: la cámara que mira adelante y la utilería que sale volando · Claude A
+- **El autor pidió el 6‑dic** seguir desarrollando los motores con licencias creativas. Lo que no ha podido contestar quedó en `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
+- **A‑P2 de PAKO 2, la cámara mira adelante** (`motor-v6/src/camara/camara.js`): en «lo justo» mira 0,8 s adelante (unos 6 m a 8 m/s y hasta 13 m), y al ir rápido se abre hasta un 20 %. El jugador queda siempre arriba de los controles de la pantalla. Con «menos movimiento» no se abre.
+- **A‑P5 y A‑P15, la utilería que sale volando** (`motor-v6/src/fisica/utileria.js` y `motor-v6/src/render/utileria.js`): conos, cajas y materas que el jugador o un carro lanzan a 2,5 m/s o más. Caen, se acuestan, se encogen y vuelven a su lugar a los 6 s. Quieta no cuesta, y la piscina tiene un tope de 24.
+- **Las pruebas:** `motor-v6/tests/camara.mjs` (57 casos) y `motor-v6/tests/utileria.mjs` (32 casos, nuevo, en la CI de componentes).
+- El reporte: `reportes/2026-12-06-la-camara-que-mira-adelante-y-la-utileria-que-vuela.md`.
+
 ## 6-dic-2026 · Las tres pruebas que esperaban por el reloj y un solo aviso vigente · Claude A
 - **Las pruebas de la historieta, los anillos y la medición ya esperan por el tiempo del juego** (`pruebas/historieta.mjs`, `pruebas/anillos.mjs` y `pruebas/medir.mjs`). Son las tres que quedaban, después de ciudad-viva y retos-semaforo del #70. Ninguna aserción cambió:
   - **historieta:** falló en la CI porque `msUltimoCuadro` se medía en el primer cuadro del pase, el que compila los sombreadores (de 600 a 820 ms en la CI, y la prueba pide menos de 16). Ahora espera el pase por estado, con un tope de 14 s de juego, y mide un cuadro ya asentado (0,3 s de juego después). Las demás esperas también son de juego (`TURNO.t`);
