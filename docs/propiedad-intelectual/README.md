@@ -10,6 +10,7 @@
 | [4 · Negocios y derechos](04-NEGOCIOS-Y-DERECHOS.md) | De qué te puedes valer, tus posibilidades de negocio y cómo hacerlas, qué debe decir un contrato, y tus derechos y las leyes |
 | [Huellas SHA‑256](huellas-2026-11-26.txt) | La huella de cada versión publicada el 26‑nov, para unir el registro con GitHub |
 | [Huellas del 5‑dic](huellas-2026-12-05.txt) | Las de Run City 0.25 y Motor City 6 |
+| [Huellas del 6‑dic](huellas-2026-12-06.txt) | Las de Run City 0.26, la primera versión con un solo APK, y Motor City 6 |
 
 **Lo urgente, en orden, antes de presentar el proyecto:**
 1. Registra en la DNDA, en línea y gratis: Motor City, Juega EnCicla y El Metro (documento 2, § 2.3). Después, Run City y Motor City 6 (agregadas el 5‑dic‑2026).

@@ -39,3 +39,5 @@ Para abrir uno: `node motor.mjs reporte "Título corto" --juego elmetro --autor 
 | 2026-11-24 | [Fase 0 del renacimiento cenital: línea base de los 3 repositorios, edificios contra vías en El Metro (18,8 %) y capturas «antes»](./2026-11-24-claude-fase0-cenital.md) | motor / El Metro / EnCicla / getaway | Claude | Fase 1 en espera de las decisiones del autor |
 | 2026-12-03 | [Ceder el paso antes de entrar al cruce](2026-12-03-ceder-el-paso-antes-de-entrar-al-cruce.md) | Run City | sin nombre | abierto |
 | 2026-12-05 | [El carro ya no queda trabado en la línea de parada](2026-12-05-el-carro-ya-no-queda-trabado-en-la-linea-de-parada.md) | Run City | Claude A | integrado en 5.5.5 |
+| 2026-12-06 | [La cámara que mira adelante y la utilería que sale volando](2026-12-06-la-camara-que-mira-adelante-y-la-utileria-que-vuela.md) | Run City | Claude A | integrado en 5.6.0 |
+| 2026-12-06 | [La utilería en una malla por tipo](2026-12-06-la-utileria-en-una-malla-por-tipo.md) | Run City | Claude A | integrado en 5.6.1 |
