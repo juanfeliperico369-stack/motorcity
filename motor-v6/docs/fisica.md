@@ -4,6 +4,12 @@
 
 La distancia integra la aceleración lineal hasta alcanzar la meta y después la velocidad constante, incluso cuando un paso cruza ese instante. La dirección usa el rumbo medio por paso y es una aproximación; usar paso fijo pequeño. Son parámetros de diseño, no una simulación de fuerzas.
 
+**El choque que desliza (A‑P3, motor 5.8.0).** `choquePared({ desde, quiso, quedo, velocidad, rumbo, rozando, velocidadMax, dt })` decide qué pasa con la rapidez y el rumbo cuando el mundo saca al cuerpo de una pared. Solo necesita tres puntos: de dónde salió el paso, adónde quiso llegar y dónde lo dejó la pared. El empujón de la pared es su normal, y de ahí sale el ángulo θ entre el avance y la pared:
+- **de refilón** (θ < 60°): al tocarla se conserva el 70 % de la rapidez, o cos θ si es más. No hay golpe, y mientras se siga rozando (`rozando`) no se cobra otra vez. El rumbo se alinea con el borde a 5 rad/s, así que el cuerpo sigue de largo por la pared;
+- **de frente** (θ ≥ 60°): queda v·cos θ, y es un golpe (`golpe: true`) si iba a más de 8,5 m/s. El juego decide si eso tumba al jugador. Mientras se siga empujando, la rapidez no pasa de `velocidadMax`·cos θ y las pérdidas no se acumulan: a 90° se queda quieto, y a 70° se arrastra despacio por el borde.
+
+Las cifras están en `CHOQUE_PARED` y se cambian con el segundo argumento. Una bici a 11 m/s que roza una pared a 30° seguía antes a 1,2 m/s al segundo y se caía; ahora sigue a 11 m/s y avanza 10,7 m por el borde (`reportes/2026-12-07-el-choque-que-desliza.md`).
+
 `src/fisica/recorrido.js` ofrece una guía poligonal 3D para rieles o cables: `crearRecorrido([{x,y,z}, ...])` y `avanzarRecorrido(ruta, distancia, velocidad, dt)`. Distancia en metros, velocidad firmada en m/s, tiempo en segundos; el resultado incluye posición y si está en un extremo. Se limita al principio o al final, sin reversa automática. No gestiona estaciones, aceleración, catenaria, colisiones ni conexiones y aún requiere integración con el transporte.
 
 Pruebas: desde la raíz de motorcity ejecutar `node motor-v6/tests/fisica.mjs`.

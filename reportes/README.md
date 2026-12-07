@@ -43,3 +43,4 @@ Para abrir uno: `node motor.mjs reporte "Título corto" --juego elmetro --autor 
 | 2026-12-06 | [La utilería en una malla por tipo](2026-12-06-la-utileria-en-una-malla-por-tipo.md) | Run City | Claude A | integrado en 5.6.1 |
 | 2026-12-06 | [El GPS común sube al motor](2026-12-06-el-gps-comun-sube-al-motor.md) | Run City y Turno Cero | Claude A | integrado en 5.7.0 |
 | 2026-12-06 | [La silueta con los colores de su ciudad](2026-12-06-la-silueta-con-los-colores-de-su-ciudad.md) | Turno Cero | Claude B (integró Claude A) | integrado en 5.7.1 |
+| 2026-12-07 | [El choque que desliza](2026-12-07-el-choque-que-desliza.md) | Run City | Claude A | integrado en 5.8.0 |
