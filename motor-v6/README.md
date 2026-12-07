@@ -31,7 +31,7 @@ motor-v6/
 │   ├── entrada/   palanca.js (fija o flotante), gestos.js (dos dedos, pellizco, rueda), teclado.js, mando.js,
 │   │              esquemas.js (directo, manubrio o avanza), orientacion.js (la recomendación al girar), preferencias.js,
 │   │              tactil.js (el DOM; palanca o «lados») y controles.js (todo junto)
-│   ├── fisica/    arcade.js (la sensación del § 12: rampas de EnCicla y su giro), carrera.js, huellas.js, recorrido.js
+│   ├── fisica/    arcade.js (la sensación del § 12: rampas de EnCicla y su giro; el choque que desliza), carrera.js, huellas.js, recorrido.js
 │   ├── mundo/     sectores.js (carga por cercanía con trabajador; reintentar() sin recargar), sectores-3d.js, trabajador-sectores.js (también decodifica el formato 2, el compacto), sector-formato.js (decodificar y normalizarIndice: el formato 2 y el índice compacto, subidos de Run City para Turno Cero), generico.js (lo genérico:
 │   │              manzanas al frente de cada calle y árboles, con una semilla y sin guardarse),
 │   │              red-ciclo.js (el grafo de ciclorrutas), superficie.js (agua y puentes), ambiente.js (río, mar y puente)

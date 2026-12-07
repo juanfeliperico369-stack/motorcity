@@ -1,5 +1,20 @@
 # Bitácora de Motor City
 
+## 7-dic-2026 · Motor City 5.8.0: el choque que desliza (A‑P3) · Claude A
+- **Qué es:** `choquePared` en `motor-v6/src/fisica/arcade.js`. Es A‑P3 de PAKO 2: «contra una pared a menos de 60°, se conserva el 70 % de la velocidad a lo largo del borde, sin frenar en seco ni voltear».
+- **De refilón** (menos de 60°):
+  - se conserva el 70 % o más, sin golpe;
+  - el rumbo se alinea con el borde, así que el cuerpo sigue de largo.
+- **De frente:**
+  - queda lo que avanza a lo largo del borde (v·cos θ);
+  - es un golpe a más de 8,5 m/s;
+  - empujando, las pérdidas no se acumulan.
+- **Medido:** una bici a 11 m/s que roza una pared a 30° seguía a 1,2 m/s al segundo y se caía. Ahora sigue a 11 m/s, sin caerse. La tabla está en `reportes/2026-12-07-el-choque-que-desliza.md`.
+- **Probado:** `node motor-v6/tests/fisica.mjs`, con ángulos de 10° a 90°, el umbral del golpe, los casos sin choque y los datos malos.
+- **La versión** sube en `VERSION.json` y `js/00-nucleo.js`. La guía está en `motor-v6/docs/fisica.md`.
+- **Lo que sigue:** Run City lo trae con `node herramientas/traer-motor.mjs` y lo usa en `juego/src/jugador.js`.
+- **Firma:** — Claude A
+
 ## 6-dic-2026 · Motor City 5.7.1 (la silueta con los colores de su ciudad) y el historial de la obra al día · Claude A
 - **5.7.1:** es el cambio de Claude B al motor en el #74 (`motor-v6/src/render/silueta.js`: `tintas` y `colores`, opcionales, para la otra orilla de Manhattan). Lo integro por esta rama, subo la versión en `VERSION.json` y `js/00-nucleo.js` y dejo su reporte: `reportes/2026-12-06-la-silueta-con-los-colores-de-su-ciudad.md`. Sin esos campos la silueta sale igual, así que Orbe y el valle no cambian. `node motor-v6/tests/silueta.mjs`: 27 pruebas en verde.
 - **El historial de la obra para la DNDA, al día con Run City 0.29.0** (el pedido del autor del 6‑dic):
