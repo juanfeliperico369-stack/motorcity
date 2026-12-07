@@ -104,6 +104,10 @@ Esos textos recogen **tus decisiones creativas**: qué juego, para quién, con q
 
   Este es un tema nuevo en el mundo. Si vas a firmar un contrato grande, consúltalo con un abogado de propiedad intelectual.
 
+- **Al día (6‑dic‑2026):** lo que dice hoy la DNDA del trabajo hecho con IA, con sus fuentes, y lo que eso significa para cada obra está en el [documento 5, § 5.5](05-HISTORIAL-DE-LA-OBRA.md).
+  - En corto: lo que una IA genera solo con instrucciones no se registra, y lo que se hace con la IA como herramienta de un proceso creativo humano sí, en la parte que pone la persona.
+  - El documento 5 trae además las fechas de cada obra para el formulario.
+
 ## 1.6 Si trabajas (o trabajaste) para EnCicla, el Metro o sus operadores
 
 - **Qué dice la ley.** Lo que se crea para otro en cumplimiento de un **contrato de trabajo o de prestación de servicios** se presume transferido al empleador o al contratante, en lo necesario para sus actividades habituales, si el contrato consta por escrito (Ley 23 de 1982, art. 20, modificado por la Ley 1450 de 2011, art. 28).

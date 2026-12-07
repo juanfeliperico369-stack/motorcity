@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 6-dic-2026 · Motor City 5.7.1 (la silueta con los colores de su ciudad) y el historial de la obra al día · Claude A
+- **5.7.1:** es el cambio de Claude B al motor en el #74 (`motor-v6/src/render/silueta.js`: `tintas` y `colores`, opcionales, para la otra orilla de Manhattan). Lo integro por esta rama, subo la versión en `VERSION.json` y `js/00-nucleo.js` y dejo su reporte: `reportes/2026-12-06-la-silueta-con-los-colores-de-su-ciudad.md`. Sin esos campos la silueta sale igual, así que Orbe y el valle no cambian. `node motor-v6/tests/silueta.mjs`: 27 pruebas en verde.
+- **El historial de la obra para la DNDA, al día con Run City 0.29.0** (el pedido del autor del 6‑dic):
+  - `node motor.mjs historial` vuelve a armar el anexo 6 con la 0.29.0, su APK y su huella, y con el #76 en main;
+  - `docs/propiedad-intelectual/huellas-2026-12-06-b.txt`: las huellas SHA‑256 de los APK de Run City 0.27.0, 0.28.0 y 0.29.0, sus commits, los de Motor City 5.6.1 y 5.7.0, y la huella de la copia del motor que lleva cada versión. Va enlazado en el README de la carpeta.
+- **Probado:** `node motor-v6/tests/silueta.mjs`, y la CI del PR.
+
 ## 6-dic-2026 · Motor City 5.7.0: el GPS común (F6.0, «lo común sube al motor») · Claude A
 - **Qué es:** `motor-v6/src/mundo/gps.js`, el GPS de Run City (`juego/src/gps-red.js`) subido al motor, para que Run City y Turno Cero usen uno solo. De Turno Cero trae las cuadras (`enCuadras`) y el punto de adelante para la flecha (`puntoAdelante`). Lo nuevo:
   - `RedGPS.desdeArchivo` para el `red-gps.json`;
@@ -25,6 +32,28 @@
   - Turno Cero cambia su `gps.js` por este. Eso le toca a Claude B, y va con aviso en el buzón.
 - El reporte: `reportes/2026-12-06-el-gps-comun-sube-al-motor.md`.
 
+## 6-dic-2026 · Turno Cero · Claude B: los puentes a su altura real y la otra orilla como silueta
+- **El autor:** «continúa por ahora desarrollando más los videojuegos y los motores […] por ahora tómate licencias creativas y sigue trabajando». Son la **c** y la **d** de la pregunta T‑3 (`Run-City/docs/PREGUNTAS-PENDIENTES.md`), hechas como licencia creativa mientras el autor no diga otra cosa.
+- **Los puentes a su altura real** (`juegos/turno-cero/tuberia/puentes.py`, nuevo):
+  - **10 puentes** van a su gálibo real más 3 m de estructura: el George Washington a 67,6 m en el centro del río; el de Brooklyn, el de Manhattan, el de Williamsburg y el de Queensboro entre 41,7 y 43,8 m; el Henry Hudson a 46,6 m; el Robert F. Kennedy a 10,3 m, con su tramo levadizo bajado; y los tres del río Harlem;
+  - **el tablero** es más alto en el centro y baja a la orilla en una curva que allí no pasa del 5 %; sobre la tierra baja un 4 % más;
+  - **sin escalones:** lo elevado que llega a un puente sube con él al 5 % (21 rampas), y donde una calle del suelo lo toca, el tablero baja a su encuentro al 5 %. Debajo quedan siempre 6,5 m libres sobre la calle de abajo;
+  - **quién es del puente:** el tramo con su nombre que pasa 20 m o más sobre el agua, a menos de 600 m del centro, y lo elevado pegado a él. Overture nombra el tablero del puente de Manhattan «Canal Street» y «Chrystie Street», y el del Alexander Hamilton «Cross Bronx Expressway»;
+  - **los huecos de Overture:** un pedazo sin nivel entre dos pedazos de puente toma el nivel más alto de sus vecinos (`nivel_del_hueco`);
+  - **el tramo alzado se corta cada 60 m o menos**, para que la curva se vea: los tramos elevados pasan de 875 a 1 247. Lo que no es de un puente sale igual que antes, bit a bit, y cambian solo 53 de los 1 045 sectores;
+  - **las puertas** de los 7 puentes ya no quedan entre 7 y 13 m sino en lo alto (el George Washington, a 65,6 m), salvo la del Robert F. Kennedy (7,1 m);
+  - **los tres del río Harlem quedan más bajos:** en los datos, su punta de Manhattan llega a media cuesta del acantilado y no arriba. El Washington queda a unos 35 m, el Alexander Hamilton a 32,6 m y el High Bridge entre 9 y 14 m, cuando en la realidad pasa a 43 m. Es la pregunta T‑3 e.
+- **La otra orilla como silueta lejana** (`silueta_lejana` en la tubería):
+  - Nueva Jersey, Brooklyn, Queens y el Bronx: el relieve cada 80 m (146 × 280 puntos) y 1 045 bloques, uno por manzana de 160 m, con las 188 torres de 45 m o más una por una. La más alta mide 185,6 m;
+  - va en `indice.silueta` (174 KB) y el motor la arma solo, con la niebla. Solo lleva los edificios a menos de 1,3 km de la isla, porque más lejos la niebla ya los borra;
+  - junto a la isla queda 0,4 m bajo el relieve más bajo de cada celda, para que no se asome por las calles.
+- **El motor** (`motor-v6/src/render/silueta.js`): la silueta acepta `tintas` (el color del relieve según la altura) y `colores` (el muro y el techo de los bloques), con su validación. Sin ellos sale igual que antes, así que Orbe no cambia.
+- **Probado:**
+  - `python3 -B juegos/turno-cero/tuberia/probar_puentes.py`: un río de prueba de 600 m con un puente, una pasarela, una rampa, una calle por debajo y un malecón. Pasa todo;
+  - `node motor-v6/tests/silueta.mjs`: 27 pruebas, con las tintas y los colores nuevos; la silueta de la isla entera es válida para el motor;
+  - la isla entera, craqueada dos veces: los mismos bytes, 1 045 sectores válidos con `orbe.py` y el contrato de las dependencias en 0 casos (5 455, 9 como máximo por celda);
+  - el peso: 5,48 MB comprimido (antes 5,42).
+- **Falta:** probar la escena en el navegador cuando el autor diga «probemos»; los tres puentes del río Harlem a su altura real, si el autor lo pide (T‑3 e).
 ## 6-dic-2026 · Motor City 5.6.1: la utilería en una malla por tipo · Claude A
 - **Por qué:** Run City 0.28.0 pone la utilería en Orbe, y no en el valle, porque el Centro va cerca de su tope de 45 llamadas de dibujo y la utilería sumaba hasta 5. Es la M‑10 de `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
 - **Qué cambió** (`motor-v6/src/render/utileria.js`):

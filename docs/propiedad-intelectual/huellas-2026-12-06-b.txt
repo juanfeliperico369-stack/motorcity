@@ -1,0 +1,21 @@
+# Huellas SHA-256 de Run City 0.27.0, 0.28.0 y 0.29.0 y Motor City 5.6.1 y 5.7.0 · 6-dic-2026 (UTC 20:05)
+# Cómo comprobar: sha256sum <archivo>  (en Windows: certutil -hashfile <archivo> SHA256)
+# Cada APK es el de su release de GitHub (el digest de GitHub coincide). Un solo APK por versión: la huella vale
+# para todas las descargas de esa versión. Las de la 0.26.0 están en huellas-2026-12-06.txt.
+
+## Commits publicados (main)
+Run-City  48d85a096d3a9f8f0b5c274cefdd2420bd98e694  2026-12-06T10:33:15Z (Run City 0.27.0 «A tu ritmo»: «Sin prisa» y «Leer en voz alta», A-8 y A-9)
+Run-City  1576d4991225665be71bb82de40f9b5f15227cdd  2026-12-06T18:46:04Z (Run City 0.28.0 «Conos al aire»: la utilería que sale volando y la cámara que mira adelante)
+Run-City  ba5576cf8ae66ba455d7195028c7f9e510a788bd  2026-12-06T20:05:47Z (Run City 0.29.0 «Al toque»: el GPS común del motor, con las mismas rutas y unas 30 veces más rápido en el valle)
+motorcity  81508d751180d6aea979abf395fc60e6e0729c08  2026-12-06T10:49:51Z (Motor City 5.6.1: la utilería en una malla por tipo, PR #75)
+motorcity  4412f18412c2c97ba616cd2924c12de3ca2af8a0  2026-12-06T19:35:13Z (Motor City 5.7.0: el GPS común, F6.0, PR #76)
+
+## Motor City 6 (la copia que lleva cada versión de Run City)
+ca43f09d53f96a9d1c8b88e7727059e7be5e8af16bd4092fe225a1c2e2f1f222  Run-City/motor/VERSION.json (en 48d85a0, la 0.27.0: los 58 archivos de motorcity/motor-v6 en 277a0da; el motor no cambió desde la 0.26.0)
+3fc5069cf0df0dee059e0e5ea2fa6f356201d5e908b8e720f319885bfa085c7c  Run-City/motor/VERSION.json (en 1576d49, la 0.28.0: los 61 archivos de motorcity/motor-v6 en b6efdd9, Motor City 5.6.1)
+7f5303b866da37e455f66bad8b58d3ab6ac6de406ac6122ce7246145abde90f6  Run-City/motor/VERSION.json (en ba5576c, la 0.29.0: los 62 archivos de motorcity/motor-v6 en c755b16, Motor City 5.7.0)
+
+## APK
+ea369bde3ed1be2e91b0f31774fc9bfdb1ab47872b5f8927280efdf7a47ab63d  RunCity.apk (Run City 0.27.0, release v0.27.0-48d85a0, 52157565 bytes)
+2fe5198671e93b32e35dbfb2af3048f108b32952eb73968acda69025889d708c  RunCity.apk (Run City 0.28.0, release v0.28.0-1576d49, 52174623 bytes)
+eeeaa74d8e66412ac4f690c41d5baf5ea0143ee2b800866393258559c18cf866  RunCity.apk (Run City 0.29.0, release v0.29.0-ba5576c, 52180405 bytes)
