@@ -1,5 +1,14 @@
 # Bitácora de Motor City
 
+## 8-dic-2026 · Motor City 5.9.0: la red de seguridad del suelo · Claude central
+- **Qué es:** `motor-v6/src/fisica/seguridad.js`, el § 3.1 del pedido del autor del 7‑dic. Trae tres cosas:
+  - el tope de pendiente de cada vehículo fuera de la vía;
+  - el muro de pendiente, que desliza con `choquePared` (nunca una rampa al vacío, y un suelo sin cargar es pared);
+  - `PuntoSeguro`, para volver a la vía si el jugador se atasca o cae.
+- **Probado:** `node motor-v6/tests/seguridad-suelo.mjs`. La guía está en `motor-v6/docs/fisica.md` y el reporte en `reportes/2026-12-08-la-red-de-seguridad-del-suelo.md`.
+- **Lo que sigue:** Run City lo trae con `traer-motor.mjs` y lo usa en `juego/src/jugador.js`.
+- **Firma:** — Claude central
+
 ## 7-dic-2026 · Motor City 5.8.0: el choque que desliza (A‑P3) · Claude A
 - **Qué es:** `choquePared` en `motor-v6/src/fisica/arcade.js`. Es A‑P3 de PAKO 2: «contra una pared a menos de 60°, se conserva el 70 % de la velocidad a lo largo del borde, sin frenar en seco ni voltear».
 - **De refilón** (menos de 60°):
