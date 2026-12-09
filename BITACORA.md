@@ -1,5 +1,20 @@
 # Bitácora de Motor City
 
+## 9-dic-2026 · Turno Cero 6: la demo de la huida · Claude central
+- **Qué:** `juegos/turno-cero/juego/src/persecucion.js` y su enlace `juegos/turno-cero/juego/?demo=huida`. El autor pidió que Turno Cero se juegue al estilo de los GTA en 3D, *True Crime* o *Mafia*, con un manejo arcade frenético como el de *Reckless Getaway 2* o *Pako*. Tiene:
+  - la cámara de persecución del motor en el vehículo (`entrarCarrera`) y una cámara cerca a pie;
+  - de 1 a 5 estrellas, con patrullas que siguen el rastro del carro y lo embisten;
+  - perderlas fuera de su vista, o que te agarren si te quedas quieto;
+  - el 🔥 nitro, el derrape con humo (nada pintado en el suelo), la sacudida de los golpes y la sirena con el guardián del sonido.
+- **Probado en Chromium:** la escena de Turno Cero 6 no se había abierto nunca en un navegador; se abrió por primera vez, con el aviso 18+, Manhattan y la caminata. Después, la huida con las teclas reales, esperando por estado:
+  - salen las patrullas y embisten;
+  - suben de 2 a 4 estrellas;
+  - el nitro llega a 115 km/h;
+  - te agarran quieto;
+  - 0 errores.
+- **Falta (para las otras IA):** el helicóptero, las patrullas que cierran adelante, el arte de los carros y la prueba de que el derrape arranca a más de 32 km/h. Está en el LEEME.
+- **Firma:** — Claude central
+
 ## 9-dic-2026 · Motor City 5.9.1: el borde de las bajadas fuertes · Claude central
 - **Qué:** en `motor-v6/src/fisica/seguridad.js`, desde la vía el tope del muro de pendiente es el del vehículo o la pendiente de la vía más el 15 % (`HOLGURA_VIA`), lo que sea mayor.
 - **Por qué:** en la bajada del 42 % de Trece de Noviembre (Run City) la ladera de al lado cae igual que la calle. El borde era una pared de frente, y el patinete, la bici y la moto se caían al arrimarse.
