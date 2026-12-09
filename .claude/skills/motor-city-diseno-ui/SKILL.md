@@ -29,3 +29,32 @@ Adaptada de [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) (MIT) a la
 ## 2. Skill externa opcional (para rediseños o auditorías de páginas)
 - **Instalación global (Claude Code / Codex / Cursor):** `npx skills add nutlope/hallmark -g`
 - **Uso en auditoría sin tocar código del motor:** `/hallmark audit <archivo.html>`
+
+## 3. Run City, EnCicla 3D, El Metro 3D y Turno Cero (9‑dic‑2026)
+El autor pidió el 9‑dic las cuatro versiones «pulidas, limpias, originales, geniales y agradables a la estética», con un solo estilo híbrido que conviva en cada fotograma sin cambiar opciones, y la cámara adaptada a cada juego. La guía completa es la skill **`run-city-estilo-e-interfaz`**, que vive en el repositorio Run-City (`.claude/skills/` y `.agents/skills/`). Lo esencial:
+- **Un solo acabado para los cuatro:**
+  - qué hace: la tinta donde salta la profundidad, el color de la tarde de Medellín y una viñeta suave;
+  - siempre encendido y sin opción en Ajustes;
+  - sin VHS ni grano sucio;
+  - dónde vive: `Run-City/juego/src/acabado.js`.
+- **La cámara de cada juego:**
+
+  | Juego | Cámara |
+  |---|---|
+  | Run City Orbe | Combina métodos |
+  | EnCicla 3D | Cenital y arcade, que se inclina sin limitarse del todo |
+  | El Metro 3D | Oblicua y semi‑3D, con `VC.ob` |
+  | Turno Cero | De persecución, con manejo arcade frenético (`juegos/turno-cero/juego/src/persecucion.js`) |
+
+- **Dónde se rediseña la interfaz:**
+  - EnCicla 3D y El Metro 3D, en su original (`BicicletasUno`, `MetroZero`). Después se trae con `node herramientas/traer-originales.mjs` en Run-City.
+  - Turno Cero, aquí, en `juegos/turno-cero/`.
+- **Reglas de la portada, los ajustes y el HUD:**
+  - una sola acción principal;
+  - el mundo vivo detrás;
+  - ajustes en cuatro grupos (Imagen, Sonido, Controles y Accesibilidad), lo nuevo apagado y sin romper el guardado;
+  - el HUD en las esquinas, translúcido, con cifras tabulares y la luz desde arriba a la izquierda.
+- **Flexibilidad, nada tosco** (pedido del autor del 9‑dic):
+  - nada se cruza con nada: lo que choca se corre, se achica o, si no cabe, no se pone;
+  - lo que se mueve (cámara, carros, gente, menús) entra y sale con curvas suaves, nunca de golpe;
+  - el patrón y su prueba están en Run-City: `acomodarCancha` (`juego/src/mundo.js`) y `juego/pruebas/canchas-estorbos.mjs`. La regla completa está en la skill `run-city-estilo-e-interfaz`, § 4b.
