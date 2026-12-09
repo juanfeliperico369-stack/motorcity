@@ -37,6 +37,7 @@ import { PALETAS, vestirSector, arbolesDeParques, crearBarrios, crearLagunas, ci
 import { Calles } from './calles.js';
 import { crearGPS, seguirRuta, enCuadras } from './gps.js';
 import { texto, lenguajeSuave, fijarLenguaje } from './aviso-18.js';
+import { crearPersecucion } from './persecucion.js';
 
 const $ = id => document.getElementById(id);
 const NOMBRE_ESQUEMA = { directo: 'directo', manubrio: 'manubrio', avanza: 'avanza solo' };
@@ -192,6 +193,13 @@ export async function iniciar({ datos }) {
   const objetivo = () => ({ x: estado.x, y, z: estado.z, rumbo: estado.rumbo, rapidez: estado.velocidad });
   cam.colocar(objetivo());
 
+  /* ---- la huida (la demo del 9‑dic): las patrullas, las estrellas, el nitro y el derrape (persecucion.js) ---- */
+  const huida = crearPersecucion({ THREE, escena, marco, crearModelo, conSombra, pisoInfo, choca, lugarLibre, obstaculos: obst, avisar: (...a) => avisar(...a),
+    sonido: { get ctx() { return sonido.ctx; }, get activo() { return sonido.activo; } } });
+  /* ?demo=huida: se empieza en un sedán y la policía llega a los pocos segundos (el enlace de la demo) */
+  let demoHuida = new URLSearchParams(location.search).get('demo') === 'huida' ? 1 : 0;
+  cam.fijarZoom(0.8);   // a pie, cerca, casi en tercera persona (como en los GTA en 3D); en un vehículo, la persecución
+
   /* ---- los carros estacionados junto al andén: aparecen a 45–150 m, se van lejos de la vista; el que dejas se queda ---- */
   const estacionados = [];
   let numAuto = 0, siguienteEstacion = 0;
@@ -287,9 +295,12 @@ export async function iniciar({ datos }) {
     const cierre = cierres.cerca(estado.x, y, estado.z, cierreAvisado ? 140 : 70);
     if (!cierre) cierreAvisado = null;
     else if (cierreAvisado !== cierre.id) { cierreAvisado = cierre.id; avisar(texto('puenteCerrado', { puente: cierre.nombre, orilla: cierre.orilla })); }
-    const frenar = frenoTactil || (c.accion && !aPie(V));
-    const P = perfil(V, { correr: (c.correr || correrTactil) && !zona });
-    const nuevo = moverArcade(estado, frenar ? { ...c.mover, freno: true } : c.mover, dt, P);
+    const frenar = frenoTactil || (c.accion && !aPie(V)), enVehiculo = !aPie(V);
+    /* la cámara: en un vehículo, la de persecución (detrás y un poco arriba); a pie, la de siempre, cerca */
+    if (enVehiculo !== cam.enCarrera) { if (enVehiculo) cam.entrarCarrera(); else cam.salirCarrera(); }
+    const derrapa = huida.derrape(c.mover, frenar, enVehiculo, estado);
+    const P = huida.perfil(perfil(V, { correr: (c.correr || correrTactil) && !zona }), enVehiculo);
+    const nuevo = huida.trasMover(moverArcade(estado, frenar && !derrapa ? { ...c.mover, freno: true } : c.mover, dt, P), dt);
     /* el suelo y lo que choca: no al agua, no escalones de más de medio metro, y se desliza por las paredes. En un vehículo
        no se entra a la zona de respeto (si ya se estaba dentro, se puede salir), salvo por la calle de carros que pasa al lado:
        Riverside Drive se abre en dos alrededor de la Tumba de Grant */
@@ -308,13 +319,21 @@ export async function iniciar({ datos }) {
     else if ((h = intento(nuevo.x, estado.z, nuevo.rumbo)) !== null) estado = { ...nuevo, z: estado.z, velocidad: nuevo.velocidad * 0.75 };
     else if ((h = intento(estado.x, nuevo.z, nuevo.rumbo)) !== null) estado = { ...nuevo, x: estado.x, velocidad: nuevo.velocidad * 0.75 };
     else {
-      if (!aPie(V) && nuevo.velocidad > 7) { choques++; if (t - avisoChoque > 4) { avisoChoque = t; avisar(texto('choque')); } }
+      if (!aPie(V) && nuevo.velocidad > 7) { choques++; huida.choque(nuevo.velocidad); if (t - avisoChoque > 4) { avisoChoque = t; avisar(texto('choque')); } }
       /* contra la pared se puede girar en el sitio, si al girar no se mete en ella */
       const gira = !choca(estado.x, y, estado.z, nuevo.rumbo);
       estado = { ...estado, velocidad: 0, rumbo: gira ? nuevo.rumbo : estado.rumbo, w: gira ? nuevo.w : 0 };
       h = null;
     }
     if (h !== null && h !== undefined) y = h;
+    /* la huida: las patrullas se mueven y, si una lo embiste, el empujón se aplica con los mismos choques del jugador */
+    const golpe = huida.paso(dt, estado, y, enVehiculo, perfil(V).velocidadMax);
+    if (golpe) {
+      const gx = estado.x + golpe.dx, gz = estado.z + golpe.dz, gi = pisoInfo(gx, gz);
+      if (gi && Math.abs(gi.y - y) < 0.6 && !choca(gx, gi.y, gz, estado.rumbo)) { estado = { ...estado, x: gx, z: gz }; y = gi.y; }
+      estado = { ...estado, velocidad: estado.velocidad * golpe.frenar };
+    }
+    if (demoHuida && listo && enVehiculo && (demoHuida += dt) > 3.5) { demoHuida = 0; huida.empezar(estado); }
     recorrido += Math.hypot(estado.x - x0, estado.z - z0);
     poblar(t); guiar(t);
     if (t - guardadoEn > 45) { guardadoEn = t; escribirPartida(); }
@@ -368,7 +387,14 @@ export async function iniciar({ datos }) {
       const libre = lugarLibre(estado.x, estado.z);
       if (libre) {
         estado = { ...estado, x: libre.x, z: libre.z, velocidad: 0, w: 0 }; anterior = { ...estado }; y = yAnterior = libre.y;
-        porValidar = primerSuelo = false; listo = true; cam.colocar(objetivo());
+        porValidar = primerSuelo = false; listo = true;
+        /* la demo de la huida empieza en un sedán, en la calle libre más cercana */
+        if (demoHuida === 1 && aPie(V)) {
+          const sedan = porId('sedan'), en = lugarLibre(estado.x, estado.z, estado.rumbo, sedan);
+          if (en) { V = sedan; pintura = PINTURAS.sedan[1]; vestirAvatar(); estado = { ...estado, x: en.x, z: en.z, velocidad: 0, w: 0 }; anterior = { ...estado }; y = yAnterior = en.y; }
+          demoHuida = 1e-3;
+        }
+        cam.colocar(objetivo());
       } else {
         if (porValidar) { estado = { ...SALIDA, velocidad: 0, w: 0 }; anterior = { ...estado }; V = PIE; pintura = null; vestirAvatar(); porValidar = false; }
         listo = false;
@@ -378,7 +404,9 @@ export async function iniciar({ datos }) {
     const pA = { x: mezclar(anterior.x, estado.x, alfa), y: mezclar(yAnterior, y, alfa), z: mezclar(anterior.z, estado.z, alfa) };
     marco.colocarModelo(avatar, pA, estado.rumbo);
     if (persona && aPie(V)) animarPersona(persona, bucle.t, pausa ? 0 : estado.velocidad);
-    const pose = cam.pose(alfa); aplicarPose(threeCam, pose, { marco }); oc.actualizar(marco.oclusion(pose.oclusion));
+    const pose = cam.pose(alfa); aplicarPose(threeCam, pose, { marco });
+    huida.dibujar(dt, estado, pA.y, avatar, threeCam); huida.interfaz(!aPie(V), listo);
+    oc.actualizar(marco.oclusion(pose.oclusion));
     luz.seguir(avatar.position.x, avatar.position.y, avatar.position.z, threeCam);
     renderer.render(escena, threeCam); cuadros++;
     /* las medidas honestas de cada cuadro, para las pruebas: la cámara dentro de un edificio y el jugador fuera de la pantalla */
@@ -503,6 +531,7 @@ export async function iniciar({ datos }) {
       obstaculos: obst.tamano, arboles: troncos.tamano, autos: autos.tamano, calles: { tramos: calles.tramos, segmentos: calles.segmentos }, zonas: zonas.length,
       lagunas: lagunas.total, enLaguna: !!lagunas.en(estado.x, estado.z), cierres: CIERRES.length, cierre: cierreAvisado,
       lenguaje: lenguajeSuave() ? 'suave' : 'fuerte', sonido: sonido.activo, palanca: controles.tactil.vector(), ajustes: ajustes.valores,
+      huida: huida.estado(), enCarrera: cam.enCarrera,
     }),
     tiempos: () => [...medidas.tiempos],
     medidas: () => ({ ...medidas, tiempos: undefined }),

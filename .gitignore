@@ -3,6 +3,8 @@ dist/mundo-*.js
 dist/.sandbox.check.js
 geo/cache/
 salida/
+# las capturas que deja motor-v6/tests/materiales-cine-navegador.mjs (se rehacen al correrla)
+capturas-materiales/
 __pycache__/
 node_modules/
 .DS_Store

@@ -1,5 +1,35 @@
 # Bitácora de Motor City
 
+## 9-dic-2026 · Turno Cero 6: la demo de la huida · Claude central
+- **Qué:** `juegos/turno-cero/juego/src/persecucion.js` y su enlace `juegos/turno-cero/juego/?demo=huida`. El autor pidió que Turno Cero se juegue al estilo de los GTA en 3D, *True Crime* o *Mafia*, con un manejo arcade frenético como el de *Reckless Getaway 2* o *Pako*. Tiene:
+  - la cámara de persecución del motor en el vehículo (`entrarCarrera`) y una cámara cerca a pie;
+  - de 1 a 5 estrellas, con patrullas que siguen el rastro del carro y lo embisten;
+  - perderlas fuera de su vista, o que te agarren si te quedas quieto;
+  - el 🔥 nitro, el derrape con humo (nada pintado en el suelo), la sacudida de los golpes y la sirena con el guardián del sonido.
+- **Probado en Chromium:** la escena de Turno Cero 6 no se había abierto nunca en un navegador; se abrió por primera vez, con el aviso 18+, Manhattan y la caminata. Después, la huida con las teclas reales, esperando por estado:
+  - salen las patrullas y embisten;
+  - suben de 2 a 4 estrellas;
+  - el nitro llega a 115 km/h;
+  - te agarran quieto;
+  - 0 errores.
+- **Falta (para las otras IA):** el helicóptero, las patrullas que cierran adelante, el arte de los carros y la prueba de que el derrape arranca a más de 32 km/h. Está en el LEEME.
+- **Firma:** — Claude central
+
+## 9-dic-2026 · Motor City 5.9.1: el borde de las bajadas fuertes · Claude central
+- **Qué:** en `motor-v6/src/fisica/seguridad.js`, desde la vía el tope del muro de pendiente es el del vehículo o la pendiente de la vía más el 15 % (`HOLGURA_VIA`), lo que sea mayor.
+- **Por qué:** en la bajada del 42 % de Trece de Noviembre (Run City) la ladera de al lado cae igual que la calle. El borde era una pared de frente, y el patinete, la bici y la moto se caían al arrimarse.
+- **Probado:** `node motor-v6/tests/seguridad-suelo.mjs`, con el caso nuevo 7b: el borde de la bajada no es pared; la ladera que cae de lado y la calle plana siguen como antes.
+- **Firma:** — Claude central
+
+## 8-dic-2026 · Motor City 5.9.0: la red de seguridad del suelo · Claude central
+- **Qué es:** `motor-v6/src/fisica/seguridad.js`, el § 3.1 del pedido del autor del 7‑dic. Trae tres cosas:
+  - el tope de pendiente de cada vehículo fuera de la vía;
+  - el muro de pendiente, que desliza con `choquePared` (nunca una rampa al vacío, y un suelo sin cargar es pared);
+  - `PuntoSeguro`, para volver a la vía si el jugador se atasca o cae.
+- **Probado:** `node motor-v6/tests/seguridad-suelo.mjs`. La guía está en `motor-v6/docs/fisica.md` y el reporte en `reportes/2026-12-08-la-red-de-seguridad-del-suelo.md`.
+- **Lo que sigue:** Run City lo trae con `traer-motor.mjs` y lo usa en `juego/src/jugador.js`.
+- **Firma:** — Claude central
+
 ## 7-dic-2026 · Motor City 5.8.0: el choque que desliza (A‑P3) · Claude A
 - **Qué es:** `choquePared` en `motor-v6/src/fisica/arcade.js`. Es A‑P3 de PAKO 2: «contra una pared a menos de 60°, se conserva el 70 % de la velocidad a lo largo del borde, sin frenar en seco ni voltear».
 - **De refilón** (menos de 60°):

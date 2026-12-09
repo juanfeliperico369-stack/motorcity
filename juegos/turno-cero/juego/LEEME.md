@@ -10,6 +10,31 @@ Se camina, se corre y se maneja por la tanda 1 de Manhattan: el Bajo Manhattan, 
 > - que las ids de la página y de los scripts coincidan;
 > - una pasada de los datos reales por las calles, los árboles, los barrios, el estacionamiento y el GPS.
 
+## La demo: la huida (9‑dic‑2026)
+Pedido del autor: Turno Cero con la cámara de los GTA en 3D, *True Crime* o *Mafia*, y un manejo arcade frenético como el de *Reckless Getaway 2* o *Pako*. Se toma la técnica, nunca el arte. **Probada en Chromium** con las teclas reales (`?demo=huida`): empieza, salen las patrullas, embisten, suben las estrellas, el nitro llega a 115 km/h y, quieto junto a una patrulla, te agarran. Cero errores.
+
+- **Enlace directo:** `juegos/turno-cero/juego/?demo=huida`. Empiezas en un sedán y a los 3,5 s llega la policía con dos estrellas.
+- **En el juego normal:** súbete a un carro y toca 🚨 Huida (tecla H).
+- **La cámara:**
+  - en un vehículo, la de persecución del motor (`Camara.entrarCarrera`), detrás y un poco arriba;
+  - a pie, cerca, casi en tercera persona.
+- **Las estrellas (1 a 5):**
+  - el calor sube con el tiempo, los choques y los golpes de las patrullas;
+  - las patrullas nacen detrás, fuera de la vista, y siguen el rastro del carro: por donde él pasó, pasan ellas;
+  - de cerca se le van encima y lo embisten.
+- **Perderlas:** que ninguna te vea durante unos segundos (lejos o detrás de un edificio). Se cobra el botín, y el récord queda en el celular (`turno-cero.huida`).
+- **Te agarran:** si te quedas casi quieto con una patrulla al lado durante 2,5 s.
+- **🔥 Nitro (tecla N):** sube la velocidad máxima un 45 % durante 2,2 s. Se carga con el tiempo y derrapando.
+- **El derrape:** frenar (✋ o Espacio) girando a más de 32 km/h desliza la cola, echa humo y gira más cerrado. No se pinta nada en el suelo.
+- **Los golpes** sacuden la cámara, salvo con «menos movimiento».
+- **El código:** `src/persecucion.js`. `escena.js` solo lo llama, y `TURNO_CERO.estado().huida` lo lee para las pruebas.
+- **Falta (para las otras IA):**
+  - el helicóptero a cinco estrellas;
+  - las patrullas que cierran el paso adelante;
+  - el tránsito de un solo sentido (Eón);
+  - el arte de las patrullas y del carro (Gemini);
+  - la sirena con muestras de verdad.
+
 ## Cómo abrirla
 Se sirve desde la **raíz de motorcity**, porque los módulos del motor están en `/motor-v6/src` y Three.js en `/js/vendor`:
 

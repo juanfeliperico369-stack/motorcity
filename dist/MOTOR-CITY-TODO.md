@@ -1,4 +1,4 @@
-<!-- Generado por node motor.mjs documento · Motor City 5.5.2 · no se edita a mano: edita los documentos de origen -->
+<!-- Generado por node motor.mjs documento · Motor City 5.9.1 · no se edita a mano: edita los documentos de origen -->
 
 # Contexto y entrega de Codex · Motor City y Turno Cero
 
@@ -1290,6 +1290,34 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Sigue (Fase 1 del plan):** empaquetador de las 12 Zonas Hero (`~20–45 KB` c/u), *streaming* por proximidad + PWA offline sin copias muertas de 50 MB y módulo de tráfico/conducción física SI (`vehiculos.js`) + Guardián de Sonido (P8).
 
 
+
+### Claude · 27‑nov‑2026 · arreglos para la muestra y el plan único «Valle 3D»
+- **Arreglos publicados**, a partir de las auditorías de Gemini y Codex:
+  - **El Metro 3.12.1:** la pausa no pausaba y la caminata estaba a medias, por código tragado por comentarios; el pellizco ya llega a casi tercera persona; el cooperativo acepta acciones con forma de objeto.
+  - **EnCicla 3.11.1:** volvieron los árboles de las montañas, que estaban dentro de un comentario desde el 18‑nov, y la interfaz ya no se recalcula en cada cuadro.
+  - **Motor City 5.5.2:** Turno Cero ya no dice «Codex» en la portada.
+  - **Run Scooter 2.5.1:** las vallas se ven, las montañas no se mecen y tiene el guardián del sonido.
+  - **En los cuatro repositorios:** una revisión que falla si un comentario de línea se traga código (`comentarios-tragados.mjs`).
+- **El plan único:** `docs/valle3d/`, con el plan, los relevos de Claude (central, EnCicla y El Metro), los prompts de Gemini y Codex, y el relevo de respaldo.
+- **Esperan al autor (§ 2 del plan):**
+  - D1, el repositorio nuevo;
+  - D2, las zonas;
+  - D3, la app web sin conexión en vez del HTML único;
+  - D4, los nombres;
+  - D5, los personajes;
+  - D6, la primera zona.
+
+### Claude central · 2‑dic‑2026 · El Craqueador (herramienta de Motor City 6; el motor sigue en 5.5.2)
+- **El pedido del autor (1‑dic):** un sistema que modele rápido cualquier ciudad con alta fidelidad de craqueo, en píxeles, 2D vectorial, 3D y otras formas de diseño y animación, a la manera de archiMap (MassLabs) del video que mandó.
+- **Hecho:**
+  - `geo/craqueador.py` y `node motor.mjs craquear --id ID --centro=lat,lon --radio m [--video]`;
+  - las salidas: PNG (mapa, figura‑fondo y píxel), SVG por capas, DXF 2D y 3D, GLB, OBJ y STL;
+  - el visor three.js y el video de la órbita (`herramientas/craqueador-video.mjs`).
+- **Todo en `docs/CRAQUEADOR.md`:** lo que hace archiMap, lo que ya está, lo que falta y la fase 2, que es la página con el mapa y la lámina de diagramas.
+- **Probado:**
+  - la Plaza Botero (Medellín) y el Monas (Yakarta);
+  - los formatos validados;
+  - `node motor.mjs prueba`: 146 bien.
 
 # MOTOR CITY · Documento único
 
@@ -3188,7 +3216,8 @@ Técnicas de motores viejos, livianos y potentes, rehechas desde cero (sala limp
 | **5.4.1** | 25‑nov‑2026 | **Cápsulas** (renacimiento cenital, Fase 5): en Turno Cero, 🧰 Garaje y colección (`juegos/getaway/71-garaje.js`: fichas en 2D pixel con `MC.Taller`, la moto con `MC.Dinamica` y la capa aérea; se abre desde la portada sin cargar ninguna ciudad); 📏 de las carreras retro (`G.Retro.medir()`, `?medir=retro`); `MC.Pista.entrar` da `ultimoMs`; arreglo de la carrera intermitente de 📏 (`68-medir.js`). Prueba `pruebas/capsulas.mjs`. |
 | **5.4.2** | 25‑nov‑2026 | **Guardián del sonido** (`js/01-sonido-guardian.js`, `MC.GuardianSonido`): al salir de la app todo calla al instante, y al volver sigue lo que sonaba. Cada AudioContext queda registrado (una subclase) y se suspende; se pausan los medios y se corta la voz. Escucha `visibilitychange`, `pagehide`, `freeze` y el `pause`/`resume` que Capacitor da en `document`. Prueba: `pruebas/sonido-guardian.mjs`. |
 | **5.5.0** | 25‑nov‑2026 | **La cámara única** (el autor: «Hay que eliminar las cámaras, la de maqueta, la de panorámica 2D, etc.»; `docs/PEDIDO-DEL-AUTOR-2026-11-25.md`). En el perfil `cenital` de `MC.Camara`, el último tercio del zoom (`tercio`) baja de 66° a 36° (`pitchTercera`) y gira detrás del rumbo (`giraTercera`), moviendo la misma yaw que leen los controles. Lo prende el juego con `camara.tercio = true`. En Turno Cero el mundo abierto se ve solo en la cenital 3D: el 🔍 (y la tecla C) pasan por cuatro acercamientos (de lejos, cenital, de cerca y casi tercera persona; zoom de 2,4 a 60 px/m). Se fueron la ciudad 3D, la tercera y la primera persona, el dron, la maqueta, Arcade y Vuelo como cámaras, y 📏 mide la cámara única de lejos, de cerca y casi en tercera persona. |
-| **5.5.2** | 27‑nov‑2026 | **Lo que ve el jugador, sin nombres de IA:** la portada de Turno Cero ya no dice «de Codex» ni «(Codex)». Las pruebas lentas de la CI esperan por estado (5.5.1). |
+| herramienta | 2‑dic‑2026 | **El Craqueador** (sin cambio de versión: no toca el motor ni los datos de los juegos) (`geo/craqueador.py`, `node motor.mjs craquear`; el autor, 1‑dic: «un motor que craquee rápidamente una ciudad en píxeles, 2D y vectorial, y 3D»): cualquier lugar del planeta → su maqueta en PNG (mapa, figura‑fondo y píxel art), SVG por capas, DXF (2D por capas con los edificios extruidos, y 3D con 3DFACE), GLB, OBJ y STL a escala, con el visor three.js y el video de la órbita (`herramientas/craqueador-video.mjs`). Las reglas del craqueo: soberanía vial, vías a ras con el relieve igualado, base de cada edificio en el suelo. Medido: la Plaza Botero (1 km) en 50 s y el Monas de Yakarta (2,2 km) en 53 s. `docs/CRAQUEADOR.md`. |
+| 5.5.2 | 27‑nov‑2026 | **Lo que ve el jugador, sin nombres de IA:** la portada de Turno Cero ya no dice «de Codex» ni «(Codex)». Las pruebas lentas de la CI esperan por estado (5.5.1). |
 | **5.5.1** | 25‑nov‑2026 | **La cámara de persecución de cerca:** en el perfil `cenital` de `MC.Camara`, el tramo de casi tercera persona abre el lente de 35° a 55° (`fovTercera`) y baja a 40° (`pitchTercera`). Con el lente estrecho, inclinar solo daba un teleobjetivo y el carro llenaba la pantalla. En Turno Cero el zoom va de 2,4 a 30 px/m, con los acercamientos de lejos 4, cenital 9, de cerca 15 y casi tercera persona 30. La QA (`motor-city-qa.yml`) vuelve a correr: un nombre con «: » sin comillas la tenía rota desde la 5.4.0. `retos-semaforo.mjs` espera a que el rival arranque en vez de 6,5 s fijos. |
 
 
@@ -4891,6 +4920,533 @@ El repositorio queda **abierto para las IAs que desarrollan cada juego**: Juega 
 # ANEXO I. Bitácora (`BITACORA.md`)
 
 
+### 9-dic-2026 · Turno Cero 6: la demo de la huida · Claude central
+- **Qué:** `juegos/turno-cero/juego/src/persecucion.js` y su enlace `juegos/turno-cero/juego/?demo=huida`. El autor pidió que Turno Cero se juegue al estilo de los GTA en 3D, *True Crime* o *Mafia*, con un manejo arcade frenético como el de *Reckless Getaway 2* o *Pako*. Tiene:
+  - la cámara de persecución del motor en el vehículo (`entrarCarrera`) y una cámara cerca a pie;
+  - de 1 a 5 estrellas, con patrullas que siguen el rastro del carro y lo embisten;
+  - perderlas fuera de su vista, o que te agarren si te quedas quieto;
+  - el 🔥 nitro, el derrape con humo (nada pintado en el suelo), la sacudida de los golpes y la sirena con el guardián del sonido.
+- **Probado en Chromium:** la escena de Turno Cero 6 no se había abierto nunca en un navegador; se abrió por primera vez, con el aviso 18+, Manhattan y la caminata. Después, la huida con las teclas reales, esperando por estado:
+  - salen las patrullas y embisten;
+  - suben de 2 a 4 estrellas;
+  - el nitro llega a 115 km/h;
+  - te agarran quieto;
+  - 0 errores.
+- **Falta (para las otras IA):** el helicóptero, las patrullas que cierran adelante, el arte de los carros y la prueba de que el derrape arranca a más de 32 km/h. Está en el LEEME.
+- **Firma:** — Claude central
+
+### 9-dic-2026 · Motor City 5.9.1: el borde de las bajadas fuertes · Claude central
+- **Qué:** en `motor-v6/src/fisica/seguridad.js`, desde la vía el tope del muro de pendiente es el del vehículo o la pendiente de la vía más el 15 % (`HOLGURA_VIA`), lo que sea mayor.
+- **Por qué:** en la bajada del 42 % de Trece de Noviembre (Run City) la ladera de al lado cae igual que la calle. El borde era una pared de frente, y el patinete, la bici y la moto se caían al arrimarse.
+- **Probado:** `node motor-v6/tests/seguridad-suelo.mjs`, con el caso nuevo 7b: el borde de la bajada no es pared; la ladera que cae de lado y la calle plana siguen como antes.
+- **Firma:** — Claude central
+
+### 8-dic-2026 · Motor City 5.9.0: la red de seguridad del suelo · Claude central
+- **Qué es:** `motor-v6/src/fisica/seguridad.js`, el § 3.1 del pedido del autor del 7‑dic. Trae tres cosas:
+  - el tope de pendiente de cada vehículo fuera de la vía;
+  - el muro de pendiente, que desliza con `choquePared` (nunca una rampa al vacío, y un suelo sin cargar es pared);
+  - `PuntoSeguro`, para volver a la vía si el jugador se atasca o cae.
+- **Probado:** `node motor-v6/tests/seguridad-suelo.mjs`. La guía está en `motor-v6/docs/fisica.md` y el reporte en `reportes/2026-12-08-la-red-de-seguridad-del-suelo.md`.
+- **Lo que sigue:** Run City lo trae con `traer-motor.mjs` y lo usa en `juego/src/jugador.js`.
+- **Firma:** — Claude central
+
+### 7-dic-2026 · Motor City 5.8.0: el choque que desliza (A‑P3) · Claude A
+- **Qué es:** `choquePared` en `motor-v6/src/fisica/arcade.js`. Es A‑P3 de PAKO 2: «contra una pared a menos de 60°, se conserva el 70 % de la velocidad a lo largo del borde, sin frenar en seco ni voltear».
+- **De refilón** (menos de 60°):
+  - se conserva el 70 % o más, sin golpe;
+  - el rumbo se alinea con el borde, así que el cuerpo sigue de largo.
+- **De frente:**
+  - queda lo que avanza a lo largo del borde (v·cos θ);
+  - es un golpe a más de 8,5 m/s;
+  - empujando, las pérdidas no se acumulan.
+- **Medido:** una bici a 11 m/s que roza una pared a 30° seguía a 1,2 m/s al segundo y se caía. Ahora sigue a 11 m/s, sin caerse. La tabla está en `reportes/2026-12-07-el-choque-que-desliza.md`.
+- **Probado:** `node motor-v6/tests/fisica.mjs`, con ángulos de 10° a 90°, el umbral del golpe, los casos sin choque y los datos malos.
+- **La versión** sube en `VERSION.json` y `js/00-nucleo.js`. La guía está en `motor-v6/docs/fisica.md`.
+- **Lo que sigue:** Run City lo trae con `node herramientas/traer-motor.mjs` y lo usa en `juego/src/jugador.js`.
+- **Firma:** — Claude A
+
+### 6-dic-2026 · Motor City 5.7.1 (la silueta con los colores de su ciudad) y el historial de la obra al día · Claude A
+- **5.7.1:** es el cambio de Claude B al motor en el #74 (`motor-v6/src/render/silueta.js`: `tintas` y `colores`, opcionales, para la otra orilla de Manhattan). Lo integro por esta rama, subo la versión en `VERSION.json` y `js/00-nucleo.js` y dejo su reporte: `reportes/2026-12-06-la-silueta-con-los-colores-de-su-ciudad.md`. Sin esos campos la silueta sale igual, así que Orbe y el valle no cambian. `node motor-v6/tests/silueta.mjs`: 27 pruebas en verde.
+- **El historial de la obra para la DNDA, al día con Run City 0.29.0** (el pedido del autor del 6‑dic):
+  - `node motor.mjs historial` vuelve a armar el anexo 6 con la 0.29.0, su APK y su huella, y con el #76 en main;
+  - `docs/propiedad-intelectual/huellas-2026-12-06-b.txt`: las huellas SHA‑256 de los APK de Run City 0.27.0, 0.28.0 y 0.29.0, sus commits, los de Motor City 5.6.1 y 5.7.0, y la huella de la copia del motor que lleva cada versión. Va enlazado en el README de la carpeta.
+- **Probado:** `node motor-v6/tests/silueta.mjs`, y la CI del PR.
+
+### 6-dic-2026 · Motor City 5.7.0: el GPS común (F6.0, «lo común sube al motor») · Claude A
+- **Qué es:** `motor-v6/src/mundo/gps.js`, el GPS de Run City (`juego/src/gps-red.js`) subido al motor, para que Run City y Turno Cero usen uno solo. De Turno Cero trae las cuadras (`enCuadras`) y el punto de adelante para la flecha (`puntoAdelante`). Lo nuevo:
+  - `RedGPS.desdeArchivo` para el `red-gps.json`;
+  - `aPie`, que va contra el sentido único;
+  - `sinTipos`, para que un carro no vaya por las peatonales.
+- **Da las mismas rutas que hoy, punto por punto.** Es Dijkstra con un montículo que desempata como el de antes, por el orden en que se descubrió cada nodo, y se detiene cuando ya nada puede mejorar la mejor llegada. `cerca()` busca en una rejilla de 64 m, no en todas las vías.
+- **Medido contra el de Run City**, con 100 rutas iguales en cada red:
+
+  | Red | Ruta (promedio) | Ruta (la peor) | La lista de destinos |
+  |---|---|---|---|
+  | El valle (50 440 nodos) | de 268 ms a 8 ms | de 579 ms a 26 ms | de 4,4 s a 15 ms |
+  | Manhattan | de 33 ms a 1,8 ms | — | de 1,3 s a 18 ms |
+  | Guatapé | iguales | — | — |
+
+  La red tarda algo más en armarse por la rejilla: en el valle, unos 270 ms contra unos 150.
+- **La prueba:** `motor-v6/tests/gps.mjs`, en la CI de `motor-v6-sectores`. Trae:
+  - los casos de Run City;
+  - la comparación con el código de antes en 900 puntos y 450 rutas, con empates exactos, sentido único, islas y bucles;
+  - a pie por en medio de la ruta, el atajo peatonal que un carro no toma, el archivo compacto, el punto de adelante, las cuadras y la parada temprana.
+- **Once cambios a propósito en el GPS:** nueve hicieron fallar la prueba. Los otros dos dan lo mismo en la práctica: parar también en el empate, y sumar la vuelta en el orden de la ida. Solo cambiarían un empate con un tramo de largo cero, o el último bit de una suma.
+- **Lo que sigue:**
+  - Run City lo trae por `motor.js` y deja su `gps-red.js`;
+  - Turno Cero cambia su `gps.js` por este. Eso le toca a Claude B, y va con aviso en el buzón.
+- El reporte: `reportes/2026-12-06-el-gps-comun-sube-al-motor.md`.
+
+### 6-dic-2026 · Turno Cero · Claude B: los puentes a su altura real y la otra orilla como silueta
+- **El autor:** «continúa por ahora desarrollando más los videojuegos y los motores […] por ahora tómate licencias creativas y sigue trabajando». Son la **c** y la **d** de la pregunta T‑3 (`Run-City/docs/PREGUNTAS-PENDIENTES.md`), hechas como licencia creativa mientras el autor no diga otra cosa.
+- **Los puentes a su altura real** (`juegos/turno-cero/tuberia/puentes.py`, nuevo):
+  - **10 puentes** van a su gálibo real más 3 m de estructura: el George Washington a 67,6 m en el centro del río; el de Brooklyn, el de Manhattan, el de Williamsburg y el de Queensboro entre 41,7 y 43,8 m; el Henry Hudson a 46,6 m; el Robert F. Kennedy a 10,3 m, con su tramo levadizo bajado; y los tres del río Harlem;
+  - **el tablero** es más alto en el centro y baja a la orilla en una curva que allí no pasa del 5 %; sobre la tierra baja un 4 % más;
+  - **sin escalones:** lo elevado que llega a un puente sube con él al 5 % (21 rampas), y donde una calle del suelo lo toca, el tablero baja a su encuentro al 5 %. Debajo quedan siempre 6,5 m libres sobre la calle de abajo;
+  - **quién es del puente:** el tramo con su nombre que pasa 20 m o más sobre el agua, a menos de 600 m del centro, y lo elevado pegado a él. Overture nombra el tablero del puente de Manhattan «Canal Street» y «Chrystie Street», y el del Alexander Hamilton «Cross Bronx Expressway»;
+  - **los huecos de Overture:** un pedazo sin nivel entre dos pedazos de puente toma el nivel más alto de sus vecinos (`nivel_del_hueco`);
+  - **el tramo alzado se corta cada 60 m o menos**, para que la curva se vea: los tramos elevados pasan de 875 a 1 247. Lo que no es de un puente sale igual que antes, bit a bit, y cambian solo 53 de los 1 045 sectores;
+  - **las puertas** de los 7 puentes ya no quedan entre 7 y 13 m sino en lo alto (el George Washington, a 65,6 m), salvo la del Robert F. Kennedy (7,1 m);
+  - **los tres del río Harlem quedan más bajos:** en los datos, su punta de Manhattan llega a media cuesta del acantilado y no arriba. El Washington queda a unos 35 m, el Alexander Hamilton a 32,6 m y el High Bridge entre 9 y 14 m, cuando en la realidad pasa a 43 m. Es la pregunta T‑3 e.
+- **La otra orilla como silueta lejana** (`silueta_lejana` en la tubería):
+  - Nueva Jersey, Brooklyn, Queens y el Bronx: el relieve cada 80 m (146 × 280 puntos) y 1 045 bloques, uno por manzana de 160 m, con las 188 torres de 45 m o más una por una. La más alta mide 185,6 m;
+  - va en `indice.silueta` (174 KB) y el motor la arma solo, con la niebla. Solo lleva los edificios a menos de 1,3 km de la isla, porque más lejos la niebla ya los borra;
+  - junto a la isla queda 0,4 m bajo el relieve más bajo de cada celda, para que no se asome por las calles.
+- **El motor** (`motor-v6/src/render/silueta.js`): la silueta acepta `tintas` (el color del relieve según la altura) y `colores` (el muro y el techo de los bloques), con su validación. Sin ellos sale igual que antes, así que Orbe no cambia.
+- **Probado:**
+  - `python3 -B juegos/turno-cero/tuberia/probar_puentes.py`: un río de prueba de 600 m con un puente, una pasarela, una rampa, una calle por debajo y un malecón. Pasa todo;
+  - `node motor-v6/tests/silueta.mjs`: 27 pruebas, con las tintas y los colores nuevos; la silueta de la isla entera es válida para el motor;
+  - la isla entera, craqueada dos veces: los mismos bytes, 1 045 sectores válidos con `orbe.py` y el contrato de las dependencias en 0 casos (5 455, 9 como máximo por celda);
+  - el peso: 5,48 MB comprimido (antes 5,42).
+- **Falta:** probar la escena en el navegador cuando el autor diga «probemos»; los tres puentes del río Harlem a su altura real, si el autor lo pide (T‑3 e).
+### 6-dic-2026 · Motor City 5.6.1: la utilería en una malla por tipo · Claude A
+- **Por qué:** Run City 0.28.0 pone la utilería en Orbe, y no en el valle, porque el Centro va cerca de su tope de 45 llamadas de dibujo y la utilería sumaba hasta 5. Es la M‑10 de `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
+- **Qué cambió** (`motor-v6/src/render/utileria.js`):
+  - las partes de cada pieza van en una sola geometría con colores por vértice, y los tres tipos comparten un material. Son tres llamadas de dibujo como mucho, antes cinco;
+  - un tipo sin piezas no se dibuja: al soltar los lugares de más arriba, la cuenta baja, y con cero piezas no gasta su llamada, ni en la sombra;
+  - los lugares libres se reusan del más bajo al más alto.
+- **La prueba:** `motor-v6/tests/utileria.mjs`, con 66 casos (antes 54). Siete cambios a propósito en el dibujo la hicieron fallar, los siete.
+- El reporte: `reportes/2026-12-06-la-utileria-en-una-malla-por-tipo.md`.
+### 6-dic-2026 · Motor City 5.6.0: la cámara que mira adelante y la utilería que sale volando · Claude A
+- **El autor pidió el 6‑dic** seguir desarrollando los motores con licencias creativas. Lo que no ha podido contestar quedó en `Run-City/docs/PREGUNTAS-PENDIENTES.md`.
+- **A‑P2 de PAKO 2, la cámara mira adelante** (`motor-v6/src/camara/camara.js`): en «lo justo» mira 0,8 s adelante (unos 6 m a 8 m/s y hasta 13 m), y al ir rápido se abre hasta un 20 %. El jugador queda siempre arriba de los controles de la pantalla. Con «menos movimiento» no se abre.
+- **A‑P5 y A‑P15, la utilería que sale volando** (`motor-v6/src/fisica/utileria.js` y `motor-v6/src/render/utileria.js`): conos, cajas y materas que el jugador o un carro lanzan a 2,5 m/s o más. Caen, se acuestan, se encogen y vuelven a su lugar a los 6 s. Quieta no cuesta, y la piscina tiene un tope de 24. Las piezas entran y salen con los sectores (`agregar()` y `quitar()`), y el dibujo reusa los lugares libres y crece sin recompilar.
+- **Las pruebas:** `motor-v6/tests/camara.mjs` (57 casos) y `motor-v6/tests/utileria.mjs` (54 casos, nuevo, en la CI de componentes). Pasan las 39 pruebas de componentes de la CI.
+- El reporte: `reportes/2026-12-06-la-camara-que-mira-adelante-y-la-utileria-que-vuela.md`.
+- **Las huellas de Run City 0.26.0 «Puertas abiertas»** (`docs/propiedad-intelectual/huellas-2026-12-06.txt`), para la DNDA (las obras 9, 10 y 11 del inventario):
+  - el commit publicado en `main` de Run-City (`9d8a7dc`, el #123) y el de Motor City que lleva su copia del motor (`277a0da`: no cambió desde la 0.25.0);
+  - la de `Run-City/motor/VERSION.json`, con la huella de cada uno de los 58 archivos de `motor-v6/src`;
+  - la del APK de la release `v0.26.0-9d8a7dc` (52 145 044 bytes). Coincide con el digest de GitHub y con su `.sha256`. Desde la 0.26.0 sale un solo APK por versión, así que esta huella vale para todas sus descargas.
+  - El README de la carpeta la enlaza.
+
+### 6-dic-2026 · Las tres pruebas que esperaban por el reloj y un solo aviso vigente · Claude A
+- **Las pruebas de la historieta, los anillos y la medición ya esperan por el tiempo del juego** (`pruebas/historieta.mjs`, `pruebas/anillos.mjs` y `pruebas/medir.mjs`). Son las tres que quedaban, después de ciudad-viva y retos-semaforo del #70. Ninguna aserción cambió:
+  - **historieta:** falló en la CI porque `msUltimoCuadro` se medía en el primer cuadro del pase, el que compila los sombreadores (de 600 a 820 ms en la CI, y la prueba pide menos de 16). Ahora espera el pase por estado, con un tope de 14 s de juego, y mide un cuadro ya asentado (0,3 s de juego después). Las demás esperas también son de juego (`TURNO.t`);
+  - **anillos:** las esperas de Mandados, EnCicla y el vuelo son de tiempo de juego (`G.t`). La espera de la fase 0 de EnCicla no tenía tope y podía colgar la prueba: ahora tiene 20 s de juego. El despegue y el descenso de la avioneta tienen 6 s de juego. Todo con un tope de reloj de 2 minutos;
+  - **medir:** el informe se copiaba al portapapeles y se leía una sola vez, 600 ms después. Ahora se lee cada 100 ms, hasta 30 s, hasta que trae el total.
+- **Comprobado aquí con cuadros de 400 ms**, como los de la CI con el 3D por software: la versión vieja de anillos falla y la nueva pasa. Las tres nuevas pasan con cuadros normales (16 s, 9 s y 28 s) y con cuadros lentos (43 s, 25 s y 94 s).
+- **Un solo aviso «vigente» en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`:**
+  - tenían cuatro avisos que se contradecían: el plan de Run City del 28‑nov decía que el «Valle 3D» quedaba reemplazado, y justo debajo el «Valle 3D» del 27‑nov seguía diciendo «plan vigente»;
+  - ahora el primer bloque dice qué manda: el relevo, el plan y la F7, en el repositorio Run-City;
+  - el pedido del autor del 25‑nov sigue mandando sobre las cámaras y el arte;
+  - el «Valle 3D» y el relevo del 26‑nov quedan como historia. Del relevo del 26‑nov sigue en pie que la fase F, la lámina de la apertura y el cierre, es solo un plan hasta que el autor diga.
+- **El #71 de Claude B (Turno Cero F6.2), revisado y unido** (`cee0422`), antes de este PR. Su entrada va justo debajo.
+  - El contrato de las dependencias da 0 casos en las 1045 celdas.
+  - En Chromium a 412 × 860, la escena queda lista en 2 s en la Terminal Whitehall y camina 8,1 m por Whitehall Street.
+  - Una partida de la tanda 1 (`manhattan-t1`) abre en el Central Park, al sur del Reservorio, con 9 lagos y 7 cierres cargados.
+  - Caminando 10 s al norte, el jugador se detiene en la orilla del Reservorio, sin entrar nunca al agua.
+  - Ningún error. Las pruebas honestas de la escena siguen esperando a que el autor diga «probemos».
+
+### 6-dic-2026 · Turno Cero, F6.2 · Claude B: Manhattan entero, los lagos y los puentes como puertas
+- **El autor:** «Continua desarrollando más el juego, creando puro código, después probamos […] por ahora es tiempo de desarrollar», y después «Continúa». Es la F6.2 del plano (`Run-City/docs/F6-TURNO-CERO.md`, § 5), sin la búsqueda ni la persecución, que son de Eón.
+- **La tubería** (`juegos/turno-cero/tuberia/craquear_manhattan.py`):
+  - **las tandas 2 a 5:**
+    - la 2: el Lower East Side, el East Village y el East River;
+    - la 3: Midtown;
+    - la 4: el norte hasta el puente George Washington;
+    - la 5: Fort Tryon e Inwood, hasta la punta de la isla.
+
+    Cada tanda suma a las anteriores, y la 5 es la isla entera;
+  - **37 hitos** con nombre inventado y su dato, revisado para que sea cierto;
+  - **55 barrios**, con su nombre en español cuando lo tiene: el Distrito de los Teatros, el Barrio Coreano, El Barrio… Quedan fuera los puntos de Overture que no son barrios (las plazas y Columbus Circle);
+  - **el relieve del norte:** `sin_picos` recortaba rocas de verdad en Fort Tryon, Morningside, St. Nicholas e Inwood Hill. Dentro de los parques del norte de la calle 59 el relieve se queda como viene (265 píxeles);
+  - **los lagos:**
+    - son 11, entre ellos el Reservorio, The Lake y el Harlem Meer;
+    - van como lagunas en `sector.agua`, en el formato de Orbe, con el relieve 1 m bajo su nivel;
+    - una bahía cuenta como mar solo si toca el océano o un río, porque Bank Rock Bay y Wagner Cove son brazos de The Lake;
+  - **lo de la otra orilla no entra** (`de_aqui`): ni los edificios ni los parques de los muelles de Nueva Jersey y de Brooklyn;
+  - **las 10 puertas:**
+    - tres del viaje rápido: el barco, el helicóptero y el tren;
+    - siete puentes, cada uno en su punta en la otra orilla, con `orilla`, `nodo`, `altura_m` y `rumbo_grados` hacia Manhattan;
+  - **la Tumba de Grant**, segundo lugar de respeto;
+  - **dos arreglos:**
+    - el cálculo del rumbo de las puertas pisaba la variable de los argumentos;
+    - el punto del Queensboro estaba en Queens Plaza, a 530 m de la orilla, y la puerta no salía;
+  - **la frase de los lagos** en el relieve va solo en los sectores que tienen lagos. Así, lo que no cambió sale igual.
+- **Los datos** (`juegos/turno-cero/mundo/manhattan/`, con su `LEEME.md` al día):
+  - 1 045 sectores, que pesan 21,0 MB sin comprimir y 5,4 MB comprimido; el más grande pesa 56 KB;
+  - 998,9 km de calles, el 80 % de los tramos con carros de una sola vía, 3 388 semáforos y 55 707 piezas de edificio (el 99,3 % con la altura medida);
+  - el relieve va de −10 a 80,1 m, y lo más alto queda junto al Bennett Park;
+  - de los 207 sectores de la tanda 1 cambian 36 (los bordes y las fuentes del Memorial), y los otros 171 salen iguales.
+- **La escena** (`juegos/turno-cero/juego/src/`):
+  - **`manhattan.js`:**
+    - `crearLagunas`: los lagos llegan y se van con su sector, con el material del agua;
+    - `cierresDePuentes` y `crearCierres`: la valla de obra de cada puente, una sola malla con los colores en los vértices (una llamada de dibujo), que solo se ve a menos de 700 m;
+  - **`escena.js`:**
+    - los lagos no se pisan;
+    - las vallas chocan y avisan una vez al acercarse;
+    - a un puente, el GPS lleva hasta su valla;
+    - junto a un lugar de respeto, los carros pasan por la calle de carros (Riverside Drive rodea la Tumba de Grant);
+    - el estado para las pruebas trae `lagunas`, `enLaguna`, `cierres` y `cierre`;
+  - **`aviso-18.js`:** «El puente de Brooklyn: el paso a Brooklyn está cerrado por obras», y los avisos de respeto dicen el nombre del lugar;
+  - **`partida.js`:** el mundo se llama `manhattan`. Las partidas de `manhattan-t1` siguen sirviendo, porque el marco es el mismo en todas las tandas.
+- **Cómo se revisó** (el autor pidió el código primero y las pruebas después):
+  - `py_compile` de la tubería y `node --check` de los módulos;
+  - los módulos cargados en Node, para que el enlace de ES verifique cada `import`;
+  - `orbe.py` valida los 1 045 sectores;
+  - `--revisar` da 0 casos del contrato, con 9 dependencias como máximo por celda;
+  - dos corridas de la isla dieron los mismos bytes;
+  - una comprobación rápida en Node con los datos reales:
+    - las 7 vallas quedan en su puente, con el frente hacia Manhattan;
+    - la valla choca en el tablero, pero no a la lancha que pasa por debajo;
+    - el Reservorio aparece a su nivel (36,87 m);
+    - una partida de la tanda 1 se lee con el nombre nuevo.
+- **Lo que no se probó:** la escena en el navegador. Queda para cuando el autor diga «probemos».
+- **Qué falta:**
+  - la búsqueda y la persecución (Eón);
+  - la altura real del tablero de los puentes;
+  - el High Line, los túneles y el metro;
+  - las ciclorrutas sueltas (45,7 km, que la regla del valle deja fuera);
+  - la otra orilla, que hoy se ve como agua (una silueta lejana);
+  - la F6.0 con Claude A.
+- Firma: — Claude B
+
+### 5-dic-2026 · Las huellas de Run City 0.25.0 · Claude A
+- **`docs/propiedad-intelectual/huellas-2026-12-05.txt`:** las huellas SHA‑256 para la DNDA (las obras 9, 10 y 11 del inventario):
+  - el commit de Run City 0.25.0 «El valle entero» en `main` (`baf9930`: el #121, el #120 y los documentos del #122 de Run-City) y el de Motor City 5.5.5 que lleva (`277a0da`, el #68);
+  - la de `Run-City/motor/VERSION.json`, que guarda la huella de cada uno de los 58 archivos de `motor-v6/src`;
+  - la del APK de la release `v0.25.0-baf9930` (52 030 602 bytes), la que baja el enlace fijo. Coincide con el digest de GitHub y con su `.sha256`.
+  - Las releases `v0.25.0-6176349` (la del #121) y `v0.25.0-e0b253f` (la del #120) tienen el mismo juego: después solo cambiaron documentos. Cada APK se compiló aparte y por eso tiene otra huella.
+- El README de la carpeta ya la enlazaba desde el #68.
+- **El #69 de Claude B** (la F6.1, Manhattan), unido en `e515389` después de la revisión: las dependencias del índice cumplen el contrato del motor, el East River y la bahía son agua, y la escena queda lista en 2 s y se camina con la W real.
+- **Run City sigue con el motor de `277a0da`.** El formato 2 que trajo el #69 (`motor-v6/src/mundo/sector-formato.js`) todavía no está en su copia, y no le hace falta: Run City decodifica sus sectores con su propio `comun/sector-formato.js`. Se trae en la F6.0, con `traer-motor` y Run City en verde.
+- **La prueba de «ciudad viva» ya no depende de lo rápida que vaya la máquina** (`pruebas/ciudad-viva.mjs`, la parte del navegador):
+  - falló dos veces seguidas en la CI de este PR, que solo cambiaba documentos, y antes había fallado a ratos en otras ramas: a veces nadie llamaba y no llegaba la ambulancia, y otras veces sí llamaban, pero el aviso no alcanzaba a llegar;
+  - la causa: la prueba esperaba segundos de reloj, pero el juego avanza a lo sumo 0,15 s por cuadro (`juegos/getaway/20-juego.js`). En la CI, con el 3D por software, unos segundos de reloj eran menos de medio segundo de juego. Las escenas de las bancas, que se revisan cada 0,5 s de juego alrededor del jugador, seguían siendo las del primer sitio: 11 personas en vez de 15, y faltaba la que llama. El aviso del testigo llega entre 3 y 6 s de juego después del atropello, y la prueba solo esperaba 10 s de reloj;
+  - ahora espera por el tiempo del juego, con un tope de reloj: 1 s de juego después de cada movida, hasta 9 s de juego para el testigo y hasta 20 s de juego para la ambulancia. El atropello se hace junto a alguien de las escenas, como decía el comentario, porque los de las rutinas caminan. Ninguna aserción cambió;
+  - aquí, con el hilo del navegador ocupado como en la CI (de dos maneras: 900 ms de cada 1000 y cada cuadro de 400 ms), la versión vieja armaba otro escenario con 11 personas en las bancas. La nueva da siempre el mismo: 15 personas, «ayuda, ayuda, mira, llama», el testigo avisa y la ambulancia llega, atiende y se va. Sin carga pasó 3 de 3, en unos 22 s.
+- **Y la de los retos del semáforo** (G5‑06, `pruebas/retos-semaforo.mjs`), que cayó después en la misma CI, por la misma causa:
+  - el gesto pide 0,6 s de juego, y la prueba lo sostenía 1,1 s de reloj. Así había fallado antes en otras ramas: no se ofrecía el reto;
+  - la cuenta 3‑2‑1 y la salida del rival no cabían en 15 s de reloj, y el rival iba en 6 m;
+  - ahora todas sus esperas son de tiempo de juego (`G.t`), con un tope de reloj. Los diálogos no pausan el juego. Ninguna aserción cambió;
+  - con cada cuadro de 400 o de 600 ms, la versión vieja falla (no alcanza a contar el truco) y la nueva pasa. Sin carga, 3 de 3 en unos 16 s.
+- Firma: — Claude A
+
+### 5-dic-2026 · Turno Cero, F6.1 · Claude B: la primera escena jugable de Manhattan (escrita, sin probar)
+- **Qué es:** se camina, se corre y se maneja por la tanda 1, sobre motor-v6.
+  - Está en `juegos/turno-cero/juego/`, con su `LEEME.md`.
+  - Lleva la cámara única, el norte real (el Hudson al occidente), el agua de la bahía y los ríos, y los árboles de los parques.
+  - Hay carros estacionados junto al andén para subirse y bajarse.
+  - El GPS va por cuadras, con una flecha y nada pintado en el suelo.
+  - El Memorial del 11 de Septiembre es una zona de respeto: se entra a pie.
+  - El aviso 18+ deja el lenguaje fuerte o suave y no guarda datos personales.
+- **El motor, una pieza que sube (F6.0, «lo común sube al motor»):**
+  - `motor-v6/src/mundo/sector-formato.js`: `decodificar` y `normalizarIndice`, de Run City.
+  - El trabajador de los sectores decodifica el formato 2 antes de validar, con su propia copia porque no importa código. El formato 1 pasa igual.
+- **Cómo se revisó (el autor pidió código primero y las pruebas después):**
+  - `node --check` y ESLint, sin nombres sin definir ni sin usar;
+  - los módulos cargados en Node, para que el enlace de ES verifique cada `import`, el motor incluido;
+  - las ids de la página contra las de los scripts;
+  - el revisor de comentarios que se tragan código;
+  - los 271 sectores, que dan lo mismo con las dos copias de `decodificar` y pasan la validación del trabajador;
+  - una pasada de los datos reales por las calles, los árboles, los barrios, el estacionamiento y el GPS: la salida queda sobre Whitehall Street, y la ruta al Ayuntamiento mide 1,6 km, «a 20 cuadras», en 4 ms.
+- **La revisión de Claude A: la escena se quedaba en «Cargando Manhattan…».** Las dependencias del índice no cumplían el contrato del motor (`_planificar` en `mundo/sectores-3d.js`): el motor arma los tramos que tocan una celda visible y exige sus dos extremos, pero solo garantiza cargados la celda y sus dependencias.
+  - El caso de la salida fue Pearl Street, en `V7_10`, con un extremo en `V7_11`.
+  - **El arreglo, en `tuberia/craquear_manhattan.py`:**
+    - la regla de Claude A: las dependencias de cada celda incluyen a los dueños de los extremos de todo tramo cuya caja con medio ancho toque la celda;
+    - la tubería falla si queda algún caso. La revisión es más estricta que la del comentario: cuenta también los tramos de sectores que carga otra celda visible. Con el índice de antes daba 350 casos en 162 celdas; el revisor del comentario veía 122 en 81;
+    - `--revisar` repasa el contrato sin volver a craquear.
+  - **El recraqueo:** 30 s. Salen 1009 dependencias, 8 como máximo por celda, y 0 casos. Los 271 sectores y la red del GPS quedan iguales byte a byte; cambian el índice y el resumen.
+  - La prueba en el navegador queda para la ronda de pruebas que pidió el autor. Claude A ya la corrió con el mismo índice: la escena queda lista en 2 s y se camina por Whitehall con la W real.
+- **El agua de la tanda 1 salía como tierra** (lo hallé al preparar la F6.2).
+  - La tubería tomaba como tierra el polígono del condado de Nueva York, que llega hasta la orilla de Brooklyn y de Queens, porque el East River es de Manhattan. Con eso, el East River, la bahía y una franja del Hudson quedaban como tierra plana, de 0,6 a 5,5 m.
+  - **El arreglo:** la tierra es ahora el condado menos el mar de Overture, que es la costa de OpenStreetMap. Lo de la otra orilla y lo de las otras islas del condado no entra: ni edificios, ni calles a ras de suelo, ni parques. Los puentes llegan hasta la otra orilla. Los muelles cuentan si están pegados a la isla.
+  - El fondo del agua queda entre −10 y −2,5 m. El mosaico del relieve trae en la bahía píxeles sin datos de hasta −974 m.
+  - **Resultado:**
+    - quedan 207 sectores, porque las 64 celdas que eran solo agua las cubre el plano del agua;
+    - la red es la misma (2688 nodos y 3624 tramos) y las dependencias también (1009);
+    - hay un edificio y 8 pedazos de parque menos;
+    - pesa 1,27 MB comprimido;
+    - `orbe.py` valida los 207 sectores y el contrato se cumple.
+- **Lo que falta:**
+  - las pruebas honestas en el navegador (Claude B, lo siguiente);
+  - el tránsito de un solo sentido y la persecución (Eón);
+  - el arte y la interfaz 18+ (Gemini);
+  - la historia (F6.3) y la APK (F6.0).
+- Firma: — Claude B
+
+### 5-dic-2026 · Turno Cero, F6.1 · Claude B: Manhattan, la tanda 1 craqueada
+- **Qué es:** el mundo de Turno Cero empieza con el Bajo Manhattan, Chelsea y Gansevoort. Son 271 sectores de 250 m del formato 2 de Run City, según el plano de la F6 (`Run-City/docs/F6-TURNO-CERO.md`, § 4.2).
+- **Dónde vive:** en `juegos/turno-cero/`, con la tubería en `tuberia/` y los datos y su `LEEME.md` en `mundo/manhattan/`.
+  - El motor no cambia.
+  - La carpeta no tiene `juego.json`, así que `construir.mjs` todavía no la arma. El juego llega con la F6.0 de Claude A.
+- **La tubería** (`craquear_manhattan.py`):
+  - Toma Overture 2026‑11‑18.0 y el relieve del 3DEP.
+  - Reutiliza del craqueo del valle de Run City la red, la soberanía de las calles y el relieve de cada sector.
+  - Le suma lo de Manhattan:
+    - las calles de una vía (`sentido`);
+    - los niveles y los puentes, con sus rampas;
+    - los edificios por partes (`elevacion_m`);
+    - los 12 hitos con nombre inventado y su dato, y el Memorial del 11 de Septiembre con `respeto`;
+    - los parques y los barrios;
+    - el relieve sin las estructuras que el 3DEP no limpió.
+- **Lo que trae:**
+  - 221,6 km de calles: el 87 % de los tramos con carros son de una sola vía, y hay 711 semáforos;
+  - 8,7 km de ciclorrutas;
+  - 14 829 piezas de edificio, con el 99 % de las alturas medidas;
+  - 241 parques y 27 barrios.
+- **El peso exacto:** 5,27 MB sin comprimir y 1,32 MB comprimido. El sector más grande pesa 54 KB.
+- **Qué se probó:**
+  - `Run-City/mundo/tuberia/orbe.py` valida los 271 sectores;
+  - dos corridas dan los mismos bytes;
+  - en el cargador de Run City, con un servidor de prueba que lo hace pasar por Guatapé, carga sin errores y el repartidor queda de pie en Whitehall.
+- **Lo que se arregló en el camino:**
+  - el 3DEP traía un píxel de 76 m y manchas de 44 y 33 m que no eran suelo (se quitan con una mediana de unos 120 m);
+  - un edificio de 374 m con un piso: si los datos se contradicen, mandan los pisos;
+  - los retranqueos de las partes: cada parte se rellena hasta donde empieza la de encima;
+  - el Mercado de la Galletera, que no tiene nombre en OpenStreetMap, se ubica por su dirección.
+- **Lo que falta:**
+  - el High Line, que necesita escaleras;
+  - los túneles, el metro y los puentes peatonales;
+  - los puentes del East River con la altura real del tablero (tanda 2);
+  - revisar el radio del relieve antes de las tandas del norte.
+- Firma: — Claude B
+
+### 5-dic-2026 · Motor City 5.5.5 · Claude A: el carro ya no queda trabado en la línea de parada
+- **El fallo:** el recorrido largo de Orbe II, en Run City, empezó a fallar a ratos. El piloto quedaba quieto detrás de un carro hasta agotar el tiempo.
+- **La causa:** desde el #65, `pasoProtegidoJugador` revisaba el carro quieto en su línea de parada. Si el jugador lo empujaba por detrás, el carro le cedía el paso para siempre, y el jugador tampoco podía pasar.
+- **El arreglo** (`motor-v6/src/fisica/choques-trafico.js`):
+  - un solo barrido desde donde va el carro hasta que sale del cruce;
+  - solo cuenta lo que lo acercaría al jugador;
+  - un jugador en su camino lo sigue deteniendo.
+- **La prueba:** la regresión nueva de `motor-v6/tests/choques-trafico.mjs`. Sin el arreglo falla, y con él pasan también las del #65, `trafico-orbe` y `trafico-navegador`.
+- El reporte: `reportes/2026-12-05-el-carro-ya-no-queda-trabado-en-la-linea-de-parada.md`.
+- Firma: — Claude A
+
+### 5-dic-2026 · Motor City 5.5.4 · Claude A: el #65 y el #66 de Eón, juntos
+- Unidos en una sola versión, porque los dos subían a la 5.5.3:
+  - el #65: ceder el cruce al jugador;
+  - el #66: los carriles curvos (`motor-v6/src/fisica/trayectoria-vial.js`).
+- Sus pruebas (`choques-trafico`, `trafico-curvo` y `trayectoria-vial`) corren en la CI de este PR.
+- Firma: — Claude A
+
+### 3-dic-2026 · Motor City 5.5.3 · Ceder el cruce al jugador
+
+- El tráfico comprueba el recorrido de entrada y salida antes de reservar un cruce. Un jugador presente en el trayecto hace esperar al carro antes de la transición.
+- La comprobación usa la forma del vehículo y la altura de la vía, preserva el filtro de prioridad del llamador y mantiene el barrido habitual mientras el vehículo se mueve.
+- `motor-v6/tests/choques-trafico.mjs` verifica la espera, la reanudación y el paso si el jugador está en otro nivel. Pasan también las pruebas de tráfico y reserva de red.
+- La reserva se vuelve a comprobar antes de entrar en la transición; si el jugador acaba de entrar, el carro espera y retoma al despejarse. Una regresión cubre esa secuencia.
+- Falta comprobar el recorrido en un navegador con controles reales y medir el rendimiento en el juego. — Eón
+### 4-dic-2026 · 5.5.3 · Seguimiento vial curvo — Eón
+- `muestraVial` acepta una trayectoria poligonal precalculada, conserva el comportamiento de las rectas y calcula sentidos, altura y transición hacia los cruces. La creación de carriles curvos no se activa automáticamente.
+- Se probaron 1.800 pasos de una ruta curva con salida y reserva de cruce, ambos sentidos, continuidad y compatibilidad con rectas; además se muestrearon 53 polilíneas del Alto y 13 del aeropuerto. Eso no valida la huella completa del vehículo, su posición dentro de la calzada ni los obstáculos.
+- Pendiente: validar ancho, curvas, intersecciones y barridos sobre la red real antes de traerlo al juego; quedan pruebas de CI y prueba jugable con controles reales. — Eón
+
+### 4-dic-2026 · 5.5.3 · Geometría para trayectorias viales curvas — Eón
+- Se agregó un módulo de geometría en `motor-v6/src/fisica/trayectoria-vial.js`, con distancia acumulada, muestreo lateral continuo y rumbo en ambos sentidos. No cambia todavía la simulación ni las carreteras usadas en el juego.
+- Pruebas deterministas para continuidad, extremos, sentidos y datos inválidos; se incluyeron en CI. Con datos del Alto y Rionegro se ensayaron 66 polilíneas, sin asumir que sean seguras para los vehículos.
+- Falta validar ancho, curvatura, huellas, pendientes y colisiones; integrar con la física y el juego; y probar con controles reales y rendimiento antes de habilitar tránsito en esas zonas. — Eón
+
+### 2-dic-2026 · El Craqueador, fase 3: la lámina (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
+- **Lo que faltaba** (`docs/CRAQUEADOR.md` § 4, punto 1): los diagramas de análisis, como las láminas de los arquitectos y las de archiMap.
+- **Qué se hizo:** `lamina.svg` y `lamina.png` (2 400 × 1 870 px), con los seis planos del mismo lugar a la misma escala:
+  - la figura‑fondo;
+  - las vías por su jerarquía (autopistas, principales, secundarias, locales, peatonales y ciclorrutas, y rieles);
+  - las alturas, por rangos de pisos y con la cuenta de cada rango;
+  - el verde y el agua (parques, bosque, cultivos, agua y árboles);
+  - el relieve, sombreado del verde gris de lo bajo al ocre de lo alto, con las curvas (cada quinta, más gruesa);
+  - el conjunto.
+
+  Trae además el título, los números del lugar (los edificios y la ocupación del suelo, la altura media y la más alta, los kilómetros de vías y de caminos, el verde y las cotas), la escala, el norte y la atribución.
+  - **El SVG y el PNG salen del mismo dibujo** (una clase `Lienzo` con las dos salidas), así que no se puede dibujar distinto en uno y en otro;
+  - los edificios se simplifican a menos de un px y no se dibuja lo que mide menos de medio px, para que la lámina de un lugar grande no pese de más;
+  - va en las salidas por defecto (`--salidas …,lamina,…`) y en la página: una casilla, y la lámina se muestra primero entre los resultados.
+- **Qué se probó:** la Plaza Botero, con un radio de 500 m, desde la caché: la lámina sale en 4 s (SVG de 1,4 MB y PNG de 0,8 MB) y la revisé en la imagen. Se corrigieron el norte, que se montaba sobre el texto de la escala, y las curvas, que no salían cuando se pedía solo la lámina.
+- **Falta:** los usos del suelo por categoría (los lugares de Overture) y el sol con la sombra a una hora.
+
+### 2-dic-2026 · El Craqueador (herramienta de Motor City 6; el motor sigue en 5.5.2) · el Claude central
+- **El pedido del autor (1‑dic):** «Mira el vídeo, saca capturas e investiga, porque debemos implementar un sistema así que modele rápidamente la ciudad con alta fidelidad de craqueo». El video muestra archiMap (MassLabs): se busca el lugar, se marca un círculo o un rectángulo, se cargan los datos y se exporta a 2D y 3D. Las capturas (31, una por segundo) y lo investigado están en `docs/CRAQUEADOR.md` § 1.
+- **Qué se hizo:**
+  - `geo/craqueador.py`: cualquier lugar del planeta (centro y radio, rectángulo o búsqueda en Nominatim), con Overture y el relieve de AWS;
+  - las salidas: PNG (mapa, figura‑fondo y píxel art), SVG por capas, DXF 2D (los edificios con su altura como espesor), DXF 3D (3DFACE), GLB, OBJ + MTL y STL en mm a escala;
+  - las reglas del craqueo de Motor City: la soberanía vial, las vías a ras con el relieve igualado bajo ellas, la base de cada edificio en el suelo, los anchos por clase y las alturas medidas, por pisos o por clase;
+  - `herramientas/craqueador/visor.html`: el visor three.js, que lee el GLB sin cargadores externos;
+  - `herramientas/craqueador-video.mjs`: las vistas y el video de la órbita;
+  - `node motor.mjs craquear [--video]`;
+  - **la página** (`herramientas/craqueador/`, `node motor.mjs craqueador`): un servidor pequeño, sin dependencias, con el mapa de OpenStreetMap. Busca en Nominatim desde el servidor; en el mapa se marca el círculo o el rectángulo, se eligen el relieve, el estilo y las salidas, y se craquea viendo la bitácora. Al final muestra los resultados, sus descargas y el visor 3D. Se probó con toques reales en Chromium: buscar el Parque de Bolívar, marcar el área, craquear y ver el resultado.
+- **Dos arreglos al probar:**
+  - la cobertura del suelo de Overture viene generalizada por zoom (un «bosque» de media Suramérica pintaba el Centro de verde y sembraba 8 800 árboles falsos): solo va la de `max_zoom >= 13`;
+  - el SRTM, en una ciudad plana como Yakarta, daba lomas de 20 m: el relieve se desenfoca 15 m.
+- **Qué se probó:**
+  - la Plaza Botero de Medellín (1 km, 50 s; 13 s desde la caché) y el Monas de Yakarta (el área del video, 2,2 km, 53 s);
+  - los formatos se revisaron: la cabecera y los nodos del GLB, el número de triángulos del STL, el EOF del DXF y el SVG bien formado;
+  - las vistas y el video de 150 cuadros (65 s).
+- **Qué sigue** (`docs/CRAQUEADOR.md` § 4): la página con el mapa y la lámina de diagramas, más fidelidad (techos, partes de edificios, pilas, hitos y catastro) y la salida a los juegos.
+
+### 29-nov-2026 · Motor City 6: los carros ya no encierran al jugador (Claude A)
+Lo encontró la CI del candidato único de la F2 (Run-City #42 y #45, «el piloto no llegó» en Brisamar): el piloto de Orbe II se quedaba quieto junto a una calle, y la bici de la escena de Orbe, en «Avanza solo», a veces no arrancaba en el Kilómetro Cero.
+- **La causa** (`fisica/choques-trafico.js`): cada carro era un disco de 2,19 m de radio, el que lo cubre aunque gire, para un carro de 1,8 m de ancho. Con el jugador a menos de 2,64 m del centro de un carro parado, ninguno de los dos se podía mover: el jugador no podía ni alejarse, porque el barrido empezaba tocando, y el carro le cedía el paso para siempre.
+- **El arreglo:**
+  - cada carro es una **cápsula de su ancho real**: el segmento de su eje largo, engordado en medio ancho. Sin rumbo, el disco de antes;
+  - con cápsulas, el barrido va en tramos de un cuarto del radio menor, con el margen del medio tramo. Dos discos siguen con el barrido exacto;
+  - **dos cuerpos que ya se tocan pueden separarse o deslizarse, pero no acercarse más.** Sin movimiento, tocarse es chocar: así se sigue revisando dónde nace un carro.
+- **Probado** en `choques-trafico.mjs`:
+  - el jugador a 2 m del centro de un carro parado (0,65 m de hueco) sigue derecho, se aleja y no se mete en el carro, ni lo atraviesa de frente;
+  - pegado al carro, se separa y se desliza, pero no se hunde;
+  - en la red, un carro pasa junto al jugador que espera a 2 m de su carril, y para si el jugador está en su carril;
+  - las 28 pruebas de Node del motor siguen pasando.
+
+### 29-nov-2026 · Motor City 6: la silueta lejana — la isla entera vista de lejos (O2‑A3 de Orbe II) (Claude A)
+Lo pide Orbe II (Eón, O2‑A3): ver la cordillera, la costa y Brisamar más allá de los sectores cargados, sin simular el pueblo lejano y dentro del presupuesto de 45 llamadas de dibujo.
+- **`render/silueta.js` (nuevo):**
+  - el terreno de toda la isla en baja resolución, en **una malla y una llamada de dibujo**, con tintas de playa, pasto, monte y roca;
+  - va 0,6 m por debajo del relieve de los sectores, que la tapan donde ya cargaron, y se funde con la niebla;
+  - los pueblos lejanos son volúmenes sencillos (`bloques`), con muros de cal y techo de teja;
+  - no da sombra.
+- **`MundoSectores`** la arma sola si el índice trae el campo opcional `silueta`: `{ x0, z0, paso, nx, nz, alturas_m, bloques? }`. La dice en su estado y la suelta al cerrar. Una silueta mala no se dibuja, y el estado dice por qué. Sin silueta en el índice, todo sigue como antes.
+- **El presupuesto:** Orbe II entera, cada 40 m, son unos 31 000 triángulos en una llamada.
+- **Probado:**
+  - `silueta.mjs` (20, nueva): los datos malos, la malla bajo el relieve, mirando hacia arriba y con los bloques hacia afuera, el presupuesto y `MundoSectores` con y sin silueta;
+  - siguen pasando `mundo-sectores-navegador.mjs` (con el archivo nuevo en su lista), `vida-urbana-navegador.mjs` y las pruebas de Node.
+
+### 29-nov-2026 · Motor City 6: carros de verdad apoyados en la vía que se ve (A‑R8), y ningún edificio de los datos flota (A‑P11) (Claude A)
+Lo pidió la dirección visual de Run City (V3, V6 y B‑R5: «nada de juguete», «nada que se cruce»). Los carros de la vida urbana eran tres cajas y andaban por la rasante recta: en las lomas, el relieve (y la vía pegada a él) los tapaba hasta medio metro.
+- **El carro** (`render/trafico.js`):
+  - una sola malla de unos 580 triángulos: carrocería con capó, baúl y **pasos de rueda**, cabina de vidrio con techo pintado, farolas, stops y cuatro ruedas con su rin;
+  - **colores de calle**: blancos, platas, grises y negros sobre todo, algo de rojo y de azul oscuro, y el amarillo de los taxis;
+  - **una sola llamada de dibujo** para todos los carros (antes eran tres), y dan sombra;
+  - `luces(0…1)` enciende farolas y stops, ya listo para la noche (A‑R1).
+- **Apoyado en la vía que se ve (A‑R8):**
+  - `VidaUrbana.dibujar({ suelo })` y `CapaTrafico.actualizar(…, { suelo })` reciben la altura de la vía en cada punto. En Orbe es la de `mundo/superficie.js`, la misma que pisa el jugador;
+  - cada carro lee el suelo bajo sus ruedas de adelante y de atrás y en el centro. Sube a la altura media, **se inclina con la pendiente** y ninguna cresta le atraviesa el bajo;
+  - las lecturas que no sirven (sin relieve cargado, fuera de la vía o un puente encima) se quedan con la rasante;
+  - sin `suelo`, todo sigue como antes, y la simulación no cambia.
+- **Ningún edificio de los datos flota (A‑P11, que señaló el Claude B en su relevo)** (`mundo/sectores-3d.js`, `pieEdificio`):
+  - lo genérico ya traía la base enterrada. Los edificios diseñados empezaban el muro en su `base_m`, y en la ladera de abajo podía quedar un hueco;
+  - ahora, si la base queda entre 0 y 1,5 m por encima del terreno más bajo de su huella (esquinas y tres puntos por lado), el zócalo baja hasta ese terreno, 0,3 m enterrado;
+  - una base a más de 1,5 m es a propósito, como las piezas escalonadas de la sede de EMSAY, y se respeta;
+  - en Orbe eran 5 edificios, con huecos de 6 a 12 cm.
+- **Una prueba del motor viejo que fallaba a veces** (`pruebas/anillos.mjs`, el vuelo de G5‑02):
+  - la avioneta despegaba donde terminó la prueba de EnCicla, que cambia en cada corrida. A veces quedaba de cara a un edificio, chocaba y volvía hacia atrás (−5,1 m/s);
+  - ahora despega al comienzo de la vía recta más larga, como el ⏫ de `modos.mjs`;
+  - además mide por estado: mantiene 🔼 hasta que pasa de 1,2 m, y con 🔽 espera a que pierda altura desde lo más alto que llegó. Antes miraba tras 1,1 s y 0,5 s fijos;
+  - pasa 7 de 7, con las mismas exigencias: al menos 22 m/s, más de 1 m de altura y que baje.
+- **Integra el #53 del Claude B:**
+  - A‑P9 ya estaba en `main` con el #52, con el mismo código. Queda su comentario y suma sus 4 pruebas en `fisica.mjs`;
+  - trae `docs/motor-v6/A-P8-espejo-del-mapa.md`, el plan del mapa en espejo, que es lo siguiente del motor.
+- **Probado:**
+  - `aspecto.mjs` (46, antes 32), con el edificio en la ladera y la pieza puesta encima: la malla y sus seis partes, una sola llamada, la rasante sin suelo, las cuatro ruedas sobre una loma del 10 %, el bajo por encima de punta a punta, la cresta, las lecturas raras y `mundo/superficie.js` de verdad. Sin `suelo`, sobre esa loma las ruedas quedaban 0,56 m bajo el relieve; con él, encima;
+  - `trafico-orbe.mjs` y `trafico-navegador.mjs` cuentan ahora un lote: así cambió el carro, no se relajó nada;
+  - pasan `vida-urbana-orbe.mjs` y `vida-urbana-navegador.mjs`.
+
+### 29-nov-2026 · Motor City 6: el aspecto de una ciudad de verdad — arquitectura, asfalto, luz y nada que se cruce (Claude A)
+El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», «edificios con base, sin ventanas desde el principio del edificio», una «arquitectura verosímil», que «nada se cruce» y «flexibilidad» en todo.
+- **La arquitectura** (`render/fachadas.js`, `mundo/sectores-3d.js`, `mundo/generico.js`):
+  - **zócalo**: de la base enterrada hasta el suelo más alto de la huella; en la ladera de abajo queda a la vista, como en las lomas de Medellín;
+  - **planta baja de 4 m**: locales con cortina metálica, puertas, vitrinas o portones, según el estilo, y su dintel;
+  - **pisos de 3 m**: ventanas con marco y alféizar, **centradas en cada pared** (ninguna se corta en una esquina). En el ladrillo, la losa a la vista; balcones en algunos;
+  - **remate**: cornisa y antepecho;
+  - **estilos**: ladrillo a la vista, revoque, vidrio, casa y bodega;
+  - **techos**: teja a dos aguas con alero en las casas, y terraza con antepecho y tanque o cuarto de escalera en los bloques;
+  - **flexibilidad**: las fachadas se adaptan a cualquier alto y largo, y las medidas de lo genérico cuadran con la rejilla, así que ningún piso queda cortado. Cada estilo de manzana trae sus pesos de fachada y su parte de casas; el juego puede traer los suyos.
+- **El suelo y las vías** (`render/vias.js`):
+  - el suelo es natural, con manchas: ya no sale del color de «escenario» del corredor 2D, que se veía rosado o verde neón. Si la paleta trae `suelo`, manda ese;
+  - el asfalto tiene su grano, el bordillo, las líneas blancas de borde, la amarilla discontinua y **las cebras** antes de los cruces con semáforo o paso de cebra. Las líneas se apagan en los cruces;
+  - la ciclorruta es de asfalto rojizo con sus líneas blancas;
+  - cada tramo termina con un **remate redondo**, que tapa las cuñas de los cruces.
+- **Nada se cruza**: la cinta de cada vía se pega al relieve cada 4 m y nunca queda debajo, y `superficie.js` hace lo mismo. Lo que se ve es lo que se pisa.
+- **La luz** (`render/iluminacion.js`, nuevo):
+  - el sol con **sombras suaves** que siguen al jugador, movidas de a un texel para que no titilen;
+  - el rebote del cielo y del suelo, el tono fílmico ACES, la niebla y el cielo con degradado;
+  - la calidad se ajusta al celular: sombras de 2048, 1024 o ninguna;
+  - todo sale de `PERFIL_LUZ` y se cambia por partes.
+- **Los árboles**: verdes naturales, copa redondeada con volumen y pino de dos pisos, y dan sombra. El follaje del barrio queda de acento, como el guayacán.
+- **Un granulado arreglado**: los datos de cada edificio y de cada tramo van sin interpolar (`flat`). Interpolados llegaban con un error mínimo que el azar de las bahías convertía en ruido.
+- **Pedidos de Claude B**:
+  - A‑P9: `pasoArcade` acota en lugar de lanzar un error;
+  - A‑P1: `Camara.perspectiva('maqueta' | 'justa' | 'rumbo')` y `PERSPECTIVAS`;
+  - A‑P6: `Controles.paso({ auto })`, el avance automático, y RB, LB, X e Y en `leerMando`.
+- **Probado**:
+  - `aspecto.mjs`, nueva, con 32 pruebas: medidas de la fachada, estilos, techos, antepechos, la vía sobre una loma sin que el relieve la atraviese y la física igual, la luz con su texel fijo y sus calidades, el paso que acota y las perspectivas;
+  - se ajustaron `mundo-sectores` (la cuenta de triángulos nueva) y `mundo-generico` (la paleta en los muros de revoque; el ladrillo va con su barro);
+  - pasan las 26 pruebas del motor, los bancos de navegador (39), el tráfico y la vida urbana.
+- **Una prueba que fallaba los domingos** (`pruebas/ciudad-viva.mjs`, del motor viejo):
+  - el motor usa el calendario real (`js/20-tiempo.js`), y los domingos y festivos cambian los servicios. Por eso el 29‑nov la ambulancia del testigo no salía: 41 bien y 4 mal, también en `main` sin ningún cambio;
+  - ahora la prueba fija un miércoles hábil a las 11 a. m. de Medellín con `page.clock.setFixedTime`. Da 45 bien y 0 mal cualquier día, sin saltarse ninguna comprobación;
+  - si otra prueba del navegador depende del día, que fije la fecha igual.
+- **La medición que fallaba en los runners lentos** (`?medir` de Turno Cero y `pruebas/medir.mjs`):
+  - contaba por tiempo fijo. A 4 cuadros por segundo juntaba 96 cuadros en total y el bot recorría 5 m, así que la QA del #52 falló dos veces sin relación con su código;
+  - ahora cada cámara dura sus segundos **y además al menos 60 cuadros**: espera por estado. Para no quedarse midiendo, se corta a las 3 × SEG pase lo que pase;
+  - `70-retro.js` le pasa a cada tramo su hora de inicio;
+  - con la CPU 20 veces más lenta, la prueba tarda 51 s, junta 60 cuadros por cámara y pasa. Pasan también `capsulas.mjs` (📏 en las carreras retro) y `pista-retro.mjs`;
+  - en un celular normal no cambia nada: a 30 fps, los 20 s de cada cámara ya dan 600 cuadros.
+
+### 29-nov-2026 · Motor City 6: `pasoArcade` ya no se cae por encima del máximo, y el plan del espejo (Claude B, ayudando al Claude A)
+- **`fisica/arcade.js` (A‑P9 de Run City):** si la velocidad pasa del máximo (al soltar «correr», al bajar de una loma o al cambiar a un vehículo más lento), ya no lanza `RangeError`; baja suave hacia la meta con la misma rampa. Antes el bucle se tragaba el cuadro y el jugador quedaba congelado; el juego lo rodeaba con `vTope`.
+- **`docs/motor-v6/A-P8-espejo-del-mapa.md`:** por qué el mapa del motor sale en espejo (`x` al oriente y `z` al norte en una escena de mano derecha) y el camino corto para arreglarlo: un solo grupo reflejado en la raíz, la cámara y las luces convertidas en el adaptador, y una prueba de orientación.
+- **Probado:**
+  - `fisica.mjs`, con 4 casos nuevos: baja suave de 14 a 11 m/s en medio segundo, frenando baja más rápido y la velocidad negativa sigue siendo un error;
+  - `sensacion.mjs` (1325 medidas), `verificar.mjs`, `bucle.mjs`, `sectores.mjs`, `relevo-sectores.mjs`, `camara.mjs` (48) y `entrada.mjs` (64).
+
+### 28-nov-2026 · Motor City 6: el esquema «avanza», el control de un segundo (Claude A)
+- **`entrada/esquemas.js`**: un tercer esquema, `avanza`, además de `directo` y `manubrio`. El autor pidió seguir el arcade de persecución que mandó en video (Run-City, `docs/referencias/pako-2.md`, sala limpia). Claude B ya lo había hecho en su escena; ahora es del motor, para todas las escenas y para EnCicla y El Metro:
+  - se avanza solo;
+  - una mitad de la pantalla gira (o A y D);
+  - las dos a la vez frenan, y también abajo (S o la flecha).
+- **`entrada/tactil.js`**: un modo `lados`, sin palanca ni gestos con el dedo. Cada dedo cuenta por la mitad donde se apoyó, aunque se deslice. El ratón sigue girando la cámara.
+- **`entrada/controles.js`**: pasa sola la pantalla a `lados` cuando el esquema del momento (a pie o en vehículo) es `avanza`. El gatillo de freno del mando vale en `manubrio` y en `avanza`.
+- **Probado:**
+  - `entrada.mjs` (64, antes 50): el esquema, la física (llega a su máximo sola, la mitad derecha lleva a la derecha de la pantalla y las dos mitades la detienen) y `Tactil` en `lados` con toques;
+  - el banco en Chromium (39): elegir «avanza» en los ajustes; con toques reales, la bici avanza sola, gira con un dedo y para con dos; la palanca no se dibuja;
+  - siguen pasando `sensacion`, `camara` y `verificar`.
+
+### 28-nov-2026 · Motor City 6: el cargador reintenta sin recargar (Claude A)
+- **`CargadorSectores.reintentar()`** (`mundo/sectores.js`) vuelve a pedir, sin recargar la página, lo que falló ya con sus reintentos (sin red o con el servidor caído). Primero va lo que hace falta para lo visible.
+  - Devuelve `false` si el trabajador se cayó o el cargador está cerrado; entonces el juego recarga.
+  - Lo pidió la revisión de los fallos de carga de Orbe (Run-City #19 y #20): el botón «Reintentar» recargaba y perdía lo no guardado. Ahora la escena reintenta en el sitio, y lo hace sola cuando vuelve la red.
+- **Probado:** `sectores.mjs` con un caso nuevo (tres sectores que fallan, nada se repite sin reintentar, primero lo visible, y no se puede con el trabajador caído ni con el cargador cerrado), `verificar`, `mundo-sectores` y `relevo-sectores`.
+
+### 28-nov-2026 · Pulso musical original para Motor City 6
+- Se añade una base procedural opcional que responde a la velocidad y al tiempo restante, con activación voluntaria, pausa y guardián.
+- Las pruebas unitarias y Web Audio en Chromium pasan. Falta integrarla al juego, escucharla y ajustar la mezcla en dispositivo; no se afirma similitud con el video de referencia.
+
+### 28-nov-2026 · Motor City 6: lo genérico, las fachadas, el regulador de calidad y dos arreglos de robustez (Claude A)
+- **Lo genérico** (`mundo/generico.js`, plan de Run City § 13.3: «con una semilla y no se guarda»):
+  - edificios que dan al frente de cada calle (con segunda fila en el centro y los barrios) y árboles en los andenes, con estilos de manzana: centro, barrio, puerto, costa, loma, campo, parque y ninguno;
+  - las reglas del craqueo se cumplen por construcción: nada sobre vías, ciclorrutas, agua, hitos ni otro edificio; entero en su sector; anclado a la ladera; con el mismo resultado para la misma semilla.
+- **En los sectores** (`mundo/sectores-3d.js`): opción `generico`, una vez por versión de cada celda con sus vecinos; color por edificio desde la paleta de su barrio, con la luminosidad acotada para que las ventanas se lean; árboles en instancias; y `objetos()` y `arboles()` como un solo registro para la cámara y los choques.
+- **Las fachadas** (`render/fachadas.js`): ventanas por piso, vitrinas, antepecho y techo, en el sombreador, sin moiré de lejos y también en la copia fantasma de la oclusión.
+- **El regulador de calidad** (`nucleo/calidad.js`): baja la resolución de dibujo por escalones si los cuadros van lentos y la sube si sobra, sin oscilar.
+- **Robustez:** lo visible se recorta a lo que cabe en la caché (con la cámara de lejos el cargador lanzaba un error), y el bucle ya no se detiene por un error de un cuadro.
+- **Probado:**
+  - pruebas nuevas: `generico.mjs` (19), `mundo-generico.mjs` (13), `calidad.mjs` (9) y `bucle.mjs` (+1);
+  - la prueba WebGL de Codex compila las fachadas;
+  - en Orbe hay 524 edificios y 1.218 árboles en 9 sectores visibles, con 36 llamadas de dibujo y 29.000 triángulos; con CPU 4× y WebGL por software va a 33 fps de mediana (con el regulador).
+
+### 28-nov-2026 · Motor City 6 · F1: la cámara del § 5, la entrada, la sensación del § 12, el sonido y el guardado (Claude A)
+- **La cámara única** (`motor-v6/src/camara/`): lo justo a 36 m y 50°, el zoom de 120 m a 7 m, el rumbo con resorte críticamente amortiguado (90° en ~1,3 s, zona muerta de 12°, tope de 100°/s, quieta no gira), la espera de 2,5 s tras tocarla, centrar, subir como grúa o encoger el brazo ante una pared, nunca dentro de un edificio, y la transición a la persecución de Run Scooter en 0,8 s. La transparencia de lo que tapa va en el sombreador (`render/oclusion.js`), en dos pasadas y con borde suave.
+- **La entrada** (`src/entrada/`): palanca fija o flotante (tamaño, opacidad, mano, zona muerta y sensibilidad), gestos de dos dedos, teclado, mando, los esquemas directo y manubrio, la recomendación al girar el celular y los ajustes guardados.
+- **La física** (`fisica/arcade.js`): `moverArcade` con el giro de EnCicla (según la marcha y con inercia); `pasoArcade` sigue igual para la carrera.
+- **El sonido y el guardado:** `sonido/guardian.js` (rescatado de `js/01-sonido-guardian.js`, sin parchear nada global) y `nucleo/guardado.js` (versiones y migraciones; no pisa una partida más nueva).
+- **La estructura del plano § 4:** `nucleo/`, `camara/`, `entrada/`, `fisica/`, `mundo/`, `render/` y `sonido/`. La escena de Orbe y el catálogo de los 17 vehículos pasan a `Run-City/juego/orbe/`.
+- **Probado:** `camara.mjs` (48), `sensacion.mjs` (1.325 medidas dentro de las metas del § 12), `entrada.mjs` (50), `guardado-sonido.mjs` (23), las de Codex con las rutas nuevas, y `banco-navegador.mjs` en Chromium móvil 412×860 con CPU 4× (34: toques reales, pellizco a los extremos, pausa, carrera, giro del celular; 45 fps de mediana con WebGL por software y 10 MB de memoria JS).
+- **Falta:** pasar a la cámara única el prototipo de la 4 Sur (`demo.html`, `main.js`, `skatepark.js`) y llevarlo a Run City (F3); probar en un celular de verdad.
+
+### 28-nov-2026 · Sectores y física de Motor City 6 para Run City
+- Cargador con Worker, dependencias directas por celda, caché acotada, cancelación y recuperación de errores. Física con 17 perfiles y recorridos geométricos 3D.
+- Pasan las cuatro suites Node de v6 y el ensayo HTTP/Worker real: 258,44 m a 30 km/h, espera máxima local de 16,7 ms, sin errores. Es una prueba de componente con datos sintéticos, no una escena ni un celular físico.
+- Reporte y pendientes: `reportes/2026-11-28-carga-fisica-run-city.md`. Todavía se requiere integrar Orbe y el transporte; las APK no se han validado.
+
 ### 27-nov-2026 · Plan de Reconstrucción 3D v6 («Efecto GTA») y bases del nuevo código, datos y arte (`motor-v6/`)
 - **Pedido del autor:** rehacer el mundo 3D desde cero con texturas detalladas, topografía y relieve real, cámara cenital que gira gradualmente hacia donde mira y se mueve el jugador, arquitectura híbrida «Efecto GTA» (zonas emblemáticas con medidas exactas + resto del valle genérico), skateparks 3D reales para trucos y paradas, parkour fluido y escala SI real (persona vs. bici, moto, carro, bus y Metro).
 - **Planes publicados en los 4 repositorios:** `motorcity/docs/PLAN-RECONSTRUCCION-3D-V6.md`, `BicicletasUno/docs/PLAN-RECONSTRUCCION-3D-V6.md`, `MetroZero/docs/PLAN-RECONSTRUCCION-3D-V6.md` y `RunRunZero/docs/PLAN-RECONSTRUCCION-3D-V6.md`.
@@ -4905,6 +5461,23 @@ El repositorio queda **abierto para las IAs que desarrollan cada juego**: Juega 
 - **Publicado:** `docs/AUDITORIA-CRITICA-2026-11-27.md` y 12 capturas reales (`412 × 860`) en `docs/img/auditoria-2026-11-27/` (más informes dedicados en `BicicletasUno`, `MetroZero` y `RunRunZero`).
 - **Hallazgos principales:** ningún juego hermano ejecuta `dist/motor.js` (150 MB en copias muertas); `getaway.html` pesa 30,12 MB (solo 1,1 % es código del juego); 8 renderizadores y 4 físicas en conflicto; mobiliario (`27-mobiliario.js`) invisible en 3D con colisión activa (`15-terreno.js:109`); `45-tres.js:242` encoge el radio de carga a 140 m al acercar; pruebas E2E que teletransportan y `medir.mjs` sin techo de FPS; portada y HUD saturados/recortados con nombres internos (`Codex`).
 - **Código tocado:** ninguno (auditoría de solo lectura + documentación).
+
+### 28-nov-2026 · Motor City 6 · F1: el corazón, el bucle de paso fijo (Claude)
+- **Lo que pidió el autor:** con la luz verde de Run City (`Run-City/docs/PLAN-RUN-CITY.md`), rehacer el motor desde cero. El primer módulo es el corazón: `motor-v6/src/nucleo/bucle.js`.
+- **Qué hace:**
+  - la física va a paso fijo de 1/60 s y el dibujo se interpola (alfa);
+  - tiene un tope de 5 pasos por cuadro, sin «espiral de la muerte» en un celular lento;
+  - la pausa está probada: la física no avanza, el dibujo sigue y al reanudar no hay salto;
+  - tiene escala de tiempo y un reloj de juego.
+- **Qué se probó:** `node motor-v6/tests/bucle.mjs`, 7 pruebas en verde. También entró en la QA.
+- **Sigue (Claude A):** la cámara del § 5 del plan, la entrada, la física con la sensación de EnCicla, el sonido y el guardado. Después, traerlo a `Run-City`.
+
+### 27-nov-2026 · 5.5.2 · Turno Cero sin nombres de IA a la vista y la revisión de comentarios que tragan código (Claude)
+- **De dónde sale:** las auditorías del 27‑nov (Gemini/Antigravity y Codex) y el OK del autor para arreglar antes de la muestra.
+- **Qué cambió:**
+  - la portada de Turno Cero ya no dice «Universo "Turno Cero" de Codex» ni «Misión de acción 3D (Codex)»;
+  - nueva prueba `pruebas/comentarios-tragados.mjs`, en la QA: busca código tragado por un comentario de línea. Así se perdieron la pausa de El Metro y los árboles de las montañas de EnCicla. En el motor no hay ninguno.
+- **Qué se probó:** `node motor.mjs prueba`: 146 bien.
 
 ### 26-nov-2026 · Documentos: propiedad intelectual, relevo y visión (Claude)
 - **`docs/propiedad-intelectual/`** (nuevo):
@@ -6281,4 +6854,34 @@ Rama `ia/chatgpt/planeta-cache-410-20261121`, basada en `main` 4.1.0: single-fli
 - **Sin merge ni nueva versión.** ED1/vías/relieve no están fragmentados; falta medir memoria y FPS real.
 
 **Sincronización:** los cambios de Motor City 4.3.0 de Claude/Gemini se incorporaron al historial de esta rama sin reemplazar su código. Validación del commit combinado pendiente de CI.
+
+### 28-nov-2026 · Motor City 6, relevo de carga y física
+- Se reconcilia la rama de carga/física con la de dependencias; conserva recorrido 3D, cancelación, validación y cinemática saturada. Se añaden telemetría, liberación, perfiles explícitos a pie y lector RCS1 optativo con respaldo JSON.
+- Pruebas adicionales de módulo y navegador programadas en CI específica; resultado pendiente. No se toca motor 5.x ni main.
+
+### 28-nov-2026 · Vida urbana (Eón)
+- Reconciliación de #45 con main b59ae40 tras #46: se conservan generador, fachadas, calidad y bucle de Claude A; se añaden módulos de tráfico, señalización, mobiliario y adoquín y sus pruebas, sin alterar main. Firma documental Eón.
+
+
+### 29-nov · A-P8 frontera territorial (Eón)
+- Implementación optativa del marco norte correcto, cámara y controles, prueba Three real y banco comparativo. Falta adoptar en escenas de producción; CI pendiente.
+
+
+### 28-nov-2026 · Presupuesto por perspectiva
+- E-P1/E-P3: diagnóstico aditivo de llamadas, FPS, p95 y heap JS por ventana; pruebas sintéticas en calidad.mjs. RAM Android y escena real pendientes. Firma documental: Eón.
+### 28-nov-2026 · Atajos en red ciclista y seguimiento CI
+- E-P2: valida y conserva metadatos en grafo y bifurcaciones, sin modificar estado de recorrido ni pagos. E-P1/E-P3: CI específica v6 verde; dos CI de legado fallidas y diagnosticadas en PRESUPUESTO-PERSPECTIVAS.md, causalidad pendiente. Nueva CI en curso. Firma documental: Eón.
+### 28-nov-2026 · Instrumentación del banco WebGL (Eón)
+- Tres ventanas de 10 s en extremos de zoom del banco sintético y vista justa, CPU4×. Llamadas reales, FPS/p95 y heap opcional, JSON y sin afirmar RAM. Nueva CI pendiente, no es la escena de Orbe.
+### Evidencia del banco y mejora optativa A-P14 (29-nov)
+Firma documental: Eón. CI [46207149750](https://github.com/juanfeliperico369-stack/motorcity/actions/runs/46207149750) y [46207145745](https://github.com/juanfeliperico369-stack/motorcity/actions/runs/46207145745) verdes. Medición estática, software WebGL/CPU4x: rumbo cercano banco 7m, 40,0 fps, p95 45,3 ms, 43 llamadas; maqueta 120m, 44,69 fps, p95 39,2 ms, 52 llamadas; justa 36m, 49,29 fps, p95 35,7 ms, 49 llamadas. Ninguna cumple p95 <=33,33 ms; 2 exceden 45 llamadas. No son las perspectivas exactas de Run City ni un dispositivo real. QA R6b 46207149763 verde; compilación general 46207149777 roja. No bajar umbrales.
+Se añade opción percentilLento=.95 y lentoMs=1000/30 al regulador existente, por defecto conserva su p75 y umbral histórico; subida también requiere costo bajo durante tres ventanas. Historial de cambios limitado a 128, descarta intervalos imposibles <0,1 ms para acotar muestras, método reiniciarVentana() para pausa/escena, conserva escalón. Prueba sintética con 10% de cuadros de 70ms detecta tirones que p75 no refleja. No se activa en juego ni cambia la física; Claude A puede evaluarlo con el nuevo renderer antes de adoptar. No afirmar mejora real de FPS hasta benchmark comparativo. CI nueva pendiente.
+- Eón: reconciliación con main 693f5b9 tras #52 (correcciones de QA y arquitectura de Claude A); CI nueva pendiente.
+
+### 29-nov-2026 · E-P10 ambiente original (Eón)
+- Cinco capas procedurales bajo guardián, módulo optativo y pruebas. Integración con juego y escucha pendientes; rama separada de #51/#52/#53. Firma documental Eón.
+- Eón: sincronización #54 con main 693f5b9; conserva prueba de aspecto y añade ambiente-sonido. CI pendiente.
+
+### 29-nov · Motor candidato F2 único (Eón)
+- Fusión explícita #57/#58 + #51 (presupuesto y atajos), #54 (ambiente sonoro) y #55 (materiales). Se resuelven banco y runner conservando ambas funciones y las pruebas. #55 tuvo fallo de retos de semáforo de legado; CI del conjunto pendiente, no se ignora. Módulos optativos hasta adopción en Run City. Firma documental Eón.
 
