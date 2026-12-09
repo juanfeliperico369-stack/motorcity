@@ -1,5 +1,11 @@
 # Bitácora de Motor City
 
+## 9-dic-2026 · Motor City 5.9.1: el borde de las bajadas fuertes · Claude central
+- **Qué:** en `motor-v6/src/fisica/seguridad.js`, desde la vía el tope del muro de pendiente es el del vehículo o la pendiente de la vía más el 15 % (`HOLGURA_VIA`), lo que sea mayor.
+- **Por qué:** en la bajada del 42 % de Trece de Noviembre (Run City) la ladera de al lado cae igual que la calle. El borde era una pared de frente, y el patinete, la bici y la moto se caían al arrimarse.
+- **Probado:** `node motor-v6/tests/seguridad-suelo.mjs`, con el caso nuevo 7b: el borde de la bajada no es pared; la ladera que cae de lado y la calle plana siguen como antes.
+- **Firma:** — Claude central
+
 ## 8-dic-2026 · Motor City 5.9.0: la red de seguridad del suelo · Claude central
 - **Qué es:** `motor-v6/src/fisica/seguridad.js`, el § 3.1 del pedido del autor del 7‑dic. Trae tres cosas:
   - el tope de pendiente de cada vehículo fuera de la vía;

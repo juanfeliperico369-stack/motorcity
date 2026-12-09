@@ -78,6 +78,18 @@ const suelo = (x, z) => {
   assert.ok(e.z > 400, `siguió por el borde: ${e.z.toFixed(0)} m`); assert.ok(e.velocidad > 0.7 * 11 - 1e-9, `a buena velocidad: ${e.velocidad.toFixed(2)} m/s`);
   assert.equal(golpes, 0, 'de refilón no hay golpe');
 }
+/* 7b. (5.9.1) la bajada del 42 % (la Calle 56FE de Trece de Noviembre): la vía de 7 m baja por la línea de máxima pendiente y la
+   ladera de al lado cae igual (45 %). Arrimarse al borde no es una pared; pero si al lado el suelo cae de lado (una ladera del 60 %
+   que se va hacia afuera), sí, y en la calle plana el tope sigue siendo el del vehículo */
+{
+  const bajada = (x, z) => ({ h: 100 - 0.42 * z - (Math.abs(x) > 3.5 ? 0.03 * z : 0), via: Math.abs(x) <= 3.5 });
+  const r = muroDePendiente({ desde: [3.4, 10], quiso: [3.55, 10.2], suelo: bajada, limite: pendienteMaxima('scooter') });
+  assert.equal(r.muro, false, 'el borde de la bajada no es una pared');
+  const cae = (x, z) => ({ h: 100 - 0.42 * z - Math.max(0, Math.abs(x) - 3.5) * 0.6, via: Math.abs(x) <= 3.5 });
+  assert.equal(muroDePendiente({ desde: [3.4, 10], quiso: [3.6, 10.1], suelo: cae, limite: pendienteMaxima('auto') }).muro, true, 'la ladera que cae de lado sí');
+  const plana = (x, z) => ({ h: Math.abs(x) <= 3.5 ? 50 : 50 - 0.42 * (z - 10), via: Math.abs(x) <= 3.5 });   // sin escalón en z = 10
+  assert.equal(muroDePendiente({ desde: [3.4, 10], quiso: [3.55, 10.2], suelo: plana, limite: pendienteMaxima('scooter') }).muro, true, 'desde la calle plana, el tope del vehículo');
+}
 /* 8. el punto seguro: guarda la vía cada medio segundo; el atasco son 3 s empujando sin avanzar; vuelve a 3 m o más */
 {
   const ps = new PuntoSeguro(), dt = 1 / 60;
