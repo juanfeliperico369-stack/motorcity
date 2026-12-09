@@ -1263,3 +1263,16 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - la Plaza Botero (Medellín) y el Monas (Yakarta);
   - los formatos validados;
   - `node motor.mjs prueba`: 146 bien.
+
+### Claude central · 9‑dic‑2026 · Motor City 5.9.1, la demo de Turno Cero y la versión central de Run City
+- **Lo vigente está en Run-City:** `docs/RELEVO-10DIC.md` (Run City 0.35.0). Trae lo hecho, los links, lo que falta para cada IA y sus prompts.
+- **Hecho aquí:**
+  - 5.9.0 y 5.9.1 (`motor-v6/`): la red de seguridad del suelo y el borde de las bajadas fuertes. Run City ya trae esta copia.
+  - Turno Cero 6, la demo de la huida (`juegos/turno-cero/juego/?demo=huida`): la cámara de persecución, la policía por el rastro, las estrellas, el nitro, el derrape, las embestidas y el récord.
+  - `dist/` reconstruido. Seguía en 5.5.2, y la prueba de la versión fallaba con él.
+  - La skill `motor-city-diseno-ui`, § 3: la cámara de cada juego, dónde se rediseña cada interfaz y la **flexibilidad** del autor (nada se cruza, nada entra de golpe).
+- **Falta:** el § 3 de `Run-City/docs/RELEVO-10DIC.md`, por IA. Para Turno Cero:
+  - el arte de la patrulla;
+  - el helicóptero desde 4★;
+  - los retenes desde 3★;
+  - una prueba del derrape que no termine en choque.
