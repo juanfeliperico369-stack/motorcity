@@ -57,6 +57,18 @@ Es una bici a 11 m/s contra una pared, sin tocar el giro, durante un segundo. «
 - **los datos malos** lanzan `RangeError`.
 
 ## Lo que sigue
-- Run City lo usa en `juego/src/jugador.js`, contra los edificios. Los carros del tráfico siguen con su propio choque, de `fisica/choques-trafico.js`. El juego lo trae con `node herramientas/traer-motor.mjs`.
+- Run City 0.31 «De refilón» lo usa en `juego/src/jugador.js`, contra los edificios. El juego lo trae con `node herramientas/traer-motor.mjs`.
+  - **De refilón**, como dice arriba. En ruedas el rumbo sigue el borde; a pie no (`{ alinear: 0 }`). La cámara del juego sigue el rumbo, y contra una fachada daba la vuelta sola: la palanca quedaba al revés. Lo encontró la prueba del navegador.
+  - **De frente** (60° o más), el juego se queda con lo que deje seguir más rápido: el arrastre de aquí (v·cos θ, y `velocidadMax`·cos θ mientras empuja) o su freno de antes (el 10 % por cuadro). Cada uno solo se queda corto en un lado. Medido con una bici que empuja una pared recta con un tope de 12,5 m/s, la rapidez por el borde ya asentada:
+
+    | Ángulo | El arrastre de aquí | El freno de antes (0.30) | Lo que usa Run City 0.31 |
+    |---|---|---|---|
+    | 70° | 1,48 m/s por el borde | 0,38 | 1,48 |
+    | 80° | 0,39 | 0,19 | 0,39 |
+    | 87° | 0,037 | 0,058 | 0,058 |
+
+    Casi de frente, el arrastre de aquí es más lento que el de antes. El piloto de las pruebas del valle apunta a veces a un punto detrás de un edificio, y una vez se quedó sin tiempo contra una fachada. El golpe sigue siendo el de aquí: a más de 8,5 m/s, una vez, se oye y tumba al jugador.
+  - Los carros del tráfico siguen con su propio choque, de `fisica/choques-trafico.js`.
+  - **Desde el 8‑dic** (Run City con la física de verdad del 3‑dic): con los vehículos dinámicos el golpe empieza a 4,2 m/s (15 km/h, `{ golpe: 4.2 }`), y en el roce el borde ya no tuerce el rumbo contra el giro que pide el jugador. En un rincón, el borde le ganaba al giro y la bici se quedaba contra la esquina: la palanca siempre manda.
 - Para Turno Cero queda a mano: su choque contra las fachadas puede usar la misma función.
-- Lo que el autor puede decidir está en `Run-City/docs/PREGUNTAS-PENDIENTES.md`: el ángulo de 60°, el 70 % y que el rumbo se alinee con la pared.
+- Lo que el autor puede decidir está en `Run-City/docs/PREGUNTAS-PENDIENTES.md` (M‑17): el ángulo de 60°, el 70 % y que el rumbo se alinee con la pared.
