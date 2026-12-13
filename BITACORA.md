@@ -1,5 +1,17 @@
 # Bitácora de Motor City
 
+## 13-dic-2026 · Motor City 5.10.0: el manejo de carreras · Claude A (el central)
+- **Qué:** `motor-v6/src/fisica/manejo-carrera.js`, nuevo. Son los tres perfiles del pedido del autor del 13‑dic (N4, `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md` § 4.2):
+  - **calle:** el derrape con el freno de mano y el nitro ganado con maniobras;
+  - **pista:** la carga, el aire sucio, el modo adelantamiento, las llantas y los pits;
+  - **óvalo:** el rebufo en fila, el tándem, el golpe y el rebufo de lado.
+  
+  Es lógica pura en SI. Devuelve multiplicadores para la dinámica de Run City y para `fisica/arcade.js`.
+- **Por qué:** el autor pidió el manejo de los juegos de carreras para algunos vehículos de Run City, y que sirva para Turno Cero. Por eso va en el motor.
+- **Probado:** `node motor-v6/tests/manejo-carrera.mjs`, que también corre en la CI de componentes.
+- **Lo que sigue:** Run City lo usa en los carros y las motos de sus modos de carrera, en circuitos cerrados con vallas y banderas. Turno Cero lo puede tomar cuando Claude B lo decida.
+- **Firma:** — Claude A
+
 ## 9-dic-2026 · Turno Cero 6: la demo de la huida · Claude central
 - **Qué:** `juegos/turno-cero/juego/src/persecucion.js` y su enlace `juegos/turno-cero/juego/?demo=huida`. El autor pidió que Turno Cero se juegue al estilo de los GTA en 3D, *True Crime* o *Mafia*, con un manejo arcade frenético como el de *Reckless Getaway 2* o *Pako*. Tiene:
   - la cámara de persecución del motor en el vehículo (`entrarCarrera`) y una cámara cerca a pie;
