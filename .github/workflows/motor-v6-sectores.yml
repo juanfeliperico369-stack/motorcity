@@ -35,6 +35,7 @@ jobs:
           node motor-v6/tests/mundo-sectores.mjs
           node motor-v6/tests/huellas.mjs
           node motor-v6/tests/carrera.mjs
+          node motor-v6/tests/manejo-carrera.mjs
           node motor-v6/tests/superficie.mjs
           node motor-v6/tests/camara.mjs
           node motor-v6/tests/orientacion.mjs

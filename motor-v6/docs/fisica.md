@@ -20,3 +20,13 @@ Pruebas: desde la raíz de motorcity ejecutar `node motor-v6/tests/fisica.mjs`.
 - **Desde la vía (5.9.1):** el tope es el del vehículo o la pendiente de la vía en ese punto más `HOLGURA_VIA` (15 %), lo que sea mayor. En una bajada del 42 % la ladera de al lado cae igual que la calle, y el borde ya no es una pared de frente que tumba al que se arrima. Una ladera que cae de lado sigue siendo pared, y en la calle plana el tope es el del vehículo. La pendiente de la vía se mide solo con las muestras que caen en ella.
 - `PuntoSeguro`: guarda cada medio segundo dónde estuvo el jugador sobre la vía. Si empuja 3 s sin avanzar, o cae 25 m bajo el último punto, `atascado()` es verdadero y `ultimo(cerca)` da adónde volver (a 3 m o más del atasco).
 - **Probado:** `node motor-v6/tests/seguridad-suelo.mjs`. Una bici a 11 m/s que empuja 60 s en diagonal contra un borde con caída del 150 % nunca sale de la vía y sigue por el borde, sin golpe.
+
+## El manejo de carreras (5.10.0, `src/fisica/manejo-carrera.js`)
+El pedido del autor del 13‑dic (N4): el manejo y las carreras de los juegos conocidos de carros, en algunos vehículos de Run City, para que Turno Cero lo herede. Se toman solo las mecánicas; nada se pinta en el suelo.
+- **Tres perfiles** (`PERFILES`):
+  - **calle:** el derrape con el freno de mano y el nitro que se gana derrapando, en el rebufo y pasando cerca sin tocar;
+  - **pista:** la carga aerodinámica, el aire sucio detrás de otro, el modo adelantamiento (a menos de 1 s en la detección, nunca en la primera vuelta, con 0,5 MJ), las llantas blanda, media y dura que se gastan y los pits a 80 km/h;
+  - **óvalo:** el rebufo en fila, el tándem (el de atrás casi no siente el aire y el de adelante también gana), el golpe si llega a más de 2,5 m/s y el rebufo de lado.
+- **Cómo se usa:** `crearManejo(perfil, { ayudas, compuesto })`, `rebufo(yo, otros, perfil)` y `pasoManejo(m, s, c, dt, e)` en cada paso. Devuelve multiplicadores que el juego aplica con `aplicarDinamica` (la dinámica de Run City) o `aplicarArcade` (`fisica/arcade.js`). El tope sube ∛(potencia/aire), como pide la física.
+- **Las ayudas** (encendidas por defecto, se apagan): el control de tracción cerca del límite del agarre y el modo adelantamiento solo en la zona.
+- **Probado:** `node motor-v6/tests/manejo-carrera.mjs`, con valores que se calculan a mano: el tope con la estela contra un integrador de potencia constante, los 2,2 s del nitro, los 0,5 MJ del adelantamiento, las llantas, los pits y el tándem.
