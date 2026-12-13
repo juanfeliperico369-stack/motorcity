@@ -176,6 +176,25 @@ El detalle, versión por versión, está en el [anexo 6](06-ANEXO-CRONOLOGIA.md)
   - pides seguir con **licencias creativas** y guardar tus preguntas pendientes;
   - pides **este historial**.
 
+### Época 5 · El valle como es y los juegos 3D (7 al 13‑dic)
+
+- **7‑dic:**
+  - salen la 0.30 «Desde el cerro», con los miradores, los skateparks, los campus y los estadios por la tubería, y la 0.31 «De refilón», con el choque que desliza;
+  - pides que **el Claude central entregue los videojuegos definitivos**: primero Run City de verdad y, al final, EnCicla 3D y El Metro 3D, que toman los juegos ya establecidos y solo cambian su mundo 2D por el 3D.
+- **8‑dic:** sale la 0.32 «Puertas adentro», con los interiores y las vías con su cota, el corte y el relleno.
+- **9‑dic:**
+  - pides **el valle como es**: lo genérico contra los datos abiertos, el verde, lo que es cada edificio, las canchas y las vías empinadas;
+  - salen la 0.33 «Como es», la 0.34 «De barrio» y la 0.35 «La versión central», con los emblemáticos del centro y de las laderas;
+  - en la noche sale la 0.35.1 «El valle que vio el autor», con las ciclorrutas que ya no se ven cortadas y los cerramientos de los colegios;
+  - esa misma noche, **EnCicla 3D** queda en su propio repositorio (BicicletasUno, `src/3d/`): el juego original entero, con el mapa jugable en el valle 3D.
+- **12‑dic:**
+  - le das el mando a **Claude A** y dices que desde ahora **solo trabajan Claude A y Claude B**;
+  - respondes las preguntas D‑12, M‑21, M‑22 y la de la web;
+  - pides las calles aplanadas, las ciclorrutas enteras y verdes, el mapa nuevo, la ciudad desde los cerros, los lugares fieles, la vida con sentido y Orbe rediseñada;
+  - salen la 0.36 «De esquina a esquina», con los cruces de verdad y la red de ciclorrutas entera (de 42,7 a 120 km), y la 0.37 «Mapa en mano», con el mapa nuevo;
+  - EnCicla 3D recibe la física del valle (Claude B): ya no se queda atrapada en las calles angostas.
+- **13‑dic:** sale la 0.38 «Calles a ras»: el relieve del valle se corta bajo cada vía, ciclorruta y cruce, en la tubería y no a mano, y las calles quedan planas de lado a lado.
+
 ## 5.4 Tus pedidos y decisiones, con fecha (la prueba de tu dirección creativa)
 
 Esta es la parte más importante para tus derechos: muestra que **tú** concebiste y dirigiste cada obra. Cada pedido está escrito con tus palabras, con fecha, en un archivo que nunca se reescribe.
@@ -193,6 +212,8 @@ Esta es la parte más importante para tus derechos: muestra que **tú** concebis
 | 1‑dic | La ciudad semi‑3D, definitiva para EnCicla y El Metro hasta que esté el 3D | `BicicletasUno/docs/ACTUALIZACION-2DIC.md` |
 | 5‑dic | El mando al Claude central; las 8 respuestas de Turno Cero (Manhattan en la APK, el tope de 60 MB, «sube al motor») | `Run-City/docs/RELEVO-5DIC.md` y `Run-City/docs/F6-TURNO-CERO.md` |
 | 6‑dic | Seguir con licencias creativas, guardar las preguntas y este historial | `Run-City/docs/PREGUNTAS-PENDIENTES.md` y este documento |
+| 7‑dic | El Claude central entrega los videojuegos definitivos; primero se termina Run City y, al final, EnCicla 3D y El Metro 3D toman los juegos ya establecidos y solo cambian su mundo 2D por el 3D («Rehacer no») | `Run-City/docs/PEDIDO-DEL-AUTOR-7DIC.md`, § 1 |
+| 12‑dic | El mando a Claude A, y solo trabajan Claude A y Claude B; las calles aplanadas, las ciclorrutas enteras y verdes, el mapa nuevo, la ciudad desde los cerros, los lugares fieles, la vida con sentido y Orbe rediseñada; «que se quede lo mejor siempre» | `Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`, § 0 |
 
 **Además de esos pedidos, tu dirección se ve en la historia de git:**
 - **los repositorios los creaste tú** (los cinco «Initial commit» son de tu cuenta);
