@@ -1,9 +1,9 @@
-# 5 · El historial de la obra: lo que se ha hecho, cuándo y quién lo decidió (6‑dic‑2026)
+# 5 · El historial de la obra: lo que se ha hecho, cuándo y quién lo decidió (6‑dic‑2026, al día el 13‑dic)
 
 > **Lo pidió el autor (6‑dic‑2026):** «ve documentando también todos los trabajos desde las anteriores versiones de EnCicla y El Metro, hasta los nuevos videojuegos y el motor, en un historial de lo que se ha hecho, para así determinar mis derechos y lo que se puede dar a los derechos de autor de Colombia para patentar».
 >
 > **Para qué sirve:**
-> - es la **línea de tiempo con fecha cierta** de todo lo creado, del 4‑nov al 6‑dic‑2026;
+> - es la **línea de tiempo con fecha cierta** de todo lo creado, del 4‑nov al 13‑dic‑2026;
 > - dice **qué es tuyo**, qué parte se hizo con herramientas de IA bajo tu dirección y qué es de terceros;
 > - dice **qué se lleva a la Dirección Nacional de Derecho de Autor (DNDA)**, obra por obra, con las fechas que pide el formulario.
 >
@@ -32,22 +32,22 @@
 
 | Obra | Repositorio | Nace (primer commit) | Publicada desde | Versión de hoy | Prueba de la publicación |
 |---|---|---|---|---|---|
-| **Juega EnCicla** | `BicicletasUno` | 4‑nov‑2026, 01:13 | 4‑nov‑2026 (la v0.1.0, en GitHub Pages) | 3.11.1 (27‑nov) | 49 despliegues en GitHub Pages y 14 releases con APK |
+| **Juega EnCicla** | `BicicletasUno` | 4‑nov‑2026, 01:13 | 4‑nov‑2026 (la v0.1.0, en GitHub Pages) | 3.12.0 (13‑dic), con EnCicla 3D en `src/3d/` | 51 despliegues en GitHub Pages y 15 releases con APK (desde la 3.11.1, también la de EnCicla 3D) |
 | **Run Scooter** | `RunRunZero` | 4‑nov‑2026, 01:38 | a más tardar el 11‑nov‑2026 (el primer despliegue que guarda GitHub) | 2.5.1 (27‑nov) | 8 despliegues; la APK, en la página |
 | **El Metro** | `MetroZero` | 15‑nov‑2026 | 16‑nov‑2026 (la v0.1.0, web y APK) | 3.13.0 (1‑dic) | 48 despliegues y 10 releases con APK |
 | **Motor del Valle** | `BicicletasUno/motor-valle/` | 19‑nov‑2026 (la 1.0.0); el mapa real, desde la v0.7.0 de EnCicla, el 12‑nov | dentro de EnCicla y El Metro | 1.3.1 | los mapas de los dos juegos |
-| **Motor City** | `motorcity` | 19‑nov‑2026 | 19‑nov‑2026 (la portada web) | 5.7.0 (6‑dic) | 83 despliegues y 13 releases con APK |
-| **Turno Cero** | `motorcity/juegos/getaway/` | 20‑nov‑2026 | 21‑nov‑2026 (la APK de la release v4.5.0 del motor) | 5.5.2 (27‑nov); la nueva, en obra (F6) | las APK de las releases del motor |
-| **Motor City 6** | `motorcity/motor-v6/` | 27‑nov‑2026 | 28‑nov‑2026, dentro de Run City | la de Run City 0.29.0 | la copia en `Run-City/motor/` y su huella |
-| **Run City** | `Run-City` | 27‑nov‑2026 | 28‑nov‑2026 (Orbe, en GitHub Pages); la primera APK, el 29‑nov (0.3.0) | 0.29.0 (6‑dic) | 47 releases con APK |
+| **Motor City** | `motorcity` | 19‑nov‑2026 | 19‑nov‑2026 (la portada web) | 5.9.1 (9‑dic) | 87 despliegues y 13 releases con APK |
+| **Turno Cero** | `motorcity/juegos/getaway/` | 20‑nov‑2026 | 21‑nov‑2026 (la APK de la release v4.5.0 del motor) | 5.5.2 (27‑nov); la nueva, en obra (F6), con su demo desde el motor 5.9.1 (9‑dic) | las APK de las releases del motor |
+| **Motor City 6** | `motorcity/motor-v6/` | 27‑nov‑2026 | 28‑nov‑2026, dentro de Run City | la de Run City 0.38.0 | la copia en `Run-City/motor/` y su huella |
+| **Run City** | `Run-City` | 27‑nov‑2026 | 28‑nov‑2026 (Orbe, en GitHub Pages); la primera APK, el 29‑nov (0.3.0) | 0.38.0 (13‑dic) | 57 despliegues en GitHub Pages y 58 releases con APK |
 | **Documentos de diseño, visión y misión** | los cinco | 4‑nov‑2026 | con cada repositorio | — | tus pedidos, palabra por palabra (§ 5.4) |
 | **Historias y personajes propios** | los cinco | 4‑nov‑2026 (EMSAY y Orbe en Run Scooter) | con cada juego | — | Rosalba, Orbe, EMSAY, Turno Cero |
-| **Run City: historia, personajes y mundo** | `Run-City/contenido/run-city/` | 28‑nov‑2026 | 28‑nov‑2026 | con la 0.29.0 | el guion, las páginas y los mentores |
+| **Run City: historia, personajes y mundo** | `Run-City/contenido/run-city/` | 28‑nov‑2026 | 28‑nov‑2026 | con la 0.38.0 | el guion, las páginas y los mentores |
 
-**En cifras**, sacadas de git el 6‑dic:
-- **1283 commits** en las ramas principales: 166 de EnCicla, 153 de El Metro, 63 de Run Scooter, 316 de Motor City y 585 de Run City;
-- **173 versiones** con nombre;
-- **84 releases** con APK y su huella SHA‑256.
+**En cifras**, sacadas de git el 13‑dic:
+- **1496 commits** en las ramas principales: 181 de EnCicla, 153 de El Metro, 63 de Run Scooter, 339 de Motor City y 760 de Run City;
+- **188 versiones** con nombre;
+- **96 releases** con APK y su huella SHA‑256.
 
 El detalle, versión por versión, está en el [anexo 6](06-ANEXO-CRONOLOGIA.md).
 
@@ -176,6 +176,28 @@ El detalle, versión por versión, está en el [anexo 6](06-ANEXO-CRONOLOGIA.md)
   - pides seguir con **licencias creativas** y guardar tus preguntas pendientes;
   - pides **este historial**.
 
+### Época 5 · El valle como es y los juegos 3D (7 al 13‑dic)
+
+- **7‑dic:**
+  - salen la 0.30 «Desde el cerro», con los miradores, los skateparks, los campus y los estadios por la tubería, y la 0.31 «De refilón», con el choque que desliza;
+  - pides que **el Claude central entregue los videojuegos definitivos**: primero Run City de verdad y, al final, EnCicla 3D y El Metro 3D, que toman los juegos ya establecidos y solo cambian su mundo 2D por el 3D.
+- **8‑dic:** sale la 0.32 «Puertas adentro», con los interiores y las vías con su cota, el corte y el relleno.
+- **9‑dic:**
+  - pides **el valle como es**: lo genérico contra los datos abiertos, el verde, lo que es cada edificio, las canchas y las vías empinadas;
+  - salen la 0.33 «Como es», la 0.34 «De barrio» y la 0.35 «La versión central», con los emblemáticos del centro y de las laderas;
+  - en la noche sale la 0.35.1 «El valle que vio el autor», con las ciclorrutas que ya no se ven cortadas y los cerramientos de los colegios;
+  - esa misma noche, **EnCicla 3D** queda en su propio repositorio (BicicletasUno, `src/3d/`): el juego original entero, con el mapa jugable en el valle 3D.
+- **12‑dic:**
+  - le das el mando a **Claude A** y dices que desde ahora **solo trabajan Claude A y Claude B**;
+  - respondes las preguntas D‑12, M‑21, M‑22 y la de la web;
+  - pides las calles aplanadas, las ciclorrutas enteras y verdes, el mapa nuevo, la ciudad desde los cerros, los lugares fieles, la vida con sentido y Orbe rediseñada;
+  - salen la 0.36 «De esquina a esquina», con los cruces de verdad y la red de ciclorrutas entera (de 42,7 a 120 km), y la 0.37 «Mapa en mano», con el mapa nuevo;
+  - EnCicla 3D recibe la física del valle (Claude B): ya no se queda atrapada en las calles angostas.
+- **13‑dic:**
+  - sale la 0.38 «Calles a ras»: el relieve del valle se corta bajo cada vía, ciclorruta y cruce, en la tubería y no a mano, y las calles quedan planas de lado a lado;
+  - la carrera de la ciclovía pasa a ser el sin fin de Run Scooter, con la lógica del original entera, sobre la ciclorruta de verdad (Claude B);
+  - sale EnCicla 3.12.0, con las calles a ras de la 0.38 y la Carrera 3D sin fin, en la web y en sus dos APK.
+
 ## 5.4 Tus pedidos y decisiones, con fecha (la prueba de tu dirección creativa)
 
 Esta es la parte más importante para tus derechos: muestra que **tú** concebiste y dirigiste cada obra. Cada pedido está escrito con tus palabras, con fecha, en un archivo que nunca se reescribe.
@@ -193,12 +215,14 @@ Esta es la parte más importante para tus derechos: muestra que **tú** concebis
 | 1‑dic | La ciudad semi‑3D, definitiva para EnCicla y El Metro hasta que esté el 3D | `BicicletasUno/docs/ACTUALIZACION-2DIC.md` |
 | 5‑dic | El mando al Claude central; las 8 respuestas de Turno Cero (Manhattan en la APK, el tope de 60 MB, «sube al motor») | `Run-City/docs/RELEVO-5DIC.md` y `Run-City/docs/F6-TURNO-CERO.md` |
 | 6‑dic | Seguir con licencias creativas, guardar las preguntas y este historial | `Run-City/docs/PREGUNTAS-PENDIENTES.md` y este documento |
+| 7‑dic | El Claude central entrega los videojuegos definitivos; primero se termina Run City y, al final, EnCicla 3D y El Metro 3D toman los juegos ya establecidos y solo cambian su mundo 2D por el 3D («Rehacer no») | `Run-City/docs/PEDIDO-DEL-AUTOR-7DIC.md`, § 1 |
+| 12‑dic | El mando a Claude A, y solo trabajan Claude A y Claude B; las calles aplanadas, las ciclorrutas enteras y verdes, el mapa nuevo, la ciudad desde los cerros, los lugares fieles, la vida con sentido y Orbe rediseñada; «que se quede lo mejor siempre» | `Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`, § 0 |
 
 **Además de esos pedidos, tu dirección se ve en la historia de git:**
 - **los repositorios los creaste tú** (los cinco «Initial commit» son de tu cuenta);
 - **las uniones a la rama principal las hace tu cuenta**, con tu autorización:
-  - en Run City, las 74;
-  - en los cuatro repositorios anteriores, 72 de 109; las demás las subió Claude en las primeras rondas, antes de que todo entrara por PR;
+  - en Run City, las 85;
+  - en los cuatro repositorios anteriores, 80 de 117; las demás las subió Claude en las primeras rondas, antes de que todo entrara por PR;
   - el anexo 6 las cuenta por repositorio;
 - **tú jugaste las versiones** en tu celular y pediste los arreglos («Ya lo jugué, y…», 25‑nov);
 - **tú escogiste** entre las entregas de las distintas IA y **descartaste** lo que no servía (por ejemplo, el 25‑nov quitaste todas las cámaras menos una).
@@ -273,11 +297,11 @@ El paso a paso del trámite está en el [documento 2, § 2.3](02-GUIA-DNDA-Y-PRO
 
 | Orden | Obra (título exacto) | Tipo | Creada | Publicada | Versión a registrar | Archivo a adjuntar | ¿Derivada? |
 |---|---|---|---|---|---|---|---|
-| 1 | **Motor City** | Software | 2026 (19‑nov) | 19‑nov‑2026 | 5.7.0 | `Motor City.zip` (documento 2, § 2.2) | No: obra originaria |
-| 2 | **Juega EnCicla** | Software | 2026 (4‑nov) | 4‑nov‑2026 | 3.11.1 | `Juega EnCicla.zip` o la APK de la release v3.11.1 | No |
+| 1 | **Motor City** | Software | 2026 (19‑nov) | 19‑nov‑2026 | 5.9.1 | `Motor City.zip` (documento 2, § 2.2) | No: obra originaria |
+| 2 | **Juega EnCicla** | Software | 2026 (4‑nov) | 4‑nov‑2026 | 3.12.0 | `Juega EnCicla.zip` o las dos APK de la release v3.12.0 | No |
 | 3 | **El Metro** | Software | 2026 (15‑nov) | 16‑nov‑2026 | 3.13.0 | `El Metro.zip` o la APK de la release v3.13.0 | No |
-| 4 | **Run City** | Software | 2026 (27‑nov) | 28‑nov‑2026 | 0.29.0 | `Run City.zip` o `RunCity.apk` de la release v0.29.0 | Sí, de **Run Scooter**, que también es tuya: el mismo mundo y la misma trama |
-| 5 | **Motor City 6** | Software | 2026 (27‑nov) | 28‑nov‑2026 | la de Run City 0.29.0 | `Motor City 6.zip` | Sí, de **Motor City** (tuya): se rehízo con sus planos |
+| 4 | **Run City** | Software | 2026 (27‑nov) | 28‑nov‑2026 | 0.38.0 | `Run City.zip` o `RunCity.apk` de la release v0.38.0-c8250c9 | Sí, de **Run Scooter**, que también es tuya: el mismo mundo y la misma trama |
+| 5 | **Motor City 6** | Software | 2026 (27‑nov) | 28‑nov‑2026 | la de Run City 0.38.0 | `Motor City 6.zip` | Sí, de **Motor City** (tuya): se rehízo con sus planos |
 | 6 | **Motor del Valle** | Software | 2026 (19‑nov) | dentro de los juegos | 1.3.1 | `Motor del Valle.zip` | No |
 | 7 | **Turno Cero** | Software | 2026 (20‑nov) | 21‑nov‑2026 | 5.5.2 | `Turno Cero.zip` | No |
 | 8 | **Run Scooter** | Software | 2026 (4‑nov) | 11‑nov‑2026 | 2.5.1 | `Run Scooter.zip` | No |

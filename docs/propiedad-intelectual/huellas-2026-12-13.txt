@@ -1,0 +1,38 @@
+# Huellas SHA-256 de Run City 0.30.0 a 0.38.0, EnCicla 3.12.0 (con EnCicla 3D) y Motor City 5.7.1 a 5.9.1 · 13-dic-2026 (UTC 06:04)
+# Cómo comprobar: sha256sum <archivo>  (en Windows: certutil -hashfile <archivo> SHA256)
+# Cada APK es el de su release de GitHub (el digest de GitHub coincide). Un solo APK por versión y edición: la huella
+# vale para todas las descargas de esa versión. Las anteriores están en huellas-2026-12-06-b.txt; todas, en el anexo 6.
+
+## Commits publicados (main)
+Run-City  5715f5cb72889d151f3c1b4949b8dab79f51bde6  2026-12-07T06:30:18Z (Unir el #149: Run City 0.30.0 «Desde el cerro»: el rendimiento medido, la fidelidad del valle y la ronda del)
+Run-City  c04c68913705f69f28c8473b368412ae0ab10ca2  2026-12-07T12:05:10Z (Unir el #158: Run City 0.31.0 «De refilón», el choque que desliza (A-P3) y la web que abre el juego)
+Run-City  44f47f510153af4ebb90583cae097f006b38d889  2026-12-09T16:53:24Z (Unir el #163: Run City 0.35.0 «La versión central»)
+Run-City  80d7acbfc8743decb4934619da68282e2fb4a033  2026-12-10T02:42:13Z (Unir el #165: el valle que vio el autor (Run City 0.35.1))
+Run-City  6a547db5008b80b0a48b6441abee1798681fb348  2026-12-12T20:32:48Z (Run City 0.36.0 «De esquina a esquina» (#167))
+Run-City  3eab48da199a3aeb592fe586dc29ae5aaa137571  2026-12-13T00:01:13Z (Run City 0.37.0 «Mapa en mano» (#168))
+Run-City  c8250c9d4bb5ca250cbb852b27df1b5b4cf823b0  2026-12-13T02:57:58Z (Run City 0.38.0 «Calles a ras» (#170))
+BicicletasUno  7e8595ee396574ac026689dd8c429fb19b69c840  2026-12-13T03:08:57Z (Juega EnCicla 3.12.0: EnCicla 3D con las calles a ras de Run City 0.38.0 y la Carrera 3D sin fin (#26))
+motorcity  388d6346a67bd733c9bf236063351ec7e6622343  2026-12-06T20:20:51Z (Motor City 5.7.1 (la silueta con los colores de su ciudad, de Claude B) y el historial de la obra al día con )
+motorcity  3e021a36c1cab99f0f50390f124fd0eae7e58e19  2026-12-07T06:44:47Z (Motor City 5.8.0: el choque que desliza (A‑P3))
+motorcity  55fa60bd567d808ca6e8e283a15f6c42bfd901be  2026-12-08T16:03:29Z (Motor City 5.9.0: la red de seguridad del suelo (§ 3.1 del pedido del 7‑dic))
+motorcity  7907149783ba1cb2847f2638e8ee322e409c45bc  2026-12-09T02:22:07Z (Motor City 5.9.1: el borde de las bajadas fuertes (§ 3.1 del pedido del 7‑dic))
+
+## Motor City 6 (la copia que lleva Run City 0.38.0)
+b5a5d8041be1f40181caa0b50132dbff651b4a2da083f57b34a80e194e01d5b9  Run-City/motor/VERSION.json (en c8250c9, la 0.38.0: los 63 archivos de motorcity/motor-v6 en 7907149, Motor City 5.9.1)
+
+## APK
+3f677d24fb53b9258cd7e9ca6df36c4dff1e0a5c1de4a5fba7ba87f20ed06b41  EnCicla.apk (Run City 0.30.0, edición del puente, release v0.30.0-derivados-b3e484f, 52503785 bytes)
+64abf3a65479bf2e3da4684c773a2510c8373076b590b5d5372e16f533965ed5  ElMetro.apk (Run City 0.30.0, edición del puente, release v0.30.0-derivados-b3e484f, 52503785 bytes)
+6351b28ea2addf606b357dbe52e267ab78317af298ff570752dff25f5185037e  RunCity.apk (Run City 0.30.0, release v0.30.0-5715f5c, 52503701 bytes)
+3072684dcbf75e28f3652eb420f99e638b323fc89a7334c75fec6d0f31b671d0  EnCicla.apk (Run City 0.31.0, edición del puente, release v0.31.0-derivados-c04c689, 52506489 bytes)
+e1f0b7e4f2f1b451690088d15a93050009914ec1bacc38a3d87ebe155e575eec  ElMetro.apk (Run City 0.31.0, edición del puente, release v0.31.0-derivados-c04c689, 52506497 bytes)
+7f2796c2dc53d739e8c26de6172b6fa602bed8929cc63944d27dae3940939721  RunCity.apk (Run City 0.31.0, release v0.31.0-c04c689, 52506409 bytes)
+0225f64c1262aa216a4294cac1f5c253f10535ab265a6e54c1bc5ac757172f11  EnCicla.apk (Run City 0.35.0, edición del puente, release v0.35.0-derivados-44f47f5, 66822942 bytes)
+12a29a77f5b6fb7b3013e13f417abe771845cf3cea43a41c5b53d610225b09f0  ElMetro.apk (Run City 0.35.0, edición del puente, release v0.35.0-derivados-44f47f5, 66822946 bytes)
+ec8edcb459337939b586b5eaa95a437b74445de2e45a16dae1950d58727546ff  RunCity.apk (Run City 0.35.0, release v0.35.0-44f47f5, 66822882 bytes)
+c94715e6f7b109d8a44271fca55ea946b210812a31f043b887e8752f259ada1d  RunCity.apk (Run City 0.35.1, release v0.35.1-80d7acb, 66832450 bytes)
+4d6728883e360e239255320423891d41dc4051422f9f92f02ada1ca2ea8ba4bd  RunCity.apk (Run City 0.36.0, release v0.36.0-6a547db, 66952578 bytes)
+3ebe6e7c8858cffe0f371d46f73da43af5c451bb9efde14c419658ba0d6e88f2  RunCity.apk (Run City 0.37.0, release v0.37.0-3eab48d, 67109386 bytes)
+aed7ec29ab4dda811b18dd5aff09f7a1c9110b15ef6e617dc80c586721541af0  RunCity.apk (Run City 0.38.0, release v0.38.0-c8250c9, 67226651 bytes)
+3f57d7c1d803f021dc938b2d160d0b811071eba042ee053c42958b0c7cacab1f  EnCicla3D-v3.12.0-debug.apk (Juega EnCicla 3.12.0, release v3.12.0, 59093006 bytes)
+7cdb1f4b77faa720337377f759e2790ee976cb8d7640637f5ab17e9506e3ccdd  JuegaEnCicla-v3.12.0-debug.apk (Juega EnCicla 3.12.0, release v3.12.0, 10914864 bytes)

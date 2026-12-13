@@ -14,6 +14,7 @@
 | [Huellas del 5‑dic](huellas-2026-12-05.txt) | Las de Run City 0.25 y Motor City 6 |
 | [Huellas del 6‑dic](huellas-2026-12-06.txt) | Las de Run City 0.26, la primera versión con un solo APK, y Motor City 6 |
 | [Huellas del 6‑dic, tarde](huellas-2026-12-06-b.txt) | Las de Run City 0.27, 0.28 y 0.29 (el GPS común) y Motor City 5.6.1 y 5.7.0 |
+| [Huellas del 13‑dic](huellas-2026-12-13.txt) | Las de Run City 0.30 a 0.38 (las calles a ras), EnCicla 3.12.0 con EnCicla 3D y Motor City 5.7.1 a 5.9.1 |
 
 **Lo urgente, en orden, antes de presentar el proyecto:**
 1. Registra en la DNDA, en línea y gratis: Motor City, Juega EnCicla y El Metro (documento 2, § 2.3). Después, Run City y Motor City 6 (agregadas el 5‑dic‑2026).

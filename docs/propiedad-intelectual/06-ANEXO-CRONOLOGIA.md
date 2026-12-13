@@ -1,6 +1,6 @@
 # 6 · Anexo: la cronología de cada obra, sacada de git y de GitHub
 
-> **Archivo generado** por `node motor.mjs historial` (herramientas/historial-obra.mjs) el 2026-12-06T20:19:25Z. No lo edites a mano: vuelve a correr el comando. Lo que significa, lo que es tuyo y lo que se lleva a la DNDA está en el [documento 5](05-HISTORIAL-DE-LA-OBRA.md).
+> **Archivo generado** por `node motor.mjs historial` (herramientas/historial-obra.mjs) el 2026-12-13T06:03:30Z. No lo edites a mano: vuelve a correr el comando. Lo que significa, lo que es tuyo y lo que se lleva a la DNDA está en el [documento 5](05-HISTORIAL-DE-LA-OBRA.md).
 >
 > **Cómo se lee.** Las fechas son las de git, en UTC o en la zona del equipo que hizo el commit. «Primera aparición» es el primer commit, en cualquier rama, cuyo mensaje abre esa versión. Las huellas SHA‑256 son las que GitHub calcula para cada archivo de una release; se comprueban con `sha256sum ARCHIVO` (en Windows, `certutil -hashfile ARCHIVO SHA256`).
 >
@@ -10,26 +10,26 @@
 
 | Repositorio | Obra | Primer commit | Commits en main | Uniones a main (hechas con tu cuenta) | Versiones | Releases | Último commit de main |
 |---|---|---|---|---|---|---|---|
-| `BicicletasUno` | Juega EnCicla | 2026-11-04 (`31a3180`) | 166 | 25 (17) | 47 (0.1.0 → 3.11.1) | 14 (14 con APK) | 2026-12-02 (`6fc6faa`) |
+| `BicicletasUno` | Juega EnCicla | 2026-11-04 (`31a3180`) | 181 | 29 (21) | 48 (0.1.0 → 3.12.0) | 15 (15 con APK) | 2026-12-12 (`7e8595e`) |
 | `MetroZero` | El Metro | 2026-11-15 (`723c1c0`) | 153 | 26 (16) | 36 (0.1.0 → 3.13.0) | 10 (10 con APK) | 2026-12-02 (`b13e4e7`) |
 | `RunRunZero` | Run Scooter | 2026-11-04 (`9881123`) | 63 | 8 (7) | 14 (1.0.0 → 2.5.1) | 0 (0 con APK) | 2026-11-29 (`aec61ec`) |
-| `motorcity` | Motor City (con Motor City 6 en motor-v6/ y Turno Cero en juegos/getaway/) | 2026-11-19 (`00d50dd`) | 319 | 51 (33) | 44 (2.0.0 → 5.7.0) | 13 (13 con APK) | 2026-12-06 (`4412f18`) |
-| `Run-City` | Run City | 2026-11-27 (`0017acc`) | 588 | 75 (75) | 32 (0.3.0 → 0.29.0) | 48 (48 con APK) | 2026-12-06 (`ba5576c`) |
+| `motorcity` | Motor City (con Motor City 6 en motor-v6/ y Turno Cero en juegos/getaway/) | 2026-11-19 (`00d50dd`) | 339 | 54 (36) | 48 (2.0.0 → 5.9.1) | 13 (13 con APK) | 2026-12-09 (`c2b8802`) |
+| `Run-City` | Run City | 2026-11-27 (`0017acc`) | 760 | 85 (85) | 42 (0.3.0 → 0.38.0) | 58 (58 con APK) | 2026-12-12 (`c8250c9`) |
 
 **Quién firmó los commits de main** (sin contar ninguna unión):
 
 | Repositorio | con tu cuenta | Claude | ChatGPT o Codex | Gemini o Antigravity | robot de GitHub |
 |---|---|---|---|---|---|
-| `BicicletasUno` | 54 | 75 | 1 | 0 | 0 |
+| `BicicletasUno` | 54 | 85 | 1 | 0 | 0 |
 | `MetroZero` | 35 | 89 | 0 | 0 | 0 |
 | `RunRunZero` | 10 | 45 | 0 | 0 | 0 |
-| `motorcity` | 147 | 107 | 0 | 0 | 0 |
-| `Run-City` | 210 | 228 | 0 | 0 | 0 |
+| `motorcity` | 147 | 119 | 0 | 0 | 0 |
+| `Run-City` | 266 | 293 | 0 | 0 | 0 |
 
 ## 6.2 Juega EnCicla · `BicicletasUno`
 
 - **Primer commit:** 2026-11-04T01:13:22-05:00 (`31a3180a9bc413c2ba0ce38ae9a0933000673592`), «Initial commit».
-- **Hoy:** 166 commits en `origin/main`; 25 uniones entraron a la rama principal, 17 de ellas hechas con tu cuenta; el último commit, 2026-12-02T15:48:12-05:00 (`6fc6faae957c534ebc05f59c0312f982c5e25d5b`).
+- **Hoy:** 181 commits en `origin/main`; 29 uniones entraron a la rama principal, 21 de ellas hechas con tu cuenta; el último commit, 2026-12-12T22:08:57-05:00 (`7e8595ee396574ac026689dd8c429fb19b69c840`).
 - **Etiquetas:** 14, de v2.0.1 (2026-11-21) a v3.11.1 (2026-11-27).
 
 **Las versiones** (primera aparición de cada una):
@@ -83,6 +83,7 @@
 | 3.10.1 | 2026-11-25 | `8847315` | Juega EnCicla 3.10.1: fase A, la carga del mundo sin huecos (lo cercano primero, de a uno y con boceto) |
 | 3.11.0 | 2026-11-26 | `c1805ea` | Juega EnCicla 3.11.0: 🧭 modo turismo por el valle |
 | 3.11.1 | 2026-11-27 | `2c26f4e` | Juega EnCicla 3.11.1: los árboles de las montañas vuelven y la interfaz no se recalcula en cada cuadro |
+| 3.12.0 | 2026-12-13 | `edf5b16` | Juega EnCicla 3.12.0: EnCicla 3D con las calles a ras de Run City 0.38.0 y la Carrera 3D sin fin |
 
 **Las releases publicadas en GitHub**, con la huella de cada APK:
 
@@ -101,7 +102,10 @@
 | v3.10.0 | 2026-11-25 | JuegaEnCicla-v3.10.0-debug.apk | 10909513 | `0e85d9ef6aa869eb7d83b97e8112d3a3c137a0ab942f70ce83292768c9d1c2f7` |
 | v3.10.1 | 2026-11-25 | JuegaEnCicla-v3.10.1-debug.apk | 10911721 | `ba05ce3ba730711ee901d393f1ea349e5b4b30d0b3e80246395f4ce993ea2d2c` |
 | v3.11.0 | 2026-11-26 | JuegaEnCicla-v3.11.0-debug.apk | 10914503 | `eb0025b48f43b32a01490edbf5b956feb3b725a88164e4b060115dab43d007e9` |
+| v3.11.1 | 2026-11-27 | EnCicla3D-v3.11.1-debug.apk | 58673811 | `f625c5d363240299f84314bf5f67febbdacd1ad908d220ddf9c8e34c021bcd3d` |
 | v3.11.1 | 2026-11-27 | JuegaEnCicla-v3.11.1-debug.apk | 10914865 | `a43ce4aadd6f58b9ed5a3a2d3a7a1ac4173903c4035fd45cd8d9678d408121fc` |
+| v3.12.0 | 2026-12-13 | EnCicla3D-v3.12.0-debug.apk | 59093006 | `3f57d7c1d803f021dc938b2d160d0b811071eba042ee053c42958b0c7cacab1f` |
+| v3.12.0 | 2026-12-13 | JuegaEnCicla-v3.12.0-debug.apk | 10914864 | `7cdb1f4b77faa720337377f759e2790ee976cb8d7640637f5ab17e9506e3ccdd` |
 
 ## 6.3 El Metro · `MetroZero`
 
@@ -194,7 +198,7 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 ## 6.5 Motor City (con Motor City 6 en motor-v6/ y Turno Cero en juegos/getaway/) · `motorcity`
 
 - **Primer commit:** 2026-11-19T07:43:47-05:00 (`00d50dd20d18621bde9a95308006c03255774bb2`), «Initial commit».
-- **Hoy:** 319 commits en `origin/main`; 51 uniones entraron a la rama principal, 33 de ellas hechas con tu cuenta; el último commit, 2026-12-06T14:35:13-05:00 (`4412f18412c2c97ba616cd2924c12de3ca2af8a0`).
+- **Hoy:** 339 commits en `origin/main`; 54 uniones entraron a la rama principal, 36 de ellas hechas con tu cuenta; el último commit, 2026-12-09T11:24:30-05:00 (`c2b88020b8e920a4717529106ac6e87893adcb44`).
 - **Etiquetas:** 10, de v4.7.0 (2026-11-22) a v5.5.2 (2026-11-27).
 
 **Las versiones** (primera aparición de cada una):
@@ -245,6 +249,10 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 | 5.6.0 | 2026-12-06 | `54d3be4` | Motor City 5.6.0: la cámara que mira adelante (A‑P2) y la utilería que sale volando (A‑P5 y A‑P15) |
 | 5.6.1 | 2026-12-06 | `b6efdd9` | Motor City 5.6.1: la utilería en una malla por tipo, y un tipo sin piezas no se dibuja |
 | 5.7.0 | 2026-12-06 | `c755b16` | Motor City 5.7.0: el GPS común (F6.0), con su reporte y la prueba más fina |
+| 5.7.1 | 2026-12-06 | `388d634` | Motor City 5.7.1 (la silueta con los colores de su ciudad, de Claude B) y el historial de la obra al día con Run City 0.29.0 |
+| 5.8.0 | 2026-12-07 | `3e021a3` | Motor City 5.8.0: el choque que desliza (A‑P3) |
+| 5.9.0 | 2026-12-08 | `55fa60b` | Motor City 5.9.0: la red de seguridad del suelo (§ 3.1 del pedido del 7‑dic) |
+| 5.9.1 | 2026-12-09 | `7907149` | Motor City 5.9.1: el borde de las bajadas fuertes (§ 3.1 del pedido del 7‑dic) |
 
 **Las releases publicadas en GitHub**, con la huella de cada APK:
 
@@ -270,8 +278,8 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 ## 6.6 Run City · `Run-City`
 
 - **Primer commit:** 2026-11-27T17:52:53-05:00 (`0017acc49e4d96c74e4bf9f44357b4682d5fa2a3`), «Initial commit».
-- **Hoy:** 588 commits en `origin/main`; 75 uniones entraron a la rama principal, 75 de ellas hechas con tu cuenta; el último commit, 2026-12-06T15:05:47-05:00 (`ba5576cf8ae66ba455d7195028c7f9e510a788bd`).
-- **Etiquetas:** 48, de v0.3.0-9f09aee (2026-11-29) a v0.29.0-ba5576c (2026-12-06).
+- **Hoy:** 760 commits en `origin/main`; 85 uniones entraron a la rama principal, 85 de ellas hechas con tu cuenta; el último commit, 2026-12-12T21:57:58-05:00 (`c8250c9d4bb5ca250cbb852b27df1b5b4cf823b0`).
+- **Etiquetas:** 58, de v0.3.0-9f09aee (2026-11-29) a v0.38.0-c8250c9 (2026-12-12).
 
 **Las versiones** (primera aparición de cada una):
 
@@ -309,6 +317,16 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 | 0.27.0 | 2026-12-06 | `8868942` | Run City 0.27.0 «A tu ritmo»: «Sin prisa» y «Leer en voz alta» (A‑8 y A‑9), apagados por defecto, y un solo documento de preguntas |
 | 0.28.0 | 2026-12-06 | `74606f3` | Run City 0.28.0 «Conos al aire»: la utilería que sale volando en Orbe, con sus tres sonidos |
 | 0.29.0 | 2026-12-06 | `a7b2e3c` | Run City 0.29.0 «Al toque»: el GPS común del motor 5.7.0, con las mismas rutas y unas 30 veces más rápido en el valle |
+| 0.30.0 | 2026-12-07 | `555ce19` | Run City 0.30.0 «Desde el cerro»: la versión, el relevo del 8‑dic y las preguntas nuevas |
+| 0.31.0 | 2026-12-07 | `d641d2e` | Run City 0.31.0 «De refilón»: el choque que desliza (A‑P3) y la web que abre el juego |
+| 0.32.0 | 2026-12-08 | `2e913bc` | (VERSION.json) § 3.1 y el plano primero: el relleno dentro de las manzanas oficiales, la boca de los cruces empinados abierta y el piloto que sigue e… |
+| 0.33.0 | 2026-12-09 | `38ea030` | 0.33.0 «Como es»: lo genérico del valle, las canchas en terrazas sobre la montaña y la física de las vías empinadas |
+| 0.34.0 | 2026-12-09 | `a71d3b5` | 0.34.0 «De barrio»: las UVA, los colegios, el trabajo, las tiendas y los centros comerciales como son |
+| 0.35.0 | 2026-12-09 | `9351cff` | 0.35.0 «La versión central»: los emblemáticos del centro y de las laderas, y la skill del estilo y las interfaces |
+| 0.35.1 | 2026-12-09 | `5cfa29e` | Run City 0.35.1 «El valle que vio el autor»: las cintas sobre el relieve, la estación que manda y los cerramientos |
+| 0.36.0 | 2026-12-12 | `e8dfa92` | Run City 0.36.0 «De esquina a esquina»: las ciclorrutas del valle enteras y verdes |
+| 0.37.0 | 2026-12-12 | `7cf9058` | Run City 0.37.0 «Mapa en mano»: el radar y el mapa grande nítidos, con las ciclorrutas verdes, y las cuñas resueltas |
+| 0.38.0 | 2026-12-13 | `9622c71` | Run City 0.38.0 «Calles a ras»: el relieve del valle se corta bajo cada vía, ciclorruta y cruce (A1) |
 
 **Las releases publicadas en GitHub**, con la huella de cada APK:
 
@@ -362,6 +380,19 @@ Sin releases en GitHub: se publica en GitHub Pages desde el repositorio.
 | v0.27.0-48d85a0 | 2026-12-06 | RunCity.apk | 52157565 | `ea369bde3ed1be2e91b0f31774fc9bfdb1ab47872b5f8927280efdf7a47ab63d` |
 | v0.28.0-1576d49 | 2026-12-06 | RunCity.apk | 52174623 | `2fe5198671e93b32e35dbfb2af3048f108b32952eb73968acda69025889d708c` |
 | v0.29.0-ba5576c | 2026-12-06 | RunCity.apk | 52180405 | `eeeaa74d8e66412ac4f690c41d5baf5ea0143ee2b800866393258559c18cf866` |
+| v0.30.0-5715f5c | 2026-12-07 | RunCity.apk | 52503701 | `6351b28ea2addf606b357dbe52e267ab78317af298ff570752dff25f5185037e` |
+| v0.30.0-derivados-b3e484f | 2026-12-07 | ElMetro.apk | 52503785 | `64abf3a65479bf2e3da4684c773a2510c8373076b590b5d5372e16f533965ed5` |
+| v0.30.0-derivados-b3e484f | 2026-12-07 | EnCicla.apk | 52503785 | `3f677d24fb53b9258cd7e9ca6df36c4dff1e0a5c1de4a5fba7ba87f20ed06b41` |
+| v0.31.0-c04c689 | 2026-12-07 | RunCity.apk | 52506409 | `7f2796c2dc53d739e8c26de6172b6fa602bed8929cc63944d27dae3940939721` |
+| v0.31.0-derivados-c04c689 | 2026-12-07 | ElMetro.apk | 52506497 | `e1f0b7e4f2f1b451690088d15a93050009914ec1bacc38a3d87ebe155e575eec` |
+| v0.31.0-derivados-c04c689 | 2026-12-07 | EnCicla.apk | 52506489 | `3072684dcbf75e28f3652eb420f99e638b323fc89a7334c75fec6d0f31b671d0` |
+| v0.35.0-44f47f5 | 2026-12-09 | RunCity.apk | 66822882 | `ec8edcb459337939b586b5eaa95a437b74445de2e45a16dae1950d58727546ff` |
+| v0.35.0-derivados-44f47f5 | 2026-12-09 | ElMetro.apk | 66822946 | `12a29a77f5b6fb7b3013e13f417abe771845cf3cea43a41c5b53d610225b09f0` |
+| v0.35.0-derivados-44f47f5 | 2026-12-09 | EnCicla.apk | 66822942 | `0225f64c1262aa216a4294cac1f5c253f10535ab265a6e54c1bc5ac757172f11` |
+| v0.35.1-80d7acb | 2026-12-10 | RunCity.apk | 66832450 | `c94715e6f7b109d8a44271fca55ea946b210812a31f043b887e8752f259ada1d` |
+| v0.36.0-6a547db | 2026-12-12 | RunCity.apk | 66952578 | `4d6728883e360e239255320423891d41dc4051422f9f92f02ada1ca2ea8ba4bd` |
+| v0.37.0-3eab48d | 2026-12-13 | RunCity.apk | 67109386 | `3ebe6e7c8858cffe0f371d46f73da43af5c451bb9efde14c419658ba0d6e88f2` |
+| v0.38.0-c8250c9 | 2026-12-13 | RunCity.apk | 67226651 | `aed7ec29ab4dda811b18dd5aff09f7a1c9110b15ef6e617dc80c586721541af0` |
 
 ---
 

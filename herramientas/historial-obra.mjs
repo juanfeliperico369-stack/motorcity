@@ -41,7 +41,9 @@ const OBRAS = [
   { repo: 'MetroZero', obra: 'El Metro', patrones: [/^(?:El Metro )?v?(\d+\.\d+(?:\.\d+)?)\b/] },
   { repo: 'RunRunZero', obra: 'Run Scooter', patrones: [/^(?:Run Scooter )?v?(\d+\.\d+(?:\.\d+)?)\b/], inicial: { version: '1.0.0', patron: /^Run Scooter: motor 3D/ } },
   { repo: 'motorcity', obra: 'Motor City (con Motor City 6 en motor-v6/ y Turno Cero en juegos/getaway/)', patrones: [/^(?:Motor City )?(\d+\.\d+(?:\.\d+)?)\b/, /^Unir .* en Motor City (\d+\.\d+(?:\.\d+)?)\b/] },
-  { repo: 'Run-City', obra: 'Run City', patrones: [/(?:^|: |el #\d+: )Run City (\d+\.\d+(?:\.\d+)?)\b/, /^Run City (\d+\.\d+(?:\.\d+)?)\b/] },
+  { repo: 'Run-City', obra: 'Run City', patrones: [/(?:^|: |el #\d+: )Run City (\d+\.\d+(?:\.\d+)?)\b/, /^Run City (\d+\.\d+(?:\.\d+)?)\b/, /^(\d+\.\d+\.\d+) «/],
+    /* 13-dic: la 0.32.0 se abrió en un commit que no la nombra; su primera aparición sale de VERSION.json en main. */
+    archivoVersion: 'VERSION.json' },
 ];
 
 const git = (dir, ...a) => { const r = spawnSync('git', ['-C', dir, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) throw new Error(`git ${a.join(' ')}: ${r.stderr}`); return r.stdout; };
@@ -81,6 +83,17 @@ function leerRepo(o) {
     for (const p of o.patrones) { if (v) break; const m = c.s.match(p); if (m) v = m[1]; }
     if (v) v = normal(v);
     if (v && !versiones.has(v)) versiones.set(v, { version: v, fecha: c.fecha.slice(0, 10), h: c.h.slice(0, 7), que: c.s });
+  }
+  /* Las versiones que ningún mensaje nombra, pero que sí cambiaron el archivo de versión de main (13-dic, la 0.32.0 de
+     Run City): su fecha y su mensaje son los del primer commit de main en que el archivo las trae. */
+  if (o.archivoVersion) {
+    for (const h of lineas(git(dir, 'log', ref, '--reverse', '--format=%H', '--', o.archivoVersion))) {
+      let v = null; try { v = JSON.parse(git(dir, 'show', `${h}:${o.archivoVersion}`)).version; } catch { continue; }
+      if (typeof v !== 'string' || !/^\d+\.\d+(?:\.\d+)?$/.test(v)) continue;
+      v = normal(v); if (versiones.has(v)) continue;
+      const [fecha, ...s] = git(dir, 'log', '-1', '--date=iso-strict', '--format=%ad\t%s', h).trim().split('\t');
+      versiones.set(v, { version: v, fecha: fecha.slice(0, 10), h: h.slice(0, 7), que: `(${o.archivoVersion}) ${s.join('\t')}` });
+    }
   }
   const tags = lineas(git(dir, 'for-each-ref', '--sort=creatordate', '--format=%(refname:short)\t%(creatordate:short)', 'refs/tags'))
     .map(l => { const [t, f] = l.split('\t'); return { t, f }; });
