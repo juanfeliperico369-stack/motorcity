@@ -1276,3 +1276,24 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - el helicóptero desde 4★;
   - los retenes desde 3★;
   - una prueba del derrape que no termine en choque.
+
+### 15‑dic‑2026 · el Claude central: la reorganización del autor, Turno Cero de verdad, la biblia, los derechos y el mercado
+- **Quién:** el Claude central (Claude Code), que desde hoy lleva el motor y Turno Cero. Run City pasó a su propia sección.
+- **Qué hice:**
+  - `docs/BIBLIA-MOTOR-CITY.md`. `node motor.mjs documento` ahora también arma `dist/MOTOR-CITY-TODO.html` (`herramientas/md-html.mjs`) y suma Turno Cero, el mercado, la propiedad intelectual, el aviso legal y la seguridad.
+  - Turno Cero, las bases del juego de carreras: `docs/turno-cero/BIBLIA-TURNO-CERO.md`, `MUSICA-200.md`, `canciones.json` (las 200 fichas, `node motor.mjs canciones`) y `PROMPT-SECCION-TURNO-CERO.md`.
+  - La propiedad intelectual: `07-PATENTES-POSIBLES.md` y `08-RECLAMAR-DERECHOS.md`, y en el inventario las obras 12 a 14.
+  - El mercado: `docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`, con la simulación `herramientas/simular-mercado.mjs`.
+  - La seguridad: `SECURITY.md` y el `.gitignore` de llaves.
+- **Cómo lo probé:**
+  - `node motor.mjs canciones --resumen` da 200 por hacer, y vuelve a correr sin cambiar nada;
+  - `node herramientas/simular-mercado.mjs` es reproducible con la semilla 15122026;
+  - `node motor.mjs documento` arma el MD y el HTML;
+  - el HTML se revisó a 412 px.
+- **Qué falta:**
+  - las preguntas T‑1 a T‑7 de Turno Cero al autor;
+  - la T1, el primer capítulo jugable, sobre Motor City 6, que hace la sección de Turno Cero cuando el autor la abra;
+  - lo que solo puede hacer el autor de `SECURITY.md`;
+  - el registro en la DNDA.
+- **Riesgo:** la música con IA tiene derechos inciertos (`MUSICA-200.md` § derechos). No se publica ninguna canción sin la parte humana registrada.
+

@@ -1,5 +1,16 @@
 # Bitácora de Motor City
 
+## 15-dic-2026 · Motor City 5.10.0: la reorganización del autor, Turno Cero de verdad y los documentos · el Claude central
+- **Qué:**
+  - **Las bases de Turno Cero como juego de carreras** (`docs/turno-cero/`): la biblia, las 200 canciones con su registro (`node motor.mjs canciones`) y el prompt de su sección.
+  - **La biblia del motor** (`docs/BIBLIA-MOTOR-CITY.md`), y el documento único ahora también en HTML.
+  - **Los derechos:** las patentes posibles y cómo reclamar los derechos de autor.
+  - **El mercado:** el futuro y el lanzamiento, con su simulación.
+  - **La seguridad:** `SECURITY.md`.
+- **Por qué:** el pedido del autor del 15‑dic. Run City pasa a su sección; el Claude central se queda con el motor y Turno Cero.
+- **Pruebas:** no se tocó el código del motor (`js/` ni `motor-v6/`), así que las pruebas del motor no cambian. Las herramientas nuevas se corrieron y son reproducibles.
+- **Firma:** — el Claude central
+
 ## 13-dic-2026 · Motor City 5.10.0: el manejo de carreras · Claude A (el central)
 - **Qué:** `motor-v6/src/fisica/manejo-carrera.js`, nuevo. Son los tres perfiles del pedido del autor del 13‑dic (N4, `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md` § 4.2):
   - **calle:** el derrape con el freno de mano y el nitro ganado con maniobras;
