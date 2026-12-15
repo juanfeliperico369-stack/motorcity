@@ -1,0 +1,7742 @@
+{
+ "juego": "Turno Cero (nombre preliminar)",
+ "generado_por": "herramientas/turno-cero-canciones.mjs",
+ "reparto": "docs/turno-cero/MUSICA-200.md",
+ "emisoras": [
+  {
+   "emisora": "Electrónica",
+   "generos": [
+    "EDM",
+    "House",
+    "Techno",
+    "Trance",
+    "Ambient"
+   ],
+   "canciones": 50
+  },
+  {
+   "emisora": "Latino",
+   "generos": [
+    "Samba",
+    "Salsa",
+    "Bachata",
+    "Reguetón"
+   ],
+   "canciones": 40
+  },
+  {
+   "emisora": "Pop",
+   "generos": [
+    "Dance",
+    "Rock",
+    "R&B",
+    "Hip Hop"
+   ],
+   "canciones": 40
+  },
+  {
+   "emisora": "Alternativo",
+   "generos": [
+    "Rap",
+    "Metal",
+    "Synth",
+    "Reggae"
+   ],
+   "canciones": 40
+  },
+  {
+   "emisora": "Instrumental y Orquestal",
+   "generos": [
+    "Jazz",
+    "Soul",
+    "Psicodélico"
+   ],
+   "canciones": 30
+  }
+ ],
+ "estados": {
+  "por hacer": 200
+ },
+ "canciones": [
+  {
+   "id": "TC-EDM-01",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "big room",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-02",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "progressive house",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-03",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "electro house",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-04",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "future bass",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-05",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "big room",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-06",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "progressive house",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-07",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "electro house",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-08",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "future bass",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-09",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "big room",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-EDM-10",
+   "emisora": "Electrónica",
+   "genero": "EDM",
+   "album": "EDM (álbum de trabajo)",
+   "uso": "historia y escenario principal del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    124,
+    130
+   ],
+   "subgenero": "progressive house",
+   "idea_del_album": "la euforia de la llegada al festival; coros grandes en spanglish",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-01",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "deep house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-02",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "afro house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-03",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "tech house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-04",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "latin house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-05",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "deep house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-06",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "afro house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-07",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "tech house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-08",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "latin house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-09",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "deep house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HOU-10",
+   "emisora": "Electrónica",
+   "genero": "House",
+   "album": "House (álbum de trabajo)",
+   "uso": "historia, la ciudad de noche y la carpa House",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    126
+   ],
+   "subgenero": "afro house",
+   "idea_del_album": "manejar por Medellín de madrugada con las ventanas abajo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-01",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "melodic techno",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-02",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "industrial",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-03",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "minimal",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-04",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "hard techno",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-05",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "melodic techno",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-06",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "industrial",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-07",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "minimal",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-08",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "hard techno",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-09",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "melodic techno",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TEC-10",
+   "emisora": "Electrónica",
+   "genero": "Techno",
+   "album": "Techno (álbum de trabajo)",
+   "uso": "historia, persecuciones y el búnker Techno",
+   "titulo": null,
+   "bpm_sugerido": [
+    128,
+    138
+   ],
+   "subgenero": "industrial",
+   "idea_del_album": "la tensión de los piques y el túnel de Occidente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-01",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "uplifting",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-02",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "progressive trance",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-03",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "psytrance",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-04",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "vocal trance",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-05",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "uplifting",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-06",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "progressive trance",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-07",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "psytrance",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-08",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "vocal trance",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-09",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "uplifting",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-TRA-10",
+   "emisora": "Electrónica",
+   "genero": "Trance",
+   "album": "Trance (álbum de trabajo)",
+   "uso": "historia, los descensos y las carreras aéreas",
+   "titulo": null,
+   "bpm_sugerido": [
+    132,
+    140
+   ],
+   "subgenero": "progressive trance",
+   "idea_del_album": "la velocidad que se vuelve vuelo; Las Palmas al amanecer",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-01",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "downtempo",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-02",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "chill out",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-03",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "drone",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-04",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "lo-fi",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-05",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "downtempo",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-06",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "chill out",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-07",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "drone",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-08",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "lo-fi",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-09",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "downtempo",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-AMB-10",
+   "emisora": "Electrónica",
+   "genero": "Ambient",
+   "album": "Ambient (álbum de trabajo)",
+   "uso": "menús, el garaje, la vista panorámica y el amanecer del festival",
+   "titulo": null,
+   "bpm_sugerido": [
+    60,
+    100
+   ],
+   "subgenero": "chill out",
+   "idea_del_album": "el valle quieto después de la última carrera",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-01",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "samba-reggae",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-02",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "pagode",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-03",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "bossa",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-04",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "samba-funk",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-05",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "samba-reggae",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-06",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "pagode",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-07",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "bossa",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-08",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "samba-funk",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-09",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "samba-reggae",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAM-10",
+   "emisora": "Latino",
+   "genero": "Samba",
+   "album": "Samba (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    92,
+    104
+   ],
+   "subgenero": "pagode",
+   "idea_del_album": "la fiesta que cruza fronteras",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-01",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa dura",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-02",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa romántica",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-03",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "boogaloo",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-04",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa choke",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-05",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa dura",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-06",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa romántica",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-07",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "boogaloo",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-08",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa choke",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-09",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa dura",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SAL-10",
+   "emisora": "Latino",
+   "genero": "Salsa",
+   "album": "Salsa (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    110
+   ],
+   "subgenero": "salsa romántica",
+   "idea_del_album": "la salsa de barrio y de domingo",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-01",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata urbana",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-02",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata tradicional",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-03",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata sensual",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-04",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata fusión",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-05",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata urbana",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-06",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata tradicional",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-07",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata sensual",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-08",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata fusión",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-09",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata urbana",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-BAC-10",
+   "emisora": "Latino",
+   "genero": "Bachata",
+   "album": "Bachata (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    120,
+    140
+   ],
+   "subgenero": "bachata tradicional",
+   "idea_del_album": "el despecho con guitarra",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-01",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "dembow",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-02",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "perreo old school",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-03",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "reguetón romántico",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-04",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "moombahton",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-05",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "dembow",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-06",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "perreo old school",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-07",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "reguetón romántico",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-08",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "moombahton",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-09",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "dembow",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-REG-10",
+   "emisora": "Latino",
+   "genero": "Reguetón",
+   "album": "Reguetón (álbum de trabajo)",
+   "uso": "radio Latino",
+   "titulo": null,
+   "bpm_sugerido": [
+    88,
+    100
+   ],
+   "subgenero": "perreo old school",
+   "idea_del_album": "el pique del barrio, con humor y sin vulgaridad",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-01",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "disco",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-02",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "nu-disco",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-03",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "dance pop",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-04",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "eurodance",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-05",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "disco",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-06",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "nu-disco",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-07",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "dance pop",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-08",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "eurodance",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-09",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "disco",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-DAN-10",
+   "emisora": "Pop",
+   "genero": "Dance",
+   "album": "Dance (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    118,
+    128
+   ],
+   "subgenero": "nu-disco",
+   "idea_del_album": "la noche que empieza",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-01",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "pop rock",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-02",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "rock en español",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-03",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "garage",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-04",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "indie rock",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-05",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "pop rock",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-06",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "rock en español",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-07",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "garage",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-08",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "indie rock",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-09",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "pop rock",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-ROC-10",
+   "emisora": "Pop",
+   "genero": "Rock",
+   "album": "Rock (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    150
+   ],
+   "subgenero": "rock en español",
+   "idea_del_album": "la carretera abierta",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-01",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "neo soul",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-02",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "contemporary R&B",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-03",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "alt R&B",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-04",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "new jack swing",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-05",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "neo soul",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-06",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "contemporary R&B",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-07",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "alt R&B",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-08",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "new jack swing",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-09",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "neo soul",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RNB-10",
+   "emisora": "Pop",
+   "genero": "R&B",
+   "album": "R&B (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    100
+   ],
+   "subgenero": "contemporary R&B",
+   "idea_del_album": "el trancón con alguien al lado",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-01",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "boom bap",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-02",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "trap",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-03",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "lo-fi hip hop",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-04",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "hip hop latino",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-05",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "boom bap",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-06",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "trap",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-07",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "lo-fi hip hop",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-08",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "hip hop latino",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-09",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "boom bap",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-HIP-10",
+   "emisora": "Pop",
+   "genero": "Hip Hop",
+   "album": "Hip Hop (álbum de trabajo)",
+   "uso": "radio Pop",
+   "titulo": null,
+   "bpm_sugerido": [
+    85,
+    98
+   ],
+   "subgenero": "trap",
+   "idea_del_album": "la loma y su gente",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-01",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "rap consciente",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-02",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "freestyle",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-03",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "drill (sin violencia)",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-04",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "rap melódico",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-05",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "rap consciente",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-06",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "freestyle",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-07",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "drill (sin violencia)",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-08",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "rap melódico",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-09",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "rap consciente",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RAP-10",
+   "emisora": "Alternativo",
+   "genero": "Rap",
+   "album": "Rap (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    100
+   ],
+   "subgenero": "freestyle",
+   "idea_del_album": "contar el barrio en primera persona",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-01",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "heavy metal",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-02",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "nu metal",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-03",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "metalcore",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-04",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "stoner",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-05",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "heavy metal",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-06",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "nu metal",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-07",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "metalcore",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-08",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "stoner",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-09",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "heavy metal",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-MET-10",
+   "emisora": "Alternativo",
+   "genero": "Metal",
+   "album": "Metal (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    100,
+    180
+   ],
+   "subgenero": "nu metal",
+   "idea_del_album": "el motor al límite",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-01",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "synthwave",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-02",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "darkwave",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-03",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "synth pop",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-04",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "outrun",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-05",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "synthwave",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-06",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "darkwave",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-07",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "synth pop",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-08",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "outrun",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-09",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "synthwave",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SYN-10",
+   "emisora": "Alternativo",
+   "genero": "Synth",
+   "album": "Synth (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    90,
+    120
+   ],
+   "subgenero": "darkwave",
+   "idea_del_album": "las luces de la ciudad desde el cerro",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-01",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "roots",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-02",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "dub",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-03",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "dancehall",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-04",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "reggae en español",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-05",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "roots",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-06",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "dub",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-07",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "dancehall",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-08",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "reggae en español",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-09",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "roots",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-RGG-10",
+   "emisora": "Alternativo",
+   "genero": "Reggae",
+   "album": "Reggae (álbum de trabajo)",
+   "uso": "radio Alternativo",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    90
+   ],
+   "subgenero": "dub",
+   "idea_del_album": "la playa al final del viaje",
+   "idiomas": [
+    "es",
+    "en"
+   ],
+   "voz": "por decidir",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-01",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "latin jazz",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-02",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "jazz fusión",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-03",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "big band",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-04",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "acid jazz",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-05",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "latin jazz",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-06",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "jazz fusión",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-07",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "big band",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-08",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "acid jazz",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-09",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "latin jazz",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-JAZ-10",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Jazz",
+   "album": "Jazz (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    180
+   ],
+   "subgenero": "jazz fusión",
+   "idea_del_album": "el taller a medianoche",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-01",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "soul orquestal",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-02",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "funk",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-03",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "gospel",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-04",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "northern soul",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-05",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "soul orquestal",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-06",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "funk",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-07",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "gospel",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-08",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "northern soul",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-09",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "soul orquestal",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-SOU-10",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Soul",
+   "album": "Soul (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    70,
+    110
+   ],
+   "subgenero": "funk",
+   "idea_del_album": "la familia del taller",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-01",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "rock psicodélico",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-02",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "cumbia psicodélica",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-03",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "orquestal cinematográfico",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-04",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "kraut",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-05",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "rock psicodélico",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-06",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "cumbia psicodélica",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-07",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "orquestal cinematográfico",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-08",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "kraut",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-09",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "rock psicodélico",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  },
+  {
+   "id": "TC-PSI-10",
+   "emisora": "Instrumental y Orquestal",
+   "genero": "Psicodélico",
+   "album": "Psicodélico (álbum de trabajo)",
+   "uso": "radio Instrumental",
+   "titulo": null,
+   "bpm_sugerido": [
+    80,
+    130
+   ],
+   "subgenero": "cumbia psicodélica",
+   "idea_del_album": "el calor del cañón y el espejismo del desierto",
+   "idiomas": [],
+   "voz": "instrumental",
+   "estado": "por hacer",
+   "autoria": {
+    "letra": null,
+    "melodia_o_idea": null,
+    "arreglo_y_edicion": null,
+    "seleccion": "el autor"
+   },
+   "herramienta": {
+    "nombre": null,
+    "plan": null,
+    "version_del_modelo": null,
+    "fecha": null,
+    "prueba_de_licencia": null
+   },
+   "archivos": {
+    "master": null,
+    "juego_opus": null,
+    "stems": null
+   },
+   "notas": ""
+  }
+ ]
+}

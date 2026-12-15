@@ -1,4 +1,146 @@
-<!-- Generado por node motor.mjs documento · Motor City 5.9.1 · no se edita a mano: edita los documentos de origen -->
+<!-- Generado por node motor.mjs documento · Motor City 5.10.0 · no se edita a mano: edita los documentos de origen -->
+
+# La biblia de Motor City y Turno Cero
+
+> **15‑dic‑2026 · Motor City 5.10.0 · Motor City 6 (`motor-v6/`).** El Claude central la escribió cuando el autor reorganizó el proyecto. Run City pasó a su propia sección; EnCicla 3D y El Metro 3D siguen con las suyas. **El proyecto principal del Claude central es el motor, y después Turno Cero.**
+> **Todo junto, con los anexos:** `node motor.mjs documento` arma `dist/MOTOR-CITY-TODO.md` y `dist/MOTOR-CITY-TODO.html`.
+> Si algo de aquí choca con un pedido del autor, manda el pedido (`CLAUDE.md`, «Lo vigente»).
+
+---
+
+## 0. En una página
+
+**Motor City** es el motor común de los juegos del autor. Es un solo motor para varios juegos, hecho para celulares modestos y la web, sin librerías de pago ni internet en el juego. Hay dos generaciones:
+
+| | Motor City 5 | Motor City 6 |
+|---|---|---|
+| **Qué es** | El motor clásico: `js/` en fragmentos numerados (`00-nucleo.js` … `47-clasicos.js`), que se arman en `dist/motor.js` y se usan como `MC` | El motor 3D modular («Efecto GTA · Medellín 1:1»): módulos ES sobre three.js en `motor-v6/src/` |
+| **Lo que trae** | El mundo MC4 por sectores, el generador, el tráfico, el transporte, la física, la economía, la ciencia, las vistas 2D, pixel y pseudo‑3D, el planeta y el Craqueador | La cámara cenital única, la física de los choques que deslizan, el GPS común, el tráfico cercano, la utilería, la escala SI, el terreno y el parkour |
+| **Quién lo usa** | EnCicla y El Metro originales (copiado con `node motor.mjs sincronizar`), Run Scooter y la demo de Turno Cero | Run City (la copia está en `Run-City/motor/`, que se trae con `herramientas/traer-motor.mjs`) y, por Run City, EnCicla 3D y El Metro 3D |
+
+**La demo:**
+- web: https://juanfeliperico369-stack.github.io/motorcity/
+- APK: `MotorCity-getaway.apk`, en las entregas del repositorio.
+
+Es la demo de Turno Cero: la cámara de persecución, el manejo arcade frenético, las carreras retro en pseudo‑3D (`MC.Pista`) y las misiones. Está hecha en `juegos/getaway/`.
+
+**Turno Cero** es el juego que sigue: carreras callejeras en Medellín, con mundo abierto, música electrónica y arte de verdad (§ 3).
+
+---
+
+## 1. Las reglas del motor
+
+1. **Un solo motor para todos.** Lo común sube al motor (el GPS, la cámara, los choques); lo propio de cada juego se queda en su juego.
+2. **Celulares modestos:** Android 7 (WebView 119 o más) e iPhone 8/X (iOS 16). Se usa la plataforma web Baseline, y lo más nuevo solo con detección y un respaldo corto.
+3. **Sin librerías ni internet en el juego.** El arte nuevo siempre lleva un respaldo procedural.
+4. **Números reales** (la skill `motor-city-ciencia`): unidades SI, fórmulas con su fuente y pruebas con valores conocidos. Una unidad es un metro.
+5. **Una sola cámara y nada pintado en el suelo** en el mundo 3D (el pedido del autor del 25‑nov). Turno Cero es la excepción: el autor le pidió cuatro vistas.
+6. **No se rompen los guardados** de ningún juego.
+7. **Las pruebas en verde** (`node motor.mjs prueba --navegador`) antes de unir. Nadie sube directo a `main` y nunca se fuerza un push.
+8. **Si se cambia el motor desde otro juego**, se abre un reporte: `node motor.mjs reporte "título" --juego X`.
+9. **Español de Colombia, para todo público.** No se recogen datos personales y no se suben llaves (`SECURITY.md`).
+10. **De los juegos de referencia solo se toman mecánicas:** ningún nombre, arte, música ni nivel.
+
+---
+
+## 2. Lo que hay en el repositorio
+
+| Carpeta | Qué es |
+|---|---|
+| `js/` | Motor City 5, en fragmentos numerados (`MOTOR.md` es el contrato) |
+| `motor-v6/` | Motor City 6 (`motor-v6/README.md` y `docs/PLAN-RECONSTRUCCION-3D-V6.md`) |
+| `juegos/getaway/` | La demo de Turno Cero: el contenido, la historia, el mundo abierto, el cine, el sigilo, los modos, los minijuegos y lo retro |
+| `juegos/mandados/` | Mandados, el juego de prueba del motor, el que juega el público simulado |
+| `juegos/turno-cero/` | La cápsula de Turno Cero en el motor |
+| `geo/` | El craqueo de territorios: `territorio.py` lleva cualquier lugar a MC4, y además sirve para sanear y para la rasante |
+| `datos/`, `ciudades/` y `capas/` | Los mundos craqueados y las reglas de estilo de cada ciudad |
+| `herramientas/` | El documento único, la sincronización, el historial, los capturas, el Craqueador, la simulación del mercado y las canciones de Turno Cero |
+| `pruebas/` | Las pruebas del motor |
+| `docs/` | Los planes, las investigaciones, los pedidos, la propiedad intelectual y Turno Cero |
+| `.claude/skills/` y `.agents/skills/` | Las skills del proyecto, que cargan las IA (ver `CLAUDE.md`) |
+
+**Los comandos** (`node motor.mjs …`):
+
+| Comando | Qué hace |
+|---|---|
+| `construir` | Arma `dist/motor.js`, los mundos y el banco de pruebas |
+| `prueba --navegador` | Corre las pruebas |
+| `sincronizar RUTA` | Copia el motor a un juego (o solo compara, con `--verificar`) |
+| `documento` | Arma el documento único con todo, en MD y en HTML |
+| `craquear --id ID …` | Lleva cualquier lugar a un mundo y a PNG, SVG, DXF, GLB, OBJ, STL o video |
+| `exportar ID` | Saca el mundo en glTF, alturas RAW 16 y escena JSON, para Godot, Unity o Unreal |
+| `publico` | Pone al público simulado a jugar Mandados (es una hipótesis, no un dato) |
+| `historial` | Saca la cronología de cada obra desde git, el anexo 6 de la propiedad intelectual |
+| `canciones --resumen` | Lleva el registro de las 200 canciones de Turno Cero |
+| `skills --integrar --agente X` | Deja listas las skills propias y externas para cada IA |
+
+---
+
+## 3. Turno Cero
+
+**Lo que pidió el autor (15‑dic‑2026):**
+- un juego de carreras en 3D, con estilo 2D y pixel;
+- cuatro vistas: panorámica, cenital, general y tercera persona;
+- autos de lujo y de colección, competencias como las de óvalo y las de monoplazas, carreras callejeras, mundo abierto y personaje jugable;
+- motos y aviones;
+- una trama ruda pero simpática, con el estilo de EnCicla, minimapas y el grabado en vista cenital 3D;
+- carreras callejeras en Medellín con alma de festival: carreras en el desierto que terminan en conciertos de música electrónica, adaptadas a nuestro contexto;
+- 200 canciones.
+
+El juego viejo que llevaba ese nombre (un thriller de espionaje para mayores de 18, `docs/TURNO-CERO.md`) queda como historia: el nombre preliminar pasa al juego nuevo.
+
+| Documento | Qué trae |
+|---|---|
+| `docs/turno-cero/BIBLIA-TURNO-CERO.md` | La idea, los pilares, las cuatro vistas y la repetición grabada, el aspecto, el mundo (el valle, el Oriente, el Occidente y el «desierto»), la historia en siete capítulos, la jugabilidad (los tipos de carrera, la Liga Óvalo, la Fórmula Andina, las motos, los aviones, las maquinitas pixel, el taller, la colección y los festivales), la técnica, las fases T0 a T4 y las preguntas para el autor |
+| `docs/turno-cero/MUSICA-200.md` | Las 200 canciones: las 50 de la historia y los festivales en EDM, house, techno, trance y ambient, y las 150 de las radios (15 géneros de 10 canciones); con qué herramienta hacerlas, cómo dirigirlas, el spanglish, los derechos y el calendario |
+| `docs/turno-cero/canciones.json` | Las 200 fichas, una por canción, con su código, su género, su tempo y su estado (`node motor.mjs canciones`) |
+| `docs/turno-cero/PROMPT-SECCION-TURNO-CERO.md` | El prompt para la sección que tomará Turno Cero cuando el Claude central deje las bases |
+
+**El orden:** primero se terminan el motor y las bases (T0). Después la sección de Turno Cero hace la T1, el primer capítulo jugable en el valle, sobre Motor City 6. Los cambios al motor vuelven por PR a `motorcity`.
+
+---
+
+## 4. El negocio y los derechos
+
+- **El mercado, el futuro y el lanzamiento** (`docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`): el mercado con sus fuentes, la competencia, tres futuros, una simulación de Monte Carlo (`node herramientas/simular-mercado.mjs`), el plan de 2027 (gamescom latam, Steam Next Fest y SOFA), la monetización sin publicidad ni datos y los riesgos.
+- **La propiedad intelectual** (`docs/propiedad-intelectual/`):
+  - el inventario de obras;
+  - el registro en la DNDA;
+  - las huellas;
+  - el historial;
+  - **las patentes posibles (07)**: en Colombia el software como tal no se patenta, y solo una técnica merece una búsqueda del estado de la técnica;
+  - **cómo reclamar los derechos (08)**: el kit de pruebas, la carta de cese y desista, el aviso a las plataformas y la contranotificación.
+- **El aviso legal:** `AVISO-LEGAL.md`. **La misión y la visión:** `docs/VISION-Y-MISION.md`.
+
+---
+
+## 5. Las secciones desde el 15‑dic
+
+| Sección | Repositorio | Lleva |
+|---|---|---|
+| **El Claude central** | `motorcity` | El motor (Motor City 5 y 6), la demo, las bases de Turno Cero, la propiedad intelectual y el negocio |
+| **Run City** | `Run-City` | El juego central (`Run-City/docs/RELEVO-SECCION-RUN-CITY.md`) |
+| **EnCicla** | `BicicletasUno` | Juega EnCicla y EnCicla 3D |
+| **El Metro** | `MetroZero` | El Metro y El Metro 3D |
+| **Turno Cero** (cuando se abra) | `motorcity`, o su propio repositorio si el autor lo decide | El juego de carreras |
+
+Las secciones se avisan por `coord/buzon/` de cada repositorio. El motor no se cambia desde un juego sin un reporte y un PR aquí.
+
+---
+
+## 6. El mapa de los documentos
+
+| Para | Lee |
+|---|---|
+| El relevo entre IAs | `CONTEXTO-RELEVO.md` |
+| Todo el contexto del motor | `docs/DOCUMENTO-UNICO.md` |
+| El contrato técnico | `MOTOR.md` |
+| Cómo contribuir | `CONTRIBUIR.md` |
+| Los pedidos del autor | `docs/PEDIDOS.md` y `docs/PEDIDO-DEL-AUTOR-2026-11-25.md` |
+| Motor City 6 | `motor-v6/README.md` y `docs/PLAN-RECONSTRUCCION-3D-V6.md` |
+| Turno Cero | `docs/turno-cero/` |
+| La seguridad | `SECURITY.md` |
+| La bitácora | `BITACORA.md` |
 
 # Contexto y entrega de Codex · Motor City y Turno Cero
 
@@ -1318,6 +1460,40 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - la Plaza Botero (Medellín) y el Monas (Yakarta);
   - los formatos validados;
   - `node motor.mjs prueba`: 146 bien.
+
+### Claude central · 9‑dic‑2026 · Motor City 5.9.1, la demo de Turno Cero y la versión central de Run City
+- **Lo vigente está en Run-City:** `docs/RELEVO-10DIC.md` (Run City 0.35.0). Trae lo hecho, los links, lo que falta para cada IA y sus prompts.
+- **Hecho aquí:**
+  - 5.9.0 y 5.9.1 (`motor-v6/`): la red de seguridad del suelo y el borde de las bajadas fuertes. Run City ya trae esta copia.
+  - Turno Cero 6, la demo de la huida (`juegos/turno-cero/juego/?demo=huida`): la cámara de persecución, la policía por el rastro, las estrellas, el nitro, el derrape, las embestidas y el récord.
+  - `dist/` reconstruido. Seguía en 5.5.2, y la prueba de la versión fallaba con él.
+  - La skill `motor-city-diseno-ui`, § 3: la cámara de cada juego, dónde se rediseña cada interfaz y la **flexibilidad** del autor (nada se cruza, nada entra de golpe).
+- **Falta:** el § 3 de `Run-City/docs/RELEVO-10DIC.md`, por IA. Para Turno Cero:
+  - el arte de la patrulla;
+  - el helicóptero desde 4★;
+  - los retenes desde 3★;
+  - una prueba del derrape que no termine en choque.
+
+### 15‑dic‑2026 · el Claude central: la reorganización del autor, Turno Cero de verdad, la biblia, los derechos y el mercado
+- **Quién:** el Claude central (Claude Code), que desde hoy lleva el motor y Turno Cero. Run City pasó a su propia sección.
+- **Qué hice:**
+  - `docs/BIBLIA-MOTOR-CITY.md`. `node motor.mjs documento` ahora también arma `dist/MOTOR-CITY-TODO.html` (`herramientas/md-html.mjs`) y suma Turno Cero, el mercado, la propiedad intelectual, el aviso legal y la seguridad.
+  - Turno Cero, las bases del juego de carreras: `docs/turno-cero/BIBLIA-TURNO-CERO.md`, `MUSICA-200.md`, `canciones.json` (las 200 fichas, `node motor.mjs canciones`) y `PROMPT-SECCION-TURNO-CERO.md`.
+  - La propiedad intelectual: `07-PATENTES-POSIBLES.md` y `08-RECLAMAR-DERECHOS.md`, y en el inventario las obras 12 a 14.
+  - El mercado: `docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`, con la simulación `herramientas/simular-mercado.mjs`.
+  - La seguridad: `SECURITY.md` y el `.gitignore` de llaves.
+- **Cómo lo probé:**
+  - `node motor.mjs canciones --resumen` da 200 por hacer, y vuelve a correr sin cambiar nada;
+  - `node herramientas/simular-mercado.mjs` es reproducible con la semilla 15122026;
+  - `node motor.mjs documento` arma el MD y el HTML;
+  - el HTML se revisó a 412 px.
+- **Qué falta:**
+  - las preguntas T‑1 a T‑7 de Turno Cero al autor;
+  - la T1, el primer capítulo jugable, sobre Motor City 6, que hace la sección de Turno Cero cuando el autor la abra;
+  - lo que solo puede hacer el autor de `SECURITY.md`;
+  - el registro en la DNDA.
+- **Riesgo:** la música con IA tiene derechos inciertos (`MUSICA-200.md` § derechos). No se publica ninguna canción sin la parte humana registrada.
+
 
 # MOTOR CITY · Documento único
 
@@ -4917,8 +5093,905 @@ El repositorio queda **abierto para las IAs que desarrollan cada juego**: Juega 
 
 ---
 
+# ANEXO T1. Turno Cero: la biblia del juego de carreras (15‑dic) (`docs/turno-cero/BIBLIA-TURNO-CERO.md`)
+
+
+> **El pedido del autor (15‑dic‑2026), en sus palabras:**
+> «Un videojuego de carreras en 3D, con estilo 2D y Pixel, con vista panorámica, cenital, general y en tercera, con temas de autos de lujo y colección, de competencias como NASCAR o Formula uno, carreras callejeras, de mundo abierto y personaje jugable, todo esto en una trama ruda pero simpatica, con estilo encicla, con mini mapas, algunos gráficos en 2D y Pixeles, con grabado en vista cenital en 3D, además de carros implementa motos y aviones […]. Pienso hacer un videojuego sobre carreras callejeras en medellín […] me baso en la idea de forza horizon 2 cuando se hacían carreras en el desierto o se llegaba directamente a conciertos de música electrónica, todo muy al estilo de burningman, entonces la idea es adaptar eso al contexto de acá […] seguirá siendo la música electrónica […] pienso hacer 200 canciones para el videojuego».
+>
+> **Qué cambia:** la demo de Turno Cero (el thriller de espionaje de Motor City 4 y 5, `docs/TURNO-CERO.md`) **deja de ser el juego**. Se vuelve un juego de carreras de verdad, con esta biblia como base. De la demo se conservan el motor, la técnica de conducción, la ciudad y lo que sirva; su historia de espionaje queda como historia del proyecto.
+>
+> **Las referencias que dio el autor** son de dónde se toman **solo mecánicas**: nunca nombres, arte, música, logos, personajes ni niveles. Ningún carro, moto, avión, liga, patrocinador ni festival lleva el nombre de una marca real sin licencia.
+
+---
+
+### 1. La idea en una frase
+**Turno Cero es el juego de carreras de Medellín:** piques de madrugada, autos de colección, ligas de óvalo y de fórmula, motos y aviones, en un mundo abierto del Valle de Aburrá y sus afueras que termina, cada temporada, en un festival de música electrónica en el desierto.
+
+### 2. Los pilares (lo que nunca se negocia)
+1. **Manejar se siente bien desde el primer segundo.** Arcade con alma de simulador: entra fácil, tiene fondo para quien quiera derrapar, rebufar y entrar a los pits.
+2. **Medellín de verdad, sin clichés.** Las lomas, la ladera, Las Palmas, la autopista, el río, el Metro arriba, la gente. **Nada de narcotráfico ni de estereotipos del pasado**: la ciudad que se muestra es la de hoy, la que la gente quiere que vean.
+3. **Ruda pero simpática.** Personajes con calle y con humor, rivales que se respetan, mecánicos que regañan con cariño. Groserías suaves y opcionales; nunca crueldad.
+4. **La música manda.** 200 canciones propias. La electrónica es el alma; las radios dan el color.
+5. **Se ve como nada más.** 3D con alma de dibujo: el estilo EnCicla (plano, claro, de tarde), con detalles en 2D y en pixel, y la vista cenital como firma.
+6. **Corre en un celular modesto.** Si no corre a 30 fps en un Android de gama media, no está terminado.
+
+### 3. Las cuatro vistas y el grabado
+El pedido del 25‑nov («una sola cámara») es para Run City, EnCicla y El Metro. **Turno Cero pide lo contrario**, y aquí manda lo suyo:
+
+| Vista | Para qué | De qué referencia (solo la mecánica) |
+|---|---|---|
+| **Cenital** | La firma del juego: el piques visto desde arriba, como los clásicos de mundo abierto vistos desde el cielo. Es la vista de las persecuciones y de la ciudad apretada | GTA 1 y 2, Chinatown Wars, PAKO Forever, Super Arcade Racing |
+| **General** | Una cámara alta y alejada, en diagonal, para leer el circuito y el tráfico | Los arcades de pista de los 90 |
+| **Tercera persona** | Detrás del carro, para las carreras de velocidad y las ligas | Need for Speed, Forza Horizon, APEX Racer |
+| **Panorámica** | La postal: el valle entero desde los cerros, el festival al atardecer, la llegada en avión | Forza Horizon, el modo foto |
+
+- **Cambiar de vista** es un botón, y cada carrera sugiere la suya.
+- **El grabado («la repetición»):** cada carrera se graba como datos (no como video): la posición, la rotación y la velocidad de cada vehículo, 20 veces por segundo. Al terminar se mira **en la vista cenital 3D**, con cámara libre, a cámara lenta y con un filtro pixel opcional. Se puede exportar como clip corto para compartir.
+- **El minimapa** siempre está: dibujado plano, en el estilo EnCicla, con la ruta, los rivales y los radares.
+
+### 4. Cómo se ve: 3D con 2D y pixel
+- **El mundo en 3D**, con el acabado de Run City (la tinta en los bordes, el color de tarde y la viñeta) y la paleta del estilo EnCicla: verdes de ladera, ladrillo, cielo limpio, sombras de color.
+- **Lo 2D:** las escenas de la historia como **viñetas de cómic** (paneles que se deslizan, con globos de texto); los menús del taller; el editor de diseños para pintar los carros.
+- **Lo pixel:** el HUD (velocímetro, posición, tiempo) con una letra pixel legible; las carátulas de los 20 álbumes; los íconos del mapa; las **maquinitas** del festival (minijuegos pixel jugables dentro del juego, § 7.6); y un filtro pixel opcional para el grabado.
+- **Los carros:** formas propias, inspiradas en épocas («el sedán de lujo alemán de los 2000», «el deportivo italiano de los 80», «el campero de la zona cafetera»), nunca copias de un modelo real.
+- **El arte de verdad:** el autor lo dirige; la IA lo propone y el autor elige. Una **biblia de arte** (por hacer en la fase T1) fija la paleta, las proporciones, el grosor de la tinta y una hoja de referencia por carro y por personaje. Todo el arte nuevo trae su respaldo procedural (como en El Metro): el juego funciona aunque falte una imagen.
+
+### 5. El mundo
+| Región | Qué es | Para qué carreras |
+|---|---|---|
+| **El Valle de Aburrá** | Medellín y su área, de los datos reales de Run City (las calles, el relieve, el Metro, los cables) | Piques, sprints, circuitos urbanos, persecuciones, entregas contra reloj |
+| **El Oriente** | Las Palmas, Santa Elena, Rionegro, el aeropuerto y Guatapé | El descenso de montaña (Las Palmas), los sprints de carretera, la llegada en avión |
+| **El Occidente** | El túnel, el cañón del río Cauca y Santa Fe de Antioquia: calor seco, tierra y rocas | **El «desierto» del juego:** rally, todoterreno, saltos, el festival de la primera temporada |
+| **El Desierto** (expansión) | Un desierto de la costa, inspirado en La Guajira: dunas, salinas, el mar | El gran festival, las carreras de arena, la última carrera de la historia |
+| **Las pistas** | Un óvalo y un autódromo inventados, a las afueras | Las dos ligas profesionales (§ 7.3) |
+
+- **Lo real y lo inventado:** la geografía (los barrios, las montañas, los ríos, las vías) es real. Los negocios, los talleres, las ligas, los festivales, las marcas y las personas son inventados.
+- **El mundo vivo:** el tráfico, la gente y los semáforos de Run City; la hora del día y la lluvia de la tarde; el Metro que pasa por arriba.
+
+### 6. La historia: «Turno Cero»
+**La premisa.** En Medellín, el *turno cero* es la hora en que acaba el turno de la noche y la ciudad queda quieta: la hora de los piques. El jugador es **una o un joven mecánico** del taller de su familia, en una loma del oriente de la ciudad, que maneja mejor de lo que arregla. Una noche le presta el carro de un cliente a quien no debía, gana un pique que no debía ganar, y el taller queda con una deuda y con fama.
+
+**El elenco** (nombres de trabajo; el autor decide los definitivos):
+- **La protagonista o el protagonista:** se elige su cara y su nombre. Habla poco y maneja mucho.
+- **La tía del taller:** la que sabe de motores; regaña con cariño y nunca pierde una apuesta.
+- **El DJ de la emisora pirata** de la loma: el amigo de infancia que pone la música (las radios del juego son su sueño) y que sueña con tocar en el festival.
+- **La rival:** la piloto de una cuadrilla del otro lado del río, rápida y orgullosa; empieza enemiga y termina en el mismo equipo.
+- **El promotor del festival:** un personaje enorme y teatral que organiza las carreras de las afueras.
+- **Los agentes de tránsito:** las persecuciones son con ellos, de habilidad y con humor (las multas se pagan trabajando en el taller). Sin armas.
+
+**Los capítulos** (temporadas):
+1. **La loma:** piques de barrio, el primer carro propio, la deuda.
+2. **La ciudad:** las cuadrillas, los circuitos urbanos, el respeto.
+3. **La montaña:** Las Palmas de madrugada, el Oriente, las motos.
+4. **El calor:** el Occidente, el rally y **el primer festival**.
+5. **Las ligas:** el óvalo y la fórmula, los equipos, los pits.
+6. **El cielo:** la escuela de vuelo del aeropuerto y las carreras aéreas.
+7. **El desierto:** el gran festival y la última carrera.
+
+**El tono:** como una buena película de barrio con carros: risas, orgullo, familia y velocidad. Es **«ruda pero simpática»**: se dice «parce», se pelea por un repuesto y se celebra con empanadas.
+
+**La edad:** se propone **para mayores de 12** (lenguaje suave y opcional, peligro de carreras, nada de armas ni drogas). Es una pregunta para el autor (§ 13), porque la demo anterior era para adultos.
+
+### 7. Cómo se juega
+#### 7.1 El mundo abierto y el personaje
+- Se maneja por todo el mapa sin pantallas de carga y **se baja del carro**: se camina (con el personaje de Run City), se entra al taller, al concesionario, a la escuela de vuelo y al festival.
+- **Los retos del camino:** radares de velocidad, zonas de derrape, saltos, tramos cronometrados y los **coleccionables** (calcomanías pixel escondidas, los «hallazgos de garaje» con carros viejos para restaurar).
+- **Las entregas contra reloj** con el estilo EnCicla: el taller manda repuestos por la ciudad, y cada entrega enseña un barrio.
+
+#### 7.2 Las carreras callejeras
+| Tipo | Cómo es | De qué referencia (solo la mecánica) |
+|---|---|---|
+| **Pique** | Arrancada en línea recta: cambios en el momento justo y nitro | APEX Racer, la cultura del pique |
+| **Sprint** | De un punto a otro de la ciudad, con tráfico | Need for Speed, Super Arcade Racing |
+| **Circuito** | Vueltas por calles cerradas | Forza Horizon |
+| **Derrape** | Puntos por ángulo, velocidad y cercanía a la pared; también en parejas | FR Legends |
+| **Descenso** | Las Palmas de madrugada, cuesta abajo, uno contra uno | El *touge* japonés |
+| **Persecución** | Escapar de los agentes de tránsito o perseguir al que se voló un pique | PAKO Forever, Getaway, GTA 1 y 2 |
+| **Sin fin** | Manejar por la autopista de noche sin chocar, con la música | #DRIVE |
+
+#### 7.3 Las ligas profesionales
+- **La Liga Óvalo** (la mecánica de las carreras de óvalo): rebufo (ir pegado detrás para ganar velocidad), entrar a los pits, banderas amarillas, carreras largas en una pista inventada.
+- **La Fórmula Andina** (la mecánica de la fórmula): monoplazas, clasificación, desgaste de las llantas, una o dos paradas, el clima que cambia.
+- **Lo justo:** ayudas regulables (frenado, línea ideal, control de tracción) para que las ligas sean para todos.
+
+#### 7.4 Las motos
+Motos de calle, de reparto, supermotos y de motocross. Carreras propias (sprints entre el tráfico, motocross en el Occidente) y se pueden usar en el mundo abierto.
+
+#### 7.5 Los aviones
+- **El vuelo libre:** de la avioneta al avión acrobático, sobre el valle y las regiones (un simulador de vuelo sencillo: sustentación, pérdida, viento).
+- **Las carreras aéreas:** por aros, cerca del suelo, contra el reloj o contra rivales.
+- **Esquivar:** un reto de supervivencia donde se esquivan fuegos artificiales y drones (la mecánica de *Missiles*), sin disparos a personas.
+- **Contra el carro:** como en las exhibiciones del festival, una carrera de un carro contra un avión, o contra la cabina de un cable.
+
+#### 7.6 Las maquinitas del festival
+En el festival hay maquinitas pixel que se juegan de verdad: un matamarcianos vertical (la mecánica de *1945*) donde se derriban globos y drones, un pique de 8 bits y una carrera cenital de 16 bits. Son cortas, dan premios y muestran el estilo pixel del juego.
+
+#### 7.7 El taller y la colección
+- **Comprar, restaurar y coleccionar:** autos de lujo, de colección y viejos de pueblo; cada uno con su ficha y su historia.
+- **Afinar:** motor, transmisión, suspensión, llantas y peso, con números que se entienden.
+- **Pintar:** un editor 2D de diseños (colores, franjas, calcomanías propias del juego). Nada de logos reales.
+- **El garaje** como museo: se recorre a pie.
+
+#### 7.8 El festival
+- Cada temporada termina en **el festival**, a las afueras de la ciudad: escenarios con la música electrónica del juego, carreras de exhibición, las maquinitas y la llegada en carro, en moto o en avión.
+- **Los escenarios por género:** EDM (el principal), House, Techno, Trance y Ambient (el del amanecer, después de la última carrera).
+- Es la versión local de los festivales del desierto: la creatividad, la comunidad y la música, contadas desde aquí.
+
+#### 7.9 Las radios
+Mientras se maneja, se cambia de emisora. Cada emisora tiene su locutor, sus cuñas inventadas y sus canciones (§ 8). La emisora pirata del DJ del barrio es la de la historia.
+
+#### 7.10 Jugar con otros (después del lanzamiento)
+Fantasmas (correr contra el grabado de otro), tablas de tiempos, retos de la semana y, más adelante, piques en línea.
+
+### 8. La música: 200 canciones
+**El reparto del autor:**
+- **50 canciones de electrónica** (la banda sonora de la historia y de los conciertos del festival): **EDM, House, Techno, Trance y Ambient**, 10 de cada una.
+- **150 canciones para la radio**, 10 por género (15 álbumes):
+  - **Latino:** Samba, Salsa, Bachata y Reguetón;
+  - **Pop:** Dance, Rock, R&B y Hip Hop;
+  - **Alternativo:** Rap, Metal, Synth y Reggae;
+  - **Instrumental y Orquestal:** Jazz, Soul y Psicodélico.
+- Las letras en **spanglish**, con frases de otros idiomas. Con 10 canciones por género hay espacio para los subgéneros y los estilos derivados.
+
+**En el juego** son **5 emisoras** (Electrónica, Latino, Pop, Alternativo e Instrumental) y **20 álbumes** (5 de electrónica y 15 de radio).
+
+**Todo el plan de producción** (las herramientas recomendadas, el contrato de cada canción, el registro para los derechos de autor, el calendario y el formato en el juego) está en **`MUSICA-200.md`**. La lista de las 200 canciones, con su estado, la genera `node herramientas/turno-cero-canciones.mjs` en `canciones.json`.
+
+### 9. La técnica
+- **El motor:** Motor City 6 (`motor-v6/`, three.js), el mismo de Run City. Turno Cero toma de Run City la tubería del mundo del valle (los sectores de 250 m y las teselas de lo lejano), el tráfico, la gente, el acabado y la dinámica de los vehículos (`dinamica.js`, que ya trae carros de carrera).
+- **Lo que hay que agregar al motor** (por PR en `motorcity`, que es la sección de este juego):
+  - las cuatro vistas y el grabado (§ 3);
+  - el modelo de derrape (ángulo de deslizamiento, contravolante asistido), el rebufo, el desgaste de las llantas y los pits;
+  - las motos (inclinación, el centro de masa) y el vuelo (sustentación, resistencia, empuje y pérdida; la avioneta de Run City es el punto de partida);
+  - las regiones fuera del valle, con la misma tubería del Craqueador (`docs/CRAQUEADOR.md`);
+  - la música por emisoras: Web Audio con canciones en Opus de 64 a 80 kbps.
+- **El peso:** 200 canciones son de 340 a 400 MB en Opus. La APK base lleva una emisora; las demás se bajan como paquetes desde el juego y quedan guardadas (con el *service worker* en la web).
+- **Dónde vive el código:** lo ideal es **un repositorio propio** (`TurnoCero`), que el autor crea y agrega a la sección. Mientras tanto vive en `motorcity/turno-cero/`, sin tocar la demo vieja (`juegos/getaway/`).
+- **Las reglas técnicas del proyecto:** sin librerías de más (three.js es la del motor), el guardado no se rompe (`turnocero.v1`), las pruebas son honestas y nada se reporta sin jugarlo a 412 × 860.
+
+### 10. Lo que se gana y cómo se vende (resumen)
+El plan completo, con la investigación y la simulación, está en **`docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`**. En corto:
+- **Gratis con compras justas** en el celular (carros y pinturas cosméticos, el pase de temporada del festival, sin pagar para ganar) y **de pago en PC** (Steam).
+- **La música es un negocio aparte:** los 20 álbumes en las plataformas de música, conciertos y el festival como marca propia.
+- **El lanzamiento:** la rebanada vertical en itch.io y como prueba cerrada en Google Play; las ferias de Latinoamérica; la comunidad de los piques y del derrape; y la banda sonora como anzuelo antes del juego.
+
+### 11. Las fases
+| Fase | Qué se entrega | Cuánto |
+|---|---|---|
+| **T0 · Las bases** | Esta biblia, `MUSICA-200.md`, el registro de las 200 canciones y el prompt de la sección (`PROMPT-SECCION-TURNO-CERO.md`) | Hecho, 15‑dic |
+| **T1 · La rebanada vertical** | El Poblado y Las Palmas; 3 carros y 1 moto; pique, sprint, circuito y derrape; el taller; las 4 vistas y el grabado cenital; 1 emisora (10 canciones) y 3 temas del festival; web y APK | 6 a 8 semanas |
+| **T2 · El valle** | Todo el Valle de Aburrá; los capítulos 1 a 3; las persecuciones con tránsito; los coleccionables; 2 emisoras | 8 a 12 semanas |
+| **T3 · Las regiones y el festival** | El Oriente y el Occidente; el primer festival; las ligas; los aviones; las 5 emisoras | 12 a 16 semanas |
+| **T4 · Pulir y lanzar** | 30 fps en gama media; accesibilidad; la tienda; la campaña | 6 a 8 semanas |
+| **Después** | El Desierto (expansión), jugar con otros, la temporada 2 | — |
+
+La música va en paralelo, a unas 4 canciones por semana: las 200 en un año.
+
+### 12. Las reglas de Turno Cero
+- Solo mecánicas de los juegos de referencia; nada de su nombre, arte, música ni niveles.
+- Ninguna marca real (carros, motos, aviones, repuestos, bebidas, patrocinadores, festivales, ligas) sin licencia.
+- Ninguna persona real, y ningún lugar real acusado de nada.
+- Nada de narcotráfico, armas ni drogas en la historia.
+- Español de Colombia en el juego; las letras de las canciones, en spanglish.
+- No se recogen datos personales; nunca se suben llaves.
+- Nada se reporta como hecho sin jugarlo en el navegador a 412 × 860 y en la APK, con capturas.
+
+### 13. Preguntas para el autor (se sigue mientras tanto con lo propuesto)
+| # | Pregunta | Mientras tanto |
+|---|---|---|
+| T‑1 | ¿Para qué edad? La demo era para adultos; la idea nueva es «ruda pero simpática» | Mayores de 12 |
+| T‑2 | ¿Se conserva a Mara Vega, de la demo, como protagonista, o se elige personaje? | Se elige personaje; Mara Vega puede ser la tía del taller |
+| T‑3 | ¿El nombre definitivo? | Turno Cero |
+| T‑4 | ¿Un repositorio propio (`TurnoCero`)? | `motorcity/turno-cero/` |
+| T‑5 | ¿Las letras las escribe el autor, o la IA y el autor las edita? (cambia lo que se puede registrar, `MUSICA-200.md`, § 5) | El autor escribe o reescribe el coro y la idea de cada canción |
+| T‑6 | ¿El festival tiene nombre propio? | «El Festival del Turno Cero» |
+| T‑7 | ¿Combate aéreo con disparos, o solo carreras y esquivar? | Solo carreras, acrobacias y esquivar; los disparos, solo en la maquinita pixel, contra globos y drones |
+
+— El Claude central (Motor City), 15‑dic‑2026
+
+
+---
+
+# ANEXO T2. Turno Cero: las 200 canciones (`docs/turno-cero/MUSICA-200.md`)
+
+
+> **El pedido del autor:** 200 canciones; 50 de electrónica para la banda sonora de la historia y de los conciertos del festival, y 150 de radio, 10 por género; las letras en spanglish, con frases de otros idiomas; la electrónica es la música central y el reguetón no. «Y pues obviamente eso lo haría con bastante ayuda de la IA, con la música en Suno, o alguna mejor recomendada para tener fiel dirección en los sonoros.»
+>
+> Este documento dice **con qué** hacerlas, **cómo** mantener la dirección del autor en las 200, **cómo** quedan protegidas y **cómo** entran al juego. La lista de las 200, con su estado, está en `canciones.json` (la genera `node motor.mjs canciones`).
+>
+> **Ojo:** las condiciones de las herramientas de música con IA cambian cada pocos meses. Lo de abajo es lo que se sabía el 15‑dic‑2026, con sus fuentes. **Antes de pagar un plan o de publicar una canción, lee las condiciones vigentes** de la herramienta.
+
+---
+
+### 1. El reparto: 5 emisoras y 20 álbumes
+
+| Emisora | Géneros (10 canciones cada uno) | Canciones | En el juego |
+|---|---|---|---|
+| **Electrónica** (la banda sonora) | EDM · House · Techno · Trance · Ambient | 50 | La historia, las carreras y los 5 escenarios del festival |
+| **Latino** | Samba · Salsa · Bachata · Reguetón | 40 | Radio |
+| **Pop** | Dance · Rock · R&B · Hip Hop | 40 | Radio |
+| **Alternativo** | Rap · Metal · Synth · Reggae | 40 | Radio |
+| **Instrumental y Orquestal** | Jazz · Soul · Psicodélico | 30 | Radio, el taller y los menús |
+| **Total** | 20 géneros | **200** | 5 emisoras, 20 álbumes |
+
+Cada álbum tiene una **idea** (por ejemplo, House: «manejar por Medellín de madrugada con las ventanas abajo») y cuatro **subgéneros** sugeridos para que las 10 canciones no suenen iguales. Están en `herramientas/turno-cero-canciones.mjs` y en cada ficha de `canciones.json`; el autor los cambia cuando quiera.
+
+**El escenario de cada género en el festival:** EDM es el principal; House, la carpa; Techno, el búnker; Trance, la colina; Ambient, el amanecer después de la última carrera.
+
+---
+
+### 2. Las herramientas: qué usar para qué (15‑dic‑2026)
+
+| Herramienta | Para qué sirve aquí | Lo que hay que saber |
+|---|---|---|
+| **Suno** (plan pago: Pro o Premier) | **Las canciones con voz**: el spanglish, los coros, todos los géneros de radio | Se arregló con Warner Music en noviembre de 2025: lanzó modelos con licencia que reemplazan a los viejos, y **solo las cuentas pagas descargan**, con un tope de descargas al mes. Sigue en pleito con Universal y Sony. Con el plan gratis no se puede usar en un juego que se vende ([Music Week](https://www.musicweek.com/labels/read/warner-music-group-settles-lawsuit-and-signs-ai-licensing-deal-with-suno/093129), [Forbes](https://www.forbes.com/sites/conormurray/2025/11/25/warner-music-settles-lawsuit-with-suno-and-will-partner-with-ai-music-generator/)) |
+| **Eleven Music** (ElevenLabs) | Canciones con voz y temas instrumentales, entrenada con licencias (Merlin y Kobalt) | Nació «para uso comercial», pero varias guías dicen que **los planes de autoservicio excluyen el cine, la televisión y los «juegos de estudio»**, que necesitarían el plan Enterprise. **Hay que confirmarlo en su tabla oficial de derechos comerciales** antes de usarla en Turno Cero ([MBW](https://musicbusinessworldwide.com/eleven-music-new-ai-rival-to-suno-launches-with-merlin-kobalt-licensing-deals-in-the-bag), [condiciones](https://elevenlabs.io/de/eleven-music-model-specific-terms)) |
+| **AIVA** (plan Pro) | **Lo orquestal y lo instrumental**: el álbum de Soul orquestal, el Jazz, los temas de los menús | En su plan Pro la composición queda a nombre de quien paga. Exporta MIDI, así que se puede editar nota por nota |
+| **Stable Audio** (Stability AI) | Ambient, texturas, los sonidos del mundo (motores lejanos, la lluvia, el festival a lo lejos) y los cortes de las emisoras | Entrenada con un catálogo con licencia; su licencia comunitaria es gratis por debajo de un millón de dólares de ingresos al año |
+| **Udio** | **No sirve para el juego** | Desde su arreglo con Universal (octubre de 2025) se reportó como un «jardín cerrado» del que no salen las canciones |
+| **Una estación de trabajo de audio** (BandLab, que es gratis, o Reaper) | **Donde el autor pone su mano:** cortar, ordenar, mezclar, cambiar el final, agregar instrumentos y masterizar | Es lo que hace que la canción sea del autor (§ 5) |
+| **Separar en pistas** (Demucs, de código abierto) | Sacar la batería, el bajo, la voz y el resto de cada canción | Para la música que cambia con la carrera (§ 7) |
+
+**La recomendación:**
+1. **Suno con plan pago** para las 150 de radio y las de electrónica con voz, porque es la que mejor canta en español y en spanglish.
+2. **AIVA** para el álbum Instrumental y Orquestal.
+3. **Stable Audio** para el Ambient y los sonidos.
+4. **Eleven Music** como respaldo de Suno, **solo si** su tabla de derechos comerciales cubre un juego como Turno Cero.
+5. **Todo pasa por la estación de audio** antes de entrar al juego.
+
+---
+
+### 3. «Fiel dirección»: cómo las 200 suenan a un solo juego
+La herramienta pone el sonido; **la dirección la pone el autor**, con tres cosas:
+
+**a) La biblia sonora** (una página, antes de la primera canción):
+- las palabras que describen el juego (por ejemplo: «noche, carretera, calor, ladera, fiesta, cariño»);
+- lo que nunca suena (por ejemplo: «nada de lamentos de despecho en la electrónica, nada de letras de armas ni drogas»);
+- la paleta de cada emisora: los instrumentos de siempre, la época, la energía;
+- las voces: por emisora, una o dos voces que se repiten (la función de «personas» o de voces guardadas de la herramienta), para que el oído las reconozca.
+
+**b) La ficha de cada canción** (en `canciones.json`): el género y el subgénero, el tempo, la idea, los idiomas, la voz, y para qué parte del juego es.
+
+**c) La plantilla del pedido** (se llena por canción; en inglés las herramientas suelen entender mejor el estilo, y la letra va en su campo aparte):
+```
+Estilo: <subgénero>, <tempo> BPM, <tonalidad si se quiere>, <3 instrumentos>, <energía 1-5>, <voz: femenina/masculina/dúo>
+Para: <la escena del juego: «pique de madrugada en Las Palmas»>
+Estructura: intro corta · verso · coro · verso · coro · puente · coro final · salida limpia de 4 compases
+Letra: <la del autor, en spanglish, con las secciones marcadas [Verso], [Coro]…>
+Evitar: <lo de la biblia sonora>
+```
+**Reglas del pedido:**
+- **Nunca el nombre de un artista ni de una canción** en el pedido: se describe la época, el instrumento y la energía. Además de ser una regla del proyecto, varias herramientas lo bloquean, y protege de que salga algo demasiado parecido a una canción ajena.
+- **Nunca se sube audio de otro** como referencia.
+- Se generan varias versiones, el autor escoge **una** y la edita.
+
+---
+
+### 4. El spanglish
+- **El coro manda:** una frase corta y fuerte que funcione en los dos idiomas («turno cero, no sleep, no freno»).
+- **El español es de aquí:** «parce», «de una», «qué chimba» (con cariño, sin vulgaridad), los barrios y las vías por su nombre.
+- **El inglés, donde suena mejor:** los ganchos, las palabras de carro y de fiesta.
+- **Un toque de otro idioma por álbum:** portugués en la samba, francés en el house, japonés en el synth, italiano en el soul.
+- **Todo público:** sin insultos fuertes, sin armas ni drogas, sin desprecio por nadie.
+
+---
+
+### 5. Los derechos: qué queda protegido y cómo se prueba
+**Lo que dice hoy la ley y la DNDA** (con más detalle en `docs/propiedad-intelectual/05-HISTORIAL-DE-LA-OBRA.md` y en el `08-RECLAMAR-DERECHOS.md`):
+- La Dirección Nacional de Derecho de Autor **no registra lo que hizo solo una IA** y considera que **escribir instrucciones no basta** para ser autor. **Sí registra el aporte humano**: en un caso registró el texto humano de un cómic y la selección y el orden de sus partes, pero no las imágenes hechas con IA ([Instituto Autor](https://www.institutoautor.com/colombia-la-dnda-deniega-el-registro-de-creaciones-desarrolladas-con-inteligencia-artificial/), [Universidad Externado](https://empresa-mercados-blog.uexternado.edu.co/2026/11/11/puede-una-obra-generada-con-inteligencia-artificial-generativa-ser-protegida-a-traves-de-derechos-de-autor/)). Los formularios piden declarar qué aportó la IA.
+- En Estados Unidos, la Oficina de Derecho de Autor dice lo mismo: protege lo que la persona creó (la letra, los cambios, la selección y el arreglo), no lo que generó la máquina.
+
+**Por eso, en cada canción:**
+1. **La letra la escribe el autor**, o la reescribe a fondo: es lo más fácil de proteger y de registrar.
+2. **La idea musical** (el gancho, la melodía del coro) sale del autor cuando se pueda: tararearla y grabarla con el celular, o escribirla en MIDI, y usarla como punto de partida.
+3. **La edición en la estación de audio** (cortar, reordenar, agregar, mezclar) es aporte humano: se guarda el proyecto de cada canción.
+4. **La selección y el orden de los 20 álbumes** son del autor, y eso también se protege.
+5. **El registro de cada canción** en `canciones.json`: quién hizo la letra, la idea y la edición; la herramienta, el plan, la versión del modelo y la fecha; y la prueba de la licencia (la factura del plan del mes en que se generó).
+6. **Se registran en la DNDA** la letra de cada canción y cada álbum como obra compuesta (la selección y el orden), declarando qué hizo la IA.
+7. Antes de publicar una canción, se pasa por un identificador de canciones (por ejemplo, el de YouTube en modo privado) para descartar que se parezca demasiado a otra.
+
+**Al publicar los álbumes en las plataformas de música:** cada distribuidora tiene su política sobre la música hecha con IA. Hay que leerla y declarar lo que pida.
+
+---
+
+### 6. El calendario
+- **Al ritmo de 4 canciones por semana, las 200 están en un año.** Cada canción: la letra (1 h), generar y escoger (1 h), editar y mezclar (1 a 2 h).
+- **El orden lo pone el juego:**
+  1. **Para la rebanada vertical (T1):** el álbum de **House** (la ciudad de noche) y **3 de EDM** (el festival).
+  2. **Para el valle (T2):** el resto de EDM, el de **Techno** (las persecuciones) y una emisora de radio completa (**Latino**).
+  3. **Para las regiones y el festival (T3):** Trance, Ambient y las otras tres emisoras.
+- **La banda sonora antes del juego:** el álbum de House puede salir en las plataformas de música meses antes del juego. Es la mejor publicidad (`docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`).
+
+---
+
+### 7. Cómo entran al juego
+- **El máster** (WAV, 48 kHz, 24 bits) **no va al repositorio**: se guarda en el disco del autor y en una copia aparte. Al repositorio va solo la versión del juego.
+- **En el juego:** Opus de 64 a 80 kbps (unos 1,7 MB por canción, de 340 a 400 MB las 200). La APK lleva una emisora; las demás se bajan desde el juego como paquetes y quedan guardadas.
+- **El volumen parejo:** −16 LUFS integrados y −1 dBTP de pico en el juego, para que ninguna canción suene más duro que otra; −14 LUFS para las plataformas de música.
+- **La música que cambia con la carrera:** de las canciones del festival y de las carreras se sacan 4 pistas (batería, bajo, música y voz). El juego sube o baja cada una según la posición, la velocidad o el nitro.
+- **Los locutores y las cuñas** de cada emisora (inventadas, nunca de marcas reales) se hacen con voces sintéticas de licencia comercial, o con voces de personas con su permiso por escrito.
+- **Los créditos del juego** dicen, por canción, quién escribió la letra, quién la produjo y con qué herramienta.
+
+— El Claude central (Motor City), 15‑dic‑2026
+
+
+---
+
+# ANEXO T3. Turno Cero: el prompt de su sección (`docs/turno-cero/PROMPT-SECCION-TURNO-CERO.md`)
+
+
+> **Cuándo se usa:** el autor abre una sección nueva de Claude para Turno Cero **cuando el Claude central termine lo que tiene pendiente y deje las bases** (el autor, 15‑dic: «claro después de hacer todo lo anterior y lo que luego te pediré, y luego también de sentar las bases»). Las bases quedaron en esta carpeta el 15‑dic (la fase **T0**). Hasta que el autor diga, Turno Cero sigue a cargo del Claude central, junto con el motor.
+>
+> **Cómo se usa:** se abre la sección con los repositorios de abajo y se pega el prompt del § 1 tal cual.
+
+---
+
+### 1. El prompt
+
+> Eres el Claude a cargo de **Turno Cero** (nombre preliminar), un juego de carreras en 3D de Medellín con estilo 2D y pixel: piques y carreras callejeras, autos de lujo y de colección, ligas de óvalo y de fórmula, motos y aviones, un mundo abierto con personaje jugable, cuatro vistas (panorámica, cenital, general y tercera persona), el grabado de cada carrera en vista cenital 3D, y un festival de música electrónica a las afueras de la ciudad. La trama es ruda pero simpática, con el estilo de EnCicla. Lleva 200 canciones propias.
+>
+> **Repositorios** (pídelos a la sesión si no están):
+> - `juanfeliperico369-stack/motorcity`: el motor (Motor City; `motor-v6/` es el 3D) y, mientras no exista uno propio, el código de Turno Cero en `turno-cero/`. La demo vieja (`juegos/getaway/`) no se toca.
+> - `juanfeliperico369-stack/Run-City`: solo lectura. De ahí se toma la tubería del mundo del Valle de Aburrá, el tráfico, la gente, el acabado y la dinámica de los vehículos. Lo que Turno Cero necesite de Run City se pide a su sección por el buzón.
+> - Si el autor crea **`TurnoCero`**, ese es tu repositorio y ahí vive el juego.
+>
+> **Lee, en este orden, antes de tocar nada:**
+> 1. `motorcity/CLAUDE.md` y `motorcity/CONTEXTO-RELEVO.md` (la última entrada);
+> 2. `docs/turno-cero/BIBLIA-TURNO-CERO.md`: el juego entero, sus pilares, sus fases y las preguntas al autor;
+> 3. `docs/turno-cero/MUSICA-200.md` y `docs/turno-cero/canciones.json`: las 200 canciones;
+> 4. `docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`: el mercado y el plan de lanzamiento;
+> 5. `docs/propiedad-intelectual/`: los derechos de autor, las patentes posibles y cómo reclamar.
+>
+> **Reglas que no se negocian:**
+> - de los juegos de referencia (Super Arcade Racing, #DRIVE, PAKO Forever, Getaway, GTA 1 y 2, GTA London, Chinatown Wars, Need for Speed, los simuladores de vuelo, Missiles, 1945 Air Force, APEX Racer, FR Legends y Forza Horizon) **solo se toman mecánicas**: ningún nombre, arte, música, logo ni nivel;
+> - ninguna marca real (carros, motos, aviones, patrocinadores, ligas, festivales) sin licencia, ninguna persona real, y nada de narcotráfico, armas ni drogas en la historia;
+> - nadie sube directo a `main`; nunca se fuerza un push ni se reescribe la historia;
+> - pruebas honestas (sin teletransportes, esperan por estado), y nada se reporta como hecho sin jugarlo a 412 × 860 y en la APK, con capturas que miras de verdad;
+> - corre a 30 fps en un Android de gama media, o no está terminado;
+> - español de Colombia en el juego; letras en spanglish; no se recogen datos personales; nunca subas llaves (`SECURITY.md`).
+>
+> **Tu trabajo:** la fase **T1 · la rebanada vertical** de la biblia (§ 11): El Poblado y Las Palmas, 3 carros y 1 moto, pique, sprint, circuito y derrape, el taller, las cuatro vistas y el grabado cenital, una emisora de 10 canciones y 3 temas del festival, con web y APK. Antes de programar, contesta con lo que el autor haya dicho las preguntas T‑1 a T‑7 de la biblia (§ 13); lo que no conteste, sigue con lo propuesto y anótalo.
+>
+> **Los cambios al motor** (las cuatro vistas, el grabado, el derrape, el rebufo, las motos, el vuelo y la música por emisoras) van en `motor-v6/` con su prueba, por PR en `motorcity`. Si el motor tiene su propia sección, se coordinan por el buzón: Run City también usa `motor-v6/`, y nada de lo tuyo puede romperla.
+>
+> **Cada entrega:** una versión con web y APK, su entrada en la bitácora, un aviso en `coord/buzon/` y un informe al autor de 5 a 10 líneas con los links. Si se te va a acabar el contexto, deja tu relevo en `docs/turno-cero/`, con el prompt para quien siga.
+
+---
+
+### 2. Lo que ya está (T0, 15‑dic‑2026)
+| Qué | Dónde |
+|---|---|
+| La biblia del juego | `docs/turno-cero/BIBLIA-TURNO-CERO.md` |
+| El plan de las 200 canciones | `docs/turno-cero/MUSICA-200.md` |
+| El registro de las 200, con su estado | `docs/turno-cero/canciones.json` (`node motor.mjs canciones`) |
+| El mercado, el futuro y el lanzamiento, con la simulación | `docs/MERCADO-FUTURO-Y-LANZAMIENTO.md` (`node herramientas/simular-mercado.mjs`) |
+| Los derechos de autor, las patentes posibles y cómo reclamar | `docs/propiedad-intelectual/` (07 y 08 son del 15‑dic) |
+| La demo vieja (el thriller de espionaje) | `docs/TURNO-CERO.md` y `juegos/getaway/`: es historia del proyecto |
+| El motor 3D | `motor-v6/` (el de Run City) |
+
+### 3. Lo que sigue después de T1
+T2 (el valle), T3 (las regiones, el festival, las ligas y los aviones) y T4 (pulir y lanzar), como dice la biblia (§ 11). La música va en paralelo, a 4 canciones por semana.
+
+— El Claude central (Motor City), 15‑dic‑2026
+
+
+---
+
+# ANEXO N. El mercado, el futuro y el lanzamiento (`docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`)
+
+
+> **Lo pidió el autor el 15‑dic‑2026:** «haz una investigación y simulación de como podría ser el proyecto en el futuro, que debería cambiar y mejorar, y como se va completar en el mercado, y que sería buen plan de lanzamiento para generar reconocimiento para videojuego y recibir ganancias con todo esto».
+>
+> **Cómo leerlo:** las cifras del mercado tienen su fuente (§ 10). La simulación (§ 5) es **una hipótesis**, no un pronóstico: sirve para ver qué decisiones mueven el resultado. Se vuelve a correr con `node herramientas/simular-mercado.mjs` (y `--comunidad` para el escenario con la comunidad armada antes de lanzar) cada vez que cambie un supuesto.
+>
+> Este documento es de todo el proyecto. Run City tiene una copia en `Run-City/docs/`.
+
+---
+
+### 1. En corto
+1. **El mercado existe y crece**, sobre todo en el celular: Latinoamérica tiene unos **372 millones de jugadores** y **US$ 8.300 millones** de ingresos en 2025, y Colombia pasaría de **US$ 500 millones** con unos **28 millones de usuarios**.
+2. **Lo que el proyecto tiene que nadie más tiene:** Medellín y el Valle de Aburrá reales, jugables en un celular modesto, con identidad colombiana, sin marcas ajenas y sin recoger datos. Eso es la ventaja; el resto (gráficos, cantidad de contenido) lo tienen mejor los grandes.
+3. **La simulación es sobria:** vendiendo solo en las tiendas, el primer año de **Run City** probablemente no se paga solo (34 % de probabilidad de ganancia), y **Turno Cero** queda alrededor del punto de equilibrio (52 %). **La palanca que más mueve el resultado es tener comunidad antes de lanzar**: con ella, Turno Cero pasa a 78 % y Run City a 46 %.
+4. **Por eso el plan:** Run City como **la carta de presentación** (gratis, con licencias y convocatorias como su mejor ingreso), y **Turno Cero como la apuesta comercial**, con la música como anzuelo meses antes del juego.
+5. **Lo urgente antes de vender nada:** registrar las obras en la DNDA y las marcas en la SIC, verificar la identidad de desarrollador de Android (sin eso, las APK fuera de Google Play dejarán de instalarse en 2027) y armar la cuenta de Google Play.
+
+---
+
+### 2. El mercado
+| Dato | Cifra | Fuente |
+|---|---|---|
+| El mercado mundial de videojuegos, 2025 | **US$ 188.800 millones** (primera estimación de Newzoo); una edición posterior la sube a **US$ 201.600 millones** (+9,1 %) | Valora Analitik, Emol |
+| Latinoamérica, 2025 | **372,3 millones de jugadores** (+4,5 %) y **US$ 8.300 millones** (+6,4 %). Brasil y México lideran; Colombia está entre los cinco primeros | Newzoo, citado por News in America y Games.gg |
+| Colombia, 2025 | Más de **US$ 500 millones** y unos **28 millones de usuarios** (Statista); Newzoo proyectaba más de US$ 450 millones para 2024 | Valora Analitik, Portafolio |
+| Las carreras de mundo abierto en el celular | Un juego como CarX Street tendría unos **784 000 jugadores al mes en Google Play** (octubre de 2026) y entre **358 000 y 716 000 copias en Steam** (estimaciones de terceros) | Steam Page Analyzer, Raijin, Sensor Tower |
+| El gran rival de Turno Cero | **Forza Horizon 6** salió el 19‑may‑2026 (Xbox y PC), ambientado en Japón; llega a PS5 el 26‑ene‑2027 | Gematsu |
+
+**Lo que dicen estas cifras:**
+- El celular es donde está la gente en Colombia y en Latinoamérica: **los juegos tienen que vivir primero en Android**.
+- Las carreras de mundo abierto en el celular tienen público grande, pero también competidores con años de ventaja. **No se gana con más carros ni con mejores gráficos; se gana con identidad**: la ciudad, la música, la gente.
+- Los juegos «de una ciudad» tienen un mercado local natural (la gente quiere ver su barrio) y uno global por curiosidad (Medellín es una ciudad conocida en el mundo).
+
+---
+
+### 3. La competencia y cómo se compite
+#### 3.1 Run City
+| Contra qué compite | Qué tiene el otro | Qué tiene Run City |
+|---|---|---|
+| Los corredores sin fin (el género de Run Scooter) | Partidas cortas, millones de jugadores, años de contenido | El sin fin **y** un mundo abierto real; la ciudad como recompensa |
+| Los juegos de bici y de deportes urbanos | Física y gráficos de consola | Corre en un celular modesto; la ciclovía de verdad; todo público |
+| Los juegos de mapas reales (exploración de ciudades) | Mapas del mundo entero | Un valle entero **jugable**, con su transporte, su gente y su historia |
+
+**Cómo gana:** «tu barrio, en el celular». Funciona sin conexión, sin anuncios y sin pedir datos: eso abre las puertas de **colegios, alcaldías y operadores de transporte**, que no pueden recomendar juegos con anuncios o que recogen datos.
+
+#### 3.2 Turno Cero
+| Contra qué compite | Qué tiene el otro | Qué tiene Turno Cero |
+|---|---|---|
+| Los grandes de mundo abierto de carreras (como Forza Horizon) | Cientos de carros con licencia, gráficos de punta, festivales | **Medellín**, la música electrónica **propia** (200 canciones), la vista cenital como firma, y que corre en el celular |
+| Las carreras de mundo abierto del celular (como CarX Street) | Público grande, multijugador | Una **historia** con personajes, el estilo dibujado (2D y pixel), las ligas y los aviones |
+| Los de derrape y los de pique (como FR Legends o los de arrancadas) | Comunidades muy fieles | Esas mecánicas **dentro** de un mundo abierto, con la cultura de aquí |
+
+**Cómo gana:** «el juego de carreras de Medellín con su propia música». La identidad y la música no se copian; los carros con licencia no se pueden pagar, y no hacen falta.
+
+---
+
+### 4. El futuro: cómo podría ser el proyecto y qué debe cambiar
+#### 4.1 Tres futuros posibles (a diciembre de 2028)
+| Futuro | Cómo se llega | Cómo se ve |
+|---|---|---|
+| **A · El estudio de Medellín** | Se enfoca: Run City sale pulido en 2027, Turno Cero en 2028, la comunidad se arma desde ya y llega una convocatoria o una licencia | Una empresa pequeña (S.A.S.) con dos juegos en las tiendas, la banda sonora en las plataformas, un festival propio y contratos con la ciudad |
+| **B · Los juegos de la ciudad** | Se publica, pero sin comunidad ni licencias | Los juegos se conocen en Medellín, dejan poco dinero y sirven de portafolio |
+| **C · El proyecto eterno** | Se sigue abriendo frentes (seis juegos a la vez) y nada se termina | Mucho código, ningún lanzamiento |
+
+**El riesgo más grande hoy es el C:** EnCicla, El Metro, Run City, Run Scooter, Motor City y Turno Cero avanzan a la vez. La decisión del 15‑dic de dar una sección a cada juego ayuda, **siempre que cada uno tenga una fecha de lanzamiento**.
+
+#### 4.2 Lo que debe cambiar y mejorar
+1. **Terminar antes de agregar.** Cada juego con su lista de «1.0» cerrada y su fecha. Lo nuevo va a la 1.1.
+2. **El alma del arte la pone una persona.** El arte hecho solo con IA no se registra a nombre del autor y se nota genérico. Un ilustrador de aquí para el arte clave (el logo, la portada, los personajes) le da identidad y protección. La IA ayuda con el resto.
+3. **El rendimiento:** 30 fps en un Android de gama media de verdad (la tarea A8 de Run City), y **el tamaño**: la web de Run City pesa más de 200 MB. Hay que bajar por partes y no todo de una vez.
+4. **Probar con personas:** cinco jugadores que no conocen el juego, mirados mientras juegan (la F7 de Run City ya lo pide). Es lo que más enseña y lo que menos cuesta.
+5. **La empresa:** una S.A.S. permite firmar contratos con la ciudad, recibir pagos de las tiendas, sacar el número D‑U‑N‑S (la cuenta de organización de Google Play no tiene la regla de los 12 probadores) y separar el riesgo personal. Con un contador, porque vender en tiendas implica el RUT y la facturación electrónica.
+6. **Las marcas ajenas:** EnCicla y El Metro solo pueden venderse con el permiso de sus dueños. Mientras tanto, Run City («Las Bicis», «El Transporte Público») es la versión que se puede comercializar.
+
+---
+
+### 5. La simulación del primer año
+**Cómo funciona** (`herramientas/simular-mercado.mjs`): 20 000 corridas con semilla fija. Las descargas, las listas de deseos de Steam y las reproducciones de la música van con **cola larga** (la mayoría de las corridas quedan modestas y unas pocas despegan, como pasa con los juegos independientes); lo demás va con distribuciones triangulares. Los resultados son lo que queda **después de las comisiones de las tiendas** y **sin contar el tiempo del autor**.
+
+#### 5.1 Sin comunidad antes de lanzar
+| | Pesimista (P10) | Probable (P50) | Optimista (P90) | Probabilidad de ganancia |
+|---|---|---|---|---|
+| **Run City**: ingresos | US$ 336 | US$ 3.135 | US$ 35.660 | |
+| Run City: costos | US$ 7.897 | US$ 11.620 | US$ 16.611 | |
+| **Run City: lo que queda** | −US$ 13.989 | −US$ 6.969 | US$ 24.242 | **34 %** |
+| **Turno Cero**: ingresos | US$ 5.552 | US$ 29.805 | US$ 170.329 | |
+| Turno Cero: costos | US$ 18.469 | US$ 28.766 | US$ 42.346 | |
+| **Turno Cero: lo que queda** | −US$ 26.006 | US$ 1.669 | US$ 140.645 | **52 %** |
+
+#### 5.2 Con la comunidad armada antes de lanzar (`--comunidad`: tres veces el alcance)
+| | P10 | P50 | P90 | Probabilidad de ganancia |
+|---|---|---|---|---|
+| **Run City: lo que queda** | −US$ 12.235 | −US$ 1.952 | US$ 35.010 | **46 %** |
+| **Turno Cero: lo que queda** | −US$ 13.951 | US$ 48.993 | US$ 474.204 | **78 %** |
+
+#### 5.3 Los supuestos (cámbialos en el archivo y vuelve a correr)
+| Supuesto | Run City | Turno Cero |
+|---|---|---|
+| Descargas en el celular el primer año (mediana · P90) | 8 000 · 80 000 | 30 000 · 400 000 |
+| Quienes compran algo | 0,4 % a 2 % | 0,5 % a 3 % |
+| Lo que gasta cada uno al año | US$ 1,5 a 7 | US$ 3 a 15 |
+| Listas de deseos en Steam (mediana · P90) | 1 000 · 8 000 | 4 000 · 40 000 |
+| Ventas por cada lista de deseos el primer año | 0,10 a 0,60 | 0,10 a 0,70 |
+| Precio en Steam (antes de los precios regionales) | US$ 4,99 | US$ 14,99 |
+| Otras entradas | 25 % de cerrar una licencia (US$ 5.000 a 60.000); 8 % de ganar una convocatoria (hasta 100 millones de pesos) | 30 % de cerrar un patrocinio local (US$ 2.000 a 30.000); la banda sonora (150 000 a 3 millones de reproducciones) |
+| Comisiones | Google Play 15 % (hasta US$ 1 millón al año); Steam 30 % | Igual |
+| Supuesto del cambio | 1 dólar ≈ 4 000 pesos | Igual |
+
+#### 5.4 Lo que enseña la simulación
+- **La comunidad antes del lanzamiento vale más que cualquier otra cosa:** multiplica lo que queda de Turno Cero por más de 25 en el caso probable.
+- **Run City no se va a pagar sola con ventas.** Su valor es otro: es la carta de presentación del estudio, el portafolio para las convocatorias y la puerta a las licencias con la ciudad, que son su mejor entrada posible.
+- **Los costos de Run City hay que bajarlos:** el lanzamiento puede ser casi todo orgánico (redes, ferias gratis, prensa local).
+- **Turno Cero es la apuesta**, y su ventaja es la música: la banda sonora puede crear público **antes** de que exista el juego.
+
+---
+
+### 6. El plan de lanzamiento
+#### 6.1 Lo de ya (diciembre de 2026 y enero de 2027)
+- Registrar las obras en la DNDA y pedir las marcas en la SIC (`docs/propiedad-intelectual/`, documento 8, § 8.6).
+- **Verificar la identidad de desarrollador de Android.** Google exige, desde el 30‑sep‑2026, que las apps de los dispositivos certificados vengan de desarrolladores verificados en Brasil, Indonesia, Singapur y Tailandia, y lo extiende al mundo en 2027. Sin eso, **las APK que se bajan de GitHub dejarán de instalarse** en la mayoría de los celulares (queda un camino avanzado para quien insista). Es gratis y se hace en la consola de desarrolladores de Android.
+- **Google Play:** con una cuenta personal nueva hay que hacer una **prueba cerrada con al menos 12 probadores durante 14 días seguidos** antes de publicar. Con una cuenta de organización (la S.A.S., con su número D‑U‑N‑S) no hace falta.
+- **La comunidad:** abrir las redes del estudio (un video corto por semana: «¿reconoces esta calle?», el antes y después del valle, los piques en vista cenital) y un grupo para los probadores.
+
+#### 6.2 2027: Run City y las bases de Turno Cero
+| Cuándo | Qué |
+|---|---|
+| Ene–mar | La prueba cerrada de Run City en Google Play (los 12 probadores salen de la comunidad); las pruebas con personas de la F7 |
+| Feb–abr | **Estar atentos a la convocatoria Crea Digital 2027** (MinTIC). En 2026 cerró el 20‑abr, dio hasta 100 millones de pesos por proyecto y el desarrollo de videojuegos fue la segunda categoría con más propuestas (75). Run City y Turno Cero pueden presentarse |
+| Abr 22–25 | **gamescom latam 2027** (Distrito Anhembi, São Paulo): la feria grande de la región, con el BIG Festival para independientes. Postular a Run City a la muestra |
+| May | **Run City 1.0** en Google Play y en la web (primero Colombia; después toda Latinoamérica) |
+| Jun 14–21 | **Steam Next Fest de junio** (el de febrero de 2027 se canceló): la demo de Run City en PC, o la rebanada vertical de Turno Cero si ya está |
+| Jul–sep | La rebanada vertical de Turno Cero (T1); **el primer álbum de la banda sonora** (House) en las plataformas de música |
+| Oct | **SOFA** en Corferias, Bogotá (en 2026 fue del 8 al 12 de octubre y su Beta Test Fest juntó a 32 estudios colombianos independientes): mostrar Turno Cero. **Steam Next Fest de octubre** (fechas por confirmar) |
+| Nov–dic | La página de Turno Cero en Steam para juntar listas de deseos; el segundo álbum |
+
+#### 6.3 2028: Turno Cero
+- **Acceso anticipado en Steam** y lanzamiento suave en el celular, con el valle y el primer festival (T2 y T3).
+- **El primer concierto real** con la banda sonora: la versión de verdad del festival del juego.
+- El lanzamiento completo (T4) cuando corra a 30 fps en gama media.
+
+#### 6.4 Lo que se tiene listo para cada lanzamiento
+- **El kit de prensa:** una página con el logo, 6 capturas, un tráiler de 60 segundos (la skill HyperFrames sirve para armarlo), los datos del juego y el contacto.
+- **La ficha de la tienda:** el texto corto y el largo, las capturas a 412 × 860, la clasificación por edad y la política de privacidad («no recogemos datos»).
+- **La lista de medios y creadores:** los de videojuegos de Colombia y de Latinoamérica, y los de Medellín (cultura, ciclismo, música electrónica).
+
+---
+
+### 7. Cómo se gana dinero (sin traicionar las reglas del proyecto)
+| Entrada | Para qué juego | Cómo | Lo que **no** se hace |
+|---|---|---|---|
+| **Paquetes de apoyo cosméticos** | Run City | Ropa, colores y vehículos de colores; quien no paga juega todo | Nada que dé ventaja; nada de cajas de premios al azar |
+| **Precio en Steam** | Los dos | Run City barato (US$ 4,99) y Turno Cero completo (US$ 14,99), con precios regionales | — |
+| **Gratis con cosméticos y pase de temporada** | Turno Cero en el celular | Pinturas, calcomanías, carros cosméticos; el pase del festival | Nada de pagar para ganar ni cajas de premios al azar |
+| **Licencias** | Run City y las ediciones | Versiones para colegios, alcaldías, operadores de transporte, campañas de movilidad y de cultura ciudadana | Las marcas de EnCicla y del Metro, solo con su contrato |
+| **Convocatorias y premios** | Los dos | Crea Digital y las de la ciudad y la gobernación | — |
+| **La música** | Turno Cero | Los 20 álbumes en las plataformas, conciertos y la marca del festival | Usar música que no es nuestra |
+| **Patrocinios locales** | Turno Cero | Negocios de aquí que aparecen en el juego con contrato | Marcas sin contrato |
+| **Productos** | Los dos | Camisetas, afiches, calcomanías | — |
+
+**Por qué sin anuncios:** las herramientas de anuncios recogen datos de quien juega, y el proyecto prometió no recoger datos. Además, sin anuncios el juego puede entrar a colegios y entidades públicas.
+
+**Si el juego es para todo público**, Google Play pide cumplir su política de familias si el público incluye a menores de 13 años. Lo más simple es clasificarlo «para todos» sin dirigirlo a niños; si se quiere dirigir a niños, hay que cumplir esa política completa.
+
+---
+
+### 8. Los riesgos y qué hacer
+| Riesgo | Qué hacer |
+|---|---|
+| Las APK fuera de Google Play dejan de instalarse (la verificación de Android, 2027) | Verificar la identidad ya; publicar en Google Play |
+| Seis juegos a la vez y ninguno termina | Una fecha por juego; lo nuevo va después de la 1.0 |
+| El arte y la música hechos solo con IA no quedan a nombre del autor | La mano del autor en cada pieza, y su registro (`docs/turno-cero/MUSICA-200.md`, § 5) |
+| Un reclamo de marca (EnCicla, Metro, una marca de carros) | Run City y Turno Cero sin marcas ajenas; las ediciones solo con contrato |
+| La web y las APK pesan demasiado para un celular modesto | Bajar por partes; medir en gama media |
+| Una herramienta de IA cambia sus condiciones | Guardar la prueba de la licencia de cada mes; tener una segunda herramienta |
+| Se agotan las fuerzas del autor | Las secciones con su relevo escrito; el plan por fases; celebrar cada entrega |
+
+---
+
+### 9. Lo que hace cada sección con este documento
+- **Run City:** el § 6.2 hasta mayo de 2027 (la prueba cerrada, las pruebas con personas, la 1.0) y la F7.
+- **Turno Cero:** la rebanada vertical a tiempo para SOFA y el Next Fest de octubre, y la música desde ya.
+- **EnCicla y El Metro:** las licencias con sus dueños (§ 7), sin las cuales no se pueden vender.
+- **Motor City:** que todo corra a 30 fps en gama media.
+
+---
+
+### 10. Fuentes (consultadas el 15‑dic‑2026)
+- Valora Analitik, «De las consolas al móvil: la industria gaming superará los US$188.000 millones en 2025»: https://www.valoraanalitik.com/?p=505084
+- Emol, «Industria de videojuegos: cuánto dinero mueve» (24‑nov‑2026): https://emol.com/noticias/Economia/2026/11/24/1218038/industria-videojuegos-cuanto-dinero-mueve.html
+- News in America, «Latinoamérica, el próximo gran mapa del gaming global: 372 millones de jugadores»: https://newsinamerica.com/pdcc/gente/tecnologia/2025/latinoamerica-el-proximo-gran-mapa-del-gaming-global-372-millones-de-jugadores-y-una-ola-de-nuevos-mercados/
+- Games.gg, «Informe del mercado de juegos Newzoo 2025»: https://games.gg/es/news/informe-del-mercado-de-juegos-newzoo-2025/
+- Portafolio, «Industria gamer en Colombia superaría ganancias de 450 millones de dólares en 2024»: https://www.portafolio.co/tecnologia/industria-gamer-en-colombia-superaria-ganancias-de-450-millones-de-dolares-en-2024-603542
+- Steam Page Analyzer, CarX Street: https://www.steampageanalyzer.com/games/1114150 · Raijin, CarX Street: https://raijin.gg/app/1114150/CarX_Street · Sensor Tower, arcade racing Q1 2026: https://sensortower.com/blog/2026-q1-android-top-5-arcade-racing-revenue-us-60412396241bc16eb84404d2
+- Gematsu, Forza Horizon 6: https://www.gematsu.com/2026/01/forza-horizon-6-launches-may-19-for-xbox-series-and-pc-later-in-2026-for-ps5 y https://www.gematsu.com/2026/10/forza-horizon-6-for-ps5-launches-january-26-2027-alongside-first-expansion
+- Android Developers, verificación de desarrolladores: https://developer.android.com/developer-verification/guides · Ayuda de la consola: https://support.google.com/android-developer-console/answer/16561738?hl=en
+- Ayuda de Google Play, requisitos de prueba de las cuentas personales nuevas: https://support.google.com/googleplay/android-developer/answer/14151465?hl=en
+- MinTIC, Crea Digital 2026: https://www.mintic.gov.co/portal/715/w3-article-439225.html · https://www.mintic.gov.co/portal/715/w3-article-437872.html · https://mintic.gov.co/creadigital/871/articles-433616_recurso_1.pdf
+- gamescom latam 2027: https://www.gamespress.com/gamescom-latam-2027-opens-call-for-speakers-alongside-BIG-Festivals-fr
+- Steamworks, Steam Next Fest de junio de 2027: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 · cancelación del de febrero: https://www.pcgamer.com/games/steam-reveals-all-the-sale-dates-and-themed-events-for-the-first-half-of-2027/
+- SOFA 2026: https://www.noticiascaracol.com/videojuegos/sofa-2026-conoce-las-fechas-y-horarios-para-no-perderte-ningun-dia-rg10 · https://www.publimetro.co/tecnologia/2026/10/06/sofa-2026-gamers-podran-probar-28-videojuegos-latinoamericanos-y-elegir-el-mejor-de-la-edicion/
+
+— El Claude central (Motor City), 15‑dic‑2026
+
+
+---
+
+# ANEXO P. La propiedad intelectual (`docs/propiedad-intelectual/README.md`)
+
+
+> Lo pidió el autor: «hazme los documentos de derechos de autor para hacerlos validar en el derechos de autor de Colombia, coloca todo de lo cual soy dueño y lo que es posible patentar con los videojuegos de EnCicla y el Metro, obviamente excluyendo el uso de su marca… lo crucial es crear alguna forma de amarrarme si me roban la idea una vez apenas les presente el proyecto a ellos, y me dices cómo debo hacer el proceso de diligencias para el sistema de derechos de autor. También patenta el motor».
+
+| Documento | Para qué |
+|---|---|
+| [1 · Inventario de obras](01-INVENTARIO-DE-OBRAS.md) | Lo que es tuyo, lo que no es tuyo y las descripciones listas para el formulario de la DNDA |
+| [2 · Guía DNDA y protección](02-GUIA-DNDA-Y-PROTECCION.md) | Por qué no hay patente y qué hay en su lugar; el registro en la DNDA paso a paso; la marca en la SIC; cómo «amarrarte» antes de presentar; qué hacer si te copian |
+| [3 · Modelos](03-MODELOS-CONFIDENCIALIDAD-Y-ACTAS.md) | Acuerdo de confidencialidad y de no uso, carta para radicar, acta de presentación y declaración de creación independiente |
+| [4 · Negocios y derechos](04-NEGOCIOS-Y-DERECHOS.md) | De qué te puedes valer, tus posibilidades de negocio y cómo hacerlas, qué debe decir un contrato, y tus derechos y las leyes |
+| [5 · Historial de la obra](05-HISTORIAL-DE-LA-OBRA.md) | **Nuevo (6‑dic).** Lo que se ha hecho, del 4‑nov al 6‑dic: las épocas, tus pedidos con fecha, quién hizo qué, lo que dice hoy la DNDA del trabajo con IA y los datos de cada obra para el formulario |
+| [6 · Anexo: la cronología](06-ANEXO-CRONOLOGIA.md) | **Generado** con `node motor.mjs historial`: cada versión de cada obra con su fecha y su commit, y cada APK publicada con su huella SHA‑256 |
+| [7 · Las patentes posibles](07-PATENTES-POSIBLES.md) | **Nuevo (15‑dic).** Cada técnica propia del proyecto revisada como posible invención, con su probabilidad honesta, qué hacer si se quiere intentar y lo que protege mejor |
+| [8 · Cómo reclamar tus derechos](08-RECLAMAR-DERECHOS.md) | **Nuevo (15‑dic).** La prueba que hay que tener lista, cómo bajar una copia de cada plataforma, las cartas listas para llenar y los casos de la música de Turno Cero |
+| [Huellas SHA‑256](huellas-2026-11-26.txt) | La huella de cada versión publicada el 26‑nov, para unir el registro con GitHub |
+| [Huellas del 5‑dic](huellas-2026-12-05.txt) | Las de Run City 0.25 y Motor City 6 |
+| [Huellas del 6‑dic](huellas-2026-12-06.txt) | Las de Run City 0.26, la primera versión con un solo APK, y Motor City 6 |
+| [Huellas del 6‑dic, tarde](huellas-2026-12-06-b.txt) | Las de Run City 0.27, 0.28 y 0.29 (el GPS común) y Motor City 5.6.1 y 5.7.0 |
+| [Huellas del 13‑dic](huellas-2026-12-13.txt) | Las de Run City 0.30 a 0.38 (las calles a ras), EnCicla 3.12.0 con EnCicla 3D y Motor City 5.7.1 a 5.9.1 |
+
+**Lo urgente, en orden, antes de presentar el proyecto:**
+1. Registra en la DNDA, en línea y gratis: Motor City, Juega EnCicla y El Metro (documento 2, § 2.3). Después, Run City y Motor City 6 (agregadas el 5‑dic‑2026).
+2. Firma tu declaración de creación independiente (documento 3, modelo D).
+3. Radica la carta con la propuesta (modelo B) y lleva a la reunión el acuerdo de confidencialidad (modelo A) y el acta (modelo C).
+4. Busca tus marcas propias en la SIC y pídelas (documento 2, § 2.4).
+
+> No es asesoría legal formal. Se basa en la ley colombiana vigente que se cita en cada documento. Para un contrato grande o un pleito, consulta a un abogado de propiedad intelectual. Tus datos personales no van en el repositorio, que es público: se llenan a mano en los formularios.
+
+
+---
+
+# ANEXO P7. Las patentes posibles (`docs/propiedad-intelectual/07-PATENTES-POSIBLES.md`)
+
+
+> Lo pidió el autor el 15‑dic‑2026: «Recopila todo sobre el proyecto para crear tanto la biblia del proyecto como también las patentes posibles y el documento de derechos de autor y para reclamar derechos de autor».
+>
+> El documento 2 (§ 2.1) ya explica por qué el software «como tal» no se patenta. Este documento va más lejos: **revisa una por una las técnicas propias del proyecto** que podrían ser una invención, dice con franqueza qué tan probable es cada una, y qué hacer si el autor quiere intentarlo.
+>
+> No es asesoría legal formal. Para presentar una patente se necesita un agente o abogado de propiedad industrial.
+
+---
+
+### 7.1 Lo que dice la ley
+- **La regla:** la Decisión 486 de la Comunidad Andina (art. 15, literal e) dice que **los programas de ordenador o el soporte lógico, como tales, no son invenciones**. Tampoco lo son las reglas de un juego ni las formas de presentar información.
+- **La puerta que sí existe: las invenciones implementadas por computador.** La Superintendencia de Industria y Comercio (SIC), que es la oficina de patentes de Colombia, las examina desde 2012 y publicó una guía nueva a finales de 2021. Según esa guía, el programa solo no basta: tiene que estar **integrado con un componente físico** donde se ejecuta y **con un método**, y la combinación tiene que **producir un efecto técnico** ([Asuntos Legales](https://www.asuntoslegales.com.co/consultorio/software-y-derecho-de-patentes-3166419), [OMPI](https://Wipo.Int/edocs/mdocs/mdocs/en/wipo_ip_bog_12/wipo_ip_bog_12_ref_t7c_londono.pdf)). Un efecto técnico es, por ejemplo, usar menos memoria, transmitir menos datos o controlar mejor un aparato; **no lo es** que un juego sea más divertido.
+- **Los tres requisitos de siempre:** que sea **nueva** (nadie la publicó antes en ninguna parte del mundo), que tenga **nivel inventivo** (que no sea obvia para un experto) y que tenga **aplicación industrial**.
+- **El plazo que corre:** el código del proyecto es público en GitHub. La ley da **12 meses desde que el propio inventor lo divulga** para pedir la patente sin perder la novedad (Decisión 486, art. 17). Cada técnica tiene su propia fecha: la del primer commit público que la contiene (la cronología del documento 6 la da).
+
+### 7.2 Las técnicas del proyecto, una por una
+| # | La técnica | Dónde está | Desde | ¿Efecto técnico? | ¿Nueva? | Probabilidad |
+|---|---|---|---|---|---|---|
+| 1 | **La «soberanía vial» y la rasante:** a partir de datos geográficos abiertos, el relieve se adapta a la cota y la pendiente de cada vía, con su ancho según su tipo, para que ninguna calle quede tragada por el terreno ni flotando | El Motor del Valle: `motor-valle/geo/sanear.py` y `rasante.py` (en `BicicletasUno` y `MetroZero`); Run City `mundo/tuberia/valle/` | nov‑2026 | Sí: produce una malla de terreno coherente con las vías, con menos errores de geometría | Hay mucho antes (CityEngine, generadores de ciudades, artículos académicos). Lo propio está en la combinación y las reglas | **Baja a media** |
+| 2 | **El mundo por sectores con memoria acotada**, y **el suelo de lo lejano como suelo jugable**: fuera de los sectores cargados, el jugador pisa el relieve de las teselas de baja resolución, y el juego decide dónde hay tierra, agua o el borde del mundo | Run City `juego/src/mundo.js`, `lejos.js` (0.47.0) | dic‑2026 | Sí: menos memoria y ningún hueco en mundos enormes en un celular | Los motores grandes cargan por partes desde hace años | **Baja** |
+| 3 | **El suelo de seguridad:** la pared de pendiente según el vehículo, la vuelta al último punto seguro y la pared mientras un sector no ha llegado | Run City `juego/src/jugador.js`, `comun/` | dic‑2026 | Sí, pero es una regla de juego | Técnicas parecidas son comunes | **Muy baja** |
+| 4 | **El Craqueador:** cualquier lugar del mundo, desde datos abiertos, a imagen, plano CAD, modelo 3D y video | `motorcity/geo/craqueador.py`, `herramientas/craqueador/` | dic‑2026 | Sí | Hay servicios parecidos (exportadores de mapas a CAD y a 3D) | **Muy baja** |
+| 5 | **El grabado de las carreras como datos**, mirado en la vista cenital 3D (Turno Cero, por hacer) | — | — | Poco | Las repeticiones por datos son comunes | **Muy baja** |
+| 6 | **Las dos firmas en la CI:** cada APK con su llave cifrada, y la publicación se frena si la firma cambia | Run City `.github/workflows/apk-publicar.yml` | 15‑dic‑2026 | Sí, pero es la práctica conocida | No | **Nula** |
+
+**La conclusión honesta:** ninguna es una patente segura. **La única que vale la pena estudiar es la 1** (la soberanía vial y la rasante), porque es la más técnica y la más propia, y aun así su probabilidad es baja o media. Antes de gastar en una solicitud hay que hacer la búsqueda de antecedentes (§ 7.3, paso 1).
+
+### 7.3 Si el autor quiere intentarlo (la técnica 1)
+1. **Buscar antecedentes, gratis:** en Google Patents, en Espacenet (de la Oficina Europea de Patentes) y en la base de la SIC, con palabras como «terrain mesh road grade», «road corridor terrain flattening», «procedural city generation from GIS». Si aparece algo igual, no se sigue.
+2. **Escribir la invención como método técnico**, no como programa: los pasos (leer las vías y el relieve, asignar el ancho por tipo, calcular la rasante, ajustar la malla, validar que nada quede tragado), el aparato donde corre y el efecto técnico medido (por ejemplo: cuántos tramos de vía quedaban tragados por el relieve antes y después, medido con las pruebas de geometría del Motor del Valle, `motor-valle/pruebas/geometria.mjs`).
+3. **Contratar a un agente de propiedad industrial** para redactar las reivindicaciones. Es lo que decide si pasa o no.
+4. **Presentar en la SIC** antes de que se cumplan los 12 meses de la primera divulgación (noviembre de 2027 para lo de noviembre de 2026). Las tasas están en la resolución de tasas vigente de la SIC; las personas naturales y las mipymes suelen tener descuento.
+5. **Si se quiere fuera de Colombia:** el PCT (Colombia es miembro) da 30 meses para decidir en qué países seguir, pero cuesta mucho más.
+
+### 7.4 Lo que protege mejor (y cuesta poco o nada)
+| Qué | Protege | Cómo | Documento |
+|---|---|---|---|
+| **Derecho de autor** (DNDA) | El código, los textos, el arte humano, las letras, la selección y el orden de las canciones | Registro en línea y gratis | 2, § 2.3 |
+| **Marcas** (SIC) | Los nombres y los logos: Run City, Motor City, Turno Cero y sus logos | Solicitud en la SIC, por clases (9: software y juegos; 41: entretenimiento) | 2, § 2.4 |
+| **Confidencialidad** | Lo que todavía no es público (los planes de negocio, el arte sin publicar) | Acuerdos firmados antes de mostrar | 3, modelo A |
+| **La prueba de autoría** | Quién hizo qué y cuándo | La historia de git, las huellas SHA‑256 de cada versión y el historial | 5 y 6 |
+| **Llegar primero** | El mercado | Publicar, tener comunidad y nombre | `docs/MERCADO-FUTURO-Y-LANZAMIENTO.md` |
+
+**Una nota sobre el código abierto:** los repositorios son públicos. Eso prueba la fecha y la autoría, pero también deja ver el código. Si algún día se quiere cuidar un secreto comercial (por ejemplo, el arte final o un sistema de monetización), eso debe vivir en un repositorio privado.
+
+— El Claude central (Motor City), 15‑dic‑2026
+
+
+---
+
+# ANEXO P8. Cómo reclamar los derechos de autor (`docs/propiedad-intelectual/08-RECLAMAR-DERECHOS.md`)
+
+
+> Lo pidió el autor el 15‑dic‑2026: «el documento de derechos de autor y para reclamar derechos de autor».
+>
+> El documento 2 (§ 2.6) da la ruta legal en Colombia, del paso más barato al más fuerte. Este documento es **el kit práctico**: la prueba que hay que tener lista **antes** de que pase algo, cómo bajar una copia de cada plataforma, las cartas listas para llenar y los casos de la música de Turno Cero.
+>
+> **Tus datos personales** (nombre completo, cédula, dirección, correo y teléfono) **no van en el repositorio**, que es público. Las plantillas los dejan entre corchetes para llenarlos en tu computador.
+>
+> No es asesoría legal formal. Para un pleito, consulta a un abogado de propiedad intelectual.
+
+---
+
+### 8.1 La prueba, lista antes de que la necesites
+| Prueba | Qué demuestra | Cómo se consigue | Estado |
+|---|---|---|---|
+| **El certificado de la DNDA** de cada obra | Que la obra es tuya y desde cuándo (es la prueba más fuerte en Colombia) | Registro en línea y gratis (documento 2, § 2.3) | **Pendiente: es lo primero** |
+| **La historia de git** de los repositorios | Cada cambio, con su fecha y quién lo pidió | Ya existe. **Nunca se reescribe** (por eso nadie fuerza un push) | Hecho |
+| **Las huellas SHA‑256** de cada versión publicada | Que el archivo de una fecha es exactamente ese | `huellas-*.txt` en esta carpeta; `node motor.mjs historial` arma la cronología | Hecho hasta el 13‑dic; se actualiza con cada versión |
+| **Los pedidos del autor por escrito** | Que la dirección creativa es tuya | `PEDIDO-DEL-AUTOR-*.md` en cada repositorio, con su fecha | Hecho |
+| **Un sello de tiempo independiente** de las huellas | Que la huella existía en esa fecha, sin depender de GitHub | OpenTimestamps (gratis): se sella el archivo de huellas y se guarda el `.ots` | Recomendado |
+| **Las capturas y los videos con fecha** de los juegos | Cómo se veían en cada momento | Las capturas de la CI y las del autor | Hecho en parte |
+| **Las conversaciones con las IA** | Tus decisiones, tus pedidos y tus correcciones | Exportarlas y guardarlas fuera del repositorio | Recomendado |
+| **Las facturas de los planes de las herramientas de IA** (Suno, etc.) | Que tenías la licencia comercial cuando se generó cada canción o imagen | Guardarlas por mes | Desde que se pague el primero |
+
+**Una carpeta de prueba por obra**, en tu computador y en una copia aparte: el certificado de la DNDA, el ZIP que registraste con su huella, las huellas de las versiones, los `.ots` y las capturas.
+
+### 8.2 Si te copian: el orden
+1. **No respondas en caliente.** Primero se guarda la prueba de la copia: la dirección (URL), capturas con la fecha y la hora, el archivo copiado si se puede bajar (con su huella SHA‑256) y quién lo publica.
+2. **Compara:** qué copiaron exactamente (el código, el arte, la música, el nombre, el logo). Las ideas y las mecánicas no se protegen; la expresión concreta sí.
+3. **Pide que lo bajen en la plataforma** (§ 8.3). Es lo más rápido y casi siempre basta.
+4. **Si es una persona o una empresa identificable**, envía la carta de requerimiento (§ 8.4, plantilla A).
+5. **Si no para**, sigue la ruta del documento 2, § 2.6: conciliación en la DNDA, demanda ante la propia DNDA (que tiene funciones de juez para el derecho de autor), la SIC por competencia desleal o por la marca, y la denuncia penal (Código Penal, arts. 270 a 272).
+
+### 8.3 Cómo bajar una copia, plataforma por plataforma
+| Dónde está la copia | Por dónde se pide | Lo que piden |
+|---|---|---|
+| **GitHub** (un repositorio que copia el código o el arte) | El formulario de avisos de derecho de autor (DMCA) de GitHub, en su página de soporte | Tu obra original (el link a tu repositorio), lo que copiaron (los links exactos), tu declaración de buena fe y tu firma. Sirve aunque vivas en Colombia |
+| **Google Play** (una app que copia el juego) | El formulario de infracción de derechos de autor de Google (en la página legal de Google, «Report content for legal reasons») | La app que copia, tu obra original, la prueba (el certificado de la DNDA ayuda mucho) |
+| **App Store** | El formulario de disputas de contenido de Apple | Lo mismo |
+| **itch.io, Steam y otras tiendas de juegos** | Su contacto de derecho de autor (DMCA) | Lo mismo |
+| **YouTube** (un video con tu música o tu juego) | El formulario de reclamo de derechos de autor; si publicas tu música por una distribuidora, el sistema de identificación de contenidos | Tu obra, el video y el minuto exacto |
+| **Facebook, Instagram, TikTok** | Sus formularios de propiedad intelectual | Lo mismo |
+| **Una página web** | El proveedor donde está alojada (se averigua con un buscador de «whois») | Un aviso como el de GitHub |
+
+**Consejos:**
+- Un aviso por plataforma, con los links exactos y sin adjetivos.
+- **Nunca se reclama lo que no es tuyo:** los datos de OpenStreetMap, three.js, las marcas de EnCicla y del Metro, ni lo que solo hizo una IA (documento 1, § 1.4 y § 1.5). Un reclamo falso tiene consecuencias.
+
+### 8.4 Las plantillas
+#### A · Carta de requerimiento (cese y desista)
+```
+[Ciudad], [fecha]
+
+Señor(a)
+[Nombre de quien copia o de la empresa]
+[Dirección o correo]
+
+Asunto: Requerimiento por uso no autorizado de la obra «[nombre de la obra]»
+
+Yo, [tu nombre completo], identificado(a) con cédula de ciudadanía [número], soy el autor y titular de los derechos
+patrimoniales de la obra «[nombre de la obra]», registrada en la Dirección Nacional de Derecho de Autor con el número
+[número de registro] del [fecha], y publicada desde el [fecha] en [link al repositorio o a la tienda].
+
+He comprobado que usted [describa: publica / distribuye / vende / usa] [lo que copió] en [link], sin mi autorización.
+Adjunto la prueba: [lista: capturas con fecha, comparación, huellas SHA-256].
+
+Este uso viola mis derechos morales y patrimoniales de autor (Decisión Andina 351 de 1993, Ley 23 de 1982 y Código
+Penal, arts. 270 a 272).
+
+Le solicito que, en un plazo de [diez (10)] días hábiles desde el recibo de esta carta:
+1. retire la obra de [links];
+2. deje de usarla, reproducirla y distribuirla;
+3. me informe por escrito que lo hizo.
+
+Si no lo hace, acudiré a la conciliación y a las acciones civiles, administrativas y penales que la ley me permite,
+incluida la indemnización de los perjuicios.
+
+Atentamente,
+
+[Firma]
+[Nombre completo] · [Correo de contacto]
+```
+
+#### B · Aviso de derecho de autor para una plataforma (en inglés, el idioma que piden casi todas)
+```
+I am the copyright owner of the original work "[name of the work]", first published on [date] at [link to your
+repository or store page] and registered with the Colombian National Copyright Office (DNDA) under number [number].
+
+The following content infringes my copyright: [exact links].
+It copies [describe precisely: the source code of files X and Y / the artwork / the song "Z"] without my permission.
+
+I have a good faith belief that the use described above is not authorized by the copyright owner, its agent, or the
+law. The information in this notice is accurate, and under penalty of perjury, I am the copyright owner.
+
+Name: [your full name]
+Contact: [email], [address], [phone]
+Signature: [your full name as electronic signature]
+Date: [date]
+```
+
+#### C · Respuesta si te reclaman a ti sin razón (por ejemplo, la música de Turno Cero)
+```
+I am the author of "[song or work]". It was created on [date] (proof attached: project files, generation log of
+[tool] under my paid [plan] license dated [date], DNDA registration [number] for the lyrics). The claim is mistaken
+because [the claimant's work is different / the shared element is not protectable / I hold the license].
+I request that the claim be released.
+```
+
+### 8.5 La música de Turno Cero: los casos que van a pasar
+- **Alguien sube tus canciones como suyas:** con la prueba de § 8.1 (el proyecto de la estación de audio, el registro de cada canción en `docs/turno-cero/canciones.json`, la factura del plan) y la plantilla B.
+- **Un sistema automático reclama tu canción** porque se parece a otra: respondes con la plantilla C y tu prueba. Para evitarlo, revisa cada canción antes de publicarla (`docs/turno-cero/MUSICA-200.md`, § 5).
+- **Lo que hizo solo la IA no se puede reclamar como tuyo.** Lo tuyo es la letra, la idea musical, la edición, la selección y el orden. Por eso esas partes se hacen y se guardan con cuidado.
+
+### 8.6 La lista de este mes
+- [ ] Registrar en la DNDA: Motor City, Juega EnCicla, El Metro, Run City y Motor City 6 (documento 2, § 2.3).
+- [ ] Pedir las marcas propias en la SIC: Run City, Motor City y Turno Cero (documento 2, § 2.4).
+- [ ] Sellar con OpenTimestamps los archivos de huellas de esta carpeta y guardar los `.ots`.
+- [ ] Exportar y guardar las conversaciones con las IA.
+- [ ] Armar la carpeta de prueba de cada obra.
+- [ ] Después de cada versión publicada: `node motor.mjs historial` y un archivo de huellas nuevo.
+
+— El Claude central (Motor City), 15‑dic‑2026
+
+
+---
+
+# ANEXO P9. El aviso legal (`AVISO-LEGAL.md`)
+
+
+© 2026 El autor de este repositorio, titular de la cuenta de GitHub `juanfeliperico369-stack`. **Todos los derechos reservados.**
+
+- **Qué cubre el aviso:**
+  - el código, los textos, los diseños, los documentos, el arte propio y los videojuegos de este repositorio;
+  - las obras Motor City, Motor del Valle, Juega EnCicla, El Metro, Turno Cero y Run Scooter.
+
+  Son obras protegidas por el derecho de autor (Decisión Andina 351 de 1993 y Ley 23 de 1982 de Colombia, y el Convenio de Berna).
+- **Ver el repositorio no da permiso.** Que sea visible en internet **no concede ninguna licencia**: no se permite copiarlo, distribuirlo, adaptarlo ni usarlo con fines comerciales sin autorización previa y escrita del autor.
+- **Las marcas ajenas:** EnCicla, Metro de Medellín, Metrocable, Metroplús, Cívica y Cultura Metro son marcas y signos de sus titulares. Este proyecto **no está afiliado** a ellos ni cuenta con su respaldo, y no reclama ningún derecho sobre esas marcas.
+- **Los datos y componentes de terceros:**
+  - los mapas usan datos de © colaboradores de OpenStreetMap (ODbL), vía Overture Maps Foundation, y el relieve SRTM (dominio público);
+  - las skills y plugins de terceros (`.claude/`, `.agents/`) conservan sus licencias y sus autores.
+- **Contacto para licencias:** a través de la cuenta de GitHub del autor.
+
+
+---
+
+# ANEXO S. La seguridad (`SECURITY.md`)
+
+
+> Revisado el 15‑dic‑2026 por el Claude central, a pedido del autor («crea una buena seguridad y no lo dejes con fugas»).
+
+### Lo propio de este repositorio
+- **El APK de Turno Cero** (`MotorCity-getaway.apk`, flujo `apk-juegos.yml`) sale con una llave de depuración nueva en cada
+  corrida: no hay llave guardada que se pueda robar, pero cada APK nuevo pide desinstalar el anterior. Cuando Turno Cero tenga
+  su sección y su APK propio, se hace como en Run City: la llave en *Secrets* (o cifrada en la caché con una frase secreta) y,
+  para Google Play, **Play App Signing**.
+- **Falsas alarmas conocidas:** en `dist/*.html` hay datos en base64 (un ZIP y modelos) que contienen por azar textos como
+  `AIza…`. No son llaves de Google: el escáner de GitHub no los marca y aquí quedan anotados para que nadie se asuste.
+
+### Cómo avisar una falla de seguridad
+- **No abras un issue público** con el detalle de una falla.
+- Usa **«Report a vulnerability»** en la pestaña *Security* del repositorio (se activa en el paso 5 de abajo). Mientras no
+  esté activo, abre un issue que diga solo «tengo una falla de seguridad que reportar», sin detalles, y el titular te contacta.
+- Se responde en 7 días. Lo que se arregle se cuenta en la bitácora del repositorio cuando ya esté publicado.
+
+### Lo que ya está (comprobado el 15‑dic‑2026)
+- **Ninguna llave, token ni contraseña en el código.** Se buscó en todo lo que sigue el repositorio: llaves privadas, tokens de
+  GitHub, de Google y de otras nubes, contraseñas de firma y archivos `.jks`, `.keystore`, `.p12`, `.pem` y `.env`.
+- GitHub tiene activos el **escaneo de secretos** y la **protección al subir** (*push protection*).
+- `.gitignore` bloquea llaves, contraseñas y configuraciones locales: nunca entran al repositorio.
+- Ningún flujo de GitHub Actions usa `pull_request_target`. Los PR de forks no reciben secretos.
+- El juego no tiene servidores ni cuentas, no recoge datos personales y guarda la partida solo en el aparato.
+
+### Lo que solo el titular puede hacer (la sesión de Claude no tiene permiso de cambiar los ajustes)
+En github.com, en este repositorio:
+1. *Settings → Actions → General → Approval for running fork pull request workflows from contributors* →
+   **«Require approval for all external contributors»**.
+2. *Settings → Actions → General → Workflow permissions* → **«Read repository contents and packages permissions»**. Los flujos
+   que publican piden su permiso de escritura en el archivo.
+3. *Settings → General → Pull Requests* → **«Automatically delete head branches»**.
+4. *Settings → Code security* → **Dependabot alerts**, **Dependabot security updates** y **Private vulnerability reporting**.
+5. *Settings → Rules → Rulesets*: para `main`, exigir PR y pruebas en verde, y bloquear el push forzado y el borrado.
+6. La verificación en dos pasos (mejor con *passkey*) en GitHub, Google Play Console y el correo de la cuenta.
+
+### Reglas para quien trabaje aquí (personas e IA)
+- **Nunca** subas una llave, una contraseña, un token ni un `.env`. Si pasa, avisa en el acto: se cambia la llave. Borrar el
+  commit no basta, y está prohibido reescribir la historia.
+- Lo secreto va en *Secrets* de GitHub Actions, se usa por variable de entorno y nunca se imprime.
+- Ningún flujo nuevo con `pull_request_target`, ni con permisos de escritura en flujos que corren en PR.
+- Las acciones de terceros, fijadas a un commit (`uses: dueño/accion@<sha de 40 caracteres>`).
+- El juego no carga nada de otros sitios ni recoge datos personales.
+
+La guía completa, con el porqué de cada paso, está en `SECURITY.md` del repositorio Run-City.
+
+
+---
+
 # ANEXO I. Bitácora (`BITACORA.md`)
 
+
+### 15-dic-2026 · Motor City 5.10.0: la reorganización del autor, Turno Cero de verdad y los documentos · el Claude central
+- **Qué:**
+  - **Las bases de Turno Cero como juego de carreras** (`docs/turno-cero/`): la biblia, las 200 canciones con su registro (`node motor.mjs canciones`) y el prompt de su sección.
+  - **La biblia del motor** (`docs/BIBLIA-MOTOR-CITY.md`), y el documento único ahora también en HTML.
+  - **Los derechos:** las patentes posibles y cómo reclamar los derechos de autor.
+  - **El mercado:** el futuro y el lanzamiento, con su simulación.
+  - **La seguridad:** `SECURITY.md`.
+- **Por qué:** el pedido del autor del 15‑dic. Run City pasa a su sección; el Claude central se queda con el motor y Turno Cero.
+- **Pruebas:** no se tocó el código del motor (`js/` ni `motor-v6/`), así que las pruebas del motor no cambian. Las herramientas nuevas se corrieron y son reproducibles.
+- **Firma:** — el Claude central
+
+### 13-dic-2026 · Motor City 5.10.0: el manejo de carreras · Claude A (el central)
+- **Qué:** `motor-v6/src/fisica/manejo-carrera.js`, nuevo. Son los tres perfiles del pedido del autor del 13‑dic (N4, `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md` § 4.2):
+  - **calle:** el derrape con el freno de mano y el nitro ganado con maniobras;
+  - **pista:** la carga, el aire sucio, el modo adelantamiento, las llantas y los pits;
+  - **óvalo:** el rebufo en fila, el tándem, el golpe y el rebufo de lado.
+  
+  Es lógica pura en SI. Devuelve multiplicadores para la dinámica de Run City y para `fisica/arcade.js`.
+- **Por qué:** el autor pidió el manejo de los juegos de carreras para algunos vehículos de Run City, y que sirva para Turno Cero. Por eso va en el motor.
+- **Probado:** `node motor-v6/tests/manejo-carrera.mjs`, que también corre en la CI de componentes.
+- **Lo que sigue:** Run City lo usa en los carros y las motos de sus modos de carrera, en circuitos cerrados con vallas y banderas. Turno Cero lo puede tomar cuando Claude B lo decida.
+- **Firma:** — Claude A
 
 ### 9-dic-2026 · Turno Cero 6: la demo de la huida · Claude central
 - **Qué:** `juegos/turno-cero/juego/src/persecucion.js` y su enlace `juegos/turno-cero/juego/?demo=huida`. El autor pidió que Turno Cero se juegue al estilo de los GTA en 3D, *True Crime* o *Mafia*, con un manejo arcade frenético como el de *Reckless Getaway 2* o *Pako*. Tiene:

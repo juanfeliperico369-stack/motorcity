@@ -10,6 +10,8 @@
 | [4 · Negocios y derechos](04-NEGOCIOS-Y-DERECHOS.md) | De qué te puedes valer, tus posibilidades de negocio y cómo hacerlas, qué debe decir un contrato, y tus derechos y las leyes |
 | [5 · Historial de la obra](05-HISTORIAL-DE-LA-OBRA.md) | **Nuevo (6‑dic).** Lo que se ha hecho, del 4‑nov al 6‑dic: las épocas, tus pedidos con fecha, quién hizo qué, lo que dice hoy la DNDA del trabajo con IA y los datos de cada obra para el formulario |
 | [6 · Anexo: la cronología](06-ANEXO-CRONOLOGIA.md) | **Generado** con `node motor.mjs historial`: cada versión de cada obra con su fecha y su commit, y cada APK publicada con su huella SHA‑256 |
+| [7 · Las patentes posibles](07-PATENTES-POSIBLES.md) | **Nuevo (15‑dic).** Cada técnica propia del proyecto revisada como posible invención, con su probabilidad honesta, qué hacer si se quiere intentar y lo que protege mejor |
+| [8 · Cómo reclamar tus derechos](08-RECLAMAR-DERECHOS.md) | **Nuevo (15‑dic).** La prueba que hay que tener lista, cómo bajar una copia de cada plataforma, las cartas listas para llenar y los casos de la música de Turno Cero |
 | [Huellas SHA‑256](huellas-2026-11-26.txt) | La huella de cada versión publicada el 26‑nov, para unir el registro con GitHub |
 | [Huellas del 5‑dic](huellas-2026-12-05.txt) | Las de Run City 0.25 y Motor City 6 |
 | [Huellas del 6‑dic](huellas-2026-12-06.txt) | Las de Run City 0.26, la primera versión con un solo APK, y Motor City 6 |

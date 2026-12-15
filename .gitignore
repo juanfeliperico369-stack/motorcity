@@ -42,3 +42,17 @@ juegos/getaway/arte3d/rigged/
 
 # salida de pruebas/getaway-3d.mjs (capturas de la prueba; en la QA se suben como artefacto)
 dist/getaway-3d/
+
+# (15-dic-2026, seguridad) llaves, contraseñas y configuraciones locales: nunca entran al repositorio (SECURITY.md)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+local.properties
+google-services.json
+.env
+.env.*
+!.env.example
