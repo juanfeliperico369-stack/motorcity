@@ -8,8 +8,9 @@
 | | |
 |---|---|
 | **Jugar en la web** | <https://juanfeliperico369-stack.github.io/motorcity/>. Juegos:<ul><li>**Turno Cero** (18+, Manhattan, Medellín y Guatapé en un planeta): [dist/juegos/getaway.html](https://juanfeliperico369-stack.github.io/motorcity/dist/juegos/getaway.html)</li><li>minijuego **Mandados**: [dist/juegos/mandados.html](https://juanfeliperico369-stack.github.io/motorcity/dist/juegos/mandados.html)</li></ul> |
+| **El código fuente completo, para leer** | `dist/MOTOR-CITY-CODIGO.html` (`node motor.mjs codigo`) |
 | **Documento único** (contexto, código a usar y plan de cada IA) | [`docs/DOCUMENTO-UNICO.md`](docs/DOCUMENTO-UNICO.md) · todo junto con anexos: `dist/MOTOR-CITY-TODO.md` |
-| Versión | **4.0.0** · `VERSION.json` · el planeta y *Turno Cero*: [`docs/TURNO-CERO.md`](docs/TURNO-CERO.md) |
+| Versión | **5.10.0** (13‑dic‑2026) · `VERSION.json` · qué se entrega, qué juego usa qué motor y qué falta: [`docs/ESTADO-Y-DISTRIBUCION.md`](docs/ESTADO-Y-DISTRIBUCION.md) · todo en un documento: [`docs/BIBLIA-MOTOR-CITY.md`](docs/BIBLIA-MOTOR-CITY.md) |
 | Referencias del autor (25 fichas) | [`docs/referencias/MOTOR-CITY-ENTREGA-MAESTRA.md`](docs/referencias/MOTOR-CITY-ENTREGA-MAESTRA.md) |
 | Inspiración visual y motores potentes | [`docs/INSPIRACION-VISUAL.md`](docs/INSPIRACION-VISUAL.md) · [`docs/MOTORES-POTENTES.md`](docs/MOTORES-POTENTES.md) |
 | **Tareas de cada IA** («mira el repositorio y haz tu parte») | [`TAREAS-IA.md`](TAREAS-IA.md) |

@@ -40,17 +40,24 @@ jobs:
           sed -i '0,/<activity/s//<activity android:screenOrientation="sensor"/' android/app/src/main/AndroidManifest.xml
       - name: Compilar APK
         run: cd cap/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
-      - name: Nombrar
-        run: cp cap/android/app/build/outputs/apk/debug/app-debug.apk "MotorCity-${{ matrix.juego }}.apk" && ls -la MotorCity-*.apk
+      - name: Nombrar, la web que se juega, el código para leer y las huellas
+        run: |
+          cp cap/android/app/build/outputs/apk/debug/app-debug.apk "MotorCity-${{ matrix.juego }}.apk"
+          cp "dist/juegos/${{ matrix.juego }}.html" "MotorCity-${{ matrix.juego }}-web.html"
+          node herramientas/codigo-html.mjs && cp dist/MOTOR-CITY-CODIGO.html MotorCity-codigo.html
+          sha256sum "MotorCity-${{ matrix.juego }}.apk" "MotorCity-${{ matrix.juego }}-web.html" MotorCity-codigo.html > SHA256SUMS.txt
+          cat SHA256SUMS.txt && ls -la MotorCity-*
       - uses: actions/upload-artifact@v4
         with:
           name: MotorCity-${{ matrix.juego }}-apk
-          path: MotorCity-${{ matrix.juego }}.apk
+          path: |
+            MotorCity-${{ matrix.juego }}.apk
+            SHA256SUMS.txt
           retention-days: 30
       - name: Adjuntar a la release (la etiqueta del empuje o, a mano, v + VERSION.json; el flujo la crea si no existe)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then TAG="$GITHUB_REF_NAME"; else TAG="v$(node -p "require('./VERSION.json').version")"; fi
-          for i in 1 2 3 4; do gh release view "$TAG" >/dev/null 2>&1 && break; gh release create "$TAG" --target "$GITHUB_SHA" --title "Motor City $TAG" --notes "APK de depuración del juego de prueba de Motor City: Turno Cero (18+), con los modos Mandados, Carreras, Extremo, EnCicla y el Metro. Vertical u horizontal." && break; sleep $((i*4)); done
-          for i in 1 2 3; do gh release upload "$TAG" "MotorCity-${{ matrix.juego }}.apk" --clobber && break; sleep 5; done
+          for i in 1 2 3 4; do gh release view "$TAG" >/dev/null 2>&1 && break; gh release create "$TAG" --target "$GITHUB_SHA" --title "Motor City $TAG" --notes "Motor City: la demo Turno Cero (18+). MotorCity-getaway.apk es una APK de DEPURACIÓN (firma de depuración, no es para tienda); MotorCity-getaway-web.html es el mismo juego en un solo HTML que funciona sin internet; MotorCity-codigo.html es el código fuente propio para leer; SHA256SUMS.txt trae las huellas de los tres." && break; sleep $((i*4)); done
+          for i in 1 2 3; do gh release upload "$TAG" "MotorCity-${{ matrix.juego }}.apk" "MotorCity-${{ matrix.juego }}-web.html" MotorCity-codigo.html SHA256SUMS.txt --clobber && break; sleep 5; done
