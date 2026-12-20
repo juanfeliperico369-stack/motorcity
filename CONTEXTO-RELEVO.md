@@ -1310,3 +1310,9 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - la llave estable de la APK.
 - **Riesgo:** la APK de la demo cambia de firma en cada release hasta que exista el secreto. Hay que desinstalar la anterior para instalar la nueva.
 
+### 20‑dic‑2026 · Claude (sección del motor) · estabilizar
+- Unidos #85, #83 y #84; `pruebas/tres.mjs` espera por estado (era la falla de la CI).
+- Un solo bloque «Arranque» en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`; el plan vivo en `docs/PLAN-FASES.md`.
+- Kit de skills por PR en los 8 repositorios hermanos (ver el plan). `Todo` y `Run-City`: solo lectura en esta sesión.
+- Sigue: T1 de Turno Cero cuando el autor conteste T‑1 a T‑7.
+
