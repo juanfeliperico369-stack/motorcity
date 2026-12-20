@@ -1297,3 +1297,16 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - el registro en la DNDA.
 - **Riesgo:** la música con IA tiene derechos inciertos (`MUSICA-200.md` § derechos). No se publica ninguna canción sin la parte humana registrada.
 
+### 19‑dic‑2026 · el Claude central: el cierre del repositorio Todo y los prompts
+- **Qué hice:**
+  - la respuesta del motor al encargo de cierre de `Todo`: `docs/ESTADO-Y-DISTRIBUCION.md`, con la versión reconciliada y la compatibilidad de cada juego;
+  - el HTML del código (`node motor.mjs codigo`);
+  - la release con sus huellas;
+  - el prompt de la sección (`docs/PROMPT-SECCION-MOTOR.md`);
+  - en `Todo`, el prompt del gestor, el índice de prompts, el registro y las decisiones pendientes.
+- **Qué falta:**
+  - lo del autor (T‑1 a T‑7, la DNDA, el secreto de firma, la seguridad de GitHub y confirmar el issue #6);
+  - los ganchos de Turno Cero en Motor City 6;
+  - la llave estable de la APK.
+- **Riesgo:** la APK de la demo cambia de firma en cada release hasta que exista el secreto. Hay que desinstalar la anterior para instalar la nueva.
+
