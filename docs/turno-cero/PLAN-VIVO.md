@@ -1,5 +1,7 @@
 # Turno Cero · el plan vivo (cambia con cada entrega) · 20‑dic‑2026
 
+> **Se mudó (20‑dic):** Turno Cero tiene su repositorio, **`juanfeliperico369-stack/Turno-Cero`**; ahí sigue al día este plan (`docs/PLAN-VIVO.md`). Esta copia queda como historia.
+
 > **Qué es:** el estado de Turno Cero en una página. Lo lee primero cualquier IA que retome. Cada entrega lo actualiza: no se reescribe, se marca.
 > **Estados:** ✅ Completado · 🔄 En proceso · ⏳ No empezado · ❌ No completado (con el porqué) · 💡 Idea nueva (sin fase aún).
 > **La biblia** (`BIBLIA-TURNO-CERO.md`) dice *qué* es el juego; **este plan** dice *dónde vamos*. Si chocan, manda la biblia, salvo lo que el autor diga después.
