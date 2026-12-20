@@ -18,7 +18,7 @@
 |---|---|---|
 | Preguntas T‑1 a T‑7 (`docs/turno-cero/BIBLIA-TURNO-CERO.md` § 13) | El autor (20‑dic): «haz lo que mejor convenga». Adoptadas las propuestas: +12 años, personaje a elegir (Mara Vega, la tía del taller), nombre Turno Cero, código en `motorcity/turno-cero/`, el autor reescribe coro e idea de cada canción, «El Festival del Turno Cero», sin disparos (solo en la maquinita pixel) | Completado (provisional, el autor puede cambiarlas) |
 | Ganchos en `motor-v6/` | Cuatro vistas, grabado cenital, motos, vuelo y música por emisoras, cada uno con su prueba | No completado |
-| T1 jugable | El Poblado y Las Palmas, 3 carros y 1 moto, pique, sprint, circuito, derrape, taller, una emisora y 3 temas del festival, con web y APK. El detalle, fase por fase: `docs/turno-cero/PLAN-T1.md` (T1.0 Completado; T1.1, la escena en El Poblado, En proceso) | En proceso |
+| T1 jugable | El Poblado y Las Palmas, 3 carros y 1 moto, pique, sprint, circuito, derrape, taller, una emisora y 3 temas del festival, con web y APK. El detalle, fase por fase: `Turno-Cero/docs/PLAN-T1.md` (el repositorio propio desde el 20‑dic; T1.0 Completado; T1.1, la escena en El Poblado, En proceso) | En proceso |
 
 ## Pendientes del autor
 | Qué | Para qué | Estado |
