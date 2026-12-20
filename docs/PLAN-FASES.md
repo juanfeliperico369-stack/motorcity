@@ -13,7 +13,7 @@
 | Skills y plugins en los otros repositorios | Kit (6 skills + `docs/SKILLS-IA.md` + catálogo) en 8 repositorios, por PR: BicicletasUno #37, MetroZero #34, RunRunZero #21, RobloxPower #4, UnoCero #3, doczero #4, expreso #3, unonexus #8 | En proceso (espera la unión de cada sección o del autor) |
 | `Todo` y `Run-City` | La sesión solo tiene lectura: se registra aquí y en el buzón | No completado (falta permiso de escritura) |
 
-## Plan único: motor y Turno Cero al mismo tiempo (acuerdo del 20‑dic‑2026)
+## Plan único: motor, Run City y Turno Cero al mismo tiempo (acuerdo del 20‑dic‑2026)
 > Dos secciones trabajan a la vez, cada una en su fase, sin tocar los mismos archivos. **Turno Cero** (su repositorio `Turno-Cero`) hace la T1; **el motor** hace M1 a M6. Lo que Turno Cero necesite del motor lo pide por el buzón y lo recibe por PR con su prueba. Nadie cambia la cámara única de Run City.
 
 | Fase | Qué | Quién | Archivos (zona) | Estado |
@@ -24,11 +24,12 @@
 | T1.2 | Las cuatro vistas como perfiles nuevos de cámara | Turno Cero, por PR al motor | solo archivos nuevos en `motor-v6/src/camara/perfiles-*.js` | No completado |
 | M3 | Ganchos para Turno Cero: el grabado y su reproductor, la moto que se inclina, el vuelo arcade y la música por emisoras | Motor | `motor-v6/src/grabado/`, `fisica/moto.js`, `fisica/vuelo.js`, `sonido/emisoras.js` | No completado |
 | T1.3 a T1.6 | Carreras, vehículos y taller, música, personaje e historia (usan M3 cuando llegue) | Turno Cero | `Turno-Cero/` | No completado |
-| M4 | 30 fps en gama media: medidor integrado y menos detalle a la distancia | Motor | `motor-v6/src/render/` | No completado |
+| M4 | Rendimiento (la fase 3 de Run City, entera del motor): la red del tráfico por partes (hoy `red-trafico.js` rearma todos los carriles al cambiar de sector: cuadros de 80 a 135 ms; se mide en Run City con `node herramientas/medir-tirones-valle.mjs poblado 150`), menos detalle a la distancia, medidor integrado y 30 fps en gama media (A8) | Motor | `motor-v6/src/fisica/red-trafico.js`, `render/` | No completado |
+| RC1 · RC2 · RC4 | Run City: el valle (calles, pavimento, terreno aplanado, verificación del craqueo), el juego (bici N2, corredor de Run Scooter 2.7.0, B7, B4, B8) y la fase 4. Su plan: `Run-City/docs/PLAN-VIVO.md` | Run City | `Run-City/` (no toca `motor/`) | En proceso |
 | M5 | La APK firmada con una sola llave | Motor (necesita el secreto del autor) | `.github/workflows/` | Espera al autor |
 | M6 | Investigar motores web parecidos (repeticiones, tráfico, cámaras) | Motor | `docs/investigacion/` | No completado |
 
-**Orden del motor:** M1 → M2 → M3 (lo que T1.3 necesite primero: el grabado) → M4 → M6. **Reglas del acuerdo:** archivos nuevos antes que tocar los de otro; si hay que tocar uno compartido, se avisa en el buzón y en el PR; la entrada estable de M2 es la única puerta de Turno Cero al motor.
+**Orden del motor (acordado con Run City y Turno Cero):** M1 → M2 (con una prueba de contrato que corre Run City antes de unir) → M4 → M3 (primero el grabado) → M5 y M6. Cuando salga una versión de Motor City 6, Run City la trae con `node herramientas/traer-motor.mjs` y avisa en su buzón. **Reglas del acuerdo:** archivos nuevos antes que tocar los de otro; si hay que tocar uno compartido, se avisa en el buzón y en el PR; la entrada estable de M2 es la única puerta de Turno Cero al motor.
 
 ## Fase T1 · Turno Cero, la rebanada vertical
 | Pedido | Qué se hará | Estado |
