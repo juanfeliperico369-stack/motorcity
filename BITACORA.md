@@ -1,5 +1,10 @@
 # Bitácora de Motor City
 
+## 20-dic-2026 · Turno Cero T1.1: la escena en El Poblado (en proceso) · el Claude de Turno Cero
+- **Qué:** `turno-cero/index.html` y `turno-cero/src/`, adaptados de la escena de Manhattan sin rehacerla: el mundo de El Poblado y Las Palmas, la cara de Medellín, la portada, el arranque en el carro propio, el GPS sobre la red real, la persecución con los agentes de tránsito (sin armas), el guardado `turnocero.v1` y el lenguaje de calle o suave.
+- **Verificado:** `node --check`, cada id y cada importación; el GPS traza Parque El Poblado → Alto de Las Palmas (11 km) con los datos reales. Falta jugarla a 412 × 860.
+- **Firma:** — el Claude de Turno Cero
+
 ## 20-dic-2026 · Turno Cero: la sección abierta y el proyecto estabilizado · el Claude de Turno Cero
 - **Qué:** el motor en verde otra vez (`dist/` reconstruido en 5.10.0: la prueba de la versión fallaba); el mundo de la T1 traído de Run City (`turno-cero/herramientas/traer-mundo.mjs`: El Poblado y la bajada de Las Palmas, 353 sectores, 7,3 MB, con huellas); las preguntas T‑1 a T‑7 decididas con lo propuesto; el plan vivo de la T1 con estados (`docs/turno-cero/PLAN-T1.md`), el relevo (`docs/turno-cero/RELEVO-TURNO-CERO.md`) y la skill `turno-cero`.
 - **Por qué:** el autor abrió la sección de Turno Cero (20‑dic) y pidió estabilizar el proyecto antes de los siguientes pasos.

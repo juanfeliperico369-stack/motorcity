@@ -12,9 +12,9 @@
 | Las preguntas T‑1 a T‑7: sin respuesta del autor, se sigue con lo propuesto (`PLAN-T1.md` § 1) | Completado (esperan confirmación) |
 | El plan vivo de la T1 y la skill `turno-cero` (también en `.agents/skills/`) | Completado |
 | Compartir la skill a los demás repositorios e investigar juegos parecidos | No completado |
-| La T1.1, la escena jugable en El Poblado | No completado: es lo siguiente |
+| La T1.1, la escena jugable en El Poblado (`turno-cero/index.html`, `src/`): adaptada, verificada por sintaxis, ids, importaciones y el GPS real | En proceso: falta jugarla a 412 × 860 |
 
 ## 3. Lo siguiente, en orden
-1. **T1.1:** `turno-cero/index.html` y `turno-cero/src/`, adaptando la escena de `juegos/turno-cero/juego/src/escena.js` al índice de `turno-cero/mundo/valle/` y al manejo de `motor-v6/src/fisica/manejo-carrera.js` (perfil «calle»).
+1. **T1.1, cerrar:** el tráfico y la gente de Run City en la escena (`motor-v6/src/fisica/trafico.js` y `mundo/vida-urbana.js`); jugarla cuando el autor lo pida.
 2. **T1.2:** las cuatro vistas en el motor, como perfiles nuevos de la cámara, sin cambiar la cámara única que usa Run City.
 3. Lo demás del `PLAN-T1.md` § 3.
