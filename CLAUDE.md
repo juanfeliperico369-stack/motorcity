@@ -1,33 +1,14 @@
 # Instrucciones para agentes (Codex, Gemini, Claude, Cursor…)
 
-> **Desde el 15‑dic‑2026 (el autor reorganizó el proyecto), manda esto sobre lo de abajo:**
-> - **Aquí vive el proyecto principal del Claude central: el motor (Motor City 5 y Motor City 6) y, después, Turno Cero.** Lee primero `docs/BIBLIA-MOTOR-CITY.md` (todo en un documento; todo junto, en MD y HTML: `node motor.mjs documento`).
-> - **Run City tiene su propia sección** (`Run-City/docs/RELEVO-SECCION-RUN-CITY.md` y `Run-City/docs/BIBLIA-RUN-CITY.md`). **EnCicla 3D y El Metro 3D** siguen con las suyas, en `BicicletasUno` y `MetroZero`.
-> - **Turno Cero** pasa a ser el juego de carreras en Medellín: `docs/turno-cero/` (la biblia, las 200 canciones y el prompt de su sección). El thriller viejo de `docs/TURNO-CERO.md` queda como historia.
-> - **Desde el 20‑dic Turno Cero tiene su sección:** el código en `turno-cero/`, lo vigente en `docs/turno-cero/RELEVO-TURNO-CERO.md` y `PLAN-T1.md`, y la skill `turno-cero`.
-> - El negocio y los derechos: `docs/MERCADO-FUTURO-Y-LANZAMIENTO.md` y `docs/propiedad-intelectual/` (07 patentes posibles, 08 reclamar los derechos). La seguridad: `SECURITY.md`.
-
-> **Lo vigente (6‑dic‑2026) está en el repositorio `Run-City`. Si lo de abajo choca con esto, manda esto** (las rutas que empiezan por `Run-City/` son de ese repositorio; las demás, de este):
-> - **El relevo:** `Run-City/docs/RELEVO-5DIC.md`, con lo hecho, lo que falta y el trabajo de cada IA, con sus prompts.
-> - **El plan:** `Run-City/docs/PLAN-RUN-CITY.md`. Run City es el juego central, sin marcas: el nuevo Run Scooter, en la isla de Orbe y el Valle de Aburrá. Va sobre **Motor City 6**, que vive aquí en `motor-v6/` y se hace con sus planos (`Run-City/docs/planos/motor-city.md`). Sobre el mismo mundo van EnCicla y El Metro, y después Turno Cero.
-> - **La F7, pulir y publicar:** `Run-City/docs/F7-PULIR-Y-PUBLICAR.md`.
-> - **Nadie sube directo a `main`.**
+> **Arranque (20‑dic‑2026). Esto manda; lo demás de este repositorio es historia si choca.**
+> 1. **Quién eres:** la sección del **motor** (Motor City 5 en `js/`, Motor City 6 en `motor-v6/`) y, hasta que el autor le abra sección propia, de **Turno Cero**. Tu prompt: `docs/PROMPT-SECCION-MOTOR.md`.
+> 2. **Lee, en orden:** `docs/PLAN-FASES.md` (el plan vivo y el estado de cada cosa) → `docs/BIBLIA-MOTOR-CITY.md` → `docs/ESTADO-Y-DISTRIBUCION.md` → la última entrada de `CONTEXTO-RELEVO.md`.
+> 3. **Las otras secciones:** Run City (`Run-City/docs/RELEVO-SECCION-RUN-CITY.md`), EnCicla 3D (`BicicletasUno`), El Metro 3D (`MetroZero`), Run Scooter (`RunRunZero`) y el gestor de todo (`Todo/docs/PROMPT-GESTOR-TODO.md`). **Turno Cero tiene sección desde el 20‑dic:** su código en `turno-cero/`, lo vigente en `docs/turno-cero/RELEVO-TURNO-CERO.md` y `docs/turno-cero/PLAN-T1.md`, y la skill `turno-cero`.
+> 4. **Siguen mandando:** el pedido del 25‑nov sobre cámaras y arte del mundo (`docs/PEDIDO-DEL-AUTOR-2026-11-25.md`); la propiedad intelectual (`docs/propiedad-intelectual/`, `AVISO-LEGAL.md`); la misión y la visión (`docs/VISION-Y-MISION.md`); la seguridad (`SECURITY.md`).
+> 5. **Cómo se trabaja (el autor, 19‑dic):** versiones profesionales, nunca demos a medias; diseño original (el documento del autor inspira, no se copia); divertido, intuitivo y profundo. Revisión rápida de sintaxis y conexiones; pruebas largas solo cuando el autor lo pida o en la auditoría final. Poco chat. Cada pedido se anota en `docs/PLAN-FASES.md` con su estado (Completado · En proceso · No completado).
+> 6. **Reglas:** nadie sube directo a `main` (rama + PR); nunca `push --force`; un solo HTML sin internet; español de Colombia; no romper guardados; sala limpia; nunca llaves ni datos personales.
 >
-> **El pedido del autor del 25‑nov sigue mandando** sobre las cámaras, las vistas y el arte del mundo: `docs/PEDIDO-DEL-AUTOR-2026-11-25.md`. Pide una sola cámara, que se acerca hasta casi tercera persona, y que nada quede pintado en el suelo. El plan de Run City lo conserva. Léelo antes de tocar cámaras, vistas o el arte del mundo.
->
-> **Ya no mandan, son historia:**
-> - el plan «Valle 3D» del 27‑nov (`docs/valle3d/`): Run City lo reemplazó y conserva su mundo, su cámara y sus reglas;
-> - el relevo del 26‑nov (`docs/PROMPT-RELEVO.md`). De él sigue en pie una cosa: **la fase F, la lámina de la apertura y el cierre, es solo un plan hasta que el autor diga.**
->
-> Lo que no cambió: la propiedad intelectual está en `docs/propiedad-intelectual/`, el aviso en `AVISO-LEGAL.md` y la misión y la visión en `docs/VISION-Y-MISION.md`.
-
-> **¿Te dijeron «mira el repositorio y haz tu parte»?**
-> - **Si eres ChatGPT o Codex:** abre **`docs/PEDIDOS-CHATGPT-5.0.md`** (lo fuerte: datos, render, física, IA y modelos).
-> - **Si eres Gemini o Antigravity:** abre **`docs/PEDIDOS-GEMINI-5.0.md`** (lo fácil y mediano: interfaz, cámara, textos, arte y modos).
-> - **El plan de la 5.0** (los motores de los que se toman ideas y quién hace qué): `docs/PLAN-5.0.md`.
-> - **Cualquier otra IA:** `TAREAS-IA.md`.
-
-**Lee primero `CONTEXTO-RELEVO.md`** (el relevo entre IAs: plan, hecho, falta; al terminar, deja tu entrada) y luego **`docs/DOCUMENTO-UNICO.md`** (todo el contexto, el código a usar y el plan de cada IA). Después, si vas a tocar el motor: `CONTEXTO-IA.md` → `MOTOR.md` → `CONTRIBUIR.md`. Todo junto en un archivo: `node motor.mjs documento` → `dist/MOTOR-CITY-TODO.md`.
+> Historia (no manda): `docs/PROMPT-RELEVO.md` (26‑nov), `docs/valle3d/`, `docs/PLAN-5.0.md`, `docs/PEDIDOS-*-5.0.md`, `TAREAS-IA.md`, `docs/DOCUMENTO-UNICO.md`.
 
 Las skills del proyecto están en `.claude/skills/` y su copia en `.agents/skills/`, que Codex, Antigravity, Gemini CLI y Cursor cargan solas. **Síguelas aunque no seas Claude:**
 

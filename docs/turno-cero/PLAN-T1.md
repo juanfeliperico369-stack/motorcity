@@ -5,7 +5,7 @@
 > **Los tres propósitos de cada versión:** (1) profesional y completa, nunca una demo a medias; (2) un diseño gráfico original (las referencias inspiran; ningún material ajeno entra al juego); (3) divertida, atractiva, intuitiva y profunda.
 
 ## 1. Las preguntas T‑1 a T‑7 (biblia § 13)
-El autor no las ha contestado (20‑dic). Se sigue con lo propuesto, y todo se puede cambiar sin rehacer nada:
+El autor (20‑dic): «haz lo que mejor convenga». Las propuestas quedan **adoptadas** (provisionales: se pueden cambiar sin rehacer nada):
 
 | # | Pregunta | Se sigue con | Cómo se cambia |
 |---|---|---|---|

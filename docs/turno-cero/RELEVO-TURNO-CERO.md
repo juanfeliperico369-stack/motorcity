@@ -9,9 +9,9 @@
 | Tomar el mando de Turno Cero y comprender el proyecto | Completado |
 | Estabilizar: el motor sano (`dist/` reconstruido en 5.10.0; 146 de 146 en `node motor.mjs prueba`; las 36 de Node de `motor-v6` en verde, y las 4 de Orbe corren en la CI con los datos de Run City) | Completado |
 | El mundo de la T1 en `turno-cero/mundo/valle/` (353 sectores, 7,3 MB), validado con el cargador del motor | Completado |
-| Las preguntas T‑1 a T‑7: sin respuesta del autor, se sigue con lo propuesto (`PLAN-T1.md` § 1) | Completado (esperan confirmación) |
+| Las preguntas T‑1 a T‑7: el autor dijo «haz lo que mejor convenga»; las propuestas quedan adoptadas (`PLAN-T1.md` § 1) | Completado |
 | El plan vivo de la T1 y la skill `turno-cero` (también en `.agents/skills/`) | Completado |
-| Compartir la skill a los demás repositorios e investigar juegos parecidos | No completado |
+| Compartir las skills a los demás repositorios (lo hace la sección del motor, `docs/PLAN-FASES.md` fase E) e investigar juegos parecidos | En proceso · No completado |
 | La T1.1, la escena jugable en El Poblado (`turno-cero/index.html`, `src/`): adaptada, verificada por sintaxis, ids, importaciones y el GPS real | En proceso: falta jugarla a 412 × 860 |
 
 ## 3. Lo siguiente, en orden

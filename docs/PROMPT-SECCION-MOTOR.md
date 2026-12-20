@@ -20,7 +20,7 @@
 > - `BicicletasUno`, `MetroZero` y `RunRunZero` tienen sus propias secciones. Solo les copias `motor-city/` cuando cambie el motor: `node motor.mjs sincronizar ../<repo>`.
 >
 > **Lee, en este orden:**
-> 1. `CLAUDE.md` (lo que manda desde el 15‑dic);
+> 1. `CLAUDE.md` (el bloque «Arranque») y `docs/PLAN-FASES.md` (el plan vivo, con el estado de cada pedido);
 > 2. `docs/BIBLIA-MOTOR-CITY.md` (todo el motor en un documento);
 > 3. `docs/ESTADO-Y-DISTRIBUCION.md` (la versión, qué se entrega, qué juego usa qué motor y qué falta);
 > 4. la última entrada de `CONTEXTO-RELEVO.md` y de `BITACORA.md`;
