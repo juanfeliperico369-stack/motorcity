@@ -13,6 +13,23 @@
 | Skills y plugins en los otros repositorios | Kit (6 skills + `docs/SKILLS-IA.md` + catálogo) en 8 repositorios, por PR: BicicletasUno #37, MetroZero #34, RunRunZero #21, RobloxPower #4, UnoCero #3, doczero #4, expreso #3, unonexus #8 | En proceso (espera la unión de cada sección o del autor) |
 | `Todo` y `Run-City` | La sesión solo tiene lectura: se registra aquí y en el buzón | No completado (falta permiso de escritura) |
 
+## Plan único: motor y Turno Cero al mismo tiempo (acuerdo del 20‑dic‑2026)
+> Dos secciones trabajan a la vez, cada una en su fase, sin tocar los mismos archivos. **Turno Cero** (su repositorio `Turno-Cero`) hace la T1; **el motor** hace M1 a M6. Lo que Turno Cero necesite del motor lo pide por el buzón y lo recibe por PR con su prueba. Nadie cambia la cámara única de Run City.
+
+| Fase | Qué | Quién | Archivos (zona) | Estado |
+|---|---|---|---|---|
+| M1 | Motor City 6 es el motor; Motor City 5 solo correcciones; la demo vieja congelada; documentos viejos a `docs/historia/` | Motor | `docs/`, `README.md` | En proceso |
+| M2 | Motor City 6 como dependencia: `motor-v6/VERSION.json`, `CAMBIOS.md`, una entrada estable (`motor-v6/src/index.js`), pruebas de contrato y el mismo `traer-motor` para todos | Motor | `motor-v6/` (raíz, `src/index.js`, `tests/contrato-*`) | No completado |
+| T1.1 | La escena jugable en El Poblado | Turno Cero | `Turno-Cero/` | En proceso |
+| T1.2 | Las cuatro vistas como perfiles nuevos de cámara | Turno Cero, por PR al motor | solo archivos nuevos en `motor-v6/src/camara/perfiles-*.js` | No completado |
+| M3 | Ganchos para Turno Cero: el grabado y su reproductor, la moto que se inclina, el vuelo arcade y la música por emisoras | Motor | `motor-v6/src/grabado/`, `fisica/moto.js`, `fisica/vuelo.js`, `sonido/emisoras.js` | No completado |
+| T1.3 a T1.6 | Carreras, vehículos y taller, música, personaje e historia (usan M3 cuando llegue) | Turno Cero | `Turno-Cero/` | No completado |
+| M4 | 30 fps en gama media: medidor integrado y menos detalle a la distancia | Motor | `motor-v6/src/render/` | No completado |
+| M5 | La APK firmada con una sola llave | Motor (necesita el secreto del autor) | `.github/workflows/` | Espera al autor |
+| M6 | Investigar motores web parecidos (repeticiones, tráfico, cámaras) | Motor | `docs/investigacion/` | No completado |
+
+**Orden del motor:** M1 → M2 → M3 (lo que T1.3 necesite primero: el grabado) → M4 → M6. **Reglas del acuerdo:** archivos nuevos antes que tocar los de otro; si hay que tocar uno compartido, se avisa en el buzón y en el PR; la entrada estable de M2 es la única puerta de Turno Cero al motor.
+
 ## Fase T1 · Turno Cero, la rebanada vertical
 | Pedido | Qué se hará | Estado |
 |---|---|---|
