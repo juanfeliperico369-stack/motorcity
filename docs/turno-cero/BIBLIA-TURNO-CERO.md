@@ -182,6 +182,8 @@ La música va en paralelo, a unas 4 canciones por semana: las 200 en un año.
 - Nada se reporta como hecho sin jugarlo en el navegador a 412 × 860 y en la APK, con capturas.
 
 ## 13. Preguntas para el autor (se sigue mientras tanto con lo propuesto)
+> **20‑dic:** sin respuesta todavía; se sigue con lo propuesto. El estado de cada una y cómo cambiarla: `PLAN-T1.md` § 1.
+
 | # | Pregunta | Mientras tanto |
 |---|---|---|
 | T‑1 | ¿Para qué edad? La demo era para adultos; la idea nueva es «ruda pero simpática» | Mayores de 12 |

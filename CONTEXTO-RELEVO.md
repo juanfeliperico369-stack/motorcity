@@ -1297,3 +1297,8 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - el registro en la DNDA.
 - **Riesgo:** la música con IA tiene derechos inciertos (`MUSICA-200.md` § derechos). No se publica ninguna canción sin la parte humana registrada.
 
+### 20‑dic‑2026 · el Claude de Turno Cero: la sección abierta y el proyecto estabilizado
+- **Lo vigente de Turno Cero:** `docs/turno-cero/RELEVO-TURNO-CERO.md` (con el prompt) y `docs/turno-cero/PLAN-T1.md` (el plan vivo, con estados).
+- **Hecho:** `dist/` en 5.10.0 (la prueba de la versión vuelve a verde: 146 de 146); el mundo de la T1 en `turno-cero/mundo/valle/`, traído de Run City con `turno-cero/herramientas/traer-mundo.mjs`; T‑1 a T‑7 con lo propuesto; la skill `turno-cero`.
+- **Sigue:** la T1.1, la escena jugable en El Poblado.
+

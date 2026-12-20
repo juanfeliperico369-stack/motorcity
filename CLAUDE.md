@@ -4,6 +4,7 @@
 > - **Aquí vive el proyecto principal del Claude central: el motor (Motor City 5 y Motor City 6) y, después, Turno Cero.** Lee primero `docs/BIBLIA-MOTOR-CITY.md` (todo en un documento; todo junto, en MD y HTML: `node motor.mjs documento`).
 > - **Run City tiene su propia sección** (`Run-City/docs/RELEVO-SECCION-RUN-CITY.md` y `Run-City/docs/BIBLIA-RUN-CITY.md`). **EnCicla 3D y El Metro 3D** siguen con las suyas, en `BicicletasUno` y `MetroZero`.
 > - **Turno Cero** pasa a ser el juego de carreras en Medellín: `docs/turno-cero/` (la biblia, las 200 canciones y el prompt de su sección). El thriller viejo de `docs/TURNO-CERO.md` queda como historia.
+> - **Desde el 20‑dic Turno Cero tiene su sección:** el código en `turno-cero/`, lo vigente en `docs/turno-cero/RELEVO-TURNO-CERO.md` y `PLAN-T1.md`, y la skill `turno-cero`.
 > - El negocio y los derechos: `docs/MERCADO-FUTURO-Y-LANZAMIENTO.md` y `docs/propiedad-intelectual/` (07 patentes posibles, 08 reclamar los derechos). La seguridad: `SECURITY.md`.
 
 > **Lo vigente (6‑dic‑2026) está en el repositorio `Run-City`. Si lo de abajo choca con esto, manda esto** (las rutas que empiezan por `Run-City/` son de ese repositorio; las demás, de este):
