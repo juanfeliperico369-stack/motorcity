@@ -1,5 +1,7 @@
 # Prompt de relevo · El mundo 3D cenital con una sola cámara (fases B–E) y las muestras (26‑nov‑2026)
 
+> **19‑dic‑2026: este relevo es historia.** El prompt vigente del motor es `docs/PROMPT-SECCION-MOTOR.md`; el de Turno Cero, `docs/turno-cero/PROMPT-SECCION-TURNO-CERO.md`.
+
 > **Cópialo entero a la IA que siga** (Claude Code, Codex, Gemini CLI, Antigravity o Cursor). Si es un chat sin terminal, lee el § 9.
 > El relevo anterior, el del «renacimiento cenital» con sus 5 fases, ya está hecho y publicado. Quedó como historial en `docs/relevos/PROMPT-RELEVO-2026-11-25-renacimiento-cenital.md`.
 

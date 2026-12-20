@@ -11,6 +11,24 @@
 - **Probado:** `node motor.mjs prueba` 146 de 146; las 36 pruebas de Node de `motor-v6`; el índice nuevo pasa la validación del cargador de sectores del motor.
 - **Firma:** — el Claude de Turno Cero
 
+## 19-dic-2026 · 5.10.0 (sin cambio de versión) · el cierre que pidió el repositorio Todo y los prompts de cada sección
+- **El autor:**
+  - «analiza el proyecto y toma el mando; retoma lo que quedó»;
+  - un prompt nuevo para quien maneje el repositorio `Todo`, donde se registran todos los trabajos.
+- **Reconciliado:**
+  - el README decía 4.0.0 y ya dice 5.10.0;
+  - el «estado» de `VERSION.json` se había quedado en la 5.4.1, y sus «copias» ya dicen qué usa cada juego;
+  - lo publicado en `dist/` estaba armado con la 5.9.1 y se reconstruyó.
+- **`docs/ESTADO-Y-DISTRIBUCION.md`:** la versión, qué trae cada release, qué juego usa qué motor (Run City trae Motor City 6 a 81c0241; los demás tienen `motor-city/` 5.5.1 solo de referencia) y en qué quedaron los issues #6 y #14.
+- **`node motor.mjs codigo`** (`herramientas/codigo-html.mjs`): `dist/MOTOR-CITY-CODIGO.html`, el código fuente propio para leer (197 archivos, 2,25 MB, sin three.js).
+- **`apk-juegos.yml`:** la release lleva la APK de depuración (dicha así), la web en un HTML, el código y `SHA256SUMS.txt`.
+- **Prompts:**
+  - `docs/PROMPT-SECCION-MOTOR.md`, el de esta sección; el del 26‑nov queda como historia;
+  - en `Todo`: el del gestor (`docs/PROMPT-GESTOR-TODO.md`), el índice de prompts, el registro y las decisiones pendientes.
+- **Probado:**
+  - `node motor.mjs construir` y `node motor.mjs prueba` (146 bien);
+  - 44 de las 50 de `motor-v6/tests`: las 6 de Orbe necesitan los datos de Run City y corren en su flujo de GitHub.
+
 ## 15-dic-2026 · Motor City 5.10.0: la reorganización del autor, Turno Cero de verdad y los documentos · el Claude central
 - **Qué:**
   - **Las bases de Turno Cero como juego de carreras** (`docs/turno-cero/`): la biblia, las 200 canciones con su registro (`node motor.mjs canciones`) y el prompt de su sección.
