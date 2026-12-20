@@ -1297,3 +1297,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - el registro en la DNDA.
 - **Riesgo:** la música con IA tiene derechos inciertos (`MUSICA-200.md` § derechos). No se publica ninguna canción sin la parte humana registrada.
 
+
+### 20‑dic‑2026 · el Claude de Turno Cero: T0.5, estabilizar
+- **Qué:** tomé el mando de Turno Cero. Motor en verde (146/146, `dist/` a 5.10.0), `docs/turno-cero/PLAN-VIVO.md` (forma de trabajar del autor, T‑1 a T‑7 provisionales, T1 en bloques B1 a B8, registro de pedidos), la skill `turno-cero` y `turno-cero/LEEME.md`.
+- **Lo siguiente:** el bloque B1 de la T1 (esqueleto jugable sobre `motor-v6`).

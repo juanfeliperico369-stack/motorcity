@@ -1,5 +1,10 @@
 # Bitácora de Motor City
 
+## 20-dic-2026 · Turno Cero T0.5: estabilizar · el Claude de Turno Cero
+- **Qué:** el plan vivo (`docs/turno-cero/PLAN-VIVO.md`), la skill `turno-cero`, la estructura de `turno-cero/` y `dist/` reconstruido a 5.10.0.
+- **Pruebas:** `node motor.mjs prueba` 146/146 (antes 145, por `dist/` en 5.9.1); las de `motor-v6/tests` en verde (las `*-orbe` piden los datos de Run City como argumento).
+- **Firma:** — el Claude de Turno Cero
+
 ## 15-dic-2026 · Motor City 5.10.0: la reorganización del autor, Turno Cero de verdad y los documentos · el Claude central
 - **Qué:**
   - **Las bases de Turno Cero como juego de carreras** (`docs/turno-cero/`): la biblia, las 200 canciones con su registro (`node motor.mjs canciones`) y el prompt de su sección.

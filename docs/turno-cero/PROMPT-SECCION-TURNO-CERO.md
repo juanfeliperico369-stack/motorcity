@@ -2,6 +2,8 @@
 
 > **Cuándo se usa:** el autor abre una sección nueva de Claude para Turno Cero **cuando el Claude central termine lo que tiene pendiente y deje las bases** (el autor, 15‑dic: «claro después de hacer todo lo anterior y lo que luego te pediré, y luego también de sentar las bases»). Las bases quedaron en esta carpeta el 15‑dic (la fase **T0**). Hasta que el autor diga, Turno Cero sigue a cargo del Claude central, junto con el motor.
 >
+> **Al día (20‑dic):** la sección está abierta y tiene `motorcity`. Quien retome lee primero **`PLAN-VIVO.md`** (estado, pedidos y lo siguiente) y usa la skill `turno-cero`.
+>
 > **Cómo se usa:** se abre la sección con los repositorios de abajo y se pega el prompt del § 1 tal cual.
 
 ---
