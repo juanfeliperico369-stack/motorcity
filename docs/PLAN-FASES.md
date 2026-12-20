@@ -28,3 +28,17 @@
 | Registro en la DNDA | Los derechos de autor (`docs/propiedad-intelectual/08-RECLAMAR-DERECHOS.md`) | Espera al autor |
 | Ajustes de seguridad de GitHub | Lo que lista `SECURITY.md` | Espera al autor |
 | Licencias R3 (catastro) y R5 (LiDAR) | Pisos oficiales y relieve a 1 m | Espera al autor |
+
+## Plan único del motor (20‑dic‑2026) · dos IA al mismo tiempo, cada una en su fase
+> Lo acordaron la sección del motor y la de Turno Cero por pedido del autor. Cada IA trabaja en **archivos distintos**, para no pisarse. Lo común (`motor-v6/src/main.js`, `nucleo/` y este plan) se toca en PR cortos y avisando por el buzón. Ningún cambio puede romper a Run City, que trae el motor a un commit fijo.
+
+| Fase | Qué | Quién | Sus archivos | Estado |
+|---|---|---|---|---|
+| **M0 · Ordenar** | Una sola cámara (retirar `src/camara.js` viejo cuando nadie lo use); el mapa del motor (qué hace cada módulo y qué usa Run City); las 6 pruebas de Orbe se saltan con aviso si faltan los datos; el motor 5 congelado (solo arreglos); Motor City 6 con su versión propia (6.0.0) y su registro de cambios | Sección del motor | `motor-v6/README.md`, `motor-v6/docs/`, `motor-v6/tests/` (las de Orbe), `motor-v6/VERSION.json` | En proceso |
+| **M1 · Vehículos** | Motos que se inclinan y se caen; la ficha de cada carro (peso, potencia, agarre) para la colección; el vuelo de la avioneta, común para todos | Sección del motor | `motor-v6/src/fisica/` (archivos nuevos: `moto.js`, `fichas.js`, `vuelo.js`) | No completado |
+| **M2 · Vistas y grabado** | Las cuatro vistas (panorámica, cenital, general y tercera persona) como modos de la cámara única; el grabado: grabar la entrada y repetirla igual, vista desde arriba en 3D | **Sección de Turno Cero** (es lo primero que necesita la T1) | `motor-v6/src/camara/`, `motor-v6/src/grabado/` (nuevo) | No completado |
+| **M3 · Sonido y música** | Emisoras por género, el festival, el motor que suena según las RPM y la mezcla; listo para las 200 canciones, sin incluirlas | Sección del motor | `motor-v6/src/sonido/` | No completado |
+| **M4 · Rendimiento y estilo** | 30 fps en un Android de gama media; el estilo 2D y pixel sobre el 3D como opción del render; firma visual propia | Las dos, al terminar sus fases: el motor mide, Turno Cero define el estilo | `motor-v6/src/render/` | No completado |
+| **M5 · Kit para otros juegos** | API estable y documentada, un ejemplo mínimo y la llave estable de la APK (cuando el autor cree el secreto) | Sección del motor | `motor-v6/docs/API.md`, `motor-v6/ejemplos/` | No completado |
+
+**Orden:** el motor hace M0, después M1 y M3; Turno Cero hace M2 y con eso arma la T1 en su repositorio. Cada gancho llega con su prueba corta, su nota en el buzón y su línea en esta tabla.
