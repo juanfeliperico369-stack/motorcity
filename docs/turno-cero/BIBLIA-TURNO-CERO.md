@@ -182,6 +182,8 @@ La música va en paralelo, a unas 4 canciones por semana: las 200 en un año.
 - Nada se reporta como hecho sin jugarlo en el navegador a 412 × 860 y en la APK, con capturas.
 
 ## 13. Preguntas para el autor (se sigue mientras tanto con lo propuesto)
+
+> **20‑dic‑2026:** el autor dijo «haz lo que mejor convenga». Las siete propuestas de la columna «Mientras tanto» quedan **adoptadas** como decisión provisional y se construye con ellas. El autor puede cambiar cualquiera en cualquier momento; el cambio se anota aquí y en `docs/PLAN-FASES.md`.
 | # | Pregunta | Mientras tanto |
 |---|---|---|
 | T‑1 | ¿Para qué edad? La demo era para adultos; la idea nueva es «ruda pero simpática» | Mayores de 12 |
