@@ -24,6 +24,7 @@ Las skills del proyecto están en `.claude/skills/` y su copia en `.agents/skill
 | `motor-city-diseno-ui` | Auditoría anti-clichés de IA para HUD y portadas (basada en Hallmark) |
 | `motor-city-qa-playwright` | QA táctil `412 × 860`, inspección visual y telemetría con Playwright |
 | `motor-city-revision-ia` | Revisión de PRs IA, procedencia de plugins y simulación como hipótesis |
+| `run-scooter-desarrollo` | Retomar Run Scooter (RunRunZero): mapa del código, guardado, firma, plan vivo y relevo. Para instalarla en otra IA: `node motor.mjs skills --integrar --agente <agente>`, o copia la carpeta a `.claude/skills/` (Claude Code) o `.agents/skills/` (Codex, Antigravity, Gemini CLI, Cursor) |
 
 Catálogo de plugins externos verificados y sus comandos de instalación:
 - `docs/SKILLS-Y-PLUGINS.md`, de Gemini;
