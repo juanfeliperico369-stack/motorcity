@@ -1,17 +1,19 @@
 ---
 name: doc-element-desarrollo
-description: Trabajar en Doc Element (juego educativo de química, repositorio doczero) - estructura src/, cómo agregar temporadas, problemas, compuestos y reacciones, Modo Familia, ediciones Original y Lab, validación rápida y publicación. Úsala antes de tocar el código o el contenido del juego.
+description: Trabajar en el código y el contenido de Doc Element (juego educativo de química, repositorio doczero) - estructura de src/, compilación a un solo HTML en dos ediciones (Original y Lab), cómo agregar compuestos, reacciones, problemas, temporadas y batallas, el modo infantil, las reglas de seguridad de contenido y las pruebas (bot y auditoría). Úsala antes de leer, cambiar, probar o publicar Doc Element.
 ---
-
 # Doc Element · desarrollo
 
-0. Esta skill es del repositorio `juanfeliperico369-stack/doczero`; si estás en otro, clónalo primero.
-1. Lee `docs/RELEVO.md` §0 (estado y prompt de relevo) y `docs/GUIA_IA.md` (§4 arquitectura, §8 contenido, §7l lo último).
-2. Contenido: un archivo por temporada (`src/seasonN.js`, dentro de una IIFE si declara constantes). Añádelo a `files` en `tools/build.mjs`, a `tools/biblia.mjs` y a `tools/selftest.cjs`.
-3. Formatos de problema: `m` síntesis, `r` reacción, `f` forja (`r:'A+B+Nn'`, `isl`/`det`), `p` polímero, `s` destilación, `b` batalla (`w`/`h` etiquetas, `hp`, `dps`, `ph2`, `mut`, `fat`), `g` genes, `o` cultivo, `e` observatorio.
-4. Verifica rápido: `node --check` en cada archivo tocado, `node tools/selftest.cjs` y `node tools/selftest.cjs --familia`. Si una batalla no se puede ganar, baja `hp` un 8 % por paso.
-5. Compila: `node tools/build.mjs` y `node tools/build.mjs --edition lab`. La prueba larga (`node tools/bot.mjs`) solo cuando el autor la pida o antes de publicar.
-6. Reglas: un solo HTML sin red; no romper el guardado (`sanitize` en engine.js, ajustes nuevos con valor por defecto); seguridad de contenido (sin rutas de sustancias controladas ni protocolos de patógenos); créditos «One Zero por Infinite Tree»; llaves nunca en el repositorio.
-7. Al cerrar: estado de cada pedido en `docs/BITACORA.md`, prompt de `docs/RELEVO.md` al día, `docs/coordinacion/estado-claude.json`.
-
-Otras IA (Codex, Gemini CLI, Antigravity, Cursor): copien esta carpeta a `.agents/skills/` o léanla como instrucciones.
+0. **Contexto:** `docs/RELEVO.md` (§0 método del autor, §0b plan por fases con estados) → `docs/GUIA_IA.md` (técnica) → `docs/BIBLIA.md` (qué es y por qué).
+1. **Compilar:** `node tools/build.mjs` (Original → `index.html`, `dist/web/`) y `node tools/build.mjs --edition lab` (`dist/web-lab/`). Un solo HTML, sin internet ni librerías de red. Cada `<script>` va firmado en la CSP: si creas un archivo en `src/`, añádelo a `files` en `tools/build.mjs`.
+2. **Comprobar rápido (lo normal):** `node --check src/<archivo>.js`, `node tools/seguridad.mjs` (0 problemas) y `node tools/bot.mjs 1` (≈1,5 min; `RESULTADO: OK, 0 errores`). Las pruebas largas (`bot.mjs 100`) solo cuando el autor las pida o antes de publicar.
+3. **Agregar contenido:**
+   - Compuesto: fila en `COMPOUNDS` `[id, fórmula, nombre, SMILES, 'etiq2,etiq1', descripción]`. El bot verifica que el SMILES dé la fórmula.
+   - Reacción: `['R_ID', nombre, 'A+2B=C', ΔH kJ, descripción]`; balanceada.
+   - Problemas por tipo `k`: `m` molécula, `r` reacción, `f` forja (`z`, `a`, `r` receta, `det`/`isl`), `p` polímero, `s` destilación, `b` batalla (`w` débil, `h` resiste, `hp`, `T`, `boss`, `ph2`, `fat`, `mut`), `g` genes, `o` cultivo (`cel`, `ord`, `cls`, `epi`), `e` observatorio (`orb`, `esp`).
+   - Temporada nueva: archivo `src/seasonN.js` **dentro de una función** (las temporadas 3–5 declaran `g`, `o`, `e`, `ob` globales), 10 niveles + 10 `DIFF`, `STORY.sNi/sNe`; luego en `ui.js`: `SEASON()`, intro al entrar al primer nivel, episodios, `ending`, logro `tN`, `CREW`; y `rankOf` en `engine.js`.
+   - Batalla imposible según el bot → baja `hp` (≈ hp × 0,8 / daño) o cambia `w`/`h`. Brote nuevo → `node tools/epi-solver.cjs` da `sol` (deja `save` 2 por debajo del mejor).
+4. **Reglas que no se rompen:** partidas viejas cargan (`sanitize` en `engine.js` con listas blancas; un ajuste nuevo va en `newState().set`), escapar todo texto externo con `esc()`, créditos «One Zero por Infinite Tree», nada de llaves ni datos personales en git.
+5. **Seguridad de contenido (Biblia §9):** química real; nada de rutas de síntesis, cantidades ni purificación de sustancias controladas; las drogas ilegales solo como amenazas o ficción (la Nebulina); organismos como bloques abstractos. Si tocas textos de la temporada 2, revisa `src/kids.js` (modo infantil) y su prueba en `src/test.js`.
+6. **Ediciones:** `CFG.ED` (`original`/`lab`). Lo exclusivo de Lab va en `src/lab.js`.
+7. **Al terminar:** entrada breve en `docs/BITACORA.md`, estado en `docs/RELEVO.md` §0b (✅/🔄/⏳) y `docs/coordinacion/`.
