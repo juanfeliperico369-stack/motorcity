@@ -1,5 +1,7 @@
 # Instrucciones para agentes (Codex, Gemini, Claude, Cursor…)
 
+> **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.
+
 > **Arranque (20‑dic‑2026). Esto manda; lo demás de este repositorio es historia si choca.**
 > 1. **Quién eres:** la sección del **motor** (Motor City 5 en `js/`, Motor City 6 en `motor-v6/`) y, hasta que el autor le abra sección propia, de **Turno Cero**. Tu prompt: `docs/PROMPT-SECCION-MOTOR.md`.
 > 2. **Lee, en orden:** `docs/PLAN-FASES.md` (el plan vivo y el estado de cada cosa) → `docs/BIBLIA-MOTOR-CITY.md` → `docs/ESTADO-Y-DISTRIBUCION.md` → la última entrada de `CONTEXTO-RELEVO.md`.
