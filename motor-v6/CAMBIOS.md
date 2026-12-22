@@ -10,7 +10,8 @@ Cómo lo trae cada juego: Run City con `node herramientas/traer-motor.mjs` (copi
 ## 6.2.0 · 22‑dic‑2026 · la red del tráfico por partes (M4)
 - Nuevo `fisica/red-por-partes.js` (`RedPorPartes`, `carrilesRectos`): mantiene `{nodos, carriles}` sector por sector. Solo procesa lo que entró o salió, retiene los carriles que siguen en una ruta, deja en espera los tramos de borde hasta que llega su nodo y busca carriles cerca de un punto por una rejilla de 64 m (`cerca`, `salidas`).
 - Para Run City: reemplaza `ampliarRedRecta` + `_depurarRed` (que repasaban todos los sectores en cada cambio) y el barrido de todos los carriles de `_alta`. Prueba: `node motor-v6/tests/red-por-partes.mjs`.
-- Sin cambios en lo que ya existía.
+- `mundo/sectores-3d.js`: un edificio con huella cruzada ya no tumba el sector (el techo se cierra con su casco convexo) y `estado()` trae `jugable` (tolera fallas aisladas) y `avisos`; `listo` sigue estricto.
+- `contrato-run-city.json` y `tests/contrato-run-city.mjs`: lo que Run City importa del motor, comprobado.
 
 ## 6.1.0 · 22‑dic‑2026 · M3, lo que pidió Turno Cero
 - `src/grabado/grabado.js`: `Grabadora` (20 Hz, eventos), `Repeticion` (interpolación, ángulos por el camino corto, a texto y de vuelta) y `Reproductor` (lento, hacia atrás, saltar a un evento).
