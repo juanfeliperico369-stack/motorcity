@@ -1,5 +1,7 @@
 # Motor 3D v6 · Base Modular («Efecto GTA · Medellín 1:1»)
 
+> **Versión 6.0.0 (22‑dic‑2026):** `VERSION.json`, `CAMBIOS.md`, la entrada estable `src/index.js` y el contrato `API.json` (`node herramientas/api-motor6.mjs --comprobar`). Quitar algo del contrato es versión mayor y se avisa en `coord/buzon/`.
+
 > **Arquitectura construida desde cero** para reemplazar el núcleo heredado (`dist/motor.js` + 8 renderizadores + 4 físicas + HTML de 30 MB) por un **único motor 3D modular, liviano y compartido** por **Turno Cero**, **Juega EnCicla**, **El Metro** y **Run Scooter**.
 >
 > Plan maestro completo: [`docs/PLAN-RECONSTRUCCION-3D-V6.md`](../docs/PLAN-RECONSTRUCCION-3D-V6.md).

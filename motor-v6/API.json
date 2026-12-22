@@ -1,0 +1,328 @@
+{
+ "version": "6.0.0",
+ "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
+ "modulos": {
+  "src/camara.js": [
+   "CamaraCenitalInteligente"
+  ],
+  "src/camara/camara.js": [
+   "Camara",
+   "PERFIL_CAMARA",
+   "PERSPECTIVAS"
+  ],
+  "src/camara/geometria.js": [
+   "Obstaculos",
+   "angDif",
+   "dentroPoligono",
+   "distanciaBorde",
+   "entradaPrisma",
+   "limitar",
+   "proyectar",
+   "suave"
+  ],
+  "src/camara/three.js": [
+   "aplicarPose"
+  ],
+  "src/entrada/controles.js": [
+   "Controles"
+  ],
+  "src/entrada/esquemas.js": [
+   "ESQUEMAS",
+   "mandoDesdeVector",
+   "vectorHacia"
+  ],
+  "src/entrada/gestos.js": [
+   "Gestos",
+   "PREFERENCIAS_GESTOS"
+  ],
+  "src/entrada/mando.js": [
+   "leerMando"
+  ],
+  "src/entrada/orientacion.js": [
+   "orientacionDe",
+   "recomendar",
+   "vigilarOrientacion"
+  ],
+  "src/entrada/palanca.js": [
+   "PREFERENCIAS_PALANCA",
+   "Palanca",
+   "normalizarPreferencias"
+  ],
+  "src/entrada/preferencias.js": [
+   "AJUSTES_CONTROL",
+   "ajustesControl",
+   "normalizarAjustes"
+  ],
+  "src/entrada/tactil.js": [
+   "Tactil"
+  ],
+  "src/entrada/teclado.js": [
+   "TECLAS",
+   "Teclado",
+   "vectorTeclas"
+  ],
+  "src/fisica/arcade.js": [
+   "CHOQUE_PARED",
+   "MULTIPLICADORES",
+   "TIPOS_MOVIMIENTO",
+   "VELOCIDADES",
+   "adaptarVelocidad",
+   "choquePared",
+   "moverArcade",
+   "pasoArcade",
+   "perfilArcade",
+   "perfilMovimiento",
+   "velocidadVehiculo"
+  ],
+  "src/fisica/carrera.js": [
+   "candidatoCarrera",
+   "iniciarCarrera",
+   "luzCruce",
+   "pasoCarrera",
+   "posicionCarrera"
+  ],
+  "src/fisica/choques-trafico.js": [
+   "bloqueaJugador",
+   "choqueRelativo",
+   "cuerpoVehiculo",
+   "pasoProtegidoJugador"
+  ],
+  "src/fisica/huellas.js": [
+   "chocaHuella"
+  ],
+  "src/fisica/manejo-carrera.js": [
+   "ADELANTAR",
+   "COMPUESTOS",
+   "LARGO",
+   "LLANTA_M",
+   "NITRO",
+   "PERFILES",
+   "PITS",
+   "aplicarArcade",
+   "aplicarDinamica",
+   "crearManejo",
+   "pasoManejo",
+   "rebufo",
+   "sacudir"
+  ],
+  "src/fisica/recorrido.js": [
+   "avanzarRecorrido",
+   "crearRecorrido"
+  ],
+  "src/fisica/red-trafico.js": [
+   "RedTrafico"
+  ],
+  "src/fisica/rutas-viales.js": [
+   "RutasViales"
+  ],
+  "src/fisica/seguridad.js": [
+   "HOLGURA_VIA",
+   "PENDIENTE_MAXIMA",
+   "PuntoSeguro",
+   "muroDePendiente",
+   "pendienteMaxima"
+  ],
+  "src/fisica/trafico.js": [
+   "crearCarrilesViales",
+   "muestraVial",
+   "pasoTrafico"
+  ],
+  "src/fisica/trayectoria-vial.js": [
+   "muestraTrayectoriaVial",
+   "prepararTrayectoriaVial",
+   "puntoEnTrayectoria"
+  ],
+  "src/fisica/utileria.js": [
+   "ESTADOS_UTILERIA",
+   "PERFIL_UTILERIA",
+   "TIPOS_UTILERIA",
+   "Utileria"
+  ],
+  "src/index.js": [
+   "VERSION",
+   "camara_camara",
+   "camara_geometria",
+   "camara_three",
+   "entrada_controles",
+   "entrada_esquemas",
+   "entrada_preferencias",
+   "fisica_arcade",
+   "fisica_carrera",
+   "fisica_choquesTrafico",
+   "fisica_manejoCarrera",
+   "fisica_redTrafico",
+   "fisica_trafico",
+   "fisica_trayectoriaVial",
+   "fisica_utileria",
+   "mundo_ambiente",
+   "mundo_generico",
+   "mundo_gps",
+   "mundo_marcoTerritorial",
+   "mundo_redCiclo",
+   "mundo_sectores3d",
+   "mundo_superficie",
+   "mundo_vidaUrbana",
+   "nucleo_bucle",
+   "nucleo_calidad",
+   "nucleo_escala",
+   "nucleo_guardado",
+   "render_iluminacion",
+   "render_oclusion",
+   "render_utileria",
+   "sonido_guardian",
+   "sonido_rodar"
+  ],
+  "src/main.js": [],
+  "src/mundo.js": [
+   "MundoEfectoGTA"
+  ],
+  "src/mundo/ambiente.js": [
+   "crearAmbiente"
+  ],
+  "src/mundo/generico.js": [
+   "ESTILOS_GENERICOS",
+   "azarDe",
+   "distSegPoligono",
+   "generarGenerico",
+   "semontan"
+  ],
+  "src/mundo/gps.js": [
+   "CUADRA_M",
+   "RedGPS",
+   "enCuadras",
+   "instruccion",
+   "progreso",
+   "proyectar",
+   "puntoAdelante",
+   "puntosCompactos",
+   "rutaRestante"
+  ],
+  "src/mundo/marco-territorial.js": [
+   "MarcoTerritorial"
+  ],
+  "src/mundo/red-ciclo.js": [
+   "avanzarCiclo",
+   "crearRedCiclo",
+   "muestraCiclo",
+   "proyectarCiclo"
+  ],
+  "src/mundo/sector-formato.js": [
+   "decodificar",
+   "normalizarIndice"
+  ],
+  "src/mundo/sectores-3d.js": [
+   "MundoSectores",
+   "alturaSector",
+   "pieEdificio"
+  ],
+  "src/mundo/sectores.js": [
+   "CargadorSectores"
+  ],
+  "src/mundo/superficie.js": [
+   "aguaRio",
+   "prepararSuperficies",
+   "superficie"
+  ],
+  "src/mundo/trabajador-sectores.js": [],
+  "src/mundo/vida-urbana.js": [
+   "VidaUrbana"
+  ],
+  "src/nucleo/bucle.js": [
+   "Bucle",
+   "mezclar"
+  ],
+  "src/nucleo/calidad.js": [
+   "Calidad"
+  ],
+  "src/nucleo/escala.js": [
+   "ESCALA",
+   "validarProporcionesSI"
+  ],
+  "src/nucleo/guardado.js": [
+   "Almacen",
+   "MemoriaLocal"
+  ],
+  "src/nucleo/presupuesto-vista.js": [
+   "PresupuestoVista"
+  ],
+  "src/personaje.js": [
+   "PersonajeController"
+  ],
+  "src/render/adoquin.js": [
+   "crearAdoquin",
+   "exclusionesViales"
+  ],
+  "src/render/fachadas.js": [
+   "ESTILOS_FACHADA",
+   "aplicarFachadas"
+  ],
+  "src/render/iluminacion.js": [
+   "PERFIL_LUZ",
+   "crearIluminacion"
+  ],
+  "src/render/materiales-cine.js": [
+   "BancoMateriales",
+   "MATERIALES",
+   "aplicarDetalle",
+   "crearDetalleMaterial",
+   "muestraMaterial"
+  ],
+  "src/render/mobiliario.js": [
+   "MobiliarioUrbano"
+  ],
+  "src/render/oclusion.js": [
+   "crearOclusion"
+  ],
+  "src/render/semaforos.js": [
+   "IndicadoresCruce",
+   "permisoSemaforo"
+  ],
+  "src/render/silueta.js": [
+   "crearSilueta",
+   "motivoSiluetaInvalida",
+   "soltarSilueta"
+  ],
+  "src/render/three.js": [
+   "*../../../js/vendor/three-0.170.0.module.min.js"
+  ],
+  "src/render/trafico.js": [
+   "CARRO",
+   "CapaTrafico",
+   "PARTES",
+   "apoyoVehiculo",
+   "geometriaCarro"
+  ],
+  "src/render/utileria.js": [
+   "CapaUtileria"
+  ],
+  "src/render/vias.js": [
+   "aplicarSuelo",
+   "aplicarVias"
+  ],
+  "src/skatepark.js": [
+   "Skatepark3D"
+  ],
+  "src/sonido/ambiente.js": [
+   "SonidoAmbiente",
+   "mezclaAmbiente",
+   "muestraAmbiente"
+  ],
+  "src/sonido/guardian.js": [
+   "GuardianSonido",
+   "guardian"
+  ],
+  "src/sonido/pulso.js": [
+   "MusicaPulso",
+   "parametrosPulso"
+  ],
+  "src/sonido/rodar.js": [
+   "SonidoRodar"
+  ],
+  "src/terreno.js": [
+   "Terreno3D"
+  ],
+  "src/texturas.js": [
+   "BancoTexturas"
+  ]
+ }
+}

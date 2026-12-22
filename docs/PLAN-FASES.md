@@ -18,8 +18,8 @@
 
 | Fase | Qué | Quién | Archivos (zona) | Estado |
 |---|---|---|---|---|
-| M1 | Motor City 6 es el motor; Motor City 5 solo correcciones; la demo vieja congelada; documentos viejos a `docs/historia/` | Motor | `docs/`, `README.md` | En proceso |
-| M2 | Motor City 6 como dependencia: `motor-v6/VERSION.json`, `CAMBIOS.md`, una entrada estable (`motor-v6/src/index.js`), pruebas de contrato y el mismo `traer-motor` para todos | Motor | `motor-v6/` (raíz, `src/index.js`, `tests/contrato-*`) | No completado |
+| M1 | Motor City 6 es el motor; Motor City 5 solo correcciones; la demo vieja congelada (los documentos viejos quedan marcados como historia en el arranque) | Motor | `docs/`, `README.md` | Completado |
+| M2 | Motor City 6 como dependencia: `motor-v6/VERSION.json`, `CAMBIOS.md`, una entrada estable (`motor-v6/src/index.js`), pruebas de contrato y el mismo `traer-motor` para todos | Motor | `motor-v6/` (raíz, `src/index.js`, `tests/contrato-*`) | Completado: 6.0.0, `API.json` (64 módulos) comprobado en la CI con `herramientas/api-motor6.mjs --comprobar` |
 | T1.1 | La escena jugable en El Poblado | Turno Cero | `Turno-Cero/` | En proceso |
 | T1.2 | Las cuatro vistas como perfiles nuevos de cámara | Turno Cero, por PR al motor | solo archivos nuevos en `motor-v6/src/camara/perfiles-*.js` | No completado |
 | M3 | Ganchos para Turno Cero: el grabado y su reproductor, la moto que se inclina, el vuelo arcade y la música por emisoras | Motor | `motor-v6/src/grabado/`, `fisica/moto.js`, `fisica/vuelo.js`, `sonido/emisoras.js` | No completado |
