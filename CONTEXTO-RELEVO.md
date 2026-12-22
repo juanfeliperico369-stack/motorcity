@@ -1316,3 +1316,9 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - Kit de skills por PR en los 8 repositorios hermanos (ver el plan). `Todo` y `Run-City`: solo lectura en esta sesión.
 - Sigue: T1 de Turno Cero cuando el autor conteste T‑1 a T‑7.
 
+
+## 22‑dic‑2026 · Claude (sección del motor) · Motor City 6.0.0 y 6.1.0
+- **6.0.0 (M1 y M2, PR #94):** Motor City 6 es el motor; `motor-v6/VERSION.json`, `CAMBIOS.md`, la entrada estable `src/index.js` y el contrato `API.json`, que la QA comprueba con `node herramientas/api-motor6.mjs --comprobar`.
+- **6.1.0 (M3, PR #96):** `grabado/grabado.js`, `fisica/moto.js`, `fisica/vuelo.js` y `sonido/emisoras.js`, con sus pruebas en la QA.
+- **M6:** `docs/investigacion/M6-MOTORES-WEB.md`, que propone la 6.2.0 (grabar las entradas para fantasmas exactos, el medidor de cuadro y el LOD con `InstancedMesh`).
+- **M4:** el autor se la pasó a Run City el 21‑dic (la red y la obra por partes ya están allá, 0.60 a 0.63). Run City recibió el aviso de la 6.0.0.
