@@ -1,5 +1,7 @@
 # Motor City
 
+> **22‑dic‑2026 · el motor es Motor City 6** (`motor-v6/`, versión en `motor-v6/VERSION.json`, cambios en `motor-v6/CAMBIOS.md`, entrada estable `motor-v6/src/index.js`, contrato `motor-v6/API.json`). Motor City 5 (`js/`) y la demo vieja quedan solo para correcciones.
+
 **Un motor de videojuegos de mundo abierto que convierte cualquier lugar real, o uno inventado, en un mundo jugable con leyes reales.** Funciona en un solo HTML, sin internet, en cualquier celular.
 
 - Lo comparten **Juega EnCicla**, **El Metro** y los juegos que vienen: *Motor City* (carreras) y *Extremo* (deportes extremos).
