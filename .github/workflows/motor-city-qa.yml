@@ -42,6 +42,8 @@ jobs:
         run: node pruebas/comentarios-tragados.mjs
       - name: "Motor City 6: el bucle de paso fijo (nucleo/bucle.js)"
         run: node motor-v6/tests/bucle.mjs
+      - name: "Motor City 6: la red del tráfico por partes (M4)"
+        run: node motor-v6/tests/red-por-partes.mjs
       - name: Motor City 6 · el contrato público (API.json)
         run: node herramientas/api-motor6.mjs --comprobar
       - name: 5.3.1 · skills iguales en .claude/skills y .agents/skills, .gitignore y catálogo fijado
