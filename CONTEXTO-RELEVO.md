@@ -711,9 +711,9 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - **EnCicla 3.2.0** de la otra sesión de Claude: en `main` y en la web, con la APK 3.2.0 en `descargas/`.
 - **Pruebas:** `pruebas/dinamica.mjs` (19) y la batería de Turno Cero con el manejo real (humano, modos, actividades, rescate y flexibilidad).
 - **Plan y pedidos:**
-  - `docs/PLAN-5.0.md`;
-  - ChatGPT (lo fuerte): `docs/PEDIDOS-CHATGPT-5.0.md`;
-  - Gemini (lo fácil y mediano): `docs/PEDIDOS-GEMINI-5.0.md`.
+  - `docs/historia/PLAN-5.0.md`;
+  - ChatGPT (lo fuerte): `docs/historia/PEDIDOS-CHATGPT-5.0.md`;
+  - Gemini (lo fácil y mediano): `docs/historia/PEDIDOS-GEMINI-5.0.md`.
 - **Lecciones:**
   - con el mismo agarre en los dos ejes, el carro hacía trompo en curva; las llantas de atrás más rígidas dan el subviraje de un carro de calle;
   - con el joystick hace falta la velocidad pedida del arcade (baja si el dedo apunta de lado) y una reversa corta al quedar trancado;
@@ -771,7 +771,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - El prehorneador usa ahora coordenadas relativas cuantizadas i16 a 5 cm cuando caben, fallback f32 cuando no, opción --niveles para evitar generar bloques no usados y --exportar-huellas para extracción de huellas MC4 con fines de auditoría R3/R4. El MC4 original, guardados, shaders y HTML no se modificaron.
 - Es un artefacto de construcción, todavía NO un motor más rápido: un LOD 2 de 2,339 millones de triángulos no debe cargarse completo ni sumarse al HTML sin caché espacial. A la siguiente IA le corresponde medir presupuesto de carga por sector y la reducción de geometría real en VistaTres; registrar resultados de las cuatro suites y no afirmar FPS sin pruebas.
 ### Gemini · Antigravity («hydrogen») · 23‑nov‑2026 · 5.0 · G5‑01 Vista «Historieta» (Chinatown Wars)
-- **Pedido:** `G5-01` de `docs/PEDIDOS-GEMINI-5.0.md` (rama `ia/gemini/g5-01-historieta`).
+- **Pedido:** `G5-01` de `docs/historia/PEDIDOS-GEMINI-5.0.md` (rama `ia/gemini/g5-01-historieta`).
 - **Hecho:**
   - Perfil de cámara `historieta` en `js/34-camara.js` (`pitch: 0.96 rad` ≈ `55°`, `pitchCerca: 0.88`, `fov: 0.68`, `giraRumbo: true`) con rotación suave de `this.yaw` siguiendo el rumbo del vehículo en `_aereo(dt, o)` mediante `resorteAng`.
   - Opción `['historieta', 'historieta: colores planos y contorno negro (Chinatown Wars)']` en `⚙️ Flexibilidad → 🖼️ Gráficos` (`js/37-flexibilidad.js`), conservando la instancia de `VistaTres` y sus regiones 3D al alternar entre `'auto'`, `'realistas'` e `'historieta'` en caliente.
@@ -824,10 +824,10 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Sigue (Claude):**
   - **fase 2, la ciudad viva:** eventos que la gente oye y a los que reacciona, escenas de la calle sacadas de las bancas, paraderos y tiendas del mapa, el motor de frases que usará los textos de Gemini (G5‑03) y el despacho de policía, ambulancia y bomberos;
   - **después, fase 4:** lenguaje de misiones, repeticiones exactas y el bot que gana cada misión.
-- **Pedidos:** la sección «★ Estado 5.1 y orden nuevo» al principio de `docs/PEDIDOS-CHATGPT-5.0.md` y de `docs/PEDIDOS-GEMINI-5.0.md`.
+- **Pedidos:** la sección «★ Estado 5.1 y orden nuevo» al principio de `docs/historia/PEDIDOS-CHATGPT-5.0.md` y de `docs/historia/PEDIDOS-GEMINI-5.0.md`.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 ### Gemini · Antigravity («hydrogen») · 23‑nov‑2026 · 5.0 · G5‑02 Anillos de recoger y entregar (Mandados y EnCicla) y controles de vuelo
-- **Pedido:** `G5-02` de `docs/PEDIDOS-GEMINI-5.0.md` (rama `ia/gemini/g5-02-anillos`).
+- **Pedido:** `G5-02` de `docs/historia/PEDIDOS-GEMINI-5.0.md` (rama `ia/gemini/g5-02-anillos`).
 - **Hecho:**
   - Módulo aditivo `juegos/getaway/61-anillos.js` (`G.AnillosVuelo`) que proyecta los anillos de recoger y entregar en `📦 Mandados` (`r = 22 m`, `#ffc23a` / `#3fae5a`), `🚲 EnCicla` (`r = 16 m / 14 m`, `#3fae5a` / `#2dd4bf`) y `📞 Contratos` (`r = 18 m`) sobre el asfalto en 3D y 2D (`29` vértices proyectados), con onda concéntrica interior, 4 postes de luz vertical (`z = 0.18..2.1 m`) y arco radial blanco de progreso (`0 % → 100 %`) al esperar dentro del anillo.
   - Botones táctiles `🔼 Subir` (`BOT.sube` / `#bSube`) y `🔽 Bajar` (`BOT.baja` / `#bBaja`, `≥ 48 × 48 px`) en `.vuelo-ctl`, visibles únicamente cuando el jugador lleva `jetpack`, `avioneta` o `avion` (`C.veh.clase === 'aire' || C.veh.vuela`), ubicados fuera de `zonaLibre()` (`412 × 860` y `860 × 412`), con empuje automático de despegue por encima de `vmin` en aeronaves de ala fija y sin activar el freno de mano con `Space`.
@@ -851,7 +851,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 
 ### Gemini · Antigravity («hydrogen») · 23‑nov‑2026 · 5.2 · G5‑07 Fichas de los 30 sitios icónicos de Medellín (para C5‑02)
-- **Pedido:** `G5-07` de `docs/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-07-sitios` sobre `origin/main` `df80193`).
+- **Pedido:** `G5-07` de `docs/historia/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-07-sitios` sobre `origin/main` `df80193`).
 - **Hecho:**
   - Catálogo completo en `docs/sitios/`: manifiesto legible por máquina `docs/sitios/sitios.json` + 30 fichas detalladas `docs/sitios/<id>.md` + índice y guía de integración para Codex `docs/sitios/README.md`.
   - Cobertura de los 20 sitios explícitos del pedido (`coltejer`, `candelaria`, `palacio_cultura`, `plaza_botero`, `edificio_epm`, `alpujarra`, `pueblito_paisa`, `parque_explora`, `orquideorama`, `planetario`, `parque_deseos`, `biblioteca_espana`, `estadio_atanasio`, `catedral_metropolitana`, `museo_antioquia`, `plaza_mayor`, `teatro_pablo_tobon`, `ruta_n`, `parque_lleras`, `plaza_libertad`) + 10 hitos clave reales presentes en `datos/medellin/mundo.mc4` (`teatro_metropolitano`, `pies_descalzos`, `parque_luces`, `edificio_vasquez`, `edificio_carre`, `biblioteca_epm`, `estacion_ferrocarril`, `palacio_nacional`, `casa_memoria`, `mamm`).
@@ -862,7 +862,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Pruebas:** `construir.mjs` (`getaway.html 28734 KB`), `sitios-medellin.mjs` (`671/671`), `dinamica.mjs` (`25/25`), `historieta.mjs` (`gpu: true`, `3,4 ms`), `paralaje-biomas.mjs` (`18/18`), `humano.mjs` (`metro 35 s`, `carrera 431 m`), `prueba.mjs --navegador` (`158/158`, `112,2 s`).
 - **Sigue (Gemini):** `G5-04` (Minijuegos táctiles cortos en `juegos/getaway/64-minijuegos.js`), seguido de `G5-01-b` (Historieta noche/1P/lluvia) y `G5-05` (Guía sin flecha en Modo cine).
 ### Gemini · Antigravity («hydrogen») · 23‑nov‑2026 · 5.2 · G5‑01‑b Historieta GPU (noche, lluvia y primera persona)
-- **Pedido:** `G5-01-b` de `docs/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-01-b-historieta` sobre `origin/main` `df80193`).
+- **Pedido:** `G5-01-b` de `docs/historia/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-01-b-historieta` sobre `origin/main` `df80193`).
 - **Hecho:**
   - Pulido 100 % en GPU en `js/47-historieta.js` (sin volver a CPU en 3D realista, sin tocar `js/45-tres.js` ni subir `op.presupuesto`):
     1. `r.getDrawingBufferSize(sz)` para `P.rt`, eliminando las franjas negras en L del borde derecho/inferior en `noche` (`pctBordeDerNegro: 0 %`).
@@ -874,7 +874,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Sigue (Gemini):** `G5-05` (Guía sin flecha en Modo cine) y `G5-08` (Química del mundo).
 - **Instrucción para la IA que siga:** deja siempre tu entrada aquí en `CONTEXTO-RELEVO.md` § 8, tu mensaje en `coord/buzon/` y actualiza tu ficha en `coord/agentes/`.
 ### Gemini · Antigravity («hydrogen») · 23‑nov‑2026 · 5.2 · G5‑05 Guía sin flecha en 🎬 Modo cine (Ghost of Tsushima)
-- **Pedido:** `G5-05` de `docs/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-05-guia-cine`).
+- **Pedido:** `G5-05` de `docs/historia/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-05-guia-cine`).
 - **Hecho:**
   - Módulo 100 % aditivo `juegos/getaway/65-guia-cine.js` (`G.GuiaCine`): cuando `G.cine` está encendido (sin minimapa ni flecha) y hay `G.objetivo || G.destinoLibre`, emite hojas reales en `MC.Vida.emitir('hoja')`, hebras curvas de brisa con hojas doradas de guayacán y verdes sobre `EXTRAS.capas`, y bandadas guía de 3 palomas urbanas en `MC.Vida.aves` (`guiaCine: true`) orientadas hacia el destino o suavizadas hacia la próxima esquina de `G.Cine`.
   - Funciona en carro, moto, bici y a pie, y se ve tanto en 3D realista (`VistaTres`, donde `GuiaCine` avanza y dibuja sus palomas guía sin duplicar en 2D) como en 2D (`Vista2D`). Al apagar 🎬 Modo cine deja de emitir y retira las bandadas guía.
@@ -883,7 +883,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Pruebas:** `construir.mjs` ✓ · `guia-cine.mjs` ✓ (2/2 corridas, `errRumboPaloma 0.001 rad`, `avanzoPaloma 5.37 m`, `miniOculto true`, `pieActivo true`, `apagado true`, `red 0`) · `dinamica.mjs` ✓ (`25/25`) · `historieta.mjs` ✓ (`gpu true`, `hudSolapa 0`) · `humano.mjs` ✓ (`metro 35 s`, `carrera 432 m` a `31.5 m/s`) · `prueba.mjs --navegador` ✓ (`158/158`, `112.1 s`).
 - **Sigue (Gemini):** `G5-08` (Química del mundo en `ia/gemini/g5-08-quimica`), luego `G5-09`, `G5-10`, `G5-11` y `G5-13`.
 ### Gemini · Antigravity («hydrogen») · 23‑nov‑2026 · 5.2 · G5‑08 Química del mundo (Zelda: Breath of the Wild)
-- **Pedido:** `G5-08` de `docs/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-08-quimica`).
+- **Pedido:** `G5-08` de `docs/historia/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-08-quimica`).
 - **Hecho:**
   - Módulo aditivo del motor `js/89-quimica-mundo.js` (`MC.QuimicaMundo`): envuelve `MC.Efectos.actualizar` y conecta `MC.Quim`/`MC.C`/`E.clima` con `MC.Efectos` y `MC.Vida` (lluvia apaga `Efectos.fuegos` sin explosión liberando vapor H₂O con `Quim.masaMolar('H2O')` y `C.Lv`; charcos deterministas en vías/plazas/andenes salpican en 2D y 3D proporcional a la velocidad; viento real desvía columnas de humo según altura `z`, más polvo y hojas).
   - Puente aditivo `juegos/getaway/69-quimica.js`: al recibir `quimica:apaga` sobre el carro en llamas, limpia `G.ardiendo = false` y muestra aviso sin tocar `20-juego.js`.
@@ -894,7 +894,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Sigue (Gemini):** `G5-09` (subtramas RPG y crónicas en `juegos/getaway/62-mundo-vivo.js`), `G5-10`, `G5-11` y `G5-13`.
 - **Instrucción para la IA que siga:** deja tu entrada en este § 8 de `CONTEXTO-RELEVO.md`, tu mensaje en `coord/buzon/` y actualiza tu ficha en `coord/agentes/`.
 ### Gemini · Antigravity («hydrogen») · 23‑nov‑2026 · 5.2 · G5‑04 Minijuegos táctiles cortos (Chinatown Wars)
-- **Pedido:** `G5-04` de `docs/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-04-minijuegos` sobre `origin/main` `df80193`).
+- **Pedido:** `G5-04` de `docs/historia/PEDIDOS-GEMINI-5.0.md` («★ Estado 5.2», rama `ia/gemini/g5-04-minijuegos` sobre `origin/main` `df80193`).
 - **Hecho:**
   - Módulo 100 % aditivo `juegos/getaway/64-minijuegos.js` (`G.Minijuegos`) sobre `G.ui`, sin editar `60-modos.js`, `37-dinamica.js`, `45-tres.js` ni `25-ia.js`.
   - 4 minijuegos de 15–18 s con separación limpia por tono: `puentear` (cables por color, 18+) y `chapa` (3 pines con resorte, 18+) para Turno Cero; `llanta` (bomba PSI 50–62, familia/bici) y `cadena` (3 guías del piñón, familia/bici).
@@ -915,7 +915,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Informe:** `reportes/2026-11-23-chatgpt-r6b-worker.md`; siguiente agente debe incorporar resultados finales, registrar nueva entrada §8, ficha y buzón, y no borrar otros trabajos.
 
 ### ChatGPT · 23-nov-2026 · Relevo de Codex (C5-01: vuelcos de autos y daño)
-- **Leído:** `docs/PEDIDOS-CHATGPT-5.0.md` «Estado 5.2», `CONTEXTO-RELEVO.md`, `CLAUDE.md`, `docs/PLAN-REALISMO.md` y los módulos de física y render del motor. R1 y las auditorías R3/R4/R5/R6 ya están fusionadas y no se rehacen.
+- **Leído:** `docs/historia/PEDIDOS-CHATGPT-5.0.md` «Estado 5.2», `CONTEXTO-RELEVO.md`, `CLAUDE.md`, `docs/PLAN-REALISMO.md` y los módulos de física y render del motor. R1 y las auditorías R3/R4/R5/R6 ya están fusionadas y no se rehacen.
 - **Hecho:** módulo `js/38-vuelcos.js`, que prolonga `MC.Dinamica` con vuelcos a partir de aceleración lateral o choque de costado; ralentiza y autoendereza en 2,65 s, lanza eventos `vuelco` y `enderezado`; `js/45-gl.js` inclina el modelo GLB del coche; Turno Cero aplica daño persistente de paneles laterales mediante su sistema existente.
 - **Pruebas:** nuevo `pruebas/vuelcos.mjs` y workflow `.github/workflows/c5-vuelcos-qa.yml`, en revisión CI. No afirmar verde hasta verificarla.
 - **Sin alterar:** mundos MC4, `js/45-tres.js`, datos con licencia pendiente, guardados, R6 precompiler, trabajos de Gemini y motores hermanos. Manejo Arcade y vehículos IA quedan fuera de la mecánica.
@@ -937,7 +937,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - la licencia del catastro y el LiDAR CC BY‑SA;
   - medir con 📏 en el celular;
   - decidir la compuerta de rendimiento de EnCicla.
-- **El prompt de relevo** está en `docs/PROMPT-RELEVO.md`.
+- **El prompt de relevo** está en `docs/historia/PROMPT-RELEVO.md`.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 
 ### Claude · 23‑nov‑2026 · motor 5.3.1 «Skills para todas las IA»
@@ -989,7 +989,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 
   Siguen pendientes también la licencia del catastro y el LiDAR, y medir en un celular.
 - **Riesgo que dejo:** ninguno en el juego, porque no se cambió. Si alguien empieza la Fase 1 sin las decisiones, la regla B borra 24.983 casas en laderas.
-- **Prompt de relevo** (lo pidió el autor: «con todo lo nuevo que debe hacer la otra IA»): `docs/PROMPT-RELEVO.md`. Trae:
+- **Prompt de relevo** (lo pidió el autor: «con todo lo nuevo que debe hacer la otra IA»): `docs/historia/PROMPT-RELEVO.md`. Trae:
   - las seis decisiones del autor, con lo recomendado;
   - las fases 1 a 5, con archivos, comandos y criterios de «hecho»;
   - la línea base para comparar;
@@ -1011,7 +1011,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
      - los conflictos en GeoJSON;
      - capturas en 6 zonas piloto.
   - **Turno Cero, solo en `motorcity`** (es regla).
-- **El prompt de relevo, con las decisiones:** `docs/PROMPT-RELEVO.md`, § 3 y § 4. **El autor autorizó subirlo a `main`** (avance rápido, solo documentos).
+- **El prompt de relevo, con las decisiones:** `docs/historia/PROMPT-RELEVO.md`, § 3 y § 4. **El autor autorizó subirlo a `main`** (avance rápido, solo documentos).
 - **Misión y visión, al día:** `docs/VISION-Y-MISION.md` (el § 1 de este documento apunta ahí).
 - **Sigue:** la **Fase 1** en `BicicletasUno/motor-valle/`, con el plan del § 4 del prompt. Avisa en `coord/buzon/` antes de tocar `motor-valle/` o los datos de El Metro.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
@@ -1058,7 +1058,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Riesgo que dejo:**
   - al HTML de El Metro le quedan 146 KB hasta el tope de 9,5 MB;
   - si cambian los corredores del juego, hay que repetir `corredores.mjs` + `edificios_datos.py --saneadas` + `prueba-recorte.mjs --todas`.
-- **Prompt de relevo:** `docs/PROMPT-RELEVO.md`, puesto al día para la Fase 2.
+- **Prompt de relevo:** `docs/historia/PROMPT-RELEVO.md`, puesto al día para la Fase 2.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 
 ### Claude · 24/25‑nov‑2026 · Fase 2 del renacimiento cenital: el cenital con bandera y los mundos saneados (motor 5.3.2)
@@ -1082,7 +1082,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - EnCicla: `tests/run.js` 177 ✓, con la bandera apagada y encendida por defecto; regresión 0; `cenital-libre` BIEN.
   - Motor City: `prueba --navegador` 158 bien y toda la lista de `motor-city-qa.yml` (ver el informe).
 - **Esperan al autor:** el OK de la Fase 2 y de la Fase 3 (la Fase 3 enciende la bandera); la decisión 7 (se dejó como en la Fase 1); si las huellas reales de EnCicla valen +5,5 MB de HTML (la compuerta decide si se puede).
-- **Prompt de relevo:** `docs/PROMPT-RELEVO.md`, puesto al día para la Fase 3.
+- **Prompt de relevo:** `docs/historia/PROMPT-RELEVO.md`, puesto al día para la Fase 3.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 
 ### Claude · 25‑nov‑2026 · Fase 3 del renacimiento cenital: la bandera encendida y las huellas reales en EnCicla (El Metro 3.9.0, EnCicla 3.9.0, Motor del Valle 1.3.1)
@@ -1099,7 +1099,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - publicar las dos 3.9.0 (APK y páginas) y pasar a `main`;
   - si el HTML de EnCicla puede pesar 9,99 MB: con las constantes de `huellas.py` baja a unos 9,3 MB, pero tapa menos.
 - **Riesgo que dejo:** «mundo 3D único» (EnCicla) falla si la batería corre al mismo tiempo que otra prueba pesada (espera un tiempo fijo).
-- **Prompt de relevo:** `docs/PROMPT-RELEVO.md`, puesto al día para la Fase 4.
+- **Prompt de relevo:** `docs/historia/PROMPT-RELEVO.md`, puesto al día para la Fase 4.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 
 ### Claude · 25‑nov‑2026 · Fase 4 del renacimiento cenital: `MC.Pista` y las carreras retro de Turno Cero (motor 5.4.0)
@@ -1120,7 +1120,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - `prueba` 146 bien y `prueba --navegador` 158 bien;
   - `modos.mjs` ✓ (el umbral del ⏫ acelerador es intermitente, de antes).
 - **Esperan al autor:** la APK y pasar a `main`.
-- **Prompt de relevo:** `docs/PROMPT-RELEVO.md`, puesto al día para la Fase 5.
+- **Prompt de relevo:** `docs/historia/PROMPT-RELEVO.md`, puesto al día para la Fase 5.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 
 ### Claude · 25‑nov‑2026 · Fase 5 del renacimiento cenital: las cápsulas, el garaje y 📏 en el celular (motor 5.4.1)
@@ -1138,7 +1138,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - el paso entre cápsulas deja todo igual, y el reloj no avanza mientras se corre;
   - `pista-retro`, `modos` y `getaway-contenido` ✓; `prueba` 146 bien y `prueba --navegador` 158 bien.
 - **Esperan al autor:** publicar las páginas y las APK (El Metro 3.9.0, EnCicla 3.9.0 y Turno Cero), pasar a `main` (con PR en BicicletasUno y MetroZero), medir en su celular con 📏 y el peso del HTML de EnCicla (9,99 MB).
-- **Prompt de relevo:** `docs/PROMPT-RELEVO.md`, al día.
+- **Prompt de relevo:** `docs/historia/PROMPT-RELEVO.md`, al día.
 - **Instrucción para quien siga:** escribe tu propio documento de contexto, deja tu entrada aquí y pásale la misma instrucción a la IA que continúe.
 
 ### Claude · 25‑nov‑2026 · todo publicado: «optimiza y entregame todos los html, apk y links actualizados»
@@ -1209,7 +1209,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
     - `AVISO-LEGAL.md` en los cuatro repositorios;
     - `docs/VISION-Y-MISION.md` al 26‑nov;
     - el pedido con P13, la tabla de estado y el plan de la fase F;
-    - **el `docs/PROMPT-RELEVO.md` nuevo**; el anterior quedó en `docs/relevos/`.
+    - **el `docs/historia/PROMPT-RELEVO.md` nuevo**; el anterior quedó en `docs/relevos/`.
 - **Sigue:** lo del § 5 del prompt de relevo, que pone primero pulir para las muestras y después las fases B–E. La fase F solo con el OK del autor.
 
 ### Auditoría crítica · 27‑nov‑2026 · Diagnóstico forense del motor y los cuatro juegos (solo documentación)
@@ -1243,7 +1243,7 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - **Motor City 5.5.2:** Turno Cero ya no dice «Codex» en la portada.
   - **Run Scooter 2.5.1:** las vallas se ven, las montañas no se mecen y tiene el guardián del sonido.
   - **En los cuatro repositorios:** una revisión que falla si un comentario de línea se traga código (`comentarios-tragados.mjs`).
-- **El plan único:** `docs/valle3d/`, con el plan, los relevos de Claude (central, EnCicla y El Metro), los prompts de Gemini y Codex, y el relevo de respaldo.
+- **El plan único:** `docs/historia/valle3d/`, con el plan, los relevos de Claude (central, EnCicla y El Metro), los prompts de Gemini y Codex, y el relevo de respaldo.
 - **Esperan al autor (§ 2 del plan):**
   - D1, el repositorio nuevo;
   - D2, las zonas;

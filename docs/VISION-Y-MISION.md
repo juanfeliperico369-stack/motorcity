@@ -2,7 +2,7 @@
 
 > **De dónde sale.** Reúne lo que el autor ya dejó escrito en cada repositorio y le suma sus decisiones del 24‑nov (el «renacimiento cenital»):
 > - `README.md` y `CONTEXTO-RELEVO.md` § 1 del motor;
-> - `docs/PLAN-5.0.md` y `docs/TURNO-CERO.md`;
+> - `docs/historia/PLAN-5.0.md` y `docs/TURNO-CERO.md`;
 > - en El Metro, el Bloque 1 de `arte/06-guia-unica-ia.md`, con la misión y la visión del autor, citadas tal cual;
 > - en EnCicla, el § 1 de `docs/GUIA.md`;
 > - el `README.md` de Run Scooter;

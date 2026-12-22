@@ -1,5 +1,7 @@
 # Motor 3D v6 · Base Modular («Efecto GTA · Medellín 1:1»)
 
+> **Cómo se usa (6.0.0, 22‑dic‑2026):** un juego nuevo entra solo por `src/index.js` (`import { fisica, mundo, render } from '…/motor-v6/src/index.js'`). Versión: `VERSION.json`. Cambios: `CAMBIOS.md`. Lo que usa Run City está fijo en `contrato-run-city.json` y lo cuida `tests/contrato-run-city.mjs`.
+
 > **Arquitectura construida desde cero** para reemplazar el núcleo heredado (`dist/motor.js` + 8 renderizadores + 4 físicas + HTML de 30 MB) por un **único motor 3D modular, liviano y compartido** por **Turno Cero**, **Juega EnCicla**, **El Metro** y **Run Scooter**.
 >
 > Plan maestro completo: [`docs/PLAN-RECONSTRUCCION-3D-V6.md`](../docs/PLAN-RECONSTRUCCION-3D-V6.md).

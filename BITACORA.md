@@ -1,5 +1,13 @@
 # Bitácora de Motor City
 
+## 22-dic-2026 · Motor City 6.0.0 · M1 y M2 del plan único
+- **M1 · Ordenar (Completado):** Motor City 6 es el motor y Motor City 5 solo recibe correcciones. La demo vieja de Turno Cero queda congelada (`juegos/getaway/CONGELADA.md`). Cinco documentos viejos pasan a `docs/historia/` y sus enlaces se arreglaron.
+- **M2 · Dependencia (Completado):**
+  - `motor-v6/VERSION.json` (6.0.0) y `motor-v6/CAMBIOS.md`;
+  - la entrada estable `motor-v6/src/index.js`: 7 grupos y 32 módulos;
+  - el contrato con Run City (`contrato-run-city.json`: 30 módulos y 48 nombres) y sus pruebas `contrato-run-city.mjs` y `entrada-estable.mjs`, también en la CI.
+- **Probado:** las dos pruebas nuevas, y la entrada carga entera en Node.
+
 ## 19-dic-2026 · 5.10.0 (sin cambio de versión) · el cierre que pidió el repositorio Todo y los prompts de cada sección
 - **El autor:**
   - «analiza el proyecto y toma el mando; retoma lo que quedó»;
@@ -608,7 +616,7 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   - los negocios y los derechos;
   - las huellas SHA‑256 de las versiones publicadas.
 - **`AVISO-LEGAL.md`:** todos los derechos reservados; las marcas ajenas son de sus titulares.
-- **`docs/PROMPT-RELEVO.md` nuevo**, para las muestras y las fases B–E. El anterior quedó en `docs/relevos/`.
+- **`docs/historia/PROMPT-RELEVO.md` nuevo**, para las muestras y las fases B–E. El anterior quedó en `docs/relevos/`.
 - **`docs/PEDIDO-DEL-AUTOR-2026-11-25.md`:** el cuarto mensaje, P13 (turismo), la fase F como plan solamente y la tabla de estado.
 - **`docs/VISION-Y-MISION.md`** al 26‑nov: una sola cámara y nada pintado en el suelo.
 
@@ -796,7 +804,7 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   3. EnCicla: **solo el modo libre**;
   4. El Metro: **Ciudad Libre y Bus**;
   5. «**la opción que pruebe que la ciudad será bien craqueada**»: rehacer desde las fuentes originales, con la prueba de craqueo (geometría exacta, ≥ 97 % del área construida, fidelidad contra OSM sin bajar de la auditoría del 17‑nov, conflictos y capturas).
-- **`docs/PROMPT-RELEVO.md`** ya trae las decisiones (§ 3 y § 4) y la tabla de misión y visión. El autor pidió subirlo a `main`.
+- **`docs/historia/PROMPT-RELEVO.md`** ya trae las decisiones (§ 3 y § 4) y la tabla de misión y visión. El autor pidió subirlo a `main`.
 - **`docs/VISION-Y-MISION.md`:** la misión y la visión del motor, del Motor del Valle y de cada juego, sacadas de lo que el autor ya había escrito y puestas al día con estas decisiones.
 
 ## 24-nov-2026 · Fase 0 del «renacimiento cenital» · auditoría y línea base, sin cambiar los juegos
@@ -827,7 +835,7 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   - Los trozos de 250 m no se alinean con los cachés de 160 m.
 - **Los cinco videos del autor,** identificados: Reckless Getaway 2, Super Arcade Racing, GTA Chinatown Wars, GTA 2 y GTA 1.
 - **Sin cambios en los juegos ni en el motor:** solo documentos y evidencia. La Fase 1 (saneamiento en `motor-valle/`) **espera cinco decisiones del autor** (§ 7 de la auditoría).
-- **Prompt de relevo:** `docs/PROMPT-RELEVO.md`. Trae las fases 1 a 5 completas, las seis decisiones del autor con lo recomendado, los comandos, los criterios de «hecho» y la línea base. El aviso está arriba en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`.
+- **Prompt de relevo:** `docs/historia/PROMPT-RELEVO.md`. Trae las fases 1 a 5 completas, las seis decisiones del autor con lo recomendado, los comandos, los criterios de «hecho» y la línea base. El aviso está arriba en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`.
 
 ## 23-nov-2026 · 5.3.1 «Skills para todas las IA» · la lista, un comando que las integra y el prompt para compartir
 - **El autor:** «dame la lista de skills y plugins que tenemos y cómo integrarlos, con un prompt para compartir entre IA y que las integren automáticamente».
@@ -967,9 +975,9 @@ El autor pidió «gráficos más realistas y mejor detallados, no de Roblox», �
   - **R1 de ChatGPT/Codex** (fachadas de Medellín) con menos peso: copias de juego de 1024 y 512, 1,4 MB en vez de 6,7 por HTML;
   - **EnCicla 3.2.0** de la otra sesión de Claude a main y a la web (APK 3.2.0 en `descargas/`).
 - **Plan y pedidos:**
-  - `docs/PLAN-5.0.md` (diagnóstico frente a San Andreas, motores de los que se toman ideas, fases);
-  - `docs/PEDIDOS-CHATGPT-5.0.md` (lo fuerte);
-  - `docs/PEDIDOS-GEMINI-5.0.md` (lo fácil y mediano; Gemini vuelve).
+  - `docs/historia/PLAN-5.0.md` (diagnóstico frente a San Andreas, motores de los que se toman ideas, fases);
+  - `docs/historia/PEDIDOS-CHATGPT-5.0.md` (lo fuerte);
+  - `docs/historia/PEDIDOS-GEMINI-5.0.md` (lo fácil y mediano; Gemini vuelve).
 
 
 ## 22-nov-2026 · R1 fachadas de Medellín (rama de revisión)

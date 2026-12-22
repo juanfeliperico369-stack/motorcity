@@ -207,7 +207,7 @@ Esta es la parte más importante para tus derechos: muestra que **tú** concebis
 | 4‑nov | Juega EnCicla: la demo para EnCicla, para todas las edades, con el estilo «revista pixel» de EMSAY y Doc Element | `BicicletasUno/docs/GUIA.md`, § 1 |
 | 4 al 11‑nov | Run Scooter: EMSAY, Orbe, los 9 vehículos y las 112 páginas perdidas | `RunRunZero/README.md` |
 | 15 al 17‑nov | El Metro: tu misión y tu visión, y Rosalba | `MetroZero/arte/06-guia-unica-ia.md`, Bloque 1 |
-| 19 al 24‑nov | Motor City: un solo motor para todos tus juegos, y el renacimiento cenital | `motorcity/docs/VISION-Y-MISION.md` y `docs/PLAN-5.0.md` |
+| 19 al 24‑nov | Motor City: un solo motor para todos tus juegos, y el renacimiento cenital | `motorcity/docs/VISION-Y-MISION.md` y `docs/historia/PLAN-5.0.md` |
 | 25‑nov | El mundo 3D cenital con **una sola cámara**; nada pintado en el suelo; el escalafón en la portada de EnCicla | `motorcity/docs/PEDIDO-DEL-AUTOR-2026-11-25.md` |
 | 26‑nov | Los documentos de derechos de autor y el modo turismo | `motorcity/docs/propiedad-intelectual/README.md` y el mismo pedido del 25‑nov |
 | 27‑nov | **Run City**, el juego central sin marcas, sobre el mismo motor; los nombres «Señor Lugares», «Las Bicis» y «El Transporte Público»; las tres monedas | `Run-City/docs/PLAN-RUN-CITY.md`, § 1 y § 2 (R1 a R14) |

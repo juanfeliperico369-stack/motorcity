@@ -1,0 +1,8 @@
+{
+ "motor": "Motor City 6",
+ "version": "6.0.0",
+ "fecha": "2026-12-22",
+ "entrada": "src/index.js",
+ "contrato": "contrato-run-city.json",
+ "nota": "Versión propia de Motor City 6 (M2 del plan único). Se sube con cada cambio a motor-v6/: el parche, si arregla; la menor, si agrega; la mayor, si rompe el contrato (y entonces se avisa en el buzón de Run-City antes de unir). Motor City 5 (js/) lleva su versión en ../VERSION.json."
+}

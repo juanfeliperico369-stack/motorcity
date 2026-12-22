@@ -1,7 +1,7 @@
 # Motor City · el prompt de la sección del motor (19‑dic‑2026)
 
 > **Cuándo se usa:** cuando el Claude central, que lleva el motor y Turno Cero, deja el relevo a otra conversación o a otra IA. Se pega el § 1 tal cual.
-> **Reemplaza** el relevo del 26‑nov (`docs/PROMPT-RELEVO.md`), que queda como historia.
+> **Reemplaza** el relevo del 26‑nov (`docs/historia/PROMPT-RELEVO.md`), que queda como historia.
 > **Los otros prompts:**
 > - Turno Cero: `docs/turno-cero/PROMPT-SECCION-TURNO-CERO.md`;
 > - Run City: `Run-City/docs/RELEVO-SECCION-RUN-CITY.md`;

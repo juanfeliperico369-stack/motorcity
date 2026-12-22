@@ -8,7 +8,7 @@
 > 5. **Cómo se trabaja (el autor, 19‑dic):** versiones profesionales, nunca demos a medias; diseño original (el documento del autor inspira, no se copia); divertido, intuitivo y profundo. Revisión rápida de sintaxis y conexiones; pruebas largas solo cuando el autor lo pida o en la auditoría final. Poco chat. Cada pedido se anota en `docs/PLAN-FASES.md` con su estado (Completado · En proceso · No completado).
 > 6. **Reglas:** nadie sube directo a `main` (rama + PR); nunca `push --force`; un solo HTML sin internet; español de Colombia; no romper guardados; sala limpia; nunca llaves ni datos personales.
 >
-> Historia (no manda): `docs/PROMPT-RELEVO.md` (26‑nov), `docs/valle3d/`, `docs/PLAN-5.0.md`, `docs/PEDIDOS-*-5.0.md`, `TAREAS-IA.md`, `docs/DOCUMENTO-UNICO.md`.
+> Historia (no manda): `docs/historia/PROMPT-RELEVO.md` (26‑nov), `docs/historia/valle3d/`, `docs/historia/PLAN-5.0.md`, `docs/PEDIDOS-*-5.0.md`, `TAREAS-IA.md`, `docs/DOCUMENTO-UNICO.md`.
 
 Las skills del proyecto están en `.agents/skills/` (Codex, Antigravity, Gemini CLI y Cursor las cargan solas) y en `.claude/skills/` (Claude Code). **Síguelas aunque no seas Claude:**
 

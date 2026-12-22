@@ -26,7 +26,7 @@
     "todo lo de las otras IA (4.4)",
     "js/37-dinamica.js",
     "pruebas/dinamica.mjs",
-    "docs/PLAN-5.0.md",
+    "docs/historia/PLAN-5.0.md",
     "js/26-vida-ciudad.js",
     "datos/frases/",
     "juegos/getaway/66-ciudad-viva.js",
@@ -126,7 +126,7 @@
       "MetroZero/tools/edificios_datos.py",
       "MetroZero/src/data/edificios.js y vias.js (solo datos)"
     ],
-    "prompt_relevo": "docs/PROMPT-RELEVO.md: las fases 1 a 5 del renacimiento cenital, con las decisiones del autor, los comandos, los criterios de «hecho» y las reglas (aviso en CLAUDE.md, AGENTS.md y GEMINI.md)",
+    "prompt_relevo": "docs/historia/PROMPT-RELEVO.md: las fases 1 a 5 del renacimiento cenital, con las decisiones del autor, los comandos, los criterios de «hecho» y las reglas (aviso en CLAUDE.md, AGENTS.md y GEMINI.md)",
     "decisiones_autor": {
       "anchos": "real (regla A; + ciclorrutas)",
       "trozos_m": 160,
