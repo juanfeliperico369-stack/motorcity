@@ -3,7 +3,7 @@
 > **Cómo se usa:** es el tablero de la sección del motor. Cada pedido del autor entra aquí en una línea: qué se pidió, qué se hará y su estado (**Completado** · **En proceso** · **No completado** · **Espera al autor**). El plan es flexible: se reordena cuando llegan ideas nuevas o fallas que el autor reporta. Las fallas reportadas pasan siempre al primer lugar.
 > **Cómo se trabaja (el autor, 19‑dic):** versiones profesionales, nunca demos a medias; diseño original (el documento del autor inspira, no se copia); divertido, intuitivo y profundo. Revisión rápida de sintaxis y conexiones; pruebas largas solo cuando el autor lo pida o en la auditoría final, cuando todo esté por quedar completo.
 
-## Fase E · Estabilizar (20‑dic‑2026)
+## Fase E · Estabilizar (20 y 22‑dic‑2026)
 | Pedido | Qué se hizo | Estado |
 |---|---|---|
 | Unir lo que estaba listo | PR #85 (5.10.0, cierre de `Todo`, prompt de la sección), #83 y #84 en `main` | Completado |
@@ -11,6 +11,7 @@
 | Web y APK de la 5.10.0 | La web responde; la release trae APK, web, código y huellas | Completado |
 | Un solo arranque para todas las IA | `CLAUDE.md`, `AGENTS.md` y `GEMINI.md` con un bloque «Arranque» y la lista de lo que es historia | Completado |
 | Skills y plugins en los otros repositorios | Kit (6 skills + `docs/SKILLS-IA.md` + catálogo) en 8 repositorios, por PR: BicicletasUno #37, MetroZero #34, RunRunZero #21, RobloxPower #4, UnoCero #3, doczero #4, expreso #3, unonexus #8 | En proceso (espera la unión de cada sección o del autor) |
+| Fase 0 del ecosistema (22‑dic) | Unidos los PR y las ramas sueltas de los cinco repositorios, Motor City 6.2.0 y el relevo único `docs/RELEVO-ECOSISTEMA-22DIC.md` | Completado |
 | `Todo` y `Run-City` | La sesión solo tiene lectura: se registra aquí y en el buzón | No completado (falta permiso de escritura) |
 
 ## Plan único: motor, Run City y Turno Cero al mismo tiempo (acuerdo del 20‑dic‑2026)
