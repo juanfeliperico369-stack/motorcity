@@ -31,17 +31,11 @@
 > - `node motor.mjs prueba` y `node motor.mjs prueba --navegador`;
 > - las de `motor-v6/tests/`.
 >
-> **Lo que sigue, en orden:**
-> 1. Los ganchos que pida Turno Cero en `motor-v6/`, cada uno con su prueba:
->    - las cuatro vistas (panorámica, cenital, general y tercera persona);
->    - el grabado cenital de la carrera;
->    - las motos;
->    - el vuelo;
->    - la música por emisoras.
->
->    El derrape, el nitro, el rebufo y los pits ya están en `motor-v6/src/fisica/manejo-carrera.js`.
-> 2. Una llave estable para la APK de la demo, como hizo Run City: guardada cifrada en la CI con un secreto que solo crea el autor. Hasta que el autor lo cree, la APK sigue siendo de depuración y se dice así.
-> 3. Responder lo que pidan Run City y las demás secciones por el buzón (`coord/buzon/`) o por PR.
+> **Lo que sigue, en orden** (el detalle y el estado, en `docs/PLAN-FASES.md`):
+> 1. Motor City 6.2.0 (`docs/investigacion/M6-MOTORES-WEB.md`): grabar las entradas para fantasmas exactos, el medidor de cuadro integrado y el LOD por distancia con `InstancedMesh`. Ya están la 6.0.0 (versión, entrada estable `motor-v6/src/index.js` y contrato `API.json`) y la 6.1.0 (grabado, moto, vuelo y radio).
+> 2. Revisar los PR de Turno Cero con sus cuatro vistas (`motor-v6/src/camara/perfiles-*.js`) contra la cámara única de Run City.
+> 3. La llave estable de la APK cuando el autor cree el secreto.
+> 4. Lo que pidan Run City y las demás secciones por `coord/buzon/`. Antes de unir, `node herramientas/api-motor6.mjs --comprobar`.
 >
 > **Reglas que no se negocian:**
 > - un cambio al motor no puede romper a Run City: él trae el motor a un commit fijo, así que avisa por el buzón y en el PR cuando cambie una interfaz;
