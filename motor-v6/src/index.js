@@ -18,6 +18,7 @@ export * as fisica_carrera from './fisica/carrera.js';
 export * as fisica_manejoCarrera from './fisica/manejo-carrera.js';
 export * as fisica_trafico from './fisica/trafico.js';
 export * as fisica_redTrafico from './fisica/red-trafico.js';
+export * as fisica_redPorPartes from './fisica/red-por-partes.js';
 export * as fisica_choquesTrafico from './fisica/choques-trafico.js';
 export * as fisica_trayectoriaVial from './fisica/trayectoria-vial.js';
 export * as fisica_utileria from './fisica/utileria.js';

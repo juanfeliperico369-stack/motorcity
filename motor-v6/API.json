@@ -1,5 +1,5 @@
 {
- "version": "6.1.0",
+ "version": "6.2.0",
  "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
  "modulos": {
   "src/camara.js": [
@@ -115,6 +115,10 @@
    "avanzarRecorrido",
    "crearRecorrido"
   ],
+  "src/fisica/red-por-partes.js": [
+   "RedPorPartes",
+   "carrilesRectos"
+  ],
   "src/fisica/red-trafico.js": [
    "RedTrafico"
   ],
@@ -166,6 +170,7 @@
    "fisica_choquesTrafico",
    "fisica_manejoCarrera",
    "fisica_moto",
+   "fisica_redPorPartes",
    "fisica_redTrafico",
    "fisica_trafico",
    "fisica_trayectoriaVial",

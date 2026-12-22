@@ -1,5 +1,13 @@
 # Bitácora de Motor City
 
+## 22-dic-2026 · Motor City 6.1.0 · la red del tráfico por partes (M4)
+- `motor-v6/src/fisica/red-por-partes.js`: `RedPorPartes` mantiene la red del tráfico sector por sector, en lugar de repasar todos los sectores en cada cambio:
+  - un sector entra o sale en 0,1 ms, contra 2,5 a 3,4 ms de armar la red entera en la prueba;
+  - los carriles que siguen en una ruta no se sueltan, y los tramos de borde esperan a que llegue su nodo;
+  - `cerca` y `salidas` buscan los carriles por una rejilla de 64 m.
+- La regla de qué tramo da carriles queda en el juego (`carrilesDe`); por omisión es la de Run City (`carrilesRectos`).
+- Prueba: `motor-v6/tests/red-por-partes.mjs`, en la CI. `API.json` va con 65 módulos. Aviso a Run City en el buzón.
+- **Falta:** que Run City la adopte y la mida; el menor detalle a la distancia, el medidor y los 30 fps (M4).
 ## 20-dic-2026 · Turno Cero T1.1: la escena en El Poblado (en proceso) · el Claude de Turno Cero
 - **Qué (desde el 20‑dic vive en el repositorio `Turno-Cero`):** `turno-cero/index.html` y `turno-cero/src/`, adaptados de la escena de Manhattan sin rehacerla: el mundo de El Poblado y Las Palmas, la cara de Medellín, la portada, el arranque en el carro propio, el GPS sobre la red real, la persecución con los agentes de tránsito (sin armas), el guardado `turnocero.v1` y el lenguaje de calle o suave.
 - **Verificado:** `node --check`, cada id y cada importación; el GPS traza Parque El Poblado → Alto de Las Palmas (11 km) con los datos reales. Falta jugarla a 412 × 860.
