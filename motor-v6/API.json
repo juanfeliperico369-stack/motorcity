@@ -1,5 +1,5 @@
 {
- "version": "6.0.0",
+ "version": "6.1.0",
  "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
  "modulos": {
   "src/camara.js": [
@@ -105,6 +105,12 @@
    "rebufo",
    "sacudir"
   ],
+  "src/fisica/moto.js": [
+   "InclinacionMoto",
+   "PERFIL_MOTO",
+   "alabeoIdeal",
+   "giroMaximo"
+  ],
   "src/fisica/recorrido.js": [
    "avanzarRecorrido",
    "crearRecorrido"
@@ -138,6 +144,15 @@
    "TIPOS_UTILERIA",
    "Utileria"
   ],
+  "src/fisica/vuelo.js": [
+   "AVIONETA",
+   "Aeronave"
+  ],
+  "src/grabado/grabado.js": [
+   "Grabadora",
+   "Repeticion",
+   "Reproductor"
+  ],
   "src/index.js": [
    "VERSION",
    "camara_camara",
@@ -150,10 +165,13 @@
    "fisica_carrera",
    "fisica_choquesTrafico",
    "fisica_manejoCarrera",
+   "fisica_moto",
    "fisica_redTrafico",
    "fisica_trafico",
    "fisica_trayectoriaVial",
    "fisica_utileria",
+   "fisica_vuelo",
+   "grabado",
    "mundo_ambiente",
    "mundo_generico",
    "mundo_gps",
@@ -169,6 +187,7 @@
    "render_iluminacion",
    "render_oclusion",
    "render_utileria",
+   "sonido_emisoras",
    "sonido_guardian",
    "sonido_rodar"
   ],
@@ -306,6 +325,9 @@
    "SonidoAmbiente",
    "mezclaAmbiente",
    "muestraAmbiente"
+  ],
+  "src/sonido/emisoras.js": [
+   "Radio"
   ],
   "src/sonido/guardian.js": [
    "GuardianSonido",
