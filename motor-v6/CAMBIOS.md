@@ -7,6 +7,13 @@ Versión semántica sobre el contrato `API.json` (lo que exporta cada módulo de
 
 Cómo lo trae cada juego: Run City con `node herramientas/traer-motor.mjs` (copia `src/` a un commit fijo con sus huellas); los demás, igual.
 
+## 6.1.0 · 22‑dic‑2026 · M3, lo que pidió Turno Cero
+- `src/grabado/grabado.js`: `Grabadora` (20 Hz, eventos), `Repeticion` (interpolación, ángulos por el camino corto, a texto y de vuelta) y `Reproductor` (lento, hacia atrás, saltar a un evento).
+- `src/fisica/moto.js`: la inclinación de equilibrio tan θ = v·ω/g con resorte, tope (subviraje) y caída.
+- `src/fisica/vuelo.js`: `Aeronave` arcade con sustentación, arrastre, pérdida, viraje coordinado, aterrizaje y choque.
+- `src/sonido/emisoras.js`: `Radio` por emisoras, al aire con reloj común, fundido y respaldo procedural.
+- Prueba: `tests/grabado.mjs` y `tests/m3-moto-vuelo-radio.mjs`. Sin cambios en lo que ya existía (contrato intacto).
+
 ## 6.0.0 · 22‑dic‑2026 · la primera versión con contrato
 - Motor City 6 es el motor del proyecto; Motor City 5 (`js/`) queda solo para correcciones.
 - `VERSION.json`, este registro, `src/index.js` (la entrada estable) y `API.json` (el contrato), con su prueba: `node herramientas/api-motor6.mjs --comprobar`.
