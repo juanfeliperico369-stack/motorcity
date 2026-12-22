@@ -1,5 +1,7 @@
 # Turno Cero · el prompt para su sección (15‑dic‑2026)
 
+> **20‑dic‑2026: la sección ya está abierta.** Para retomar, usa el prompt de `RELEVO-TURNO-CERO.md`, que está al día.
+
 > **Cuándo se usa:** el autor abre una sección nueva de Claude para Turno Cero **cuando el Claude central termine lo que tiene pendiente y deje las bases** (el autor, 15‑dic: «claro después de hacer todo lo anterior y lo que luego te pediré, y luego también de sentar las bases»). Las bases quedaron en esta carpeta el 15‑dic (la fase **T0**). Hasta que el autor diga, Turno Cero sigue a cargo del Claude central, junto con el motor.
 >
 > **Cómo se usa:** se abre la sección con los repositorios de abajo y se pega el prompt del § 1 tal cual.
