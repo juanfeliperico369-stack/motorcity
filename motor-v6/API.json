@@ -1,5 +1,5 @@
 {
- "version": "6.2.0",
+ "version": "6.3.0",
  "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
  "modulos": {
   "src/camara.js": [
@@ -187,6 +187,7 @@
    "mundo_vidaUrbana",
    "nucleo_bucle",
    "nucleo_calidad",
+   "nucleo_detalleDistancia",
    "nucleo_escala",
    "nucleo_guardado",
    "render_iluminacion",
@@ -257,6 +258,10 @@
   ],
   "src/nucleo/calidad.js": [
    "Calidad"
+  ],
+  "src/nucleo/detalle-distancia.js": [
+   "DISTANCIAS",
+   "DetalleDistancia"
   ],
   "src/nucleo/escala.js": [
    "ESCALA",

@@ -1,7 +1,7 @@
 {
  "motor": "Motor City 6 (motor-v6)",
- "version": "6.2.0",
- "fecha": "2026-12-22",
+ "version": "6.3.0",
+ "fecha": "2026-12-25",
  "semver": "MAYOR: se quitó o cambió algo del contrato (API.json) · MENOR: algo nuevo · PARCHE: arreglos",
  "consumidores": [
   "Run-City (motor/, a commit fijo con traer-motor.mjs)",

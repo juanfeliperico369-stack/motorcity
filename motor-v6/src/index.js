@@ -5,6 +5,7 @@
 export const VERSION = '6.1.0';
 export * as nucleo_bucle from './nucleo/bucle.js';
 export * as nucleo_calidad from './nucleo/calidad.js';
+export * as nucleo_detalleDistancia from './nucleo/detalle-distancia.js';
 export * as nucleo_guardado from './nucleo/guardado.js';
 export * as nucleo_escala from './nucleo/escala.js';
 export * as camara_camara from './camara/camara.js';
