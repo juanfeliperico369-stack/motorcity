@@ -3,7 +3,7 @@
 > **Cómo se usa:** es el tablero de la sección del motor. Cada pedido del autor entra aquí en una línea: qué se pidió, qué se hará y su estado (**Completado** · **En proceso** · **No completado** · **Espera al autor**). El plan es flexible: se reordena cuando llegan ideas nuevas o fallas que el autor reporta. Las fallas reportadas pasan siempre al primer lugar.
 > **Cómo se trabaja (el autor, 19‑dic):** versiones profesionales, nunca demos a medias; diseño original (el documento del autor inspira, no se copia); divertido, intuitivo y profundo. Revisión rápida de sintaxis y conexiones; pruebas largas solo cuando el autor lo pida o en la auditoría final, cuando todo esté por quedar completo.
 
-## Fase E · Estabilizar (20‑dic‑2026)
+## Fase E · Estabilizar (20 y 22‑dic‑2026)
 | Pedido | Qué se hizo | Estado |
 |---|---|---|
 | Unir lo que estaba listo | PR #85 (5.10.0, cierre de `Todo`, prompt de la sección), #83 y #84 en `main` | Completado |
@@ -11,6 +11,7 @@
 | Web y APK de la 5.10.0 | La web responde; la release trae APK, web, código y huellas | Completado |
 | Un solo arranque para todas las IA | `CLAUDE.md`, `AGENTS.md` y `GEMINI.md` con un bloque «Arranque» y la lista de lo que es historia | Completado |
 | Skills y plugins en los otros repositorios | Kit (6 skills + `docs/SKILLS-IA.md` + catálogo) en 8 repositorios, por PR: BicicletasUno #37, MetroZero #34, RunRunZero #21, RobloxPower #4, UnoCero #3, doczero #4, expreso #3, unonexus #8 | En proceso (espera la unión de cada sección o del autor) |
+| Fase 0 del ecosistema (22‑dic) | Unidos los PR y las ramas sueltas de los cinco repositorios, Motor City 6.2.0 y el relevo único `docs/RELEVO-ECOSISTEMA-22DIC.md` | Completado |
 | `Todo` y `Run-City` | La sesión solo tiene lectura: se registra aquí y en el buzón | No completado (falta permiso de escritura) |
 
 ## Plan único: motor, Run City y Turno Cero al mismo tiempo (acuerdo del 20‑dic‑2026)
@@ -24,7 +25,7 @@
 | T1.2 | Las cuatro vistas como perfiles nuevos de cámara | Turno Cero, por PR al motor | solo archivos nuevos en `motor-v6/src/camara/perfiles-*.js` | No completado |
 | M3 | Ganchos para Turno Cero: el grabado y su reproductor, la moto que se inclina, el vuelo arcade y la música por emisoras | Motor | `motor-v6/src/grabado/`, `fisica/moto.js`, `fisica/vuelo.js`, `sonido/emisoras.js` | Completado: Motor City 6.1.0 (`grabado/grabado.js`, `fisica/moto.js`, `fisica/vuelo.js`, `sonido/emisoras.js`, con sus pruebas) |
 | T1.3 a T1.6 | Carreras, vehículos y taller, música, personaje e historia (usan M3 cuando llegue) | Turno Cero | `Turno-Cero/` | No completado |
-| M4 | Rendimiento (el autor la pasó a Run City el 21‑dic: la red por partes y la obra por partes están hechas allá, 0.60 a 0.63; en el motor queda el medidor integrado y el LOD, en la 6.2.0): la red del tráfico por partes (hoy `red-trafico.js` rearma todos los carriles al cambiar de sector: cuadros de 80 a 135 ms; se mide en Run City con `node herramientas/medir-tirones-valle.mjs poblado 150`), menos detalle a la distancia, medidor integrado y 30 fps en gama media (A8) | Motor | `motor-v6/src/fisica/red-trafico.js`, `render/` | No completado |
+| M4 | Rendimiento (Run City ya hizo su red y su obra por partes, 0.60 a 0.63): la red del tráfico por partes (hoy `red-trafico.js` rearma todos los carriles al cambiar de sector: cuadros de 80 a 135 ms; se mide en Run City con `node herramientas/medir-tirones-valle.mjs poblado 150`), menos detalle a la distancia, medidor integrado y 30 fps en gama media (A8) | Motor | `motor-v6/src/fisica/red-trafico.js`, `render/` | En proceso: la 6.2.0 trae `RedPorPartes` (la red sector por sector y la rejilla de búsqueda, con su prueba). Falta que Run City la adopte en `trafico-principal.js` y lo mida con `medir-tirones-valle.mjs`; siguen el menor detalle a la distancia, el medidor y los 30 fps |
 | RC1 · RC2 · RC4 | Run City: el valle (calles, pavimento, terreno aplanado, verificación del craqueo), el juego (bici N2, corredor de Run Scooter 2.7.0, B7, B4, B8) y la fase 4. Su plan: `Run-City/docs/PLAN-VIVO.md` | Run City | `Run-City/` (no toca `motor/`) | En proceso |
 | M5 | La APK firmada con una sola llave | Motor (necesita el secreto del autor) | `.github/workflows/` | Espera al autor |
 | M6 | Investigar motores web parecidos (repeticiones, tráfico, cámaras) | Motor | `docs/investigacion/` | Completado: `docs/investigacion/M6-MOTORES-WEB.md` (propone la 6.2.0) |

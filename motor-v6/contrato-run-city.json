@@ -1,0 +1,109 @@
+{
+ "src/camara/camara.js": [
+  "Camara"
+ ],
+ "src/camara/geometria.js": [
+  "Obstaculos",
+  "proyectar"
+ ],
+ "src/camara/three.js": [
+  "aplicarPose"
+ ],
+ "src/entrada/controles.js": [
+  "Controles"
+ ],
+ "src/entrada/esquemas.js": [
+  "ESQUEMAS"
+ ],
+ "src/entrada/preferencias.js": [
+  "ajustesControl"
+ ],
+ "src/fisica/arcade.js": [
+  "MULTIPLICADORES",
+  "VELOCIDADES",
+  "adaptarVelocidad",
+  "choquePared",
+  "moverArcade",
+  "pasoArcade",
+  "perfilMovimiento",
+  "velocidadVehiculo"
+ ],
+ "src/fisica/carrera.js": [
+  "candidatoCarrera",
+  "iniciarCarrera",
+  "pasoCarrera",
+  "posicionCarrera"
+ ],
+ "src/fisica/choques-trafico.js": [
+  "pasoProtegidoJugador"
+ ],
+ "src/fisica/red-trafico.js": [
+  "RedTrafico"
+ ],
+ "src/fisica/trafico.js": [
+  "muestraVial"
+ ],
+ "src/fisica/trayectoria-vial.js": [
+  "prepararTrayectoriaVial"
+ ],
+ "src/fisica/utileria.js": [
+  "Utileria"
+ ],
+ "src/mundo/ambiente.js": [
+  "crearAmbiente"
+ ],
+ "src/mundo/generico.js": [
+  "generarGenerico"
+ ],
+ "src/mundo/gps.js": [
+  "RedGPS",
+  "instruccion",
+  "progreso",
+  "rutaRestante"
+ ],
+ "src/mundo/marco-territorial.js": [
+  "MarcoTerritorial"
+ ],
+ "src/mundo/red-ciclo.js": [
+  "crearRedCiclo"
+ ],
+ "src/mundo/sectores-3d.js": [
+  "MundoSectores",
+  "alturaSector"
+ ],
+ "src/mundo/superficie.js": [
+  "prepararSuperficies",
+  "superficie"
+ ],
+ "src/mundo/vida-urbana.js": [
+  "VidaUrbana"
+ ],
+ "src/nucleo/bucle.js": [
+  "Bucle",
+  "mezclar"
+ ],
+ "src/nucleo/calidad.js": [
+  "Calidad"
+ ],
+ "src/nucleo/guardado.js": [
+  "Almacen",
+  "MemoriaLocal"
+ ],
+ "src/render/iluminacion.js": [
+  "PERFIL_LUZ",
+  "crearIluminacion"
+ ],
+ "src/render/oclusion.js": [
+  "crearOclusion"
+ ],
+ "src/render/three.js": [],
+ "src/render/utileria.js": [
+  "CapaUtileria"
+ ],
+ "src/sonido/guardian.js": [
+  "guardian"
+ ],
+ "src/sonido/rodar.js": [
+  "SonidoRodar"
+ ]
+}

@@ -153,9 +153,20 @@ function muro(dst,a,b,y0,y1,n,origen,max,col,fach,u0=0,l=Math.hypot(b[0]-a[0],b[
   triHacia(dst,[a[0],y0,a[1]],[a[0],y1,a[1]],[b[0],y0,b[1]],N,origen,max,col,fach,pa,pa,pb);
   triHacia(dst,[b[0],y0,b[1]],[a[0],y1,a[1]],[b[0],y1,b[1]],N,origen,max,col,fach,pb,pa,pb);
 }
+/* casco convexo (cadena monótona de Andrew) de puntos [x,z] */
+function cascoConvexo(ps){const q=[...ps].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],hi=[];
+  for(const p of q){while(lo.length>1&&x(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+  for(let i=q.length-1;i>=0;i--){const p=q[i];while(hi.length>1&&x(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p);}
+  lo.pop();hi.pop();return lo.concat(hi);}
 function poligonoArriba(dst,ps,y,origen,max,col,fach){
   const caras=THREE.ShapeUtils.triangulateShape(ps.map(p=>new THREE.Vector2(p[0]-ps[0][0],p[1]-ps[0][1])),[]);
-  if(caras.length!==ps.length-2)throw new Error('Triangulación incompleta');
+  if(caras.length!==ps.length-2){
+    /* 22-dic: una huella que se cruza o tiene puntos repetidos no se triangula entera; en vez de tumbar el sector,
+       el techo se cierra con el casco convexo de la huella, en abanico (los muros ya siguen la huella real) */
+    const h=cascoConvexo(ps);if(h.length<3)throw new Error('Triangulación incompleta');
+    for(let i=1;i<h.length-1;i++)triHacia(dst,[h[0][0],y,h[0][1]],[h[i][0],y,h[i][1]],[h[i+1][0],y,h[i+1][1]],ARRIBA,origen,max,col,fach);
+    return;
+  }
   for(const [i,j,k] of caras)triHacia(dst,[ps[i][0],y,ps[i][1]],[ps[j][0],y,ps[j][1]],[ps[k][0],y,ps[k][1]],ARRIBA,origen,max,col,fach);
 }
 function cajaTecho(dst,cx,cz,y,a,b,h,ang,origen,max,col,fach){
@@ -447,7 +458,9 @@ export class MundoSectores {
   }
   estado(){
     const carga=this.cargador.estado(),l=[...this.lotes.values()];
-    return {carga,silueta:this.silueta?this.silueta.userData.silueta:this.siluetaInvalida?{invalida:this.siluetaInvalida}:null,visibles:[...this.visibles],seleccionVisible:{...this.seleccionVisible},faltantesDatos:[...this.faltantes],pendientesLotes:this.cola.length,lotes:l.length,vertices:l.reduce((n,v)=>n+v.vertices,0),triangulos:l.reduce((n,v)=>n+v.triangulos,0),bytesGeometria:l.reduce((n,v)=>n+v.bytes,0),omisiones:this.omisiones.map(o=>({...o})),errores:this.errores.map(e=>({...e})),listo:!this.cerrado&&!this.sucio&&!carga.fatal&&!carga.faltantes.length&&!this.faltantes.length&&!this.cola.length&&!this.errores.length&&!this.omisiones.length};
+    return {carga,silueta:this.silueta?this.silueta.userData.silueta:this.siluetaInvalida?{invalida:this.siluetaInvalida}:null,visibles:[...this.visibles],seleccionVisible:{...this.seleccionVisible},faltantesDatos:[...this.faltantes],pendientesLotes:this.cola.length,lotes:l.length,vertices:l.reduce((n,v)=>n+v.vertices,0),triangulos:l.reduce((n,v)=>n+v.triangulos,0),bytesGeometria:l.reduce((n,v)=>n+v.bytes,0),omisiones:this.omisiones.map(o=>({...o})),errores:this.errores.map(e=>({...e})),listo:!this.cerrado&&!this.sucio&&!carga.fatal&&!carga.faltantes.length&&!this.faltantes.length&&!this.cola.length&&!this.errores.length&&!this.omisiones.length,
+      /* 22-dic (lo pidió Turno Cero): «jugable» tolera fallas aisladas (un edificio que no se armó, un tramo sin datos); «listo» sigue siendo el estricto de las pruebas */
+      jugable:!this.cerrado&&!this.sucio&&!carga.fatal&&!carga.faltantes.length&&!this.faltantes.length&&!this.cola.length,avisos:this.errores.length+this.omisiones.length};
   }
   cerrar(){
     if(this.cerrado)return;
