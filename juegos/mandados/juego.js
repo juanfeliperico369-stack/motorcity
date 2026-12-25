@@ -79,7 +79,7 @@ function jugar() {
   /* 2.2: historias, ocurrencias, desgaste, manejo y mi casa */
   const hist = new MC.Historias({ semilla: 11 }), ocu = new MC.Ocurrencias({ juego: 'mandados' }), desg = {}, banderas = {}; let esquema = leerG().esquema || 'joystick', ruta = null, hogar = null;
   if (!generado && leerG().hogar) { try { hogar = new MC.Hogar(M, leerG().hogar); } catch (e) { hogar = null; } }
-  E.extras.push({ get x() { return hogar ? hogar.d.x : -1e9; }, get y() { return hogar ? hogar.d.y : -1e9; }, dibujar(gg, pr, z) { if (!hogar) return; const [sx, sy] = pr(hogar.d.x, hogar.d.y, 9); gg.font = Math.round(Math.max(16, z * 5)) + 'px system-ui'; gg.textAlign = 'center'; gg.fillText('🏠', sx, sy); } });
+  E.extras.push({ get x() { return hogar ? hogar.d.x : -1e9; }, get y() { return hogar ? hogar.d.y : -1e9; }, dibujar(gg, pr, z) { if (!hogar) return; const [sx, sy] = pr(hogar.d.x, hogar.d.y, 9); gg.font = Math.round(Math.max(16, z * 5)) + 'px Atkinson Hyperlegible,system-ui'; gg.textAlign = 'center'; gg.fillText('🏠', sx, sy); } });
   MC.on('choque', () => { hist.director.sumar('choque'); camara.sacudir(.35); }); MC.on('atascado', () => { bRescate.hidden = false; });
   const nuevaMision = () => {
     const az = Math.random, lejos = Math.min(1600, 450 + hechos * 200), cerca = sitios.map(q => [q, Math.hypot(q.x - cuerpo.x, q.y - cuerpo.y)]).sort((a, b) => a[1] - b[1]), cand = cerca.filter(c => c[1] > 40 && c[1] < Math.min(900, 250 + hechos * 120)), o = (cand.length ? cand[(az() * Math.min(8, cand.length)) | 0] : cerca[Math.min(1, cerca.length - 1)])[0]; let d = null;   /* 2.5.1: el primer mandado empieza cerca y la distancia crece con la experiencia */
@@ -210,7 +210,7 @@ function jugar() {
     const paso = () => { if (!interior) return; requestAnimationFrame(paso); const W = ic.width = innerWidth * Math.min(2, devicePixelRatio || 1), H = ic.height = innerHeight * Math.min(2, devicePixelRatio || 1), esc = Math.min(W / (P.ancho + 3), H / (P.fondo + 3)), ox = (W - P.ancho * esc) / 2, oy = (H - P.fondo * esc) / 2, e = ctlI.leer();
       if (e.stick.m > .1) { const v = 2.2 / 60; const nx = yoI.x + e.stick.x * v * 2, ny = yoI.y + e.stick.y * v * 2; if (!P.solido(nx, yoI.y)) yoI.x = nx; if (!P.solido(yoI.x, ny)) yoI.y = ny; yoI.a = Math.atan2(e.stick.y, e.stick.x); yoI.fase += .25; }
       ig.fillStyle = '#141822'; ig.fillRect(0, 0, W, H); MC.Interiores.dibujar(ig, P, ox, oy, esc);
-      const qx = dest.x + dest.w / 2, qy = dest.y + dest.h / 2, J = MC.Personaje.pose('quieto', 0); MC.arte.f('personajeArriba')(ig, J, quien, ox + qx * esc, oy + qy * esc, esc, Math.PI); ig.fillStyle = '#ffc23a'; ig.font = '800 ' + Math.round(esc * .55) + 'px system-ui'; ig.textAlign = 'center'; ig.fillText('📦 aquí', ox + qx * esc, oy + (qy - .7) * esc);
+      const qx = dest.x + dest.w / 2, qy = dest.y + dest.h / 2, J = MC.Personaje.pose('quieto', 0); MC.arte.f('personajeArriba')(ig, J, quien, ox + qx * esc, oy + qy * esc, esc, Math.PI); ig.fillStyle = '#ffc23a'; ig.font = '800 ' + Math.round(esc * .55) + 'px Atkinson Hyperlegible,system-ui'; ig.textAlign = 'center'; ig.fillText('📦 aquí', ox + qx * esc, oy + (qy - .7) * esc);
       const J2 = MC.Personaje.pose(e.stick.m > .1 ? 'camina' : 'quieto', yoI.fase); J2.fase = yoI.fase; MC.arte.f('personajeArriba')(ig, J2, jugador.aspecto, ox + yoI.x * esc, oy + yoI.y * esc, esc, yoI.a);
       if (Math.hypot(yoI.x - qx, yoI.y - qy) < 1.1) { entregado = true; interior = false; capa.hidden = true; }
       if (yoI.y < .25) { interior = false; capa.hidden = true; } };
@@ -234,7 +234,7 @@ function jugar() {
     const paso = () => { if (!interior || barra.hidden) return; requestAnimationFrame(paso); const W2 = ic.width = Math.round(innerWidth * d), H2 = ic.height = Math.round(innerHeight * d), PL = hogar.plano(); esc = Math.min(W2 / (PL.ancho + 2), (H2 * .82) / (PL.fondo + 2)); ox = (W2 - PL.ancho * esc) / 2; oy = (H2 * .86 - PL.fondo * esc) / 2;
       ig.fillStyle = '#141822'; ig.fillRect(0, 0, W2, H2); MC.Interiores.dibujar(ig, PL, ox, oy, esc); const m = PL.muebles[sel]; if (m) { ig.strokeStyle = '#39ffb3'; ig.lineWidth = 3; ig.strokeRect(ox + m.x * esc, oy + m.y * esc, m.w * esc, m.h * esc); } ctlI.leer();
       hab.P = PL; hab.paso(1 / 60, 6); const J = MC.Personaje.pose(hab.accion ? 'quieto' : 'camina', hab.fase); J.fase = hab.fase; MC.Sombras.contacto(ig, ox + hab.x * esc, oy + hab.y * esc + esc * .1, esc * .35, esc * .18); MC.arte.f('personajeArriba')(ig, J, habA, ox + hab.x * esc, oy + hab.y * esc, esc, hab.a);
-      ig.font = Math.round(esc * .6) + 'px system-ui'; ig.textAlign = 'center'; ig.fillText(hab.accion ? '💭' : ICO[hab.masUrgente()] || '', ox + hab.x * esc, oy + Math.max(.55, hab.y - .6) * esc);   /* la burbuja nunca se sale por el muro de arriba */
+      ig.font = Math.round(esc * .6) + 'px Atkinson Hyperlegible,system-ui'; ig.textAlign = 'center'; ig.fillText(hab.accion ? '💭' : ICO[hab.masUrgente()] || '', ox + hab.x * esc, oy + Math.max(.55, hab.y - .6) * esc);   /* la burbuja nunca se sale por el muro de arriba */
       if ((infoT += 1 / 60) > .5) { infoT = 0; $('#bcInfo').textContent = '✨ Ambiente ' + hogar.ambiente() + '/100 · ' + hab.nombre + ': ' + (hab.accion ? hab.accion.texto : 'busca qué hacer'); } };
     let infoT = 1;
     requestAnimationFrame(paso);

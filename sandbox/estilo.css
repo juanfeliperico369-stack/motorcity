@@ -1,7 +1,7 @@
 :root { --fondo: #0b1020; --tinta: #f4f1e6; --neon: #39ffb3; --rosa: #ff2fb3; --oro: #ffc23a; --cristal: rgba(11, 16, 32, .72); --borde: rgba(255, 255, 255, .14); --verde: #7ab800; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--tinta); font: 14px/1.3 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow: hidden; user-select: none; -webkit-user-select: none; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--tinta); font: 14px/1.3 var(--letra,system-ui,sans-serif); overflow: hidden; user-select: none; -webkit-user-select: none; }
 #cv { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
 #carga { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; background: radial-gradient(circle at 50% 40%, #1b2550, #0b1020 70%); z-index: 9; }
 #carga .logo { font: 900 clamp(40px, 11vw, 96px)/1 system-ui, sans-serif; letter-spacing: .04em; }

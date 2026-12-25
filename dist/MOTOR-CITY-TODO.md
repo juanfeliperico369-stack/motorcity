@@ -1,4 +1,4 @@
-<!-- Generado por node motor.mjs documento · Motor City 5.10.0 · no se edita a mano: edita los documentos de origen -->
+<!-- Generado por node motor.mjs documento · Motor City 5.11.0 · no se edita a mano: edita los documentos de origen -->
 
 # La biblia de Motor City y Turno Cero
 
@@ -1524,6 +1524,18 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **6.1.0 (M3, PR #96):** `grabado/grabado.js`, `fisica/moto.js`, `fisica/vuelo.js` y `sonido/emisoras.js`, con sus pruebas en la QA.
 - **M6:** `docs/investigacion/M6-MOTORES-WEB.md`, que propone la 6.2.0 (grabar las entradas para fantasmas exactos, el medidor de cuadro y el LOD con `InstancedMesh`).
 - **M4:** el autor se la pasó a Run City el 21‑dic (la red y la obra por partes ya están allá, 0.60 a 0.63). Run City recibió el aviso de la 6.0.0.
+
+## 25‑dic‑2026 · Claude (sección del motor) · Motor City 6.3.0
+- Lo propuesto en M6, hecho: `grabado/entradas.js` (fantasma exacto), `nucleo/medidor.js` (medidor de cuadro) y `render/lod.js` (detalle según la distancia), exportados en `src/index.js` y en `API.json`.
+- **Para Turno Cero y Run City:** cada juego decide cuándo traer la 6.3.0. El fantasma se usa así: en cada `actualizar` del bucle, `q = grabadora.registrar(entradas)` y la física usa `q`. El medidor se usa con `inicio`/`marca`/`fin`/`cierre` en el cuadro. El LOD funciona con `copias(pos)`, `actualizar(cámara)` y `aplicar(mallas, matrizDe, m)`.
+- **Falta:** que los juegos los adopten (no se tocó ningún juego) y M5, la llave estable de la APK, que espera el secreto del autor.
+
+## 25‑dic‑2026 · Claude (sección del motor) · Motor City 6.4.0, acabados realistas
+- El autor pidió mejorar el motor para lograr acabados más realistas y aplicarlos. La ciudad moderna de Run City la sigue llevando su sección.
+- Hecho: el sol según la hora (`render/sol.js`), `luz.hora(h)` con el cielo, el halo y el disco del sol, y en las fachadas el vidrio con reflejo, las ventanas de noche y la intemperie.
+- Uso en un juego: `luz.hora(17.5)` para el atardecer. Las fachadas siguen solas a la luz.
+- Siguiente idea para el motor: suelo mojado con charcos y reflejos, faroles de noche en las vías, y niebla que se tiña hacia el sol.
+
 
 # MOTOR CITY · Documento único
 
@@ -6003,6 +6015,34 @@ La guía completa, con el porqué de cada paso, está en `SECURITY.md` del repos
 
 # ANEXO I. Bitácora (`BITACORA.md`)
 
+
+### 25-dic-2026 · Motor City 6.4.0: acabados realistas
+- `render/sol.js`: el sol de Medellín según la hora y el día, con el color de la masa de aire. Da el perfil completo de la luz.
+- `luz.hora(h)` y `luz.perfilar()`: cambian la luz en vivo. El cielo trae el halo y el disco del sol.
+- Fachadas:
+  - el vidrio refleja el cielo según el ángulo;
+  - de noche se encienden ventanas y locales;
+  - las paredes tienen manchas de humedad, chorreado bajo los alféizares y salpicado al pie del muro.
+- Se aplica solo a los mundos de `sectores-3d.js` (Run City y Turno Cero, cuando traigan el motor).
+- Pruebas: `sol.mjs` (13 de 13) y `acabados-navegador.mjs`, que compila los sombreadores en Chromium y mide el día, el atardecer y la noche. Las pruebas del aspecto, los sectores y el contrato con Run City siguen en verde. Estado: Completado.
+
+### 25-dic-2026 · Motor City 6.3.0: fantasma exacto, medidor de cuadro y detalle según la distancia
+- `grabado/entradas.js`: graba las entradas en cada paso fijo (solo los cambios, con semilla y huella). La prueba corre 90 s de carro a 47 cuadros por segundo, y el fantasma llega al mismo punto bit por bit.
+- `nucleo/medidor.js`: tiempos por cuadro con p50, p95 y p99, los tirones y el tramo que más pesa. Trae una línea para el HUD.
+- `render/lod.js`: el nivel de detalle según la distancia, con histéresis y escritura directa en `InstancedMesh`.
+- `src/index.js` decía 6.1.0; ahora `verificar` compara su versión con `VERSION.json`.
+- Prueba: `node motor-v6/tests/m6-fantasma-medidor-lod.mjs` (25 de 25), en la QA. Estado: Completado.
+
+### 25-dic-2026 · estabilizar el motor (sin cambio de versión)
+- **`node motor.mjs verificar`** (`herramientas/verificar.mjs`) revisa en unos 10 s, sin navegador:
+  - la sintaxis de los 311 archivos propios;
+  - que las versiones cuadren (5.10.0 y 6.2.0);
+  - los 98 imports de Motor City 6;
+  - la entrada estable, el contrato de la API y el contrato con Run City.
+
+  Corre también en la QA.
+- **Las 6 pruebas de Orbe** (adoquín, mobiliario, tráfico y vida urbana) se saltan con aviso cuando falta la escena. En la CI `motor-v6-trafico-orbe.yml` siguen corriendo con ella.
+- **Probado:** `node motor.mjs construir`, `node motor.mjs prueba` (146 bien), las 48 de `motor-v6/tests` y `node motor.mjs verificar`.
 
 ### 22-dic-2026 · Motor City 6.1.0 · la red del tráfico por partes (M4)
 - `motor-v6/src/fisica/red-por-partes.js`: `RedPorPartes` mantiene la red del tráfico sector por sector, en lugar de repasar todos los sectores en cada cambio:

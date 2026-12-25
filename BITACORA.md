@@ -1,5 +1,24 @@
 # Bitácora de Motor City
 
+## 25-dic-2026 · Motor City 5.11.0 y 6.5.0: diseño propio, letras nuevas y lo que faltaba de los acabados
+- **Letras:** Bricolage Grotesque en los títulos y Atkinson Hyperlegible en los textos y las cifras, ambas con licencia OFL y en `arte/fuentes/`. El constructor las incrusta en cada HTML, así que funcionan sin internet. También van en el HUD (`MC.UI`) y en los textos del lienzo.
+- **Turno Cero:**
+  - íconos propios dibujados (volante, bandera, llave, expediente, ciudad, dron, pin) en vez de emojis;
+  - el menú como una hoja de ruta numerada del 01 al 06;
+  - el sello de «Solo para adultos» como un timbre;
+  - el subtítulo ya no se parte mal.
+- **Mandados:**
+  - sin el verde neón: los colores de Guatapé (ocre, teja, azul y verde);
+  - una franja de zócalos dibujada (casa, barca, flor y el Peñol), con diseño propio;
+  - botones sin emojis.
+- **El HUD del tema `motorcity`:** de neón verde y magenta a ocre y teja.
+- **6.5.0:**
+  - el suelo mojado (`luz.mojado`), con charcos;
+  - los faroles de noche en las vías;
+  - la niebla que se tiñe hacia el sol.
+- **Optimización:** la lluvia y los faroles solo cuestan con lluvia o de noche; en las fachadas, el reflejo solo se calcula en el vidrio y la mancha fina solo de cerca.
+- **Pruebas:** `node motor.mjs prueba` (146 bien), `verificar` sin fallas y `acabados-navegador.mjs` (fachadas, vía seca y mojada, faroles). Estado: Completado.
+
 ## 25-dic-2026 · Motor City 6.4.0: acabados realistas
 - `render/sol.js`: el sol de Medellín según la hora y el día, con el color de la masa de aire. Da el perfil completo de la luz.
 - `luz.hora(h)` y `luz.perfilar()`: cambian la luz en vivo. El cielo trae el halo y el disco del sol.

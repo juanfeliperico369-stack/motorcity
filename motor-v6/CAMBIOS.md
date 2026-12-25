@@ -7,6 +7,12 @@ Versión semántica sobre el contrato `API.json` (lo que exporta cada módulo de
 
 Cómo lo trae cada juego: Run City con `node herramientas/traer-motor.mjs` (copia `src/` a un commit fijo con sus huellas); los demás, igual.
 
+## 6.5.0 · 25‑dic‑2026 · el suelo mojado, los faroles y la niebla hacia el sol
+- `render/vias.js`: `MOJADO_VIAS` y `luz.mojado(v)`. El asfalto mojado se oscurece y brilla, con charcos casi espejo. De noche, los faroles dejan un charco de luz cálida cada 30 m, alternando de lado, y de lejos se vuelve un brillo parejo.
+- `render/iluminacion.js`: la niebla se tiñe del color del sol al mirar hacia él y vuelve a su color de espaldas. Se calcula en `seguir()`, sin memoria nueva por cuadro.
+- Optimización: la lluvia y los faroles solo cuestan con lluvia o de noche (ramas uniformes). En las fachadas, el reflejo solo se calcula sobre el vidrio y la mancha fina solo de cerca.
+- Prueba: `acabados-navegador.mjs` mide además el asfalto seco contra el mojado y los faroles de noche.
+
 ## 6.4.0 · 25‑dic‑2026 · acabados realistas: la luz de la hora, el vidrio, las ventanas de noche y la intemperie
 - `render/sol.js` (`posicionSol`, `masaDeAire`, `perfilDeHora`): el sol en su sitio para Medellín según la hora y el día, con el color enrojecido por la masa de aire (Kasten y Young), y un perfil completo de cielo, rebote, niebla, exposición y `noche`.
 - `render/iluminacion.js`: `luz.hora(h)` y `luz.perfilar(perfil)` cambian la luz en vivo, sin rehacer la escena; el cielo trae el halo del sol (Henyey‑Greenstein) y su disco. Sin llamar a `hora`, la luz es la de antes.

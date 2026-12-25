@@ -33,7 +33,7 @@ export function crearPersecucion({ THREE, escena, marco, crearModelo, conSombra,
 background:#11161dd9;border:1px solid #3a4452;border-radius:12px;padding:4px 12px;text-align:center;font-variant-numeric:tabular-nums}
 #buscado b{display:block;font-size:20px;letter-spacing:2px;color:#ffd166}#buscado small{display:block;font-weight:600;color:#c9d1dc}
 #buscado .huyendo{color:#9fe0a8}
-#cartel{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center;font:900 30px/1.1 system-ui,sans-serif;
+#cartel{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center;font:900 30px/1.1 Atkinson Hyperlegible,system-ui,sans-serif;
 color:#fff;text-shadow:0 3px 0 #000a,0 0 18px #000c;letter-spacing:.02em;width:max-content;max-width:calc(100vw - 24px)}
 #cartel small{display:block;font-size:16px;font-weight:700;color:#ffd166}
 #huida{background:#7a1f2b;border-color:#e86a7a;font-weight:800}#nitro{position:relative;overflow:hidden;font-weight:800}

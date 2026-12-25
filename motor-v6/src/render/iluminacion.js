@@ -10,6 +10,7 @@
 import * as THREE from './three.js';
 import { perfilDeHora } from './sol.js';
 import { NOCHE_FACHADAS, cieloFachadas } from './fachadas.js';
+import { MOJADO_VIAS } from './vias.js';
 
 export const PERFIL_LUZ = Object.freeze({
   sol: Object.freeze({ color: 0xfff0d8, intensidad: 2.55, direccion: Object.freeze([0.56, 0.68, 0.36]) }),
@@ -61,6 +62,7 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
   const base = d => { dir.set(...d).normalize(); f.copy(dir).negate(); der.crossVectors(f, Math.abs(f.y) > 0.999 ? new THREE.Vector3(1, 0, 0) : arriba).normalize(); arr.crossVectors(der, f).normalize(); };
   base(P.sol.direccion);
   let ultimo = null;
+  const mira = new THREE.Vector3(), nieblaBase = new THREE.Color(), halo = new THREE.Color();
   const p = new THREE.Vector3();
   const luz = {
     sol, hemi, cielo, nivel: 'alta', noche: 0, perfil: P,
@@ -72,6 +74,13 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
       sol.target.position.set(der.x * a + arr.x * b + f.x * c, der.y * a + arr.y * b + f.y * c, der.z * a + arr.z * b + f.z * c);
       sol.position.copy(sol.target.position).addScaledVector(dir, 320);
       sol.target.updateMatrixWorld();
+      if (camara) {
+        /* la niebla se tiñe del sol al mirar hacia él (el aire iluminado de frente), y vuelve a su color de espaldas */
+        camara.getWorldDirection(mira); mira.y = 0; const lm = mira.length(), hs = Math.hypot(dir.x, dir.z);
+        const k = lm > 1e-4 && hs > 1e-4 ? Math.max(0, (mira.x * dir.x + mira.z * dir.z) / (lm * hs)) : 0;
+        nieblaBase.set(luz.perfil.niebla.color); halo.set(luz.perfil.sol.color);
+        escena.fog.color.copy(nieblaBase).lerp(halo, 0.28 * k * k * k * (1 - luz.noche) * Math.min(1, sol.intensity / 1.2));
+      }
       if (camara) { cielo.position.copy(camara.position); cielo.scale.setScalar(Math.max(50, (camara.far || 2000) * 0.8)); }
     },
     /** Cambia la luz a un perfil (parcial o completo, como los de render/sol.js) sin rehacer nada. */
@@ -91,6 +100,8 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
     /** La luz de una hora del día (0–24, hora solar), con el sol en su sitio para Medellín (o la latitud dada).
         Enciende las ventanas de las fachadas al anochecer. */
     hora(h, opciones) { return luz.perfilar(perfilDeHora(h, opciones)); },
+    /** El suelo mojado (0 seco … 1 recién llovido): el asfalto oscuro y brillante, con charcos. */
+    mojado(v) { luz.humedad = MOJADO_VIAS.value = Math.max(0, Math.min(1, +v || 0)); return luz; },
     /** 'alta' (sombras de 2048), 'media' (1024) o 'baja' (sin sombras): para que nada se sienta lento. */
     calidad(nivel) {
       if (!['alta', 'media', 'baja'].includes(nivel) || nivel === luz.nivel) return luz.nivel;
@@ -98,7 +109,7 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
       if (nivel !== 'baja') { const t = P.sombras[nivel]; if (sol.shadow.mapSize.x !== t) { sol.shadow.mapSize.set(t, t); sol.shadow.map?.dispose(); sol.shadow.map = null; } }
       return nivel;
     },
-    cerrar() { NOCHE_FACHADAS.value = 0; escena.remove(hemi, sol, sol.target, cielo); cielo.geometry.dispose(); cielo.material.dispose(); sol.shadow.map?.dispose(); sol.dispose?.(); hemi.dispose?.(); },
+    cerrar() { NOCHE_FACHADAS.value = 0; MOJADO_VIAS.value = 0; escena.remove(hemi, sol, sol.target, cielo); cielo.geometry.dispose(); cielo.material.dispose(); sol.shadow.map?.dispose(); sol.dispose?.(); hemi.dispose?.(); },
   };
   return luz;
 }

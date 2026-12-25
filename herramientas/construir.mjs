@@ -12,6 +12,13 @@ import { preparar as prepararR6b, validar as validarR6b } from './r6b-compacto.m
    En un archivo abierto a mano, en la APK o en otra página sin sw.js no pasa nada. rel: ruta desde el HTML hasta la raíz. */
 const conSW = (html, rel) => html.includes('id="mcSW"') ? html : html.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script id="mcSW">if('serviceWorker'in navigator&&location.protocol==='https:'&&/\\/motorcity\\//.test(location.pathname))addEventListener('load',()=>navigator.serviceWorker.register(new URL('${rel}sw.js',location.href)).catch(()=>{}));</script>\n</body>`);
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(RAIZ, 'dist');
+/* 5.11 · las letras propias (arte/fuentes, OFL), incrustadas en cada HTML: sin internet y sin el aire genérico de system-ui */
+const FUENTES = [['Bricolage Grotesque', 700, 'bricolage-grotesque-latin-700-normal'], ['Bricolage Grotesque', 800, 'bricolage-grotesque-latin-800-normal'],
+  ['Atkinson Hyperlegible', 400, 'atkinson-hyperlegible-latin-400-normal'], ['Atkinson Hyperlegible', 700, 'atkinson-hyperlegible-latin-700-normal']];
+const cssFuentes = FUENTES.filter(([, , f]) => fs.existsSync(path.join(RAIZ, 'arte/fuentes', f + '.woff2'))).map(([n, w, f]) =>
+  `@font-face{font-family:'${n}';font-weight:${w};font-style:normal;font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(RAIZ, 'arte/fuentes', f + '.woff2')).toString('base64')}) format('woff2')}`).join('')
+  + ":root{--letra:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--letra-titulo:'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif}";
+const conFuentes = html => html.includes('id="mcFuentes"') ? html : html.replace(/<head>/i, () => '<head><style id="mcFuentes">' + cssFuentes + '</style>');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const CIUDAD = arg('--ciudad', 'medellin'), VER = JSON.parse(fs.readFileSync(path.join(RAIZ, 'VERSION.json'), 'utf8'));
 fs.mkdirSync(DIST, { recursive: true });
@@ -97,7 +104,7 @@ if (!process.argv.includes('--sin-sandbox') && fs.existsSync(path.join(RAIZ, 'sa
     .replace('/*RUN*/', () => run)
     .replace('/*SANDBOX*/', () => `(function(){'use strict';\n${jsS}\n})();`)
     .replaceAll('%VERSION%', VER.version);
-  fs.writeFileSync(path.join(DIST, 'motor-city.html'), conSW(html, '../'));
+  fs.writeFileSync(path.join(DIST, 'motor-city.html'), conSW(conFuentes(html), '../'));
 }
 /* ---------- paquetes de arte (arte/<id>/): también sueltos en dist/arte/<id>.js para que cualquier juego los incluya ---------- */
 function paqueteArte(id) {
@@ -222,7 +229,7 @@ if (fs.existsSync(dirJ) && !process.argv.includes('--sin-juegos')) for (const id
       const portada = path.join(RAIZ, 'arte/gemini/turno-cero/portada-turno-cero.webp');
       return fs.existsSync(portada) ? 'url("data:image/webp;base64,' + fs.readFileSync(portada).toString('base64') + '")' : 'none';
     });
-  fs.mkdirSync(path.join(DIST, 'juegos'), { recursive: true }); fs.writeFileSync(path.join(DIST, 'juegos', id + '.html'), conSW(out, '../../'));
+  fs.mkdirSync(path.join(DIST, 'juegos'), { recursive: true }); fs.writeFileSync(path.join(DIST, 'juegos', id + '.html'), conSW(conFuentes(out), '../../'));
   for (const f of J.extras || []) if (fs.existsSync(path.join(jd, f))) fs.copyFileSync(path.join(jd, f), path.join(DIST, 'juegos', path.basename(f)));   /* 4.0: páginas autónomas que acompañan al juego (la escena 3D de Codex) */ juegos.push(id + ' ' + Math.round(out.length / 1024) + ' KB');
 }
 const sha = b => crypto.createHash('sha1').update(b).digest('hex').slice(0, 8);

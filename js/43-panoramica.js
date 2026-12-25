@@ -151,7 +151,7 @@ class Panoramica {
       if (o.h < 12 && h2(o.sem * 1e4 | 0, 77, 1) < .5) { g.fillStyle = ['#c43a26', '#1C5C9C', '#59AB42', '#E38835', '#743D90'][(o.sem * 50 | 0) % 5]; g.globalAlpha = .7; g.fillRect(x0 + 1, yb - wh * .9, ww - 2, Math.max(1.5, k * .3)); g.globalAlpha = 1; }   // toldos de los locales
     }
     /* letreros de los cruces */
-    for (const c of huecos) { const x = X(c.s), y = Ysuelo(c.s); if (x < -40 || x > W + 40 || !c.nombre) continue; g.fillStyle = '#2b2f38'; g.fillRect(x - .5, y - 3.2 * k, Math.max(1, .14 * k), 3.2 * k); g.fillStyle = '#1C5C9C'; const tw = Math.max(40, c.nombre.length * 5.5); g.fillRect(x - tw / 2, y - 3.6 * k - 12, tw, 13); g.fillStyle = '#fff'; g.font = '700 10px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(c.nombre.slice(0, 26), x, y - 3.6 * k - 2); }
+    for (const c of huecos) { const x = X(c.s), y = Ysuelo(c.s); if (x < -40 || x > W + 40 || !c.nombre) continue; g.fillStyle = '#2b2f38'; g.fillRect(x - .5, y - 3.2 * k, Math.max(1, .14 * k), 3.2 * k); g.fillStyle = '#1C5C9C'; const tw = Math.max(40, c.nombre.length * 5.5); g.fillRect(x - tw / 2, y - 3.6 * k - 12, tw, 13); g.fillStyle = '#fff'; g.font = '700 10px Atkinson Hyperlegible,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(c.nombre.slice(0, 26), x, y - 3.6 * k - 2); }
     /* 5. el suelo de la vía con su perfil real: andén, calzada o ciclorruta, rayas; puentes con sus pilas */
     const tt0 = M.suelo(qv.x, qv.y), esCiclo = tt0 === TT.CICLO || (E.pano.ciclo), via = esCiclo ? '#2f9e57' : '#4a4f59', paso = Math.max(2, Math.round(3 / Math.max(.2, k / 4)));
     { const capaS = (off, col) => { g.fillStyle = C(mez3(col, ink, noche * .55)); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + paso; x += paso) { const s = s0 + (x - cx) / k * dir; g.lineTo(x, Ysuelo(s) + off * k); } g.lineTo(W, H); g.fill(); };
@@ -187,7 +187,7 @@ class Panoramica {
     /* 10. clima encima de todo */
     if (E.clima) this.clima(g, W, H, E.clima, t);
     /* etiquetas (las dos más cercanas al jugador) */
-    if (E._etq) { const L = E._etq.sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)).slice(0, 3); g.font = '700 12px system-ui,sans-serif'; g.textAlign = 'center'; for (const l of L) { const w = g.measureText(l.t).width + 10; g.fillStyle = l.bg ? l.bg + 'dd' : 'rgba(10,35,66,.85)'; g.fillRect(l.x - w / 2, l.y - 15, w, 18); g.fillStyle = l.c || '#fff'; g.fillText(l.t, l.x, l.y - 2); } E._etq = null; }
+    if (E._etq) { const L = E._etq.sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)).slice(0, 3); g.font = '700 12px Atkinson Hyperlegible,system-ui,sans-serif'; g.textAlign = 'center'; for (const l of L) { const w = g.measureText(l.t).width + 10; g.fillStyle = l.bg ? l.bg + 'dd' : 'rgba(10,35,66,.85)'; g.fillRect(l.x - w / 2, l.y - 15, w, 18); g.fillStyle = l.c || '#fff'; g.fillText(l.t, l.x, l.y - 2); } E._etq = null; }
     return { X, Y: Ysuelo, k, dir, cx, base };
   }
   /* (s, d) de un punto respecto al trazo cerca del jugador (rápido: mira solo ±400 m) */

@@ -1339,3 +1339,18 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - Uso en un juego: `luz.hora(17.5)` para el atardecer. Las fachadas siguen solas a la luz.
 - Siguiente idea para el motor: suelo mojado con charcos y reflejos, faroles de noche en las vías, y niebla que se tiña hacia el sol.
 
+## 25‑dic‑2026 · Claude (sección del motor) · 5.11.0 y 6.5.0, diseño propio
+- **Pedido del autor:** diseños que no parezcan hechos por IA, con tipografías nuevas y detalles en vez de cambiarlo todo. Además, terminar lo que faltara, optimizar y entregarlo todo.
+- **Las letras:**
+  - viven en `arte/fuentes/` (OFL) y el constructor las incrusta (`conFuentes` en `herramientas/construir.mjs`);
+  - en CSS se usan con `var(--letra)` y `var(--letra-titulo)`;
+  - en el lienzo se escribe `'700 13px Atkinson Hyperlegible,system-ui'`.
+- **Reglas de diseño que quedan:**
+  - nada de emojis como íconos en las portadas: se usan los `<symbol>` de `juegos/getaway/index.html` (`.ico`);
+  - nada de neón ni de degradados de plantilla;
+  - la paleta sale del lugar del juego, como los zócalos de Guatapé en Mandados.
+- **Lo que sigue sin hacer, por qué:**
+  - M5, la llave estable de la APK: espera el secreto del autor;
+  - la respuesta en `Todo`: esta sesión no tiene acceso a ese repositorio;
+  - que Run City y Turno Cero traigan la 6.5.0: lo decide cada sección.
+

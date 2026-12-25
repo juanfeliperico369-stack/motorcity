@@ -17,7 +17,7 @@
   const css = document.createElement('style');
   css.textContent = '#garaje{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;background:#120d0c;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:8px 8px;color:#f3e9dc;font:600 14px/1.3 ui-monospace,Menlo,Consolas,monospace}'
     + '#garaje[hidden]{display:none}#garaje header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 8px}#garaje h2{margin:0;flex:1;font:800 18px ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}'
-    + '#garaje .gx{width:44px;height:44px;border:3px solid #f3e9dc;background:#2a1d1a;color:#f3e9dc;font:800 18px system-ui;box-shadow:3px 3px 0 #000}'
+    + '#garaje .gx{width:44px;height:44px;border:3px solid #f3e9dc;background:#2a1d1a;color:#f3e9dc;font:800 18px Atkinson Hyperlegible,system-ui;box-shadow:3px 3px 0 #000}'
     + '#garaje .tabs{display:flex;gap:8px;padding:0 12px 8px}#garaje .tabs button{flex:1;padding:9px 6px;border:3px solid #f3e9dc;background:#2a1d1a;color:#f3e9dc;font:800 13px ui-monospace,monospace;box-shadow:3px 3px 0 #000}#garaje .tabs button[aria-pressed="true"]{background:#e0a33a;color:#120d0c}'
     + '#garaje .rej{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;padding:4px 12px calc(16px + env(safe-area-inset-bottom))}'
     + '#garaje .gc{border:3px solid #f3e9dc;background:#201614;box-shadow:4px 4px 0 #000;padding:8px;display:grid;gap:6px;align-content:start}#garaje .gc.yo{border-color:#e0a33a}'
@@ -112,6 +112,6 @@
   const empezar0 = Modos.empezar;
   Modos.empezar = function (id) { if (id !== 'garaje') return empezar0.apply(this, arguments); if (this.m) this.terminar(null); return Garaje.abrir(); };
   /* en la portada, sin cargar ninguna ciudad */
-  const enPortada = () => { const m = document.getElementById('bModos'); if (!m || document.getElementById('bGaraje')) return; const b = document.createElement('button'); b.id = 'bGaraje'; b.className = 'b2'; b.textContent = '🧰 Garaje y colección'; b.onclick = () => Garaje.abrir(); m.insertAdjacentElement('afterend', b); };
+  const enPortada = () => { const m = document.getElementById('bModos'); if (!m || document.getElementById('bGaraje')) return; const b = document.createElement('button'); b.id = 'bGaraje'; b.className = 'b2'; b.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-llave"/></svg><span>Garaje y colección</span>'; b.onclick = () => Garaje.abrir(); m.insertAdjacentElement('afterend', b); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enPortada); else enPortada();
 })();

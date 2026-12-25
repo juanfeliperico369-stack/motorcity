@@ -330,7 +330,7 @@ const Actividades = {
     const C = G.cuerpo; if (!C || Modos.m) return; const t = G.t;
     for (const a of this._lista) { const dd = Math.hypot(a.x - C.x, a.y - C.y); if (dd > 260) continue; const sp = pr(a.x, a.y, 0); if (!sp) continue; const T = ACT[a.t], s = Math.max(12, 18 * d) * (1 + .08 * Math.sin(t * 3 + a.x));
       g.save(); g.globalAlpha = clamp(1.25 - dd / 260, .25, 1); g.fillStyle = T[1] + '40'; g.strokeStyle = T[1]; g.lineWidth = 3 * d; g.beginPath(); g.arc(sp[0], sp[1], s * 1.5, 0, TAU); g.fill(); g.stroke();
-      g.font = Math.round(s * 1.3) + 'px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T[0], sp[0], sp[1] - s * 1.9); g.restore(); }
+      g.font = Math.round(s * 1.3) + 'px Atkinson Hyperlegible,system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T[0], sp[0], sp[1] - s * 1.9); g.restore(); }
   },
   mapa(pts) { if (Modos.m) return; const C = G.cuerpo; for (const a of this._lista) if (Math.hypot(a.x - C.x, a.y - C.y) < 1600) pts.push({ x: a.x, y: a.y, color: ACT[a.t][1] }); }
 };

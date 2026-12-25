@@ -30,8 +30,8 @@ const Abierto = {
     g.save(); g.fillStyle = 'rgba(170,120,255,.22)'; g.beginPath(); g.arc(p[0], p[1], r * 2.2, 0, TAU); g.fill();
     g.fillStyle = '#7d4fd6'; g.strokeStyle = '#fff'; g.lineWidth = 2 * d; g.beginPath(); g.arc(p[0], p[1] - r * 1.6, r, 0, TAU); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(p[0] - r * .45, p[1] - r * .9); g.lineTo(p[0], p[1]); g.lineTo(p[0] + r * .45, p[1] - r * .9); g.fillStyle = '#7d4fd6'; g.fill();
-    g.font = Math.round(r * 1.1) + 'px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('📖', p[0], p[1] - r * 1.6);
-    if (dist < 220) { g.font = '700 ' + Math.round(11 * d) + 'px system-ui'; g.textBaseline = 'alphabetic'; g.lineWidth = 3 * d; g.strokeStyle = 'rgba(0,0,0,.75)'; const txt = m.texto + ' · ' + Math.round(dist) + ' m'; g.strokeText(txt, p[0], p[1] - r * 3); g.fillStyle = '#e9dcff'; g.fillText(txt, p[0], p[1] - r * 3); }
+    g.font = Math.round(r * 1.1) + 'px Atkinson Hyperlegible,system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('📖', p[0], p[1] - r * 1.6);
+    if (dist < 220) { g.font = '700 ' + Math.round(11 * d) + 'px Atkinson Hyperlegible,system-ui'; g.textBaseline = 'alphabetic'; g.lineWidth = 3 * d; g.strokeStyle = 'rgba(0,0,0,.75)'; const txt = m.texto + ' · ' + Math.round(dist) + ' m'; g.strokeText(txt, p[0], p[1] - r * 3); g.fillStyle = '#e9dcff'; g.fillText(txt, p[0], p[1] - r * 3); }
     g.restore();
   }
 };

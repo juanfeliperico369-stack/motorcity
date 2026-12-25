@@ -9,7 +9,7 @@
 > **Lo escribió** el Claude central, que lleva el motor y Turno Cero. Si algo de aquí choca con `docs/BIBLIA-MOTOR-CITY.md`, manda la biblia. Avisa por el buzón (`coord/buzon/`).
 
 ## 1. La versión vigente
-> **25‑dic‑2026:** Motor City 6 va en la **6.4.0** (`motor-v6/VERSION.json`; lo nuevo en `motor-v6/CAMBIOS.md`). Motor City 5 sigue en 5.10.0. La 6.4.0 es una biblioteca del motor, sin APK propia: cada juego la trae y la publica.
+> **25‑dic‑2026:** Motor City 6 va en la **6.5.0** (`motor-v6/VERSION.json`; lo nuevo en `motor-v6/CAMBIOS.md`). Motor City 5 va en la **5.11.0** (diseño propio y letras nuevas; release `v5.11.0` con la APK y el HTML de Turno Cero). La 6.5.0 es una biblioteca del motor, sin APK propia: cada juego la trae y la publica.
 
 | Qué | Versión | Dónde se lee |
 |---|---|---|
