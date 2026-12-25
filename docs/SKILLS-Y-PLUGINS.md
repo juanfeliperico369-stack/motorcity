@@ -95,3 +95,21 @@ Cada herramienta fue verificada en su repositorio oficial (20‑nov‑2026) medi
 | 8 | `https://vt.tiktok.com/ZSpw3ESfu/` | Diseño y pruebas de interfaz con **Playwright** (`lackeyjb/playwright-skill`, MIT / `@playwright/mcp`) | Skill nativa `motor-city-qa-playwright` + comandos de plugin en §2 |
 | 9 | `https://www.instagram.com/p/DfVDgmclLPi/?img_index=6` | Carrusel de herramientas para Claude (enlace enviado 2 veces; **imagen 6 no recuperable** detrás de inicio de sesión) | **Pendiente:** si el autor sube la captura de la diapositiva 6 o el nombre de la herramienta, se evalúa e integra aquí |
 | 10 | `https://www.instagram.com/p/DexJDYnNQ0X/` | Publicación de Instagram (**contenido visual no recuperable** detrás de inicio de sesión) | **Pendiente:** si el autor comparte la captura o enlace del repositorio, se evalúa e integra aquí |
+
+## 4. Diez repositorios de motores de juego que compartió el autor (25‑dic‑2026)
+Vienen de un reel de `fablesam.ai`. Revisados por su página de GitHub y por npm; **ninguno está instalado ni probado aquí**. La regla sigue: sin librerías en el juego (la excepción que pidió el autor es Three.js, en `js/45-tres.js`). Lo útil sirve como herramienta mientras se construye, o como idea para código propio. Meter otra dentro del juego lo decide el autor.
+
+| Repositorio | Qué hace | Licencia | ¿Nos sirve? |
+|---|---|---|---|
+| `zeux/meshoptimizer` | Aligera modelos 3D | MIT | **Sí, como herramienta, y es la primera por probar:** el repositorio tiene 46 modelos `.glb`. Simplificar sus mallas, sin su formato comprimido, que `js/45-glb.js` no lee. Tiene paquete npm |
+| `RodZill4/material-maker` | Crea texturas por nodos | MIT | **Sí, como herramienta:** para hacer texturas propias. Es un programa de computador |
+| `Auburn/FastNoise2` | Ruido para terrenos y nubes | MIT | **Mejor su hermana `FastNoiseLite`** (MIT), que trae versión en JavaScript |
+| `recastnavigation/recastnavigation` | Que los personajes encuentren camino | Zlib | **Como idea:** para peatones en espacios abiertos. Hay versión web en npm (`recast-navigation`, MIT) |
+| `jrouwe/JoltPhysics` | Física de choques | MIT | **Por ahora no:** hay versión web (`JoltPhysics.js`), pero el motor ya tiene su física y el paquete completo pesa 47 MB |
+| `guillaumeblanc/ozz-animation` | Animación de esqueletos | MIT | **No hace falta:** `js/45-glb.js` ya anima esqueletos, y este habría que compilarlo para la web |
+| `effekseer/Effekseer` | Partículas y efectos | MIT | **Por ahora no:** admite WebGL, pero obliga a cargar su reproductor |
+| `TokisanGames/Terrain3D` | Terrenos | MIT | **No:** solo para Godot 4 |
+| `Zylann/godot_voxel` | Mundos de cubos | MIT | **No:** solo para Godot |
+| `ConfettiFX/The-Forge` | Base de gráficos para consola, computador y celular | Apache‑2.0 | **No:** su página no ofrece versión web |
+
+En Roblox no entra ninguno como código (usa Luau y su propio motor); solo sirven texturas o modelos hechos con las herramientas.
