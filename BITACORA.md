@@ -1,5 +1,12 @@
 # Bitácora de Motor City
 
+## 25-dic-2026 · Motor City 6.3.0: fantasma exacto, medidor de cuadro y detalle según la distancia
+- `grabado/entradas.js`: graba las entradas en cada paso fijo (solo los cambios, con semilla y huella). La prueba corre 90 s de carro a 47 cuadros por segundo, y el fantasma llega al mismo punto bit por bit.
+- `nucleo/medidor.js`: tiempos por cuadro con p50, p95 y p99, los tirones y el tramo que más pesa. Trae una línea para el HUD.
+- `render/lod.js`: el nivel de detalle según la distancia, con histéresis y escritura directa en `InstancedMesh`.
+- `src/index.js` decía 6.1.0; ahora `verificar` compara su versión con `VERSION.json`.
+- Prueba: `node motor-v6/tests/m6-fantasma-medidor-lod.mjs` (25 de 25), en la QA. Estado: Completado.
+
 ## 25-dic-2026 · estabilizar el motor (sin cambio de versión)
 - **`node motor.mjs verificar`** (`herramientas/verificar.mjs`) revisa en unos 10 s, sin navegador:
   - la sintaxis de los 311 archivos propios;

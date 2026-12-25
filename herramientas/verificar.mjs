@@ -20,6 +20,8 @@ const v5 = (JSON.parse(leer('VERSION.json') || '{}')).version, n5 = (leer('js/00
 if (v5 !== n5) mal.push('versión: VERSION.json dice ' + v5 + ' y js/00-nucleo.js ' + n5); else ok.push('Motor City 5 en ' + v5);
 const v6 = (JSON.parse(leer('motor-v6/VERSION.json') || '{}')).version;
 if (v6 && !leer('motor-v6/CAMBIOS.md').includes('## ' + v6)) mal.push('versión: motor-v6/VERSION.json dice ' + v6 + ' y CAMBIOS.md no tiene su entrada'); else if (v6) ok.push('Motor City 6 en ' + v6);
+const i6 = (leer('motor-v6/src/index.js').match(/VERSION\s*=\s*'([^']+)'/) || [])[1];
+if (v6 && i6 !== v6) mal.push('versión: motor-v6/VERSION.json dice ' + v6 + ' y src/index.js ' + i6);
 /* 3) conexiones de motor-v6/src */
 let imports = 0;
 for (const f of arbol('motor-v6/src', /\.m?js$/)) for (const m of leer(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').matchAll(/(?:import|export)\s[^'"]*?from\s*['"](\.{1,2}\/[^'"]+)['"]|import\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g)) {

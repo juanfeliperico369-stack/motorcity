@@ -1327,3 +1327,9 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **6.1.0 (M3, PR #96):** `grabado/grabado.js`, `fisica/moto.js`, `fisica/vuelo.js` y `sonido/emisoras.js`, con sus pruebas en la QA.
 - **M6:** `docs/investigacion/M6-MOTORES-WEB.md`, que propone la 6.2.0 (grabar las entradas para fantasmas exactos, el medidor de cuadro y el LOD con `InstancedMesh`).
 - **M4:** el autor se la pasó a Run City el 21‑dic (la red y la obra por partes ya están allá, 0.60 a 0.63). Run City recibió el aviso de la 6.0.0.
+
+## 25‑dic‑2026 · Claude (sección del motor) · Motor City 6.3.0
+- Lo propuesto en M6, hecho: `grabado/entradas.js` (fantasma exacto), `nucleo/medidor.js` (medidor de cuadro) y `render/lod.js` (detalle según la distancia), exportados en `src/index.js` y en `API.json`.
+- **Para Turno Cero y Run City:** cada juego decide cuándo traer la 6.3.0. El fantasma se usa así: en cada `actualizar` del bucle, `q = grabadora.registrar(entradas)` y la física usa `q`. El medidor se usa con `inicio`/`marca`/`fin`/`cierre` en el cuadro. El LOD funciona con `copias(pos)`, `actualizar(cámara)` y `aplicar(mallas, matrizDe, m)`.
+- **Falta:** que los juegos los adopten (no se tocó ningún juego) y M5, la llave estable de la APK, que espera el secreto del autor.
+
