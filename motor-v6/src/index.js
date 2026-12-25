@@ -42,3 +42,5 @@ export * as sonido_emisoras from './sonido/emisoras.js';
 export * as grabado_entradas from './grabado/entradas.js';
 export * as nucleo_medidor from './nucleo/medidor.js';
 export * as render_lod from './render/lod.js';
+export * as render_humedad from './render/humedad.js';
+export * as render_desgaste from './render/desgaste.js';

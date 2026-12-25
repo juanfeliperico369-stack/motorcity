@@ -7,6 +7,17 @@ Versión semántica sobre el contrato `API.json` (lo que exporta cada módulo de
 
 Cómo lo trae cada juego: Run City con `node herramientas/traer-motor.mjs` (copia `src/` a un commit fijo con sus huellas); los demás, igual.
 
+## 6.4.0 · 25‑dic‑2026 · acabados más realistas: mojado y desgaste
+- **`render/humedad.js` (`Humedad`):** con la lluvia, las superficies se mojan en ~1 min y se secan en ~15 min, y más rápido con sol.
+  - Lo poroso se oscurece: el asfalto pierde ~40 % de brillo y el vidrio no cambia (Lekner y Dorf, 1988).
+  - La rugosidad baja hacia 0,1 y crece el reflejo del cielo.
+  - Ajusta `color`, `roughness` y `envMapIntensity` de los materiales registrados, y solo reescribe cuando el nivel cambia: no cuesta por cuadro.
+- **`render/desgaste.js`:** suciedad pintada en los colores de vértice al armar la geometría, sin texturas ni costo por cuadro.
+  - `ensuciarBase` oscurece en tono pardo el primer metro y medio de los muros.
+  - `chorreones` hace franjas que bajan desde el techo; con la misma semilla salen iguales.
+- **En la entrada estable** como `render_humedad` y `render_desgaste`, y en `API.json`. Las prueban `tests/humedad.mjs` y `tests/desgaste.mjs`.
+- **Solo agrega:** el contrato con Run City sigue intacto. Los juegos deciden cuándo usarlos.
+
 ## 6.3.0 · 25‑dic‑2026 · fantasma exacto, medidor de cuadro y detalle según la distancia (M6)
 - `grabado/entradas.js` (`GrabadoraEntradas`, `RepeticionEntradas`, `ReproductorEntradas`): graba las entradas cuantizadas en cada paso fijo, solo los cambios, con semilla y huella; la misma física con esas entradas llega al mismo estado bit por bit. Texto `MCE1.` para guardar o compartir un récord.
 - `nucleo/medidor.js` (`MedidorCuadro`): anillo fijo, p50/p95/p99, tirones, tramos marcados (física, dibujo…) y el que más pesa; `texto()` para el HUD de depuración.
