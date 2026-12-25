@@ -1,5 +1,15 @@
 # Bitácora de Motor City
 
+## 25-dic-2026 · Motor City 6.4.0: acabados realistas
+- `render/sol.js`: el sol de Medellín según la hora y el día, con el color de la masa de aire. Da el perfil completo de la luz.
+- `luz.hora(h)` y `luz.perfilar()`: cambian la luz en vivo. El cielo trae el halo y el disco del sol.
+- Fachadas:
+  - el vidrio refleja el cielo según el ángulo;
+  - de noche se encienden ventanas y locales;
+  - las paredes tienen manchas de humedad, chorreado bajo los alféizares y salpicado al pie del muro.
+- Se aplica solo a los mundos de `sectores-3d.js` (Run City y Turno Cero, cuando traigan el motor).
+- Pruebas: `sol.mjs` (13 de 13) y `acabados-navegador.mjs`, que compila los sombreadores en Chromium y mide el día, el atardecer y la noche. Las pruebas del aspecto, los sectores y el contrato con Run City siguen en verde. Estado: Completado.
+
 ## 25-dic-2026 · Motor City 6.3.0: fantasma exacto, medidor de cuadro y detalle según la distancia
 - `grabado/entradas.js`: graba las entradas en cada paso fijo (solo los cambios, con semilla y huella). La prueba corre 90 s de carro a 47 cuadros por segundo, y el fantasma llega al mismo punto bit por bit.
 - `nucleo/medidor.js`: tiempos por cuadro con p50, p95 y p99, los tirones y el tramo que más pesa. Trae una línea para el HUD.

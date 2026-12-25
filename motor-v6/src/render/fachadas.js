@@ -18,6 +18,13 @@
 
 export const ESTILOS_FACHADA = Object.freeze({ revoque: 0, ladrillo: 1, vidrio: 2, casa: 3, bodega: 4 });
 
+/* 6.4.0 · lo que comparten todas las fachadas y mueve render/iluminacion.js (luz.hora / luz.perfilar):
+   NOCHE_FACHADAS: 0 de día … 1 de noche (enciende las ventanas); CIELO_FACHADAS: el cielo que refleja el vidrio (lineal). */
+const lineal = h => [(h >> 16) & 255, (h >> 8) & 255, h & 255].map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+export const NOCHE_FACHADAS = { value: 0 };
+export const CIELO_FACHADAS = { cenit: { value: lineal(0x4f86b9) }, horizonte: { value: lineal(0xc9d9e2) } };
+export function cieloFachadas(cenitHex, horizonteHex) { CIELO_FACHADAS.cenit.value = lineal(cenitHex); CIELO_FACHADAS.horizonte.value = lineal(horizonteHex); }
+
 /* lo de cada edificio y cada pared va sin interpolar («flat»): interpolado llega con un error de una millonésima, y el azar
    de las bahías (cortina o vidrio, local o puerta) lo vuelve un valor distinto en cada píxel: un granulado */
 const VERTICE = /* glsl */`
@@ -28,7 +35,11 @@ varying vec3 vFachMundo; varying vec3 vFachNormal; flat varying vec4 vFachada; v
 float fachBanda(float f, float a, float b, float w) { return smoothstep(a - w, a + w, f) * (1.0 - smoothstep(b - w, b + w, f)); }
 float fachHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 /* una caja de marco: 1 dentro del vano, con su borde suave al tamaño de un píxel */
-float fachVano(vec2 q, vec2 a, vec2 b, vec2 w) { return fachBanda(q.x, a.x, b.x, w.x) * fachBanda(q.y, a.y, b.y, w.y); }`;
+float fachVano(vec2 q, vec2 a, vec2 b, vec2 w) { return fachBanda(q.x, a.x, b.x, w.x) * fachBanda(q.y, a.y, b.y, w.y); }
+float fachRuido(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(fachHash(i), fachHash(i + vec2(1.0, 0.0)), f.x), mix(fachHash(i + vec2(0.0, 1.0)), fachHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+uniform float uFachNoche; uniform vec3 uFachCenit; uniform vec3 uFachHorizonte;
+float fachVidrio = 0.0; float fachLuz = 0.0; vec3 fachLuzColor = vec3(1.0, 0.45, 0.15);`;
 const PATRON = /* glsl */`
   if (vFachada.y > vFachada.x + 0.5) {
     vec3 nrm = normalize(vFachNormal);
@@ -77,6 +88,7 @@ const PATRON = /* glsl */`
             /* vitrinas de oficina: vidrio de piso a dintel, montantes cada bahía */
             float v = fachVano(vec2(fx, fy), vec2(0.04, 0.03), vec2(0.96, 0.92), vec2(wx, wy)) * dentro;
             color = mix(color, mix(vidrio, cielo, fy * 0.6), v);
+            fachVidrio = v; fachLuz = v * step(0.25, r);
           } else if (estilo > 3.5) {
             /* bodega: un portón grande cada bahía y una ventana alta */
             float porton = fachVano(vec2(fx, fy), vec2(0.12, 0.0), vec2(0.88, 0.78), vec2(wx, wy)) * dentro;
@@ -89,6 +101,7 @@ const PATRON = /* glsl */`
             color = mix(color, vec3(0.30, 0.20, 0.14), puerta);
             color = mix(color, marco, fachVano(vec2(fx, fy), vec2(0.18, 0.26), vec2(0.82, 0.76), vec2(wx, wy)) * dentro * step(0.5, bahia));
             color = mix(color, mix(vidrio, cielo, (fy - 0.3) * 1.4), ventana);
+            fachVidrio = ventana; fachLuz = ventana * step(0.4, r);
           } else {
             /* local de barrio: cortina metálica o puerta con ventana, según la bahía */
             float local = step(0.45, r);
@@ -99,6 +112,9 @@ const PATRON = /* glsl */`
             float ventana = fachVano(vec2(fx, fy), vec2(0.5, 0.28), vec2(0.9, 0.7), vec2(wx, wy)) * dentro * (1.0 - local);
             color = mix(color, vec3(0.28, 0.19, 0.13), puerta);
             color = mix(color, mix(vidrio, cielo, 0.3), ventana);
+            fachVidrio = ventana; fachLuz = ventana * step(0.3, r);
+            /* la cortina de un local abierto de noche deja ver la luz por las rendijas */
+            fachLuz = max(fachLuz, cortina * step(0.8, r) * 0.25);
           }
           color = mix(color, concreto * 1.05, dintel);
         } else if (h > tope - suelo - 0.9) {
@@ -119,6 +135,13 @@ const PATRON = /* glsl */`
           color = mix(color, marco, conMarco);
           color = mix(color, alfeizar, alf);
           color = mix(color, cristal, hueco);
+          fachVidrio = hueco * (rk > 0.82 ? 0.25 : 1.0);
+          float enc = fachHash(vec2(bahia * 1.7 + semilla * 13.0, k + 5.0));
+          fachLuz = hueco * step(0.52, enc) * (0.5 + 0.5 * fract(enc * 7.3)) * (0.8 + 0.3 * clamp((fy - 0.3) / 0.56, 0.0, 1.0));   /* cada casa con su lámpara; más luz cerca del techo */
+          fachLuzColor = enc > 0.88 ? vec3(0.32, 0.52, 1.0) : rk > 0.82 ? vec3(1.0, 0.3, 0.07) : vec3(1.0, 0.45, 0.15);   /* lineales: ámbar al pasar a sRGB */   /* tubos fríos, cortinas cálidas */
+          /* el chorreado: la lluvia baja el polvo del alféizar en una mancha que se desvanece hacia abajo */
+          float chorro = fachBanda(fx, a.x + 0.04, b.x - 0.04, wx) * (1.0 - smoothstep(0.0, 0.24, 0.24 - fy)) * step(fy, 0.24);
+          color *= 1.0 - 0.13 * chorro * step(0.35, fachHash(vec2(bahia + 3.0 * semilla, k + 11.0))) * (1.0 - lejos);
           if (estilo > 0.5 && estilo < 1.5) color = mix(color, concreto * 1.08, fachBanda(fy, 0.0, 0.07, wy));   /* la losa */
           float balcon = step(0.62, fachHash(vec2(bahia * 3.1 + semilla, 7.0))) * dentro * step(estilo, 1.5);
           if (balcon > 0.5) {
@@ -129,10 +152,23 @@ const PATRON = /* glsl */`
           }
         }
       }
+      /* el vidrio refleja el cielo según el ángulo (Fresnel de Schlick): de frente se ve adentro, de canto es un espejo */
+      vec3 vista = normalize(cameraPosition - vFachMundo);
+      float fres = 0.04 + 0.96 * pow(1.0 - clamp(dot(nrm, vista), 0.0, 1.0), 5.0);
+      vec3 refl = reflect(-vista, nrm);
+      vec3 reflejo = mix(uFachHorizonte, uFachCenit, clamp(refl.y * 1.4, 0.0, 1.0));
+      color = mix(color, reflejo, fachVidrio * clamp(fres * 0.9 + 0.08, 0.0, 0.85));
+      /* la intemperie: manchas grandes y suaves de humedad y polvo, y el salpicado al pie del muro */
+      float mancha = fachRuido(vec2(u, y) / 3.1 + semilla * 7.0) * 0.6 + fachRuido(vec2(u, y) / 0.9) * 0.4;
+      color *= 0.94 + 0.09 * mancha;
+      color *= mix(0.88, 1.0, smoothstep(0.1, 1.1, y - vFachada.x));
       /* la sombra de contacto al pie del muro y bajo la cornisa */
       /* el tono promedio de una pared con sus ventanas (y el zócalo, que no tiene) */
       vec3 promedio = h < 0.45 ? concreto * 0.92 : y > tope - 0.9 ? muro : (estilo > 1.5 && estilo < 2.5 ? mix(muro, vidrio, 0.62) : mix(muro, vidrio, 0.26));
       color = mix(color, promedio, lejos);
+      /* de lejos las ventanas encendidas se promedian en su fracción del muro */
+      float fraccion = estilo > 1.5 && estilo < 2.5 ? 0.62 : 0.26;
+      fachLuz = mix(fachLuz, fraccion * 0.48, lejos); fachVidrio = mix(fachVidrio, fraccion, lejos);
       color *= mix(0.7, 1.0, smoothstep(0.0, 2.2, y - vFachada.x));
       diffuseColor.rgb = color;
     } else if (nrm.y > 0.5) {
@@ -165,10 +201,14 @@ export function aplicarFachadas(material) {
       #endif
       vFachNormal = normalize(mat3(modelMatrix) * objectNormal);
       vFachada = aFachada; vParedU = aPared.x; vParedL = aPared.y;`);
-    sh.fragmentShader = FRAGMENTO + '\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + PATRON);
+    sh.uniforms.uFachNoche = NOCHE_FACHADAS; sh.uniforms.uFachCenit = CIELO_FACHADAS.cenit; sh.uniforms.uFachHorizonte = CIELO_FACHADAS.horizonte;
+    sh.fragmentShader = FRAGMENTO + '\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + PATRON)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, 0.1, fachVidrio);')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += fachLuzColor * fachLuz * uFachNoche * 0.8;');
   };
   const clave = material.customProgramCacheKey?.bind(material);
-  material.customProgramCacheKey = () => (clave ? clave() : '') + '|fachadas3';
+  material.customProgramCacheKey = () => (clave ? clave() : '') + '|fachadas4';
   material.userData.alClonar = m => aplicarFachadas(m);   /* la copia fantasma de render/oclusion.js la vuelve a pedir */
   material.needsUpdate = true;
   return material;
