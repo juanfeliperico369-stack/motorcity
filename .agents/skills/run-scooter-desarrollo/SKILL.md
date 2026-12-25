@@ -36,7 +36,13 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 | `musica.js`, `i18n.js`, `idiomas/` | (3.0) Doce temas · diez idiomas: una frase nueva va en el mismo renglón de los diez archivos |
 | `main.js` | Arranque, bucle, `act()` (los botones `data-act`), fantasma, código de reto, postal y compartir |
 
+## Dirección de arte (3.1): cartel de imprenta popular
+- Títulos con **Gubia**, letra propia (`tools/letra/gubia.py`), y textos con Alegreya Sans (OFL). `src/fonts.css` lo arma `tools/letra/fuentes.py`.
+- Toda caja nueva usa los filetes `--fil`/`--fil2`, la segunda tinta `--f` y las marcas `--gub`. Sin esquinas redondeadas, sombras difusas, degradados ni puntos de semitono.
+- En los dibujos, la línea pesa del lado de la sombra y nada es simétrico del todo.
+
 ## Lo delicado
+- **Recorte de cámara:** `R.fuera()` decide qué no se dibuja. Si cambias la curva o los cerros del sombreador, cambia también `bx` y `hm`.
 - **Motor City importa** `engine`, `data`, `story`, `game`, `models`, `models2`, `render` y `audio` con 12 parches de texto (`motorcity/herramientas/importar-run.mjs`). No cambies esas líneas ancla de `game.js` y `render.js`.
 - **El guardado** `runscooter.v1` (Orbe: `runscooter.orbe.v1`) no se rompe. Todo lo que se lea de un guardado o de la URL se valida, como `ghostLoad` y `retoRead`.
 - **Nada es exclusivo de compra:** si agregas un vehículo o estilo, ponlo también como premio de un nivel.
@@ -51,6 +57,7 @@ node tools/comentarios-tragados.mjs
 node tools/campana.mjs                # nada exclusivo de compra: 0 errores
 node tools/idiomas.mjs                # que no falte ninguna línea
 node tools/pagina.mjs                 # página oficial
+node tools/laminas.mjs                # láminas de la página oficial (1 min)
 node tools/historia.mjs               # docs/HISTORIA.md desde el juego
 node tools/sim.mjs 100 240           # rápido (unos 25 s): 0 errores
 node tools/huellas.mjs               # docs/legal/HUELLAS.txt
