@@ -3,6 +3,8 @@ import {createServer} from 'node:http';
 import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {createRequire} from 'node:module';
+/* 25-dic: sin la escena de Orbe (la arma motor-v6-trafico-orbe.yml desde Run-City) se salta con aviso, no falla. SIN_ESCENA_ORBE */
+if(!process.argv[2]){console.log('⏭ vida-urbana-navegador.mjs: saltada, necesita la escena de Orbe (node motor-v6/tests/vida-urbana-navegador.mjs DIR_ESCENA …; la CI motor-v6-trafico-orbe.yml la arma desde Run-City)');process.exit(0);}
 const {chromium}=createRequire(import.meta.url)('playwright');
 const dir=resolve(process.argv[2]),inventario=await readFile(process.argv[3]),root=new URL('../../',import.meta.url);
 const idx=JSON.parse(await readFile(join(dir,'indice.json'),'utf8')),ss=await Promise.all(idx.sectores.map(async c=>JSON.parse(await readFile(join(dir,c.url),'utf8'))));

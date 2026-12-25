@@ -1,5 +1,16 @@
 # Bitácora de Motor City
 
+## 25-dic-2026 · estabilizar el motor (sin cambio de versión)
+- **`node motor.mjs verificar`** (`herramientas/verificar.mjs`) revisa en unos 10 s, sin navegador:
+  - la sintaxis de los 311 archivos propios;
+  - que las versiones cuadren (5.10.0 y 6.2.0);
+  - los 98 imports de Motor City 6;
+  - la entrada estable, el contrato de la API y el contrato con Run City.
+
+  Corre también en la QA.
+- **Las 6 pruebas de Orbe** (adoquín, mobiliario, tráfico y vida urbana) se saltan con aviso cuando falta la escena. En la CI `motor-v6-trafico-orbe.yml` siguen corriendo con ella.
+- **Probado:** `node motor.mjs construir`, `node motor.mjs prueba` (146 bien), las 48 de `motor-v6/tests` y `node motor.mjs verificar`.
+
 ## 22-dic-2026 · Motor City 6.1.0 · la red del tráfico por partes (M4)
 - `motor-v6/src/fisica/red-por-partes.js`: `RedPorPartes` mantiene la red del tráfico sector por sector, en lugar de repasar todos los sectores en cada cambio:
   - un sector entra o sale en 0,1 ms, contra 2,5 a 3,4 ms de armar la red entera en la prueba;

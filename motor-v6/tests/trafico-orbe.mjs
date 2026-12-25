@@ -5,6 +5,8 @@ import {crearCarrilesViales,muestraVial} from '../src/fisica/trafico.js';
 import {RutasViales} from '../src/fisica/rutas-viales.js';
 import {RedTrafico} from '../src/fisica/red-trafico.js';
 import {CapaTrafico} from '../src/render/trafico.js';
+/* 25-dic: sin la escena de Orbe (la arma motor-v6-trafico-orbe.yml desde Run-City) se salta con aviso, no falla. SIN_ESCENA_ORBE */
+if(!process.argv[2]){console.log('⏭ trafico-orbe.mjs: saltada, necesita la escena de Orbe (node motor-v6/tests/trafico-orbe.mjs DIR_ESCENA …; la CI motor-v6-trafico-orbe.yml la arma desde Run-City)');process.exit(0);}
 const dir=process.argv[2];if(!dir)throw Error('Directorio de sectores compilados requerido');
 const idx=JSON.parse(fs.readFileSync(path.join(dir,'indice.json')));
 const ss=idx.sectores.map(c=>JSON.parse(fs.readFileSync(path.join(dir,c.url))));

@@ -3,6 +3,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {crearAdoquin,exclusionesViales} from '../src/render/adoquin.js';
 import {alturaSector} from '../src/mundo/sectores-3d.js';
+/* 25-dic: sin la escena de Orbe (la arma motor-v6-trafico-orbe.yml desde Run-City) se salta con aviso, no falla. SIN_ESCENA_ORBE */
+if(!process.argv[2]){console.log('⏭ adoquin-orbe.mjs: saltada, necesita la escena de Orbe (node motor-v6/tests/adoquin-orbe.mjs DIR_ESCENA …; la CI motor-v6-trafico-orbe.yml la arma desde Run-City)');process.exit(0);}
 const dir=process.argv[2],idx=JSON.parse(fs.readFileSync(path.join(dir,'indice.json')));
 const ss=idx.sectores.map(c=>JSON.parse(fs.readFileSync(path.join(dir,c.url))));
 const s=ss.find(s=>s.id==='C2'),d=JSON.parse(fs.readFileSync(process.argv[3])).adoquin;
