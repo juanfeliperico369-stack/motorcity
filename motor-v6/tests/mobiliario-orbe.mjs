@@ -4,6 +4,8 @@ import {IndicadoresCruce,permisoSemaforo} from '../src/render/semaforos.js';
 import {luzCruce} from '../src/fisica/carrera.js';
 import assert from 'node:assert/strict';
 import {MobiliarioUrbano} from '../src/render/mobiliario.js';
+/* 25-dic: sin la escena de Orbe (la arma motor-v6-trafico-orbe.yml desde Run-City) se salta con aviso, no falla. SIN_ESCENA_ORBE */
+if(!process.argv[2]){console.log('⏭ mobiliario-orbe.mjs: saltada, necesita la escena de Orbe (node motor-v6/tests/mobiliario-orbe.mjs DIR_ESCENA …; la CI motor-v6-trafico-orbe.yml la arma desde Run-City)');process.exit(0);}
 const datos=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 assert.equal(datos.piezas.length,27);assert.equal(datos.rechazos.length,0);
 assert.equal(datos.piezas.filter(p=>p.tipo==='banca').length,14);

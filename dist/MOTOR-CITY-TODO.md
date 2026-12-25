@@ -1494,6 +1494,36 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
   - el registro en la DNDA.
 - **Riesgo:** la música con IA tiene derechos inciertos (`MUSICA-200.md` § derechos). No se publica ninguna canción sin la parte humana registrada.
 
+### 20‑dic‑2026 · el Claude de Turno Cero: la sección abierta y el proyecto estabilizado
+- **Lo vigente de Turno Cero:** `docs/turno-cero/RELEVO-TURNO-CERO.md` (con el prompt) y `docs/turno-cero/PLAN-T1.md` (el plan vivo, con estados).
+- **Hecho:** `dist/` en 5.10.0 (la prueba de la versión vuelve a verde: 146 de 146); el mundo de la T1 en `turno-cero/mundo/valle/`, traído de Run City con `turno-cero/herramientas/traer-mundo.mjs`; T‑1 a T‑7 con lo propuesto; la skill `turno-cero`.
+- **Sigue:** la T1.1, la escena jugable en El Poblado.
+
+### 19‑dic‑2026 · el Claude central: el cierre del repositorio Todo y los prompts
+- **Qué hice:**
+  - la respuesta del motor al encargo de cierre de `Todo`: `docs/ESTADO-Y-DISTRIBUCION.md`, con la versión reconciliada y la compatibilidad de cada juego;
+  - el HTML del código (`node motor.mjs codigo`);
+  - la release con sus huellas;
+  - el prompt de la sección (`docs/PROMPT-SECCION-MOTOR.md`);
+  - en `Todo`, el prompt del gestor, el índice de prompts, el registro y las decisiones pendientes.
+- **Qué falta:**
+  - lo del autor (T‑1 a T‑7, la DNDA, el secreto de firma, la seguridad de GitHub y confirmar el issue #6);
+  - los ganchos de Turno Cero en Motor City 6;
+  - la llave estable de la APK.
+- **Riesgo:** la APK de la demo cambia de firma en cada release hasta que exista el secreto. Hay que desinstalar la anterior para instalar la nueva.
+
+### 20‑dic‑2026 · Claude (sección del motor) · estabilizar
+- Unidos #85, #83 y #84; `pruebas/tres.mjs` espera por estado (era la falla de la CI).
+- Un solo bloque «Arranque» en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`; el plan vivo en `docs/PLAN-FASES.md`.
+- Kit de skills por PR en los 8 repositorios hermanos (ver el plan). `Todo` y `Run-City`: solo lectura en esta sesión.
+- Sigue: T1 de Turno Cero cuando el autor conteste T‑1 a T‑7.
+
+
+## 22‑dic‑2026 · Claude (sección del motor) · Motor City 6.0.0 y 6.1.0
+- **6.0.0 (M1 y M2, PR #94):** Motor City 6 es el motor; `motor-v6/VERSION.json`, `CAMBIOS.md`, la entrada estable `src/index.js` y el contrato `API.json`, que la QA comprueba con `node herramientas/api-motor6.mjs --comprobar`.
+- **6.1.0 (M3, PR #96):** `grabado/grabado.js`, `fisica/moto.js`, `fisica/vuelo.js` y `sonido/emisoras.js`, con sus pruebas en la QA.
+- **M6:** `docs/investigacion/M6-MOTORES-WEB.md`, que propone la 6.2.0 (grabar las entradas para fantasmas exactos, el medidor de cuadro y el LOD con `InstancedMesh`).
+- **M4:** el autor se la pasó a Run City el 21‑dic (la red y la obra por partes ya están allá, 0.60 a 0.63). Run City recibió el aviso de la 6.0.0.
 
 # MOTOR CITY · Documento único
 
@@ -5278,6 +5308,8 @@ La música va en paralelo, a unas 4 canciones por semana: las 200 en un año.
 - Nada se reporta como hecho sin jugarlo en el navegador a 412 × 860 y en la APK, con capturas.
 
 ### 13. Preguntas para el autor (se sigue mientras tanto con lo propuesto)
+
+> **20‑dic‑2026:** el autor dijo «haz lo que mejor convenga». Las siete propuestas de la columna «Mientras tanto» quedan **adoptadas** como decisión provisional y se construye con ellas. El autor puede cambiar cualquiera en cualquier momento; el cambio se anota aquí y en `docs/PLAN-FASES.md`.
 | # | Pregunta | Mientras tanto |
 |---|---|---|
 | T‑1 | ¿Para qué edad? La demo era para adultos; la idea nueva es «ruda pero simpática» | Mayores de 12 |
@@ -5420,6 +5452,8 @@ Evitar: <lo de la biblia sonora>
 
 # ANEXO T3. Turno Cero: el prompt de su sección (`docs/turno-cero/PROMPT-SECCION-TURNO-CERO.md`)
 
+
+> **20‑dic‑2026: la sección ya está abierta.** Para retomar, usa el prompt de `RELEVO-TURNO-CERO.md`, que está al día.
 
 > **Cuándo se usa:** el autor abre una sección nueva de Claude para Turno Cero **cuando el Claude central termine lo que tiene pendiente y deje las bases** (el autor, 15‑dic: «claro después de hacer todo lo anterior y lo que luego te pediré, y luego también de sentar las bases»). Las bases quedaron en esta carpeta el 15‑dic (la fase **T0**). Hasta que el autor diga, Turno Cero sigue a cargo del Claude central, junto con el motor.
 >
@@ -5969,6 +6003,43 @@ La guía completa, con el porqué de cada paso, está en `SECURITY.md` del repos
 
 # ANEXO I. Bitácora (`BITACORA.md`)
 
+
+### 22-dic-2026 · Motor City 6.1.0 · la red del tráfico por partes (M4)
+- `motor-v6/src/fisica/red-por-partes.js`: `RedPorPartes` mantiene la red del tráfico sector por sector, en lugar de repasar todos los sectores en cada cambio:
+  - un sector entra o sale en 0,1 ms, contra 2,5 a 3,4 ms de armar la red entera en la prueba;
+  - los carriles que siguen en una ruta no se sueltan, y los tramos de borde esperan a que llegue su nodo;
+  - `cerca` y `salidas` buscan los carriles por una rejilla de 64 m.
+- La regla de qué tramo da carriles queda en el juego (`carrilesDe`); por omisión es la de Run City (`carrilesRectos`).
+- Prueba: `motor-v6/tests/red-por-partes.mjs`, en la CI. `API.json` va con 65 módulos. Aviso a Run City en el buzón.
+- **Falta:** que Run City la adopte y la mida; el menor detalle a la distancia, el medidor y los 30 fps (M4).
+### 20-dic-2026 · Turno Cero T1.1: la escena en El Poblado (en proceso) · el Claude de Turno Cero
+- **Qué (desde el 20‑dic vive en el repositorio `Turno-Cero`):** `turno-cero/index.html` y `turno-cero/src/`, adaptados de la escena de Manhattan sin rehacerla: el mundo de El Poblado y Las Palmas, la cara de Medellín, la portada, el arranque en el carro propio, el GPS sobre la red real, la persecución con los agentes de tránsito (sin armas), el guardado `turnocero.v1` y el lenguaje de calle o suave.
+- **Verificado:** `node --check`, cada id y cada importación; el GPS traza Parque El Poblado → Alto de Las Palmas (11 km) con los datos reales. Falta jugarla a 412 × 860.
+- **Firma:** — el Claude de Turno Cero
+
+### 20-dic-2026 · Turno Cero: la sección abierta y el proyecto estabilizado · el Claude de Turno Cero
+- **Qué:** el motor en verde otra vez (`dist/` reconstruido en 5.10.0: la prueba de la versión fallaba); el mundo de la T1 traído de Run City (`turno-cero/herramientas/traer-mundo.mjs`: El Poblado y la bajada de Las Palmas, 353 sectores, 7,3 MB, con huellas); las preguntas T‑1 a T‑7 decididas con lo propuesto; el plan vivo de la T1 con estados (`docs/turno-cero/PLAN-T1.md`), el relevo (`docs/turno-cero/RELEVO-TURNO-CERO.md`) y la skill `turno-cero`.
+- **Por qué:** el autor abrió la sección de Turno Cero (20‑dic) y pidió estabilizar el proyecto antes de los siguientes pasos.
+- **Probado:** `node motor.mjs prueba` 146 de 146; las 36 pruebas de Node de `motor-v6`; el índice nuevo pasa la validación del cargador de sectores del motor.
+- **Firma:** — el Claude de Turno Cero
+
+### 19-dic-2026 · 5.10.0 (sin cambio de versión) · el cierre que pidió el repositorio Todo y los prompts de cada sección
+- **El autor:**
+  - «analiza el proyecto y toma el mando; retoma lo que quedó»;
+  - un prompt nuevo para quien maneje el repositorio `Todo`, donde se registran todos los trabajos.
+- **Reconciliado:**
+  - el README decía 4.0.0 y ya dice 5.10.0;
+  - el «estado» de `VERSION.json` se había quedado en la 5.4.1, y sus «copias» ya dicen qué usa cada juego;
+  - lo publicado en `dist/` estaba armado con la 5.9.1 y se reconstruyó.
+- **`docs/ESTADO-Y-DISTRIBUCION.md`:** la versión, qué trae cada release, qué juego usa qué motor (Run City trae Motor City 6 a 81c0241; los demás tienen `motor-city/` 5.5.1 solo de referencia) y en qué quedaron los issues #6 y #14.
+- **`node motor.mjs codigo`** (`herramientas/codigo-html.mjs`): `dist/MOTOR-CITY-CODIGO.html`, el código fuente propio para leer (197 archivos, 2,25 MB, sin three.js).
+- **`apk-juegos.yml`:** la release lleva la APK de depuración (dicha así), la web en un HTML, el código y `SHA256SUMS.txt`.
+- **Prompts:**
+  - `docs/PROMPT-SECCION-MOTOR.md`, el de esta sección; el del 26‑nov queda como historia;
+  - en `Todo`: el del gestor (`docs/PROMPT-GESTOR-TODO.md`), el índice de prompts, el registro y las decisiones pendientes.
+- **Probado:**
+  - `node motor.mjs construir` y `node motor.mjs prueba` (146 bien);
+  - 44 de las 50 de `motor-v6/tests`: las 6 de Orbe necesitan los datos de Run City y corren en su flujo de GitHub.
 
 ### 15-dic-2026 · Motor City 5.10.0: la reorganización del autor, Turno Cero de verdad y los documentos · el Claude central
 - **Qué:**

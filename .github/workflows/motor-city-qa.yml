@@ -28,6 +28,8 @@ jobs:
           node-version: "22"
       - name: Construir HTML y el motor
         run: node motor.mjs construir
+      - name: Chequeo rápido (sintaxis, versiones, conexiones y contratos)
+        run: node motor.mjs verificar
       - name: C-M34 · regresión de caché de sectores
         run: node pruebas/sectores-cm34.mjs
       - name: C-M34 · geometría y LRU de sectores raster
