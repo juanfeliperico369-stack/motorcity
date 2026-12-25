@@ -7,6 +7,13 @@ Versión semántica sobre el contrato `API.json` (lo que exporta cada módulo de
 
 Cómo lo trae cada juego: Run City con `node herramientas/traer-motor.mjs` (copia `src/` a un commit fijo con sus huellas); los demás, igual.
 
+## 6.4.0 · 25‑dic‑2026 · acabados realistas: la luz de la hora, el vidrio, las ventanas de noche y la intemperie
+- `render/sol.js` (`posicionSol`, `masaDeAire`, `perfilDeHora`): el sol en su sitio para Medellín según la hora y el día, con el color enrojecido por la masa de aire (Kasten y Young), y un perfil completo de cielo, rebote, niebla, exposición y `noche`.
+- `render/iluminacion.js`: `luz.hora(h)` y `luz.perfilar(perfil)` cambian la luz en vivo, sin rehacer la escena; el cielo trae el halo del sol (Henyey‑Greenstein) y su disco. Sin llamar a `hora`, la luz es la de antes.
+- `render/fachadas.js`: el vidrio refleja el cielo según el ángulo (Fresnel de Schlick) y brilla (rugosidad baja). De noche se encienden ventanas y locales, cada una con su lámpara y su tono, y de lejos se promedian sin parpadeo. Las paredes llevan manchas de humedad, el chorreado bajo los alféizares y el salpicado al pie. `NOCHE_FACHADAS` y `CIELO_FACHADAS` los mueve la luz.
+- Se aplica solo a todos los mundos que usan `mundo/sectores-3d.js` (Run City, Turno Cero) y `crearIluminacion`.
+- Pruebas: `node motor-v6/tests/sol.mjs` y `node motor-v6/tests/acabados-navegador.mjs` (compila los sombreadores en Chromium y mide el día, el atardecer y la noche).
+
 ## 6.3.0 · 25‑dic‑2026 · fantasma exacto, medidor de cuadro y detalle según la distancia (M6)
 - `grabado/entradas.js` (`GrabadoraEntradas`, `RepeticionEntradas`, `ReproductorEntradas`): graba las entradas cuantizadas en cada paso fijo, solo los cambios, con semilla y huella; la misma física con esas entradas llega al mismo estado bit por bit. Texto `MCE1.` para guardar o compartir un récord.
 - `nucleo/medidor.js` (`MedidorCuadro`): anillo fijo, p50/p95/p99, tirones, tramos marcados (física, dibujo…) y el que más pesa; `texto()` para el HUD de depuración.

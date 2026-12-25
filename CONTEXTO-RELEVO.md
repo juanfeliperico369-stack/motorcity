@@ -1333,3 +1333,9 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - **Para Turno Cero y Run City:** cada juego decide cuándo traer la 6.3.0. El fantasma se usa así: en cada `actualizar` del bucle, `q = grabadora.registrar(entradas)` y la física usa `q`. El medidor se usa con `inicio`/`marca`/`fin`/`cierre` en el cuadro. El LOD funciona con `copias(pos)`, `actualizar(cámara)` y `aplicar(mallas, matrizDe, m)`.
 - **Falta:** que los juegos los adopten (no se tocó ningún juego) y M5, la llave estable de la APK, que espera el secreto del autor.
 
+## 25‑dic‑2026 · Claude (sección del motor) · Motor City 6.4.0, acabados realistas
+- El autor pidió mejorar el motor para lograr acabados más realistas y aplicarlos. La ciudad moderna de Run City la sigue llevando su sección.
+- Hecho: el sol según la hora (`render/sol.js`), `luz.hora(h)` con el cielo, el halo y el disco del sol, y en las fachadas el vidrio con reflejo, las ventanas de noche y la intemperie.
+- Uso en un juego: `luz.hora(17.5)` para el atardecer. Las fachadas siguen solas a la luz.
+- Siguiente idea para el motor: suelo mojado con charcos y reflejos, faroles de noche en las vías, y niebla que se tiña hacia el sol.
+

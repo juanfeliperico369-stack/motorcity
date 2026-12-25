@@ -1,5 +1,5 @@
 {
- "version": "6.3.0",
+ "version": "6.4.0",
  "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
  "modulos": {
   "src/camara.js": [
@@ -196,9 +196,11 @@
    "nucleo_escala",
    "nucleo_guardado",
    "nucleo_medidor",
+   "render_fachadas",
    "render_iluminacion",
    "render_lod",
    "render_oclusion",
+   "render_sol",
    "render_utileria",
    "sonido_emisoras",
    "sonido_guardian",
@@ -288,8 +290,11 @@
    "exclusionesViales"
   ],
   "src/render/fachadas.js": [
+   "CIELO_FACHADAS",
    "ESTILOS_FACHADA",
-   "aplicarFachadas"
+   "NOCHE_FACHADAS",
+   "aplicarFachadas",
+   "cieloFachadas"
   ],
   "src/render/iluminacion.js": [
    "PERFIL_LUZ",
@@ -319,6 +324,12 @@
    "crearSilueta",
    "motivoSiluetaInvalida",
    "soltarSilueta"
+  ],
+  "src/render/sol.js": [
+   "MEDELLIN",
+   "masaDeAire",
+   "perfilDeHora",
+   "posicionSol"
   ],
   "src/render/three.js": [
    "*../../../js/vendor/three-0.170.0.module.min.js"

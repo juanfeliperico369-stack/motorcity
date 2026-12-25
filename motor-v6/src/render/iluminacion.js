@@ -8,6 +8,8 @@
      const luz = crearIluminacion({ renderer, escena, perfil: { sol: { intensidad: 2.8 } } });
      cada cuadro: luz.seguir(jugador.x, jugador.y, jugador.z, camara);  al cambiar la calidad: luz.calidad('media'). */
 import * as THREE from './three.js';
+import { perfilDeHora } from './sol.js';
+import { NOCHE_FACHADAS, cieloFachadas } from './fachadas.js';
 
 export const PERFIL_LUZ = Object.freeze({
   sol: Object.freeze({ color: 0xfff0d8, intensidad: 2.55, direccion: Object.freeze([0.56, 0.68, 0.36]) }),
@@ -19,8 +21,17 @@ export const PERFIL_LUZ = Object.freeze({
 const mezclar = (base, cambio = {}) => Object.fromEntries(Object.entries(base).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? { ...v, ...(cambio[k] || {}) } : cambio[k] ?? v]));
 
 const CIELO_V = /* glsl */`varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w; }`;
-const CIELO_F = /* glsl */`uniform vec3 uCenit; uniform vec3 uHorizonte; varying vec3 vDir;
-void main(){ float h = clamp(vDir.y, 0.0, 1.0); vec3 c = mix(uHorizonte, uCenit, pow(h, 0.55)); gl_FragColor = vec4(c, 1.0);
+/* el cielo: degradado del cenit al horizonte, la calima más espesa abajo, el halo alrededor del sol (dispersión de Mie,
+   Henyey-Greenstein) y el disco del sol; bajo el horizonte, el suelo lejano en el tono del aire */
+const CIELO_F = /* glsl */`uniform vec3 uCenit; uniform vec3 uHorizonte; uniform vec3 uSolDir; uniform vec3 uSolColor; uniform float uSolBrillo; varying vec3 vDir;
+void main(){ vec3 d = normalize(vDir); float h = clamp(d.y, 0.0, 1.0);
+  vec3 c = mix(uHorizonte, uCenit, pow(h, 0.55));
+  float mu = dot(d, normalize(uSolDir)), g = 0.76;
+  float mie = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5) * 0.012;
+  c += uSolColor * mie * uSolBrillo * (0.35 + 0.65 * (1.0 - h));
+  c += uSolColor * smoothstep(0.99955, 0.99975, mu) * 6.0 * uSolBrillo * step(-0.02, d.y);
+  c = mix(c, uHorizonte * 0.82, smoothstep(0.0, -0.08, d.y));
+  gl_FragColor = vec4(c, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -39,19 +50,22 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
   sol.shadow.bias = P.sombras.sesgo; sol.shadow.normalBias = P.sombras.sesgoNormal;
   const cielo = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false, toneMapped: true,
-    uniforms: { uCenit: { value: new THREE.Color(P.cielo.cenit) }, uHorizonte: { value: new THREE.Color(P.cielo.horizonte) } },
+    uniforms: { uCenit: { value: new THREE.Color(P.cielo.cenit) }, uHorizonte: { value: new THREE.Color(P.cielo.horizonte) }, uSolDir: { value: new THREE.Vector3(...P.sol.direccion).normalize() }, uSolColor: { value: new THREE.Color(P.sol.color) }, uSolBrillo: { value: Math.min(1, P.sol.intensidad / 2.55) } },
     vertexShader: CIELO_V, fragmentShader: CIELO_F }));
   cielo.name = 'cielo'; cielo.frustumCulled = false; cielo.renderOrder = -10; cielo.scale.setScalar(1500);
   escena.add(hemi, sol, sol.target, cielo);
   escena.fog = new THREE.Fog(P.niebla.color, P.niebla.cerca, P.niebla.lejos);
   escena.background = new THREE.Color(P.cielo.horizonte);
   /* la base de la luz, para mover la caja de sombras de a un texel */
-  const dir = new THREE.Vector3(...P.sol.direccion).normalize(), f = dir.clone().negate();
-  const der = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(), arr = new THREE.Vector3().crossVectors(der, f).normalize();
+  const dir = new THREE.Vector3(), f = new THREE.Vector3(), der = new THREE.Vector3(), arr = new THREE.Vector3(), arriba = new THREE.Vector3(0, 1, 0);
+  const base = d => { dir.set(...d).normalize(); f.copy(dir).negate(); der.crossVectors(f, Math.abs(f.y) > 0.999 ? new THREE.Vector3(1, 0, 0) : arriba).normalize(); arr.crossVectors(der, f).normalize(); };
+  base(P.sol.direccion);
+  let ultimo = null;
   const p = new THREE.Vector3();
   const luz = {
-    sol, hemi, cielo, nivel: 'alta',
+    sol, hemi, cielo, nivel: 'alta', noche: 0, perfil: P,
     seguir(x, y, z, camara) {
+      ultimo = [x, y, z, camara];
       const texel = (2 * R) / sol.shadow.mapSize.x;
       p.set(x, y, z);
       const a = Math.round(p.dot(der) / texel) * texel, b = Math.round(p.dot(arr) / texel) * texel, c = Math.round(p.dot(f) / texel) * texel;
@@ -60,6 +74,23 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
       sol.target.updateMatrixWorld();
       if (camara) { cielo.position.copy(camara.position); cielo.scale.setScalar(Math.max(50, (camara.far || 2000) * 0.8)); }
     },
+    /** Cambia la luz a un perfil (parcial o completo, como los de render/sol.js) sin rehacer nada. */
+    perfilar(cambio = {}) {
+      const Q = mezclar(luz.perfil, cambio); luz.perfil = Q;
+      sol.color.set(Q.sol.color); sol.intensity = Q.sol.intensidad; base(Q.sol.direccion);
+      hemi.color.set(Q.cielo.luz); hemi.groundColor.set(Q.cielo.rebote); hemi.intensity = Q.cielo.intensidad;
+      const u = cielo.material.uniforms;
+      u.uCenit.value.set(Q.cielo.cenit); u.uHorizonte.value.set(Q.cielo.horizonte); u.uSolDir.value.copy(dir);
+      u.uSolColor.value.set(Q.sol.color); u.uSolBrillo.value = Math.min(1, Q.sol.intensidad / 2.55) * (1 - (cambio.noche ?? 0));
+      escena.fog.color.set(Q.niebla.color); escena.background.set(Q.cielo.horizonte);
+      renderer.toneMappingExposure = Q.exposicion;
+      luz.noche = cambio.noche ?? luz.noche; NOCHE_FACHADAS.value = luz.noche; cieloFachadas(Q.cielo.cenit, Q.cielo.horizonte);
+      if (ultimo) luz.seguir(...ultimo);
+      return luz;
+    },
+    /** La luz de una hora del día (0–24, hora solar), con el sol en su sitio para Medellín (o la latitud dada).
+        Enciende las ventanas de las fachadas al anochecer. */
+    hora(h, opciones) { return luz.perfilar(perfilDeHora(h, opciones)); },
     /** 'alta' (sombras de 2048), 'media' (1024) o 'baja' (sin sombras): para que nada se sienta lento. */
     calidad(nivel) {
       if (!['alta', 'media', 'baja'].includes(nivel) || nivel === luz.nivel) return luz.nivel;
@@ -67,7 +98,7 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
       if (nivel !== 'baja') { const t = P.sombras[nivel]; if (sol.shadow.mapSize.x !== t) { sol.shadow.mapSize.set(t, t); sol.shadow.map?.dispose(); sol.shadow.map = null; } }
       return nivel;
     },
-    cerrar() { escena.remove(hemi, sol, sol.target, cielo); cielo.geometry.dispose(); cielo.material.dispose(); sol.shadow.map?.dispose(); sol.dispose?.(); hemi.dispose?.(); },
+    cerrar() { NOCHE_FACHADAS.value = 0; escena.remove(hemi, sol, sol.target, cielo); cielo.geometry.dispose(); cielo.material.dispose(); sol.shadow.map?.dispose(); sol.dispose?.(); hemi.dispose?.(); },
   };
   return luz;
 }
