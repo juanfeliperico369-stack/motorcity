@@ -1,5 +1,5 @@
 {
- "version": "6.2.0",
+ "version": "6.3.0",
  "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
  "modulos": {
   "src/camara.js": [
@@ -152,6 +152,11 @@
    "AVIONETA",
    "Aeronave"
   ],
+  "src/grabado/entradas.js": [
+   "GrabadoraEntradas",
+   "RepeticionEntradas",
+   "ReproductorEntradas"
+  ],
   "src/grabado/grabado.js": [
    "Grabadora",
    "Repeticion",
@@ -177,6 +182,7 @@
    "fisica_utileria",
    "fisica_vuelo",
    "grabado",
+   "grabado_entradas",
    "mundo_ambiente",
    "mundo_generico",
    "mundo_gps",
@@ -189,7 +195,9 @@
    "nucleo_calidad",
    "nucleo_escala",
    "nucleo_guardado",
+   "nucleo_medidor",
    "render_iluminacion",
+   "render_lod",
    "render_oclusion",
    "render_utileria",
    "sonido_emisoras",
@@ -266,6 +274,9 @@
    "Almacen",
    "MemoriaLocal"
   ],
+  "src/nucleo/medidor.js": [
+   "MedidorCuadro"
+  ],
   "src/nucleo/presupuesto-vista.js": [
    "PresupuestoVista"
   ],
@@ -283,6 +294,9 @@
   "src/render/iluminacion.js": [
    "PERFIL_LUZ",
    "crearIluminacion"
+  ],
+  "src/render/lod.js": [
+   "LodDistancia"
   ],
   "src/render/materiales-cine.js": [
    "BancoMateriales",

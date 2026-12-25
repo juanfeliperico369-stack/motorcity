@@ -7,6 +7,13 @@ Versión semántica sobre el contrato `API.json` (lo que exporta cada módulo de
 
 Cómo lo trae cada juego: Run City con `node herramientas/traer-motor.mjs` (copia `src/` a un commit fijo con sus huellas); los demás, igual.
 
+## 6.3.0 · 25‑dic‑2026 · fantasma exacto, medidor de cuadro y detalle según la distancia (M6)
+- `grabado/entradas.js` (`GrabadoraEntradas`, `RepeticionEntradas`, `ReproductorEntradas`): graba las entradas cuantizadas en cada paso fijo, solo los cambios, con semilla y huella; la misma física con esas entradas llega al mismo estado bit por bit. Texto `MCE1.` para guardar o compartir un récord.
+- `nucleo/medidor.js` (`MedidorCuadro`): anillo fijo, p50/p95/p99, tirones, tramos marcados (física, dibujo…) y el que más pesa; `texto()` para el HUD de depuración.
+- `render/lod.js` (`LodDistancia`): nivel por distancia con histéresis (sin parpadeo), listas sin basura por cuadro y `aplicar()` sobre cualquier `InstancedMesh`; repasa solo si la cámara se movió.
+- `src/index.js` decía 6.1.0: ahora sigue a `VERSION.json`, y `node motor.mjs verificar` lo comprueba.
+- Prueba: `node motor-v6/tests/m6-fantasma-medidor-lod.mjs`. Sin cambios en lo que ya existía.
+
 ## 6.2.0 · 22‑dic‑2026 · la red del tráfico por partes (M4)
 - Nuevo `fisica/red-por-partes.js` (`RedPorPartes`, `carrilesRectos`): mantiene `{nodos, carriles}` sector por sector. Solo procesa lo que entró o salió, retiene los carriles que siguen en una ruta, deja en espera los tramos de borde hasta que llega su nodo y busca carriles cerca de un punto por una rejilla de 64 m (`cerca`, `salidas`).
 - Para Run City: reemplaza `ampliarRedRecta` + `_depurarRed` (que repasaban todos los sectores en cada cambio) y el barrido de todos los carriles de `_alta`. Prueba: `node motor-v6/tests/red-por-partes.mjs`.
