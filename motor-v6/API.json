@@ -1,5 +1,5 @@
 {
- "version": "6.3.0",
+ "version": "6.4.0",
  "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
  "modulos": {
   "src/camara.js": [
@@ -196,6 +196,8 @@
    "nucleo_escala",
    "nucleo_guardado",
    "nucleo_medidor",
+   "render_desgaste",
+   "render_humedad",
    "render_iluminacion",
    "render_lod",
    "render_oclusion",
@@ -287,9 +289,17 @@
    "crearAdoquin",
    "exclusionesViales"
   ],
+  "src/render/desgaste.js": [
+   "chorreones",
+   "ensuciarBase"
+  ],
   "src/render/fachadas.js": [
    "ESTILOS_FACHADA",
    "aplicarFachadas"
+  ],
+  "src/render/humedad.js": [
+   "Humedad",
+   "POROSIDAD"
   ],
   "src/render/iluminacion.js": [
    "PERFIL_LUZ",
