@@ -6,7 +6,7 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 # Run Scooter · cómo trabajar
 
 ## Primero
-- Lee `docs/PLAN-VIVO.md` (lo pedido y su estado) y el relevo más reciente, `docs/RELEVO-*.md`.
+- Lee `docs/PLAN-VIVO.md` (lo pedido y su estado) y el relevo más reciente (`docs/RELEVO-2026-12-25.md` o posterior).
 - La biblia es `docs/proyecto/BIBLIA.md` y la seguridad, `SECURITY.md`.
 
 ## Reglas del autor
@@ -29,11 +29,17 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 | `render.js` | Escena, fantasma y paisaje |
 | `audio.js` | Audio sintetizado |
 | `ui.js` | Pantallas y guardado `SV`. `def()` define los campos: un campo nuevo va ahí, o `merge` lo descarta |
+| `campana.js` | (3.0) Temporadas, niveles, premios, tintas, cámaras y `CANAL` (`web`, `movil`, `pago`) |
+| `esculpe.js` | (3.0) Modelos esculpidos; el anterior queda en `.lo` para verse de lejos y `LK` fija la distancia |
+| `atavio.js`, `trazo.js` | (3.0) Cosméticos y tinta · retratos, íconos, pixel, miniaturas y letreros |
+| `comic.js`, `tablero.js`, `tienda.js` | (3.0) Viñetas, Tablero y Quiosco |
+| `musica.js`, `i18n.js`, `idiomas/` | (3.0) Doce temas · diez idiomas: una frase nueva va en el mismo renglón de los diez archivos |
 | `main.js` | Arranque, bucle, `act()` (los botones `data-act`), fantasma, código de reto, postal y compartir |
 
 ## Lo delicado
 - **Motor City importa** `engine`, `data`, `story`, `game`, `models`, `models2`, `render` y `audio` con 12 parches de texto (`motorcity/herramientas/importar-run.mjs`). No cambies esas líneas ancla de `game.js` y `render.js`.
 - **El guardado** `runscooter.v1` (Orbe: `runscooter.orbe.v1`) no se rompe. Todo lo que se lea de un guardado o de la URL se valida, como `ghostLoad` y `retoRead`.
+- **Nada es exclusivo de compra:** si agregas un vehículo o estilo, ponlo también como premio de un nivel.
 - **La CSP** lleva la huella del único script: la calcula `build.mjs`. No agregues scripts en línea a mano.
 - **La APK** se compila en CI con Capacitor 7.6.11. La firma estable necesita los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE`; sin ellos, la APK nueva queda en `/prueba/`.
 - **El versionCode** sale de `VERSION` en `ui.js`. Al subir la versión, sube también `CACHE` en `web/sw.js` y `web/orbe/sw.js`, y archiva en `versiones/X.Y.Z/` con `SHA256SUMS.txt`.
@@ -42,6 +48,10 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 ```bash
 node tools/build.mjs                 # las dos ediciones + node --check
 node tools/comentarios-tragados.mjs
+node tools/campana.mjs                # nada exclusivo de compra: 0 errores
+node tools/idiomas.mjs                # que no falte ninguna línea
+node tools/pagina.mjs                 # página oficial
+node tools/historia.mjs               # docs/HISTORIA.md desde el juego
 node tools/sim.mjs 100 240           # rápido (unos 25 s): 0 errores
 node tools/huellas.mjs               # docs/legal/HUELLAS.txt
 node tools/bot.mjs 40 15             # largo, con navegador: solo si el autor lo pide
