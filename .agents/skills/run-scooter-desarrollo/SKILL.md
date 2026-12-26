@@ -34,20 +34,24 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 | `atavio.js`, `trazo.js` | (3.0) Cosméticos y tinta · retratos, íconos, pixel, miniaturas y letreros |
 | `comic.js`, `tablero.js`, `tienda.js` | (3.0) Viñetas, Tablero y Quiosco |
 | `musica.js`, `i18n.js`, `idiomas/` | (3.0) Doce temas · diez idiomas: una frase nueva va en el mismo renglón de los diez archivos |
+| `pantalla.js` | (3.2) `PANT` (Atrás, pantalla completa, márgenes, nada se arrastra) y `CAL` (calidad automática) |
 | `main.js` | Arranque, bucle, `act()` (los botones `data-act`), fantasma, código de reto, postal y compartir |
 
 ## Dirección de arte (3.1): cartel de imprenta popular
+- **Color (regla del autor, 25‑dic): no te salgas de la revista.** Petróleo `#0e6378`, marino `#1b4459`, crema `#e8e4c4`, papel `#f3efe0`, mostaza `#d9a52f`, rojo `#c0191c`, naranja quemado `#cf5a2e` y tinta. Nada de morado, cian, rosado ni verde vivo en la interfaz.
 - Títulos con **Gubia**, letra propia (`tools/letra/gubia.py`), y textos con Alegreya Sans (OFL). `src/fonts.css` lo arma `tools/letra/fuentes.py`.
 - Toda caja nueva usa los filetes `--fil`/`--fil2`, la segunda tinta `--f` y las marcas `--gub`. Sin esquinas redondeadas, sombras difusas, degradados ni puntos de semitono.
 - En los dibujos, la línea pesa del lado de la sombra y nada es simétrico del todo.
 
 ## Lo delicado
+- **Pantallas:** todo contenido largo va dentro de `.page` o `.pin`; el resto no se desliza. Botones de 44 px o más. Una ventana nueva se cierra con `PANT.atras()`.
+- **Modelos:** `mesh()` es perezoso; `m.data` no existe, usa `m.p`.
 - **Recorte de cámara:** `R.fuera()` decide qué no se dibuja. Si cambias la curva o los cerros del sombreador, cambia también `bx` y `hm`.
 - **Motor City importa** `engine`, `data`, `story`, `game`, `models`, `models2`, `render` y `audio` con 12 parches de texto (`motorcity/herramientas/importar-run.mjs`). No cambies esas líneas ancla de `game.js` y `render.js`.
 - **El guardado** `runscooter.v1` (Orbe: `runscooter.orbe.v1`) no se rompe. Todo lo que se lea de un guardado o de la URL se valida, como `ghostLoad` y `retoRead`.
 - **Nada es exclusivo de compra:** si agregas un vehículo o estilo, ponlo también como premio de un nivel.
 - **La CSP** lleva la huella del único script: la calcula `build.mjs`. No agregues scripts en línea a mano.
-- **La APK** se compila en CI con Capacitor 7.6.11. La firma estable necesita los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE`; sin ellos, la APK nueva queda en `/prueba/`.
+- **La APK** se compila en CI con Capacitor 8.7.2, con `targetSdkVersion` 36 y `tools/android/MainActivity.java`. La firma estable necesita los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE`; sin ellos, la APK nueva queda en `/prueba/`.
 - **El versionCode** sale de `VERSION` en `ui.js`. Al subir la versión, sube también `CACHE` en `web/sw.js` y `web/orbe/sw.js`, y archiva en `versiones/X.Y.Z/` con `SHA256SUMS.txt`.
 
 ## Comandos
