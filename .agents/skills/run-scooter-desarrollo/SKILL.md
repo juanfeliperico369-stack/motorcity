@@ -1,6 +1,6 @@
 ---
 name: run-scooter-desarrollo
-description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin fin en 3D, con dos ediciones (Original y Orbe) en un solo HTML sin librerías. Úsala al cambiar src/, construir, publicar web y APK, tocar el guardado, el fantasma, el código de reto o la firma, o al retomar el proyecto en un relevo.
+description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin fin en 3D, un solo juego en un solo HTML sin librerías. Úsala al cambiar src/, construir, publicar web y APK, tocar el guardado, el fantasma, el código de reto o la firma, o al retomar el proyecto en un relevo.
 ---
 
 # Run Scooter · cómo trabajar
@@ -24,7 +24,7 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 |---|---|
 | `engine.js` | WebGL y MB: `box`, `cyl` (base en y) e `ico` |
 | `data.js`, `story.js` | Datos e historia (112 páginas) |
-| `game.js` | Reglas: `newGame`, `step`, `aiThink`. La hitbox `HBW` va con `{ hb: 1 }`, en Orbe |
+| `game.js` | Reglas: `newGame`, `step`, `aiThink`. La hitbox `HBW` va con `{ hb: 1 }` |
 | `models.js`, `models2.js` | Modelos procedurales; la paleta va por `PC(i, sombra)` |
 | `render.js` | Escena, fantasma y paisaje |
 | `audio.js` | Audio sintetizado |
@@ -48,15 +48,15 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 - **Modelos:** `mesh()` es perezoso; `m.data` no existe, usa `m.p`.
 - **Recorte de cámara:** `R.fuera()` decide qué no se dibuja. Si cambias la curva o los cerros del sombreador, cambia también `bx` y `hm`.
 - **Motor City importa** `engine`, `data`, `story`, `game`, `models`, `models2`, `render` y `audio` con 12 parches de texto (`motorcity/herramientas/importar-run.mjs`). No cambies esas líneas ancla de `game.js` y `render.js`.
-- **El guardado** `runscooter.v1` (Orbe: `runscooter.orbe.v1`) no se rompe. Todo lo que se lea de un guardado o de la URL se valida, como `ghostLoad` y `retoRead`.
+- **El guardado** `runscooter.v1` no se rompe. **Un solo juego** (regla del autor, 26‑dic): nunca más dos ediciones. `juntaPartidas` une el guardado viejo de Orbe. Todo lo que se lea de un guardado o de la URL se valida, como `ghostLoad` y `retoRead`.
 - **Nada es exclusivo de compra:** si agregas un vehículo o estilo, ponlo también como premio de un nivel.
 - **La CSP** lleva la huella del único script: la calcula `build.mjs`. No agregues scripts en línea a mano.
-- **La APK** se compila en CI con Capacitor 8.7.2, con `targetSdkVersion` 36 y `tools/android/MainActivity.java`. La firma estable necesita los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE`; sin ellos, la APK nueva queda en `/prueba/`.
-- **El versionCode** sale de `VERSION` en `ui.js`. Al subir la versión, sube también `CACHE` en `web/sw.js` y `web/orbe/sw.js`, y archiva en `versiones/X.Y.Z/` con `SHA256SUMS.txt`.
+- **La APK** se compila en CI con Capacitor 8.7.2, con `targetSdkVersion` 36 y `tools/android/MainActivity.java`. La firma estable necesita el Secret `FIRMA_ORIGINAL`; sin él, la APK nueva queda en `/prueba/`.
+- **El versionCode** sale de `VERSION` en `ui.js`. Al subir la versión, corre `tools/assets.mjs` (pone la caché) y archiva en `versiones/X.Y.Z/` con `SHA256SUMS.txt`.
 
 ## Comandos
 ```bash
-node tools/build.mjs                 # las dos ediciones + node --check
+node tools/build.mjs                 # web/index.html + node --check
 node tools/comentarios-tragados.mjs
 node tools/campana.mjs                # nada exclusivo de compra: 0 errores
 node tools/idiomas.mjs                # que no falte ninguna línea
