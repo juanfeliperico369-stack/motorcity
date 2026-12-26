@@ -406,19 +406,19 @@ const Pista = (() => {
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
   function hud(g, W, H, S) {
     const J = S.jug, P = S.P, n = S.todos.length, pos = J.fin != null ? J.pos : posicion(S, J), kmh = Math.round(J.v * M_POR_U * 3.6), sx = Math.min(1.25, Math.max(.8, Math.min(W, H) / 412));
-    g.save(); g.font = '800 ' + Math.round(14 * sx) + 'px system-ui, sans-serif'; g.textBaseline = 'middle';
+    g.save(); g.font = '800 ' + Math.round(14 * sx) + 'px Atkinson Hyperlegible,system-ui, sans-serif'; g.textBaseline = 'middle';
     const pill = (x, y, w, h) => { g.fillStyle = 'rgba(8,10,24,.66)'; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, h / 2) : g.rect(x, y, w, h); g.fill(); };
     const top = Math.max(10, H * .012);
     pill(10, top, 132 * sx, 30 * sx); g.fillStyle = '#ffd34d'; g.fillText('P ' + pos + '/' + n, 22 * sx, top + 15 * sx); g.fillStyle = '#fff'; g.fillText('V ' + cl(J.vuelta + 1, 1, S.vueltas) + '/' + S.vueltas, 76 * sx, top + 15 * sx);
     pill(W / 2 - 52 * sx, top, 104 * sx, 30 * sx); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(S.t < 0 ? String(Math.ceil(-S.t)) : fmt(J.fin ?? S.t), W / 2, top + 15 * sx);
-    pill(10, top + 36 * sx, 132 * sx, 24 * sx); g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '700 ' + Math.round(12 * sx) + 'px system-ui, sans-serif'; g.fillText(kmh + ' km/h', 22 * sx, top + 48 * sx);
+    pill(10, top + 36 * sx, 132 * sx, 24 * sx); g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '700 ' + Math.round(12 * sx) + 'px Atkinson Hyperlegible,system-ui, sans-serif'; g.fillText(kmh + ' km/h', 22 * sx, top + 48 * sx);
     g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(84 * sx, top + 44 * sx, 50 * sx, 8 * sx); g.fillStyle = J.nitroT > 0 ? '#7fd8ff' : '#39ffb3'; g.fillRect(84 * sx, top + 44 * sx, 50 * sx * (J.nitroT > 0 ? J.nitroT / 2.4 : J.nitro), 8 * sx);
     if (J.rebufo) { g.fillStyle = '#7fd8ff'; g.fillText('REBUFO', 22 * sx, top + 70 * sx); }
     /* minimapa */
     const m = 78 * sx, mx = W - m - 12, my = top; g.fillStyle = 'rgba(8,10,24,.55)'; g.fillRect(mx - 4, my - 4, m + 8, m + 8); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 2; g.beginPath();
     const MP = P.mapa, paso = Math.max(1, Math.floor(P.N / 160)); for (let i = 0; i <= P.N; i += paso) { const X = mx + m / 2 + MP.xs[i] * m * .92, Y = my + m / 2 + MP.ys[i] * m * .92; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.closePath(); g.stroke();
     for (const c of S.todos) { const i = Math.floor(c.z / SEG) % P.N; g.fillStyle = c === J ? '#ffd34d' : c.color; g.beginPath(); g.arc(mx + m / 2 + MP.xs[i] * m * .92, my + m / 2 + MP.ys[i] * m * .92, c === J ? 4 : 3, 0, TAU_); g.fill(); }
-    if (S.t < 0 || (S.t < .8)) { g.textAlign = 'center'; g.font = '900 ' + Math.round(54 * sx) + 'px system-ui, sans-serif'; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 6; const tx = S.t < 0 ? String(Math.ceil(-S.t)) : '¡YA!'; g.strokeText(tx, W / 2, H * .32); g.fillText(tx, W / 2, H * .32); }
+    if (S.t < 0 || (S.t < .8)) { g.textAlign = 'center'; g.font = '900 ' + Math.round(54 * sx) + 'px Atkinson Hyperlegible,system-ui, sans-serif'; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 6; const tx = S.t < 0 ? String(Math.ceil(-S.t)) : '¡YA!'; g.strokeText(tx, W / 2, H * .32); g.fillText(tx, W / 2, H * .32); }
     g.restore();
   }
 
@@ -433,14 +433,14 @@ const Pista = (() => {
     tam(); addEventListener('resize', tam);
     const ent = { giro: 0, gas: false, freno: false, nitro: false }, teclas = new Set(), toque = { izq: false, der: false, gas: false, freno: false };
     const tactil = matchMedia && matchMedia('(pointer: coarse)').matches;
-    const ui = document.createElement('div'); ui.className = 'mcPistaUI'; ui.style.cssText = 'position:absolute;inset:0;pointer-events:none;font:800 15px system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none';
-    const boton = (txt, css, k) => { const b = document.createElement('button'); b.textContent = txt; b.dataset.k = k; b.style.cssText = 'position:absolute;pointer-events:auto;touch-action:none;border-radius:18px;border:2px solid rgba(255,255,255,.35);background:rgba(8,10,24,.55);color:#fff;font:900 22px system-ui;' + css;
+    const ui = document.createElement('div'); ui.className = 'mcPistaUI'; ui.style.cssText = 'position:absolute;inset:0;pointer-events:none;font:800 15px Atkinson Hyperlegible,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none';
+    const boton = (txt, css, k) => { const b = document.createElement('button'); b.textContent = txt; b.dataset.k = k; b.style.cssText = 'position:absolute;pointer-events:auto;touch-action:none;border-radius:18px;border:2px solid rgba(255,255,255,.35);background:rgba(8,10,24,.55);color:#fff;font:900 22px Atkinson Hyperlegible,system-ui;' + css;
       const on = e => { e.preventDefault(); toque[k] = true; if (k === 'nitro') ent.nitro = true; }, off = e => { e.preventDefault(); toque[k] = false; };
       b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off); ui.appendChild(b); return b; };
     const abajo = 'calc(max(16px, env(safe-area-inset-bottom)) + 8px)';
     boton('◀', 'left:12px;bottom:' + abajo + ';width:68px;height:68px', 'izq'); boton('▶', 'left:88px;bottom:' + abajo + ';width:68px;height:68px', 'der');
     boton('▲', 'right:12px;bottom:' + abajo + ';width:72px;height:72px;border-color:#39ffb3', 'gas'); boton('▼', 'right:92px;bottom:' + abajo + ';width:58px;height:58px', 'freno'); boton('🔥', 'right:12px;bottom:calc(max(16px, env(safe-area-inset-bottom)) + 92px);width:72px;height:56px;border-color:#7fd8ff', 'nitro');
-    const sal = document.createElement('button'); sal.textContent = '✕'; sal.setAttribute('aria-label', 'Salir'); sal.style.cssText = 'position:absolute;pointer-events:auto;left:12px;top:calc(max(10px, env(safe-area-inset-top)) + 96px);width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(8,10,24,.6);color:#fff;font:800 18px system-ui'; ui.appendChild(sal);
+    const sal = document.createElement('button'); sal.textContent = '✕'; sal.setAttribute('aria-label', 'Salir'); sal.style.cssText = 'position:absolute;pointer-events:auto;left:12px;top:calc(max(10px, env(safe-area-inset-top)) + 96px);width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(8,10,24,.6);color:#fff;font:800 18px Atkinson Hyperlegible,system-ui'; ui.appendChild(sal);
     const fin = document.createElement('div'); fin.hidden = true; fin.style.cssText = 'position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:rgba(6,8,20,.78);text-align:center;pointer-events:auto;padding:24px'; ui.appendChild(fin);
     capa.appendChild(ui);
     const kd = e => { if (e.code === 'Escape') { salir(); return; } teclas.add(e.code); if (e.code === 'Space' || e.code === 'ShiftLeft') ent.nitro = true; if (/Arrow|Key[WASD]|Space/.test(e.code)) e.preventDefault(); }, ku = e => teclas.delete(e.code);
@@ -463,10 +463,10 @@ const Pista = (() => {
     const res = () => ({ circuito: P.id, nombre: P.D.nombre, terminado: S.jug.fin != null, tiempo: S.jug.fin, posicion: S.jug.fin != null ? S.jug.pos : posicion(S, S.jug), de: S.todos.length, vueltas: S.jug.vueltas.slice(), mejorVuelta: S.jug.mejor });
     function resultado() {
       const r = res(), med = ['🥇', '🥈', '🥉'][r.posicion - 1] || '🏁';
-      fin.innerHTML = '<div style="font:900 26px system-ui">' + med + ' ' + r.posicion + '.º de ' + r.de + '</div><div style="font:700 16px system-ui">' + P.D.nombre + ' · ' + fmt(r.tiempo || S.t) + (r.mejorVuelta ? ' · mejor vuelta ' + fmt(r.mejorVuelta) : '') + '</div>';
+      fin.innerHTML = '<div style="font:900 26px Atkinson Hyperlegible,system-ui">' + med + ' ' + r.posicion + '.º de ' + r.de + '</div><div style="font:700 16px Atkinson Hyperlegible,system-ui">' + P.D.nombre + ' · ' + fmt(r.tiempo || S.t) + (r.mejorVuelta ? ' · mejor vuelta ' + fmt(r.mejorVuelta) : '') + '</div>';
       const otra = document.createElement('button'), volver = document.createElement('button');
       otra.textContent = 'Otra vez'; volver.textContent = 'Volver al mundo abierto';
-      for (const b of [otra, volver]) b.style.cssText = 'padding:12px 20px;border-radius:12px;border:2px solid #39ffb3;background:#102a22;color:#39ffb3;font:900 17px system-ui;pointer-events:auto';
+      for (const b of [otra, volver]) b.style.cssText = 'padding:12px 20px;border-radius:12px;border:2px solid #39ffb3;background:#102a22;color:#39ffb3;font:900 17px Atkinson Hyperlegible,system-ui;pointer-events:auto';
       volver.style.borderColor = 'rgba(255,255,255,.4)'; volver.style.color = '#fff'; volver.style.background = '#0b1020';
       otra.onclick = () => { const o = Object.assign({}, op, { circuito: P }); salir(true); const n = entrar(o); if (op._alReiniciar) op._alReiniciar(n); };
       volver.onclick = () => salir();

@@ -9,22 +9,26 @@
 <meta name="description" content="Minijuego de prueba de Motor City %VERSION%: haz mandados por Guatapé, un pueblo real craqueado de datos abiertos.">
 <style>
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:#0b1020;color:#f4f1e6;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#0b1020;color:#f4f1e6;font:14px/1.3 var(--letra);overflow:hidden;user-select:none;-webkit-user-select:none}
 #cv{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
-#portada{position:fixed;inset:0;z-index:30;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 35%,#1d3b5a,#0b1020 70%)}
-#portada h1{margin:0;font:900 clamp(40px,12vw,84px)/1 system-ui;letter-spacing:.02em}#portada h1 b{color:#39ffb3;text-shadow:0 0 20px rgba(57,255,179,.5)}
+#portada{position:fixed;inset:0;z-index:30;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:#13232e;background-image:linear-gradient(180deg,#1a3442 0%,#13232e 55%,#0e1a22 100%)}
+#portada h1{margin:0;font:800 clamp(44px,13vw,88px)/.92 var(--letra-titulo);letter-spacing:-.03em}#portada h1 b{color:#e9b44c}
 #portada p{max-width:520px;margin:0 auto;opacity:.85}#portada .bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#portada button{min-height:52px;padding:0 22px;border-radius:14px;border:2px solid #39ffb3;background:#102a22;color:#39ffb3;font:800 18px system-ui;cursor:pointer}
-#portada button.b2{border-color:#ffffff40;background:#0b1020;color:#fff;font-size:15px}
+#portada button{min-height:52px;padding:0 22px;border-radius:8px;border:2px solid #e9b44c;background:#e9b44c;color:#1a1408;font:800 18px var(--letra-titulo);cursor:pointer;box-shadow:0 3px 0 #a97a22}
+#portada button.b2{border-color:#f4efe240;background:transparent;color:#f4efe2;font-size:15px;box-shadow:none}
 #portada small{opacity:.6}#estado{min-height:18px;opacity:.75}
 #interior{position:fixed;inset:0;z-index:25;background:#141822}#interior canvas{width:100vw;height:100vh;display:block;touch-action:none}
 .hoja{position:fixed;left:50%;transform:translateX(-50%);z-index:40;width:min(460px,92vw);padding:16px;border-radius:16px;background:rgba(11,16,32,.94);border:1px solid #ffffff2a;box-shadow:0 10px 40px #0008}
 #casaForm{top:max(16px,env(safe-area-inset-top))}#casaForm h3{margin:0 0 6px;font-size:18px}#casaForm p{margin:4px 0 10px;opacity:.75;font-size:13px}
-#casaForm input[type=text]{width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid #ffffff40;background:#0b1020;color:#fff;font:16px system-ui}
+#casaForm input[type=text]{width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid #ffffff40;background:#0b1020;color:#fff;font:16px var(--letra)}
 #casaForm label{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:13px;opacity:.85}
-.fila{display:flex;gap:8px;flex-wrap:wrap}.fila button{flex:1;min-height:46px;min-width:46px;border-radius:12px;border:1px solid #39ffb3;background:#102a22;color:#39ffb3;font:800 15px system-ui;cursor:pointer}.fila button.b2{border-color:#ffffff40;background:#0b1020;color:#fff}
+.fila{display:flex;gap:8px;flex-wrap:wrap}.fila button{flex:1;min-height:46px;min-width:46px;border-radius:12px;border:1px solid #e9b44c;background:#102a22;color:#e9b44c;font:800 15px var(--letra);cursor:pointer}.fila button.b2{border-color:#ffffff40;background:#0b1020;color:#fff}
 #barraCasa{bottom:max(14px,env(safe-area-inset-bottom));padding:10px}#barraCasa .fila{gap:6px}#barraCasa .fila button{font-size:12px;min-width:0;padding:4px 2px;line-height:1.15;white-space:normal}
 #comoSe{margin:10px auto 0;max-width:520px;text-align:left;font-size:14px;opacity:.9}#comoSe summary{cursor:pointer;text-align:center;opacity:.85}#comoSe p{line-height:1.5;margin:8px 0 0}
+#portada .zocalo{justify-self:center;width:min(320px,82vw);height:auto;display:block;border-radius:3px;box-shadow:0 2px 0 #0004}
+#portada .zocalo .h{fill:none;stroke:#13232e;stroke-width:2;stroke-linejoin:round}
+#portada .zocalo use{stroke:#13232e;stroke-width:1.5;stroke-linejoin:round}
+#portada p{font-family:var(--letra)}
 </style>
 </head>
 <body>
@@ -40,9 +44,22 @@ html,body{margin:0;height:100%;background:#0b1020;color:#f4f1e6;font:14px/1.3 sy
 <div id="barraCasa" class="hoja" hidden><div id="bcInfo" style="font-size:13px;opacity:.85;margin:0 4px 8px"></div><div class="fila"><button id="bcEstilo">🎨 Estilo</button><button id="bcComprar">🛋️ Comprar</button><button id="bcGirar">↻ Girar</button><button id="bcQuitar">🗑️ Quitar</button><button id="bcSalir" class="b2">🚪 Salir</button></div></div>
 <div id="portada">
   <h1>MANDA<b>DOS</b></h1>
+  <svg class="zocalo" viewBox="0 0 320 44" aria-hidden="true">
+  <defs><g id="z-casa"><path d="M8 34V20l10-8 10 8v14z"/><path d="M15 34v-7h6v7" class="h"/></g>
+  <g id="z-barca"><path d="M5 27h30l-5 7H10z"/><path d="M20 27V12l9 12z" class="h"/></g>
+  <g id="z-flor"><circle cx="20" cy="20" r="4" class="h"/><path d="M20 10a5 5 0 0 1 0 6 5 5 0 0 1 0-6M20 30a5 5 0 0 1 0-6 5 5 0 0 1 0 6M10 20a5 5 0 0 1 6 0 5 5 0 0 1-6 0M30 20a5 5 0 0 1-6 0 5 5 0 0 1 6 0"/><path d="M20 30v5"/></g>
+  <g id="z-penol"><path d="M10 35c0-14 4-24 10-24s10 10 10 24z"/><path d="M17 15c1 6 1 14 0 20" class="h"/></g></defs>
+  <g class="z">
+    <rect x="0" y="2" width="80" height="40" fill="#d4553a"/><use href="#z-casa" x="22" y="2" fill="#f4efe2"/>
+    <rect x="80" y="2" width="80" height="40" fill="#2f6fae"/><use href="#z-barca" x="100" y="2" fill="#e9b44c"/>
+    <rect x="160" y="2" width="80" height="40" fill="#3f8f5a"/><use href="#z-flor" x="180" y="2" fill="#f4efe2"/>
+    <rect x="240" y="2" width="80" height="40" fill="#e9b44c"/><use href="#z-penol" x="260" y="2" fill="#13232e"/>
+  </g>
+  <path d="M0 2h320M0 42h320M80 2v40M160 2v40M240 2v40" stroke="#13232e" stroke-width="3"/>
+</svg>
   <p>Guatapé es un pueblo real: sus calles, sus casas, el embalse y la Piedra del Peñol salen de datos abiertos, craqueados por el motor. Recoge y entrega mandados contra el reloj, cuida tu energía y tu agua, cambia de vehículo con lo que ganes y entra a las casas a entregar en la mano. Pon tu dirección y diseña tu casa (alguien vive ahí y usa lo que pongas); repara tu bici en los talleres, come en las tiendas, vive lo que te encuentres en el camino y, como alcalde, haz crecer el pueblo.</p>
-  <div class="bts"><button id="jugar">▶ Jugar en Guatapé</button><button id="generado" class="b2">🎲 Mundo nuevo (generado)</button></div>
-  <details id="comoSe"><summary>❓ Cómo se juega (opcional)</summary><p><b>Moverte:</b> arrastra abajo a la izquierda (o flechas / WASD). <b>Saltar ⤒ y turbo ⚡:</b> abajo a la derecha (espacio y Shift). <b>Mirar:</b> arrastra a la derecha; pellizca o usa la rueda para acercar. <b>Mandados:</b> sigue la flecha amarilla y entrega en la mano. <b>Vehículos:</b> 🚲 garaje. <b>Agua:</b> «🏊 Al agua» y mantén 🔽 para bucear. En el juego está en ⚙️ Ajustes.</p></details>
+  <div class="bts"><button id="jugar">Jugar en Guatapé</button><button id="generado" class="b2">Mundo nuevo (generado)</button></div>
+  <details id="comoSe"><summary>Cómo se juega (opcional)</summary><p><b>Moverte:</b> arrastra abajo a la izquierda (o flechas / WASD). <b>Saltar ⤒ y turbo ⚡:</b> abajo a la derecha (espacio y Shift). <b>Mirar:</b> arrastra a la derecha; pellizca o usa la rueda para acercar. <b>Mandados:</b> sigue la flecha amarilla y entrega en la mano. <b>Vehículos:</b> 🚲 garaje. <b>Agua:</b> «🏊 Al agua» y mantén 🔽 para bucear. En el juego está en ⚙️ Ajustes.</p></details>
   <div id="estado">Cargando el mundo…</div>
   <small>Motor City %VERSION% · © colaboradores de OpenStreetMap (ODbL) vía Overture Maps · relieve SRTM/NASA (AWS Terrain Tiles)</small>
 </div>

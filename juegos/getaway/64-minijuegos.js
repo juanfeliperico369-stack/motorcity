@@ -96,9 +96,9 @@ const Minijuegos = {
 .mcui .dialogo.mc-mini .mc-mini-tit b{font-size:16px;line-height:1.15;color:#fff}
 .mcui .dialogo.mc-mini .mc-mini-tit small{font-size:12px;line-height:1.25;color:#d6d1c6;margin-top:2px}
 .mcui .dialogo.mc-mini.familia .mc-mini-tit small{color:#d0e6f5}
-.mcui .dialogo.mc-mini .mc-mini-salir{min-width:48px!important;min-height:48px!important;padding:0 14px!important;border-radius:8px!important;background:#262930!important;color:#fff!important;border:1px solid rgba(255,255,255,.32)!important;font:800 15px/1 system-ui!important;flex:0 0 auto;text-align:center!important}
+.mcui .dialogo.mc-mini .mc-mini-salir{min-width:48px!important;min-height:48px!important;padding:0 14px!important;border-radius:8px!important;background:#262930!important;color:#fff!important;border:1px solid rgba(255,255,255,.32)!important;font:800 15px/1 Atkinson Hyperlegible,system-ui!important;flex:0 0 auto;text-align:center!important}
 .mcui .dialogo.mc-mini .mc-mini-salir:focus-visible{outline:3px solid #ffc23a;outline-offset:2px}
-.mcui .dialogo.mc-mini .mc-mini-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 13px/1.2 system-ui}
+.mcui .dialogo.mc-mini .mc-mini-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 13px/1.2 Atkinson Hyperlegible,system-ui}
 .mcui .dialogo.mc-mini .mc-mini-barra{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}
 .mcui .dialogo.mc-mini .mc-mini-barra i{display:block;height:100%;width:100%;background:#e8a33c;transition:width .1s linear}
 .mcui .dialogo.mc-mini.familia .mc-mini-barra i{background:#9bd341}
@@ -556,7 +556,7 @@ const Minijuegos = {
       g.fillStyle = J.psi > J.maxSeguro ? '#e8483c' : (J.psi >= J.minOk && J.psi <= J.maxOk ? '#9bd341' : '#ffc23a');
       g.fillRect(bx + 4, yVal, bw - 8, by + bh - yVal);
       g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(bx, by, bw, bh);
-      g.fillStyle = '#d8e9f8'; g.font = '700 10px system-ui'; g.textAlign = 'center';
+      g.fillStyle = '#d8e9f8'; g.font = '700 10px Atkinson Hyperlegible,system-ui'; g.textAlign = 'center';
       g.fillText('50–62', bx + bw / 2, by - 8);
       /* Bomba táctil derecha */
       g.fillStyle = '#33526e'; g.fillRect(284, 86, 22, 120);
@@ -584,7 +584,7 @@ const Minijuegos = {
       g.fillStyle = p.ok ? '#9bd341' : (actual ? '#ffc23a' : '#4a647d');
       g.beginPath(); g.arc(p.x, p.y, actual ? 18 : 14, 0, T); g.fill();
       g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.stroke();
-      g.fillStyle = '#102235'; g.font = '800 13px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#102235'; g.font = '800 13px Atkinson Hyperlegible,system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(String(idx + 1), p.x, p.y + 1);
     });
     g.fillStyle = '#2dd4bf'; g.beginPath(); g.arc(J.guia.x, J.guia.y, 16, 0, T); g.fill();
@@ -623,7 +623,7 @@ const PuentearRobo = {
   ofrecer(calor) {
     if (!G.ui || !G.ui.capa || G.hist || G.pausa || Minijuegos.activo) return;
     this.quitar(); this._calor = calor; this._t = 6; this.ofrecidos++;
-    if (!document.getElementById('mcChipCss')) { const st = document.createElement('style'); st.id = 'mcChipCss'; st.textContent = '.mcui .mc-chip{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:0 18px;border-radius:24px;border:2px solid #f2b84b;background:rgba(18,20,26,.92);color:#fff;font:600 15px system-ui,sans-serif;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.4)}.mcui .mc-chip:active{transform:translateX(-50%) scale(.97)}'; document.head.appendChild(st); }
+    if (!document.getElementById('mcChipCss')) { const st = document.createElement('style'); st.id = 'mcChipCss'; st.textContent = '.mcui .mc-chip{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:0 18px;border-radius:24px;border:2px solid #f2b84b;background:rgba(18,20,26,.92);color:#fff;font:600 15px Atkinson Hyperlegible,system-ui,sans-serif;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.4)}.mcui .mc-chip:active{transform:translateX(-50%) scale(.97)}'; document.head.appendChild(st); }
     const b = document.createElement('button'); b.className = 'mc-chip'; b.type = 'button'; b.textContent = '🔌 Puentear: que nadie lo reporte';
     b.onclick = () => { this.quitar(); Minijuegos.abrir('puentear').then(r => { if (!r || !r.ok || !G.busq) return; const B = G.busq; B.heat = Math.max(0, B.heat - this._calor); if (B._nivel) B._nivel(); G.ui.aviso('🔌 Arrancó sin alarma: nadie alcanzó a reportar el robo', 2800, 'minijuego'); MC.emit('puentear:robo', { calor: this._calor }); }); };
     G.ui.capa.appendChild(b); this.chip = b;

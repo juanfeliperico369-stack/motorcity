@@ -11,6 +11,7 @@ const pagina = `<!doctype html><canvas width="320" height="320"></canvas><script
 import * as THREE from '/motor-v6/src/render/three.js';
 import { crearIluminacion } from '/motor-v6/src/render/iluminacion.js';
 import { aplicarFachadas } from '/motor-v6/src/render/fachadas.js';
+import { aplicarVias } from '/motor-v6/src/render/vias.js';
 const errores = []; const ce = console.error; console.error = (...a) => { errores.push(a.join(' ')); ce(...a); };
 const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), preserveDrawingBuffer: true });
 const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, 0.5, 2000);
@@ -26,7 +27,20 @@ const medir = () => { const gl = renderer.getContext(), px = new Uint8Array(320 
   let muro = 0, calidos = 0, m = 0; for (let y = 40; y < 280; y++) for (let x = 60; x < 260; x++) { const k = (y * 320 + x) * 4, r = px[k], gg = px[k + 1], b = px[k + 2]; muro += r + gg + b; m++; if (r > 140 && r > b + 25) calidos++; }
   return { muro: muro / m / 3, calidos }; };
 const foto = h => { luz.hora(h); luz.seguir(0, 0, 0, cam); renderer.render(escena, cam); return { ...medir(), noche: luz.noche, exposicion: renderer.toneMappingExposure }; };
-window.resultado = { dia: foto(14), noche: foto(21), tarde: foto(17.7), errores, programas: renderer.info.programs.length };
+const r0 = { dia: foto(14), noche: foto(21), tarde: foto(17.7) };
+/* la vía: 60 m de asfalto vista desde arriba, seca y mojada, de día y de noche */
+const gv = new THREE.PlaneGeometry(60, 8, 60, 2); gv.rotateX(-Math.PI / 2);
+const pv = gv.attributes.position, av = new Float32Array(pv.count * 4);
+for (let i = 0; i < pv.count; i++) av.set([pv.getX(i) + 30, pv.getZ(i) / 4, 60, 0], i * 4);
+gv.setAttribute('aVia', new THREE.BufferAttribute(av, 4));
+const via = new THREE.Mesh(gv, aplicarVias(new THREE.MeshStandardMaterial({ color: 0x4a4c50, roughness: 0.92 }))); via.position.set(500, 0, 0); escena.add(via);
+const camV = new THREE.PerspectiveCamera(70, 1, 0.5, 400); camV.position.set(500, 26, 0.01); camV.lookAt(500, 0, 0);
+const fotoVia = (h, m) => { luz.hora(h); luz.mojado(m); luz.seguir(500, 0, 0, camV); renderer.render(escena, camV);
+  const gl = renderer.getContext(), px = new Uint8Array(320 * 320 * 4); gl.readPixels(0, 0, 320, 320, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  const cols = []; for (let x = 20; x < 300; x += 4) { let c = 0; for (let y = 150; y < 170; y++) { const k = (y * 320 + x) * 4; c += px[k] + px[k + 1] + px[k + 2]; } cols.push(c / 60); }
+  return { media: cols.reduce((a, b) => a + b, 0) / cols.length, rango: Math.max(...cols) - Math.min(...cols) }; };
+const viaSeca = fotoVia(14, 0), viaMojada = fotoVia(14, 1), viaNoche = fotoVia(21, 0); luz.mojado(0);
+window.resultado = { ...r0, viaSeca, viaMojada, viaNoche, errores, programas: renderer.info.programs.length };
 </script>`;
 const server = createServer(async (req, res) => {
   const p = new URL(req.url, 'http://x').pathname;
@@ -49,5 +63,7 @@ try {
   assert.ok(r.dia.muro > r.noche.muro + 30, 'de noche el muro está más oscuro');
   assert.ok(r.noche.calidos > 800 && r.noche.calidos < 48000 * 0.4, 'de noche se encienden ventanas cálidas');
   assert.ok(r.tarde.muro > 20, 'al atardecer todavía hay luz');
-  console.log('✓ acabados: cielo y fachadas compilan; día ' + r.dia.muro.toFixed(0) + ', atardecer ' + r.tarde.muro.toFixed(0) + ', noche ' + r.noche.muro.toFixed(0) + ' con ' + r.noche.calidos + ' píxeles de ventanas encendidas');
+  assert.ok(r.viaMojada.media < r.viaSeca.media - 6, 'el asfalto mojado se ve más oscuro');
+  assert.ok(r.viaNoche.rango > 12, 'de noche los faroles dejan charcos de luz a lo largo de la vía');
+  console.log('✓ acabados: cielo y fachadas compilan; día ' + r.dia.muro.toFixed(0) + ', atardecer ' + r.tarde.muro.toFixed(0) + ', noche ' + r.noche.muro.toFixed(0) + ' con ' + r.noche.calidos + ' píxeles de ventanas encendidas; vía seca ' + r.viaSeca.media.toFixed(0) + ', mojada ' + r.viaMojada.media.toFixed(0) + ', faroles de noche con un rango de ' + r.viaNoche.rango.toFixed(0));
 } finally { await browser?.close(); server.close(); }

@@ -1,5 +1,5 @@
 {
- "version": "6.4.0",
+ "version": "6.5.0",
  "nota": "Contrato público de Motor City 6: lo que exporta cada módulo. Lo genera herramientas/api-motor6.mjs; lo comprueba --comprobar en la CI.",
  "modulos": {
   "src/camara.js": [
@@ -202,6 +202,7 @@
    "render_oclusion",
    "render_sol",
    "render_utileria",
+   "render_vias",
    "sonido_emisoras",
    "sonido_guardian",
    "sonido_rodar"
@@ -345,6 +346,7 @@
    "CapaUtileria"
   ],
   "src/render/vias.js": [
+   "MOJADO_VIAS",
    "aplicarSuelo",
    "aplicarVias"
   ],

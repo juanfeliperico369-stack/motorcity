@@ -2,7 +2,7 @@
    Turno Cero y los juegos nuevos entran al motor por aquí. Cada módulo va con su nombre de carpeta y archivo:
    import { fisica_manejoCarrera } from "./motor/src/index.js". Lo que exporta cada uno está en ../API.json.
    Run City puede seguir importando por ruta: el contrato (API.json) cubre las dos formas. */
-export const VERSION = '6.4.0';
+export const VERSION = '6.5.0';
 export * as nucleo_bucle from './nucleo/bucle.js';
 export * as nucleo_calidad from './nucleo/calidad.js';
 export * as nucleo_guardado from './nucleo/guardado.js';
@@ -44,3 +44,4 @@ export * as nucleo_medidor from './nucleo/medidor.js';
 export * as render_lod from './render/lod.js';
 export * as render_sol from './render/sol.js';
 export * as render_fachadas from './render/fachadas.js';
+export * as render_vias from './render/vias.js';

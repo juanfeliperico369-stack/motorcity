@@ -5,6 +5,11 @@
    Atributo (lo pone mundo/sectores-3d.js): aVia = (metros a lo largo, lado de −1 a 1, largo del tramo, cebras: 1 al
    empezar, 2 al terminar, 3 las dos). Opciones: { ciclovia } para la ciclorruta (líneas blancas, sin amarilla). */
 
+import { NOCHE_FACHADAS } from './fachadas.js';
+/* 6.5.0 · lo que comparten todas las vías: MOJADO_VIAS (0 seco … 1 recién llovido) lo mueve luz.mojado(); la noche es la de
+   las fachadas (luz.hora). */
+export const MOJADO_VIAS = { value: 0 };
+
 /* el largo del tramo y sus cebras van sin interpolar («flat»): son del tramo, no del punto */
 const VERTICE = /* glsl */`
 attribute vec4 aVia;
@@ -14,7 +19,9 @@ varying vec2 vVia; flat varying vec2 vViaTramo; varying vec3 vViaMundo;
 float viaBanda(float f, float a, float b, float w) { return smoothstep(a - w, a + w, f) * (1.0 - smoothstep(b - w, b + w, f)); }
 float viaHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float viaRuido(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(viaHash(i), viaHash(i + vec2(1.0, 0.0)), f.x), mix(viaHash(i + vec2(0.0, 1.0)), viaHash(i + vec2(1.0, 1.0)), f.x), f.y); }`;
+  return mix(mix(viaHash(i), viaHash(i + vec2(1.0, 0.0)), f.x), mix(viaHash(i + vec2(0.0, 1.0)), viaHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+uniform float uViaMojado; uniform float uViaNoche;
+float viaRugoso = -1.0; float viaFarol = 0.0;`;
 const PATRON = (ciclovia) => /* glsl */`
   {
     float s = vVia.x, t = vVia.y, largo = max(vViaTramo.x, 0.01), cebras = vViaTramo.y;
@@ -41,6 +48,18 @@ const PATRON = (ciclovia) => /* glsl */`
     color = mix(color, amarillo, centro * (1.0 - lejos * 0.5));
     color = mix(color, blanco, max(borde, cebra) * (1.0 - lejos * 0.5));
     color = mix(color, vec3(0.62, 0.61, 0.58), bordillo);`}
+    /* mojado y faroles solo cuestan cuando hay lluvia o noche (las condiciones son uniformes: el celular no paga la rama) */
+    if (uViaMojado > 0.001) {
+      /* el asfalto se oscurece y brilla; en las partes bajas (ruido grande) quedan charcos que son casi espejo */
+      float charco = smoothstep(0.58, 0.72, viaRuido(vViaMundo.xz * 0.16) * 0.75 + viaRuido(vViaMundo.xz * 0.9) * 0.25) * step(abs(t), 0.9) * uViaMojado;
+      color *= mix(1.0, 0.66, uViaMojado) * (1.0 - 0.25 * charco);
+      viaRugoso = mix(0.92, 0.38, uViaMojado) * (1.0 - 0.8 * charco);
+    }
+    if (uViaNoche > 0.001) {
+      /* los faroles: un charco de luz cálida cada 30 m, alternando de lado; de lejos se vuelve un brillo parejo */
+      float ds = (fract(s / 30.0 + 0.5) - 0.5) * 30.0, lado = mod(floor(s / 30.0 + 0.5), 2.0) * 2.0 - 1.0;
+      viaFarol = mix(exp(-ds * ds / 42.0) * (0.45 + 0.55 * smoothstep(-1.2, 1.0, t * lado)), 0.32, lejos) * uViaNoche * (1.0 + 0.6 * uViaMojado);
+    }
     diffuseColor.rgb = color;
   }`;
 
@@ -53,10 +72,13 @@ export function aplicarVias(material, { ciclovia = false } = {}) {
     previo?.call(material, sh, r);
     sh.vertexShader = VERTICE + '\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vVia = aVia.xy; vViaTramo = aVia.zw; vViaMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
-    sh.fragmentShader = FRAGMENTO + '\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + PATRON(ciclovia));
+    sh.uniforms.uViaMojado = MOJADO_VIAS; sh.uniforms.uViaNoche = NOCHE_FACHADAS;
+    sh.fragmentShader = FRAGMENTO + '\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + PATRON(ciclovia))
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  if (viaRugoso >= 0.0) roughnessFactor = viaRugoso;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vec3(1.0, 0.55, 0.2) * viaFarol * 0.22;');
   };
   const clave = material.customProgramCacheKey?.bind(material);
-  material.customProgramCacheKey = () => (clave ? clave() : '') + (ciclovia ? '|ciclovia' : '|via');
+  material.customProgramCacheKey = () => (clave ? clave() : '') + (ciclovia ? '|ciclovia2' : '|via2');
   material.needsUpdate = true;
   return material;
 }

@@ -26,6 +26,12 @@
 > 4. la última entrada de `CONTEXTO-RELEVO.md` y de `BITACORA.md`;
 > 5. si vas a tocar Turno Cero, `docs/turno-cero/BIBLIA-TURNO-CERO.md`.
 >
+> **Diseño (el autor, 25‑dic): nada que parezca hecho por IA.**
+> - Las letras son Bricolage Grotesque para títulos y Atkinson Hyperlegible para textos (`arte/fuentes/`, OFL, incrustadas): `var(--letra-titulo)` y `var(--letra)`. Nunca `system-ui` solo.
+> - Los íconos van dibujados en SVG, nunca emojis en las portadas.
+> - Sin neón ni degradados de plantilla: la paleta sale del lugar del juego.
+> - Se detalla lo que hay; no se rehace todo.
+>
 > **Antes de trabajar:** integra las skills con `node motor.mjs skills --integrar --agente <tu-agente>` (`docs/PROMPT-SKILLS.md`) y corre las pruebas para ver el punto de partida:
 > - `node motor.mjs construir`;
 > - `node motor.mjs prueba` y `node motor.mjs prueba --navegador`;

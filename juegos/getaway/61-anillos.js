@@ -215,7 +215,7 @@ const AnillosVuelo = {
       const pc = pr(info.x, info.y, 2.5);
       if (pc) {
         const txt = info.icono + ' ' + (prog > .02 ? Math.min(100, Math.round(prog * 100)) + ' %' : (info.fase === 0 ? 'RECOGER' : 'ENTREGAR'));
-        g.font = '800 ' + Math.round(12 * d) + 'px system-ui, sans-serif';
+        g.font = '800 ' + Math.round(12 * d) + 'px Atkinson Hyperlegible,system-ui, sans-serif';
         g.textAlign = 'center';
         g.lineWidth = 3.5 * d;
         g.strokeStyle = 'rgba(12,14,20,.9)';
@@ -236,7 +236,7 @@ const AnillosVuelo = {
       st.textContent =
         '.mcui .vuelo-ctl{position:absolute;right:8px;top:454px;display:flex;flex-direction:column;gap:6px;width:clamp(48px,calc(20vw - 10px),66px);pointer-events:auto;z-index:22}' +
         '.mcui .vuelo-ctl[hidden]{display:none!important}' +
-        '.mcui .vuelo-ctl button{box-sizing:border-box;width:100%;min-width:48px;min-height:48px;padding:4px 2px;border-radius:var(--r,6px);border:1px solid var(--b,rgba(236,230,218,.22));background:var(--f,rgba(12,12,14,.86));color:var(--t,#ece6da);font:700 18px/1 system-ui,sans-serif;cursor:pointer;touch-action:none}' +
+        '.mcui .vuelo-ctl button{box-sizing:border-box;width:100%;min-width:48px;min-height:48px;padding:4px 2px;border-radius:var(--r,6px);border:1px solid var(--b,rgba(236,230,218,.22));background:var(--f,rgba(12,12,14,.86));color:var(--t,#ece6da);font:700 18px/1 Atkinson Hyperlegible,system-ui,sans-serif;cursor:pointer;touch-action:none}' +
         '.mcui .vuelo-ctl button.on{background:var(--a,#e8a33c);color:#0c0e14;border-color:#fff}' +
         '.mcui .vuelo-ctl button small{display:block;font-size:10px;opacity:.9;margin-top:2px}' +
         '.mc-zurdo .mcui .vuelo-ctl{right:auto;left:8px}' +

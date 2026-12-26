@@ -53,9 +53,9 @@ const Viva = {
   capa(g, pr, d = 1) {
     const CV = MC.CiudadViva, C = G.cuerpo; if (!CV || !C) return; let n = 0;
     g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; const fuera = q => !q || q[0] < -40 || q[0] > G.W + 40 || q[1] < -40 || q[1] > G.H + 40;
-    for (const p of G.E.peatones || []) { if (!p.reac || p._caido || Math.hypot(p.x - C.x, p.y - C.y) > 70) continue; const q = pr(p.x, p.y, 2.25); if (fuera(q)) continue; g.font = 18 * d + 'px system-ui, sans-serif'; g.fillText(p.reac.tipo === 'llama' ? '📞' : p.reac.tipo === 'huye' ? '💨' : p.reac.tipo === 'ayuda' ? '🩹' : '❗', q[0], q[1]); n++; }
+    for (const p of G.E.peatones || []) { if (!p.reac || p._caido || Math.hypot(p.x - C.x, p.y - C.y) > 70) continue; const q = pr(p.x, p.y, 2.25); if (fuera(q)) continue; g.font = 18 * d + 'px Atkinson Hyperlegible,system-ui, sans-serif'; g.fillText(p.reac.tipo === 'llama' ? '📞' : p.reac.tipo === 'huye' ? '💨' : p.reac.tipo === 'ayuda' ? '🩹' : '❗', q[0], q[1]); n++; }
     for (const D of CV.dichos) { const p = D.p; if (!p || Math.hypot(p.x - C.x, p.y - C.y) > 90) continue; const q = pr(p.x, p.y, 2.7); if (fuera(q)) continue;
-      const a = Math.min(1, D.t * 2), txt = D.texto, k = d, w = Math.min(200, 14 + txt.length * 6.6) * k; g.globalAlpha = a; g.font = '600 ' + 13 * k + 'px system-ui, sans-serif'; n++;
+      const a = Math.min(1, D.t * 2), txt = D.texto, k = d, w = Math.min(200, 14 + txt.length * 6.6) * k; g.globalAlpha = a; g.font = '600 ' + 13 * k + 'px Atkinson Hyperlegible,system-ui, sans-serif'; n++;
       const lineas = []; let lin = ''; for (const pal of txt.split(' ')) { if ((lin + ' ' + pal).length * 6.6 * k > w - 16 * k && lin) { lineas.push(lin); lin = pal; } else lin = lin ? lin + ' ' + pal : pal; } lineas.push(lin);
       const h = (10 + lineas.length * 16) * k, x0 = q[0] - w / 2, y0 = q[1] - h - 8 * k;
       g.fillStyle = 'rgba(255,255,255,.94)'; g.strokeStyle = 'rgba(12,14,20,.85)'; g.lineWidth = 2 * k; g.beginPath(); g.roundRect ? g.roundRect(x0, y0, w, h, 9 * k) : g.rect(x0, y0, w, h); g.moveTo(q[0] - 6 * k, y0 + h); g.lineTo(q[0], y0 + h + 8 * k); g.lineTo(q[0] + 6 * k, y0 + h); g.fill(); g.stroke();

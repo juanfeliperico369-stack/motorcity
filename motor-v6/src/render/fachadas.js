@@ -153,13 +153,16 @@ const PATRON = /* glsl */`
         }
       }
       /* el vidrio refleja el cielo según el ángulo (Fresnel de Schlick): de frente se ve adentro, de canto es un espejo */
+      if (fachVidrio > 0.001) {
       vec3 vista = normalize(cameraPosition - vFachMundo);
       float fres = 0.04 + 0.96 * pow(1.0 - clamp(dot(nrm, vista), 0.0, 1.0), 5.0);
       vec3 refl = reflect(-vista, nrm);
       vec3 reflejo = mix(uFachHorizonte, uFachCenit, clamp(refl.y * 1.4, 0.0, 1.0));
       color = mix(color, reflejo, fachVidrio * clamp(fres * 0.9 + 0.08, 0.0, 0.85));
-      /* la intemperie: manchas grandes y suaves de humedad y polvo, y el salpicado al pie del muro */
-      float mancha = fachRuido(vec2(u, y) / 3.1 + semilla * 7.0) * 0.6 + fachRuido(vec2(u, y) / 0.9) * 0.4;
+      }
+      /* la intemperie: manchas grandes y suaves de humedad y polvo, y el salpicado al pie del muro; de muy lejos basta la grande */
+      float mancha = fachRuido(vec2(u, y) / 3.1 + semilla * 7.0);
+      if (lejos < 0.98) mancha = mancha * 0.6 + fachRuido(vec2(u, y) / 0.9) * 0.4;
       color *= 0.94 + 0.09 * mancha;
       color *= mix(0.88, 1.0, smoothstep(0.1, 1.1, y - vFachada.x));
       /* la sombra de contacto al pie del muro y bajo la cornisa */
