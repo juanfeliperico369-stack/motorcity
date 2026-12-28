@@ -11,7 +11,8 @@ const BASE = path.resolve(process.argv[2] || path.join(KIT, '..', '..', '..'));
 const ORIGEN = {   /* repositorio de origen → skills que reparte (por prefijo o nombre exacto) */
   motorcity: [/^motor-city-/], 'Run-City': [/^run-city-/, /^plan-vivo-y-relevo$/], RunRunZero: [/^run-scooter-/],
   MetroZero: [/^el-metro-(desarrollo|arte|calidad-movil)$/, /^medellin-fiel$/, /^coordinacion-multi-ia$/],
-  doczero: [/^doc-element-desarrollo$/, /^metodo-del-autor$/], RobloxPower: [/^nucleo-unico-3d-roblox$/], unonexus: [/^industry-art$/]
+  doczero: [/^doc-element-desarrollo$/, /^metodo-del-autor$/], RobloxPower: [/^nucleo-unico-3d-roblox$/], unonexus: [/^industry-art$/],
+  'Space-No-Limits': [/^space-no-limits-desarrollo$/]
 };
 const repoDir = n => fs.readdirSync(BASE).find(d => d.toLowerCase() === n.toLowerCase());
 const skills = [['protocolo-autor', path.join(KIT, 'protocolo-autor')]];
