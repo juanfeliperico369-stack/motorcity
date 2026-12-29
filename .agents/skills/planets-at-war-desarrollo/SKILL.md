@@ -23,6 +23,9 @@ JavaScript plano que `tools/construir.mjs` une en un solo HTML, en el orden de `
 | Viñetas y planetas | `juego/src/dibujo.js` |
 | Menús | `juego/src/pantallas.js` |
 
+## La luz
+`juego/comun/luz.js` es el motor (igual en los dos juegos) y `juego/src/luz3d.js` lo usa. `Luz.lista()` dice si se puede; si no, se ve el dibujo clásico, que nunca se borra. Si cambias un dibujo que informa, cámbialo en los dos. Comprueba con `npm run luz [carpeta]`, que también guarda capturas.
+
 ## Guardado
 Llave `planetsatwar.v4`. Se agregan campos con valor por defecto; nunca se borran ni cambian de sentido. Una partida importada se limpia antes de usarse.
 
