@@ -27,6 +27,9 @@ JavaScript plano que `tools/construir.mjs` une en un solo HTML, en el orden de `
 ## Red
 Quien invita manda y envía fotos del estado; la otra persona envía solo su dedo. Todo mensaje recibido se valida y se limita: puede venir manipulado.
 
+## La luz
+`juego/comun/luz.js` es el motor (igual en los dos juegos) y `juego/src/relieve.js` lo usa. `Luz.lista()` dice si se puede; si no, se ve el dibujo clásico, que nunca se borra. Si cambias un dibujo que informa, cámbialo en los dos. Comprueba con `npm run luz [carpeta]`, que también guarda capturas.
+
 ## Guardado
 Llave `duoblaster.v1`. Se agregan campos con valor por defecto; nunca se borran.
 
