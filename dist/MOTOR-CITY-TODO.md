@@ -1,4 +1,4 @@
-<!-- Generado por node motor.mjs documento · Motor City 5.11.0 · no se edita a mano: edita los documentos de origen -->
+<!-- Generado por node motor.mjs documento · Motor City 5.12.0 · no se edita a mano: edita los documentos de origen -->
 
 # La biblia de Motor City y Turno Cero
 
@@ -1535,6 +1535,21 @@ Integración en rama ia/chatgpt/r1-fachadas-medellin. Ver reportes/2026-11-22-co
 - Hecho: el sol según la hora (`render/sol.js`), `luz.hora(h)` con el cielo, el halo y el disco del sol, y en las fachadas el vidrio con reflejo, las ventanas de noche y la intemperie.
 - Uso en un juego: `luz.hora(17.5)` para el atardecer. Las fachadas siguen solas a la luz.
 - Siguiente idea para el motor: suelo mojado con charcos y reflejos, faroles de noche en las vías, y niebla que se tiña hacia el sol.
+
+## 25‑dic‑2026 · Claude (sección del motor) · 5.11.0 y 6.5.0, diseño propio
+- **Pedido del autor:** diseños que no parezcan hechos por IA, con tipografías nuevas y detalles en vez de cambiarlo todo. Además, terminar lo que faltara, optimizar y entregarlo todo.
+- **Las letras:**
+  - viven en `arte/fuentes/` (OFL) y el constructor las incrusta (`conFuentes` en `herramientas/construir.mjs`);
+  - en CSS se usan con `var(--letra)` y `var(--letra-titulo)`;
+  - en el lienzo se escribe `'700 13px Atkinson Hyperlegible,system-ui'`.
+- **Reglas de diseño que quedan:**
+  - nada de emojis como íconos en las portadas: se usan los `<symbol>` de `juegos/getaway/index.html` (`.ico`);
+  - nada de neón ni de degradados de plantilla;
+  - la paleta sale del lugar del juego, como los zócalos de Guatapé en Mandados.
+- **Lo que sigue sin hacer, por qué:**
+  - M5, la llave estable de la APK: espera el secreto del autor;
+  - la respuesta en `Todo`: esta sesión no tiene acceso a ese repositorio;
+  - que Run City y Turno Cero traigan la 6.5.0: lo decide cada sección.
 
 
 # MOTOR CITY · Documento único
@@ -6015,6 +6030,25 @@ La guía completa, con el porqué de cada paso, está en `SECURITY.md` del repos
 
 # ANEXO I. Bitácora (`BITACORA.md`)
 
+
+### 25-dic-2026 · Motor City 5.11.0 y 6.5.0: diseño propio, letras nuevas y lo que faltaba de los acabados
+- **Letras:** Bricolage Grotesque en los títulos y Atkinson Hyperlegible en los textos y las cifras, ambas con licencia OFL y en `arte/fuentes/`. El constructor las incrusta en cada HTML, así que funcionan sin internet. También van en el HUD (`MC.UI`) y en los textos del lienzo.
+- **Turno Cero:**
+  - íconos propios dibujados (volante, bandera, llave, expediente, ciudad, dron, pin) en vez de emojis;
+  - el menú como una hoja de ruta numerada del 01 al 06;
+  - el sello de «Solo para adultos» como un timbre;
+  - el subtítulo ya no se parte mal.
+- **Mandados:**
+  - sin el verde neón: los colores de Guatapé (ocre, teja, azul y verde);
+  - una franja de zócalos dibujada (casa, barca, flor y el Peñol), con diseño propio;
+  - botones sin emojis.
+- **El HUD del tema `motorcity`:** de neón verde y magenta a ocre y teja.
+- **6.5.0:**
+  - el suelo mojado (`luz.mojado`), con charcos;
+  - los faroles de noche en las vías;
+  - la niebla que se tiñe hacia el sol.
+- **Optimización:** la lluvia y los faroles solo cuestan con lluvia o de noche; en las fachadas, el reflejo solo se calcula en el vidrio y la mancha fina solo de cerca.
+- **Pruebas:** `node motor.mjs prueba` (146 bien), `verificar` sin fallas y `acabados-navegador.mjs` (fachadas, vía seca y mojada, faroles). Estado: Completado.
 
 ### 25-dic-2026 · Motor City 6.4.0: acabados realistas
 - `render/sol.js`: el sol de Medellín según la hora y el día, con el color de la masa de aire. Da el perfil completo de la luz.

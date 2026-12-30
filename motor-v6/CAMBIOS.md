@@ -7,6 +7,19 @@ Versión semántica sobre el contrato `API.json` (lo que exporta cada módulo de
 
 Cómo lo trae cada juego: Run City con `node herramientas/traer-motor.mjs` (copia `src/` a un commit fijo con sus huellas); los demás, igual.
 
+## 6.6.0 · 29‑dic‑2026 · el render completo: posproceso, cielo físico, PBR, reflejos, partículas y geometría
+Lo que pidió el autor, sin perder la propuesta de arte (el etalonaje sale de presets propios: tarde, noche, lluvia, grabado):
+- `render/posproceso.js` (`crearPosproceso`, `PRESETS`): la hoja final en HDR. Resplandor emisivo (bloom en tres escalones), luz volumétrica (rayos del sol), niebla volumétrica de altura con ruido y dispersión atmosférica (Henyey‑Greenstein y Rayleigh), oclusión ambiental en pantalla, desenfoque de movimiento por reproyección, mapeo de tonos ACES y etalonaje (balance, levantar/gamma/ganancia, contraste, saturación, sombras y luces teñidas, viñeta, tramado). Calidad alta, media o baja.
+- `render/cielo-atmosfera.js` (`crearCieloAtmosfera`): dispersión atmosférica de Rayleigh y Mie, nubes volumétricas por marcha de rayos (14 u 8 pasos, o planas en baja), montañas del valle con luces de barrio, estrellas y luna. El mismo cielo se hornea como HDRI en `escena.environment`, para la luz ambiental y los reflejos PBR. Sigue solo a `luz.hora(h)`.
+- `render/pbr.js` (`texturaPBR`, `aplicarPBR`): texturas PBR sin imágenes (color, mapa de normales, rugosidad y oclusión), salidas de la misma altura y sin costura. Doce superficies de la ciudad: asfalto, concreto, ladrillo, adoquín, pañete, madera, teja, metal, pintura, pasto, tierra y roca.
+- `render/ruido.js` (`RUIDO_GLSL`, `ruido2`, `fbm2`, `celdas2`): el ruido procedural común, igual en GLSL y en JS.
+- `render/materiales-pro.js`: luz de borde fresca (fresnel), dispersión subsuperficial, cáusticas, resplandor emisivo de alto rango y sombras direccionales suaves (VSM o PCF). Los parches se suman a los que ya tenga el material.
+- `render/reflejo-planar.js` (`crearReflejoPlanar`): reflejo planar con plano de corte oblicuo, Fresnel y rugosidad, para el agua y el piso mojado.
+- `render/particulas.js` (`crearParticulas`, `RECETAS`): partículas en la tarjeta, en un anillo fijo. Siete recetas: chispas, humo, polvo, lluvia, hojas, nitro y salpicón.
+- `render/geometria-procedural.js`: rocas, árboles del valle (guayacán, rosado, ceiba, eucalipto, palma), montañas para el horizonte y nubes de bulto, por semilla.
+- `render/iluminacion.js`: funciona sin `escena.fog` (para usar la niebla del posproceso).
+- Pruebas: `render-pro.mjs` (36, sin navegador) y `render-pro-navegador.mjs` (13 técnicas encendidas contra apagadas en Chromium).
+
 ## 6.5.0 · 25‑dic‑2026 · el suelo mojado, los faroles y la niebla hacia el sol
 - `render/vias.js`: `MOJADO_VIAS` y `luz.mojado(v)`. El asfalto mojado se oscurece y brilla, con charcos casi espejo. De noche, los faroles dejan un charco de luz cálida cada 30 m, alternando de lado, y de lejos se vuelve un brillo parejo.
 - `render/iluminacion.js`: la niebla se tiñe del color del sol al mirar hacia él y vuelve a su color de espaldas. Se calcula en `seguir()`, sin memoria nueva por cuadro.

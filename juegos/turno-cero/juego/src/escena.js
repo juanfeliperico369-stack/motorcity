@@ -24,6 +24,9 @@ import { aplicarPose } from '../../../../motor-v6/src/camara/three.js';
 import { Obstaculos, proyectar } from '../../../../motor-v6/src/camara/geometria.js';
 import { crearOclusion } from '../../../../motor-v6/src/render/oclusion.js';
 import { crearIluminacion, PERFIL_LUZ } from '../../../../motor-v6/src/render/iluminacion.js';
+import { crearPosproceso } from '../../../../motor-v6/src/render/posproceso.js';
+import { crearCieloAtmosfera } from '../../../../motor-v6/src/render/cielo-atmosfera.js';
+import { sincronizarPro } from '../../../../motor-v6/src/render/materiales-pro.js';
 import { Controles } from '../../../../motor-v6/src/entrada/controles.js';
 import { ajustesControl } from '../../../../motor-v6/src/entrada/preferencias.js';
 import { ESQUEMAS } from '../../../../motor-v6/src/entrada/esquemas.js';
@@ -68,15 +71,20 @@ export async function iniciar({ datos }) {
   /* ---- el dibujo ---- */
   const renderer = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: false, powerPreference: 'high-performance' });
   const nivelLuz = v => (v >= 1 ? 'alta' : v >= 0.75 ? 'media' : 'baja');
-  let luz = null;
-  const calidad = new Calidad({ maximo: Math.min(1.5, devicePixelRatio || 1), alCambiar: v => { renderer.setPixelRatio(v); renderer.setSize(innerWidth, innerHeight, false); luz?.calidad(nivelLuz(v)); } });
+  let luz = null, cielo = null, post = null;
+  /* la calidad manda en todo el acabado: luz y sombras, cielo (nubes a pasos o planas) y la hoja final (en baja no hay hoja) */
+  const ponerNivel = n => { luz?.calidad(n); cielo?.cambiarCalidad(n); if (post) { post.cambiarCalidad(n); post.activo = n !== 'baja'; } };
+  const calidad = new Calidad({ maximo: Math.min(1.5, devicePixelRatio || 1), alCambiar: v => { renderer.setPixelRatio(v); renderer.setSize(innerWidth, innerHeight, false); ponerNivel(nivelLuz(v)); } });
   renderer.setPixelRatio(calidad.valor);
   const escena = new THREE.Scene();
   const marco = new MarcoTerritorial({ norteCorrecto: true });
   const mundoEscena = marco.raiz(THREE, escena);
   const dir = PERFIL_LUZ.sol.direccion;
   luz = crearIluminacion({ renderer, escena, perfil: { sol: { direccion: [dir[0], dir[1], -dir[2]] } } });
-  luz.calidad(nivelLuz(calidad.valor));
+  cielo = crearCieloAtmosfera({ renderer, escena, luz, calidad: nivelLuz(calidad.valor) });
+  post = crearPosproceso(renderer, { calidad: nivelLuz(calidad.valor), preset: 'tarde' });
+  Object.assign(post.ajustes.niebla, { densidad: 0.0007, ruido: 0.35 });
+  ponerNivel(nivelLuz(calidad.valor));
   /* la calidad a gusto: automática (el regulador decide) o fija; se recuerda en este celular */
   const CALIDADES = [null, 'alta', 'media', 'baja'], RESOLUCION = { alta: Math.min(1.5, devicePixelRatio || 1), media: 1, baja: 0.7 };
   let calidadFija = null;
@@ -85,7 +93,7 @@ export async function iniciar({ datos }) {
     calidadFija = c;
     try { if (c) localStorage.setItem('turno-cero.calidad', c); else localStorage.removeItem('turno-cero.calidad'); } catch { /* sin almacenamiento */ }
     renderer.setPixelRatio(c ? RESOLUCION[c] : calidad.valor); renderer.setSize(innerWidth, innerHeight, false);
-    luz.calidad(c || nivelLuz(calidad.valor));
+    ponerNivel(c || nivelLuz(calidad.valor));
   };
   if (calidadFija) fijarCalidad(calidadFija);
 
@@ -408,7 +416,7 @@ export async function iniciar({ datos }) {
     huida.dibujar(dt, estado, pA.y, avatar, threeCam); huida.interfaz(!aPie(V), listo);
     oc.actualizar(marco.oclusion(pose.oclusion));
     luz.seguir(avatar.position.x, avatar.position.y, avatar.position.z, threeCam);
-    renderer.render(escena, threeCam); cuadros++;
+    cielo.actualizar(threeCam, dt); sincronizarPro(luz, dt); post.desdeLuz(luz); post.render(escena, threeCam, dt); cuadros++;
     /* las medidas honestas de cada cuadro, para las pruebas: la cámara dentro de un edificio y el jugador fuera de la pantalla */
     if (listo) {
       if (obst.contiene(pose.ojo, 0) !== null) medidas.dentro++;

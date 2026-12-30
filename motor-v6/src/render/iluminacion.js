@@ -74,7 +74,7 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
       sol.target.position.set(der.x * a + arr.x * b + f.x * c, der.y * a + arr.y * b + f.y * c, der.z * a + arr.z * b + f.z * c);
       sol.position.copy(sol.target.position).addScaledVector(dir, 320);
       sol.target.updateMatrixWorld();
-      if (camara) {
+      if (camara && escena.fog) {
         /* la niebla se tiñe del sol al mirar hacia él (el aire iluminado de frente), y vuelve a su color de espaldas */
         camara.getWorldDirection(mira); mira.y = 0; const lm = mira.length(), hs = Math.hypot(dir.x, dir.z);
         const k = lm > 1e-4 && hs > 1e-4 ? Math.max(0, (mira.x * dir.x + mira.z * dir.z) / (lm * hs)) : 0;
@@ -91,7 +91,7 @@ export function crearIluminacion({ renderer, escena, perfil = {} } = {}) {
       const u = cielo.material.uniforms;
       u.uCenit.value.set(Q.cielo.cenit); u.uHorizonte.value.set(Q.cielo.horizonte); u.uSolDir.value.copy(dir);
       u.uSolColor.value.set(Q.sol.color); u.uSolBrillo.value = Math.min(1, Q.sol.intensidad / 2.55) * (1 - (cambio.noche ?? 0));
-      escena.fog.color.set(Q.niebla.color); escena.background.set(Q.cielo.horizonte);
+      escena.fog?.color.set(Q.niebla.color); escena.background?.isColor && escena.background.set(Q.cielo.horizonte);
       renderer.toneMappingExposure = Q.exposicion;
       luz.noche = cambio.noche ?? luz.noche; NOCHE_FACHADAS.value = luz.noche; cieloFachadas(Q.cielo.cenit, Q.cielo.horizonte);
       if (ultimo) luz.seguir(...ultimo);
