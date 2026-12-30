@@ -13,3 +13,28 @@ const ORIGEN = {   /* repositorio de origen → skills que reparte (por prefijo 
   MetroZero: [/^el-metro-(desarrollo|arte|calidad-movil)$/, /^medellin-fiel$/, /^coordinacion-multi-ia$/],
   doczero: [/^doc-element-desarrollo$/, /^metodo-del-autor$/], RobloxPower: [/^nucleo-unico-3d-roblox$/], unonexus: [/^industry-art$/], Planet: [/^planets-at-war-/], Duo: [/^duo-blaster-/],
   mazmorra: [/^mazmorra-desarrollo$/]
+};
+const repoDir = n => fs.readdirSync(BASE).find(d => d.toLowerCase() === n.toLowerCase());
+const skills = [['protocolo-autor', path.join(KIT, 'protocolo-autor')]];
+for (const [repo, pats] of Object.entries(ORIGEN)) {
+  const d = repoDir(repo); if (!d) { console.warn('aviso: no está clonado', repo); continue; }
+  const s = path.join(BASE, d, '.claude', 'skills'); if (!fs.existsSync(s)) continue;
+  for (const k of fs.readdirSync(s)) if (pats.some(p => p.test(k)) && fs.existsSync(path.join(s, k, 'SKILL.md'))) skills.push([k, path.join(s, k)]);
+}
+const LINEA = '> **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.';
+const cp = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.cpSync(a, b, { recursive: true, force: true }); };
+const repos = fs.readdirSync(BASE).filter(d => fs.existsSync(path.join(BASE, d, '.git')));
+for (const r of repos) {
+  const R = path.join(BASE, r);
+  cp(path.join(KIT, 'PROTOCOLO-AUTOR.md'), path.join(R, 'PROTOCOLO-AUTOR.md'));
+  cp(path.join(KIT, 'SKILLS-ECOSISTEMA.md'), path.join(R, 'docs', 'SKILLS-ECOSISTEMA.md'));
+  cp(path.join(KIT, 'cursor.mdc'), path.join(R, '.cursor', 'rules', 'ecosistema.mdc'));
+  for (const [k, src] of skills) for (const dst of ['.claude', '.agents']) { const to = path.join(R, dst, 'skills', k); if (path.resolve(to) !== path.resolve(src)) { fs.rmSync(to, { recursive: true, force: true }); cp(src, to); } }
+  const docs = ['CLAUDE.md', 'AGENTS.md', 'GEMINI.md'].filter(f => fs.existsSync(path.join(R, f)));
+  if (!docs.length) for (const f of ['CLAUDE.md', 'AGENTS.md']) { fs.writeFileSync(path.join(R, f), `# Instrucciones para agentes (Claude, Codex, Gemini, Cursor…) · ${r}\n\n${LINEA}\n\n- Lee primero \`README.md\` y, si existen, \`docs/PLAN-VIVO.md\` y el relevo vigente en \`docs/\`.\n`); docs.push(f + ' (nuevo)'); }
+  else for (const f of docs) {
+    const p = path.join(R, f); let t = fs.readFileSync(p, 'utf8'); if (t.includes('PROTOCOLO-AUTOR.md')) continue;
+    const i = t.indexOf('\n\n'); t = i > 0 && t.startsWith('#') ? t.slice(0, i) + '\n\n' + LINEA + t.slice(i) : LINEA + '\n\n' + t; fs.writeFileSync(p, t);
+  }
+  console.log('✓', r.padEnd(14), skills.length, 'skills ·', docs.join(', '));
+}
